@@ -1,0 +1,74 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { FormError, FormField, submitButtonClassName } from "@/components/form-field";
+import { resetPasswordFormSchema, validateInput, type FieldErrors } from "@/lib/auth-validation";
+
+type ResetConfirmResponse = { error?: string; fieldErrors?: FieldErrors };
+
+export function ResetPasswordForm({ token }: { token: string }) {
+  const router = useRouter();
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [formError, setFormError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const validation = validateInput(resetPasswordFormSchema, {
+      token,
+      password: formData.get("password"),
+      confirmPassword: formData.get("confirmPassword"),
+    });
+    setFormError(null);
+    if (!validation.success) {
+      setFieldErrors(validation.fieldErrors);
+      return;
+    }
+    setFieldErrors({});
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/password-reset/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, password: validation.data.password }),
+      });
+      if (!response.ok) {
+        const body = (await response.json().catch(() => ({}))) as ResetConfirmResponse;
+        setFieldErrors(body.fieldErrors ?? {});
+        setFormError(body.error ?? "Не вдалося змінити пароль. Спробуйте ще раз.");
+        setIsSubmitting(false);
+        return;
+      }
+      router.push("/login?reset=1");
+    } catch {
+      setFormError("Помилка мережі. Спробуйте ще раз.");
+      setIsSubmitting(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+      <FormError message={formError} />
+      <FormField
+        label="Новий пароль"
+        name="password"
+        type="password"
+        autoComplete="new-password"
+        error={fieldErrors.password}
+      />
+      <FormField
+        label="Підтвердіть пароль"
+        name="confirmPassword"
+        type="password"
+        autoComplete="new-password"
+        error={fieldErrors.confirmPassword}
+      />
+      <button type="submit" disabled={isSubmitting} className={submitButtonClassName}>
+        {isSubmitting ? "Збереження..." : "Змінити пароль"}
+      </button>
+    </form>
+  );
+}

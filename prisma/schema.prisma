@@ -61,6 +61,11 @@ model User {
   isBlocked    Boolean  @default(false)
   createdAt    DateTime @default(now())
 
+  // Скидання пароля (Епік 1, спрощена навчальна форма): зберігається SHA-256 від
+  // токена, а не сам токен — див. src/lib/password-reset.ts.
+  passwordResetToken     String?   @unique
+  passwordResetExpiresAt DateTime?
+
   enrollments       Enrollment[]
   testAttempts      TestAttempt[]
   certificates      Certificate[]
