@@ -7,6 +7,7 @@
  */
 import { PrismaClient, Role, CourseLevel, LessonContentType } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { slugify } from "../src/lib/slug";
 
 const prisma = new PrismaClient();
 
@@ -151,14 +152,6 @@ async function main() {
   console.log(`  course:  ${course.title}`);
 }
 
-function slugify(name: string): string {
-  return name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9а-яіїєґ]+/gi, "-")
-    .replace(/^-+|-+$/g, "");
-}
 
 main()
   .catch((e) => {
