@@ -1,0 +1,311 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Prometheus-клон — модель даних (див. docs/02-data-model.md)
+// 16 таблиц з ТЗ, розділ 21, деталізовані по полях з решти розділів ТЗ.
+// ---------------------------------------------------------------------------
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum CourseLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum LessonContentType {
+  VIDEO
+  TEXT
+  PRESENTATION
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+}
+
+enum PaymentStatus {
+  NONE
+  DEMO_PAID
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  REVIEWED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  avatarUrl    String?
+  role         Role     @default(STUDENT)
+  isBlocked    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  enrollments       Enrollment[]
+  testAttempts      TestAttempt[]
+  certificates      Certificate[]
+  reviews           Review[]
+  assignmentAnswers AssignmentSubmission[]
+
+  @@map("users")
+}
+
+model Category {
+  id   String @id @default(cuid())
+  name String
+  slug String @unique
+
+  courses Course[]
+
+  @@map("categories")
+}
+
+model Instructor {
+  id       String  @id @default(cuid())
+  fullName String
+  bio      String?
+  photoUrl String?
+
+  courses Course[]
+
+  @@map("instructors")
+}
+
+model Course {
+  id               String      @id @default(cuid())
+  title            String
+  shortDescription String
+  fullDescription  String
+  imageUrl         String?
+  instructorId     String?
+  categoryId       String?
+  level            CourseLevel @default(BEGINNER)
+  durationHours    Int         @default(0)
+  price            Int         @default(0) // 0 = безкоштовний курс
+  isPublished      Boolean     @default(false)
+  ratingAvg        Float       @default(0)
+  ratingCount      Int         @default(0)
+  studentsCount    Int         @default(0)
+  learningOutcomes String[]    @default([]) // "Чого навчиться студент"
+  isDiscounted     Boolean     @default(false)
+  discountPrice    Int?
+  createdAt        DateTime    @default(now())
+
+  instructor Instructor? @relation(fields: [instructorId], references: [id])
+  category   Category?   @relation(fields: [categoryId], references: [id])
+
+  modules      Module[]
+  enrollments  Enrollment[]
+  reviews      Review[]
+  certificates Certificate[]
+
+  @@map("courses")
+}
+
+model Module {
+  id         String @id @default(cuid())
+  courseId   String
+  title      String
+  orderIndex Int    @default(0)
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  lessons Lesson[]
+  test    Test?
+
+  @@map("modules")
+}
+
+model Lesson {
+  id          String            @id @default(cuid())
+  moduleId    String
+  title       String
+  orderIndex  Int               @default(0)
+  contentType LessonContentType @default(TEXT)
+  content     String // URL відео або текст/розмітка уроку
+
+  module Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  materials         Material[]
+  assignments       Assignment[]
+  lessonCompletions LessonCompletion[]
+
+  @@map("lessons")
+}
+
+model Material {
+  id       String  @id @default(cuid())
+  lessonId String
+  title    String
+  fileUrl  String
+  fileType String?
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("materials")
+}
+
+model Test {
+  id       String @id @default(cuid())
+  moduleId String @unique
+  title    String
+
+  module    Module        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  questions Question[]
+  attempts  TestAttempt[]
+
+  @@map("tests")
+}
+
+model Question {
+  id            String  @id @default(cuid())
+  testId        String
+  text          String
+  allowMultiple Boolean @default(false)
+
+  test    Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  answers Answer[]
+
+  @@map("questions")
+}
+
+model Answer {
+  id         String  @id @default(cuid())
+  questionId String
+  text       String
+  isCorrect  Boolean @default(false)
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@map("answers")
+}
+
+model Assignment {
+  id       String @id @default(cuid())
+  lessonId String
+  taskText String
+
+  lesson      Lesson                 @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  submissions AssignmentSubmission[]
+
+  @@map("assignments")
+}
+
+model AssignmentSubmission {
+  id           String           @id @default(cuid())
+  assignmentId String
+  userId       String
+  answerText   String
+  status       SubmissionStatus @default(SUBMITTED)
+  submittedAt  DateTime         @default(now())
+
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("assignment_submissions")
+}
+
+model Enrollment {
+  id            String           @id @default(cuid())
+  userId        String
+  courseId      String
+  enrolledAt    DateTime         @default(now())
+  status        EnrollmentStatus @default(ACTIVE)
+  paymentStatus PaymentStatus    @default(NONE)
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("enrollments")
+}
+
+// Простіший варіант "progress" з docs/02-data-model.md: одна строка на пройдений урок,
+// % прогресу курсу рахується на льоту як completed / total.
+model LessonCompletion {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  completedAt DateTime @default(now())
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("lesson_completions")
+}
+
+model TestAttempt {
+  id           String   @id @default(cuid())
+  userId       String
+  testId       String
+  correctCount Int
+  wrongCount   Int
+  percent      Float
+  passedAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  test Test @relation(fields: [testId], references: [id], onDelete: Cascade)
+
+  @@map("test_attempts")
+}
+
+model Certificate {
+  id                String   @id @default(cuid())
+  userId            String
+  courseId          String
+  certificateNumber String   @unique
+  issuedAt          DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("certificates")
+}
+
+// Опційно (ТЗ розділ 16, докладніше — docs/05-tz-requirements.md)
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  rating    Int // 1..10
+  text      String?
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+}
+
+// Опційно (ТЗ розділ 20)
+model BlogPost {
+  id          String    @id @default(cuid())
+  title       String
+  body        String
+  category    String?
+  isPublished Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@map("blog_posts")
+}
