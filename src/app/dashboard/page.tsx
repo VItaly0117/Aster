@@ -16,6 +16,9 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
 
   const activeCourses = courses.filter((course) => course.status === "ACTIVE");
   const completedCourses = courses.filter((course) => course.status === "COMPLETED");
+  const certificateByCourseId = new Map(
+    certificates.map((certificate) => [certificate.courseId, certificate.certificateNumber]),
+  );
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-12">
@@ -64,7 +67,11 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         ) : (
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
             {completedCourses.map((course) => (
-              <CourseCard key={course.enrollmentId} course={course} />
+              <CourseCard
+                key={course.enrollmentId}
+                course={course}
+                certificateNumber={certificateByCourseId.get(course.courseId) ?? null}
+              />
             ))}
           </ul>
         )}
@@ -96,7 +103,13 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   );
 }
 
-function CourseCard({ course }: { course: DashboardCourse }) {
+function CourseCard({
+  course,
+  certificateNumber = null,
+}: {
+  course: DashboardCourse;
+  certificateNumber?: string | null;
+}) {
   const { progress } = course;
   const continueHref = progress.nextLessonId
     ? `/courses/${course.courseId}/lessons/${progress.nextLessonId}`
@@ -135,6 +148,16 @@ function CourseCard({ course }: { course: DashboardCourse }) {
         <p className="text-neutral-500">
           Завершено модулів: {progress.completedModules} з {progress.totalModules}
         </p>
+        {course.status === "COMPLETED" && (
+          <p className="text-green-700">
+            Курс завершено.{" "}
+            {certificateNumber && (
+              <Link className="underline" href={`/certificates/${encodeURIComponent(certificateNumber)}`}>
+                Сертифікат
+              </Link>
+            )}
+          </p>
+        )}
         <Link
           className="mt-auto inline-block rounded bg-blue-600 px-3 py-2 text-center font-medium text-white"
           href={continueHref}

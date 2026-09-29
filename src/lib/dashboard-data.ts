@@ -18,6 +18,7 @@ export interface DashboardCourse {
 
 export interface DashboardCertificate {
   id: string;
+  courseId: string;
   certificateNumber: string;
   issuedAt: Date;
   courseTitle: string;
@@ -65,7 +66,7 @@ export async function loadDashboardData(userId: string): Promise<DashboardData> 
           id: true,
           certificateNumber: true,
           issuedAt: true,
-          course: { select: { title: true } },
+          course: { select: { id: true, title: true } },
         },
       }),
     ]);
@@ -92,6 +93,7 @@ export async function loadDashboardData(userId: string): Promise<DashboardData> 
       })),
       certificates: certificates.map((certificate) => ({
         id: certificate.id,
+        courseId: certificate.course.id,
         certificateNumber: certificate.certificateNumber,
         issuedAt: certificate.issuedAt,
         courseTitle: certificate.course.title,

@@ -4,6 +4,7 @@ import type {
   PrismaClient,
   SubmissionStatus,
 } from "@prisma/client";
+import { issueCertificateIfMissing, shouldRetryCertificateIssue } from "./certificate-issue";
 import { getCourseCompletionState, type CourseCompletionState } from "./lesson-progress";
 import { prisma } from "./prisma";
 
@@ -47,6 +48,8 @@ export interface LessonPageData {
   orderedLessonIds: string[];
   enrollmentStatus: EnrollmentStatus | null;
   completedLessonIds: string[];
+  /** Номер сертифіката за цей курс (Епік 11), якщо вже виданий. */
+  certificateNumber: string | null;
 }
 
 export type LessonPageResult =
@@ -115,7 +118,7 @@ export async function loadLessonPageData(
       return { type: "not_found" };
     }
 
-    const [outline, enrollment, completions] = await Promise.all([
+    const [outline, enrollment, completions, certificate] = await Promise.all([
       loadCourseOutline(prisma, courseId),
       prisma.enrollment.findUnique({
         where: { userId_courseId: { userId, courseId } },
@@ -124,6 +127,10 @@ export async function loadLessonPageData(
       prisma.lessonCompletion.findMany({
         where: { userId, lesson: { module: { courseId } } },
         select: { lessonId: true },
+      }),
+      prisma.certificate.findFirst({
+        where: { userId, courseId },
+        select: { certificateNumber: true },
       }),
     ]);
 
@@ -148,6 +155,7 @@ export async function loadLessonPageData(
         orderedLessonIds: flattenOutline(outline),
         enrollmentStatus: enrollment?.status ?? null,
         completedLessonIds: completions.map((completion) => completion.lessonId),
+        certificateNumber: certificate?.certificateNumber ?? null,
       },
     };
   } catch (error) {
@@ -157,16 +165,37 @@ export async function loadLessonPageData(
 }
 
 export type CompleteLessonResult =
-  | { type: "ok"; state: CourseCompletionState }
+  | { type: "ok"; state: CourseCompletionState; certificateNumber: string | null }
   | { type: "not_found" }
   | { type: "not_enrolled" };
 
 /**
- * Mark a lesson completed and, if it was the last one, move the enrollment to COMPLETED —
- * усе в одній транзакції, щоб прогрес і статус запису не розійшлися.
+ * Mark a lesson completed and, if it was the last one, move the enrollment to COMPLETED
+ * and issue the certificate (Епік 11) — усе в одній транзакції, щоб прогрес, статус запису
+ * і сертифікат не розійшлися.
+ *
+ * Колізія номера сертифіката (P2002) перериває транзакцію в Postgres, тому повторюється
+ * вся транзакція з наступним sequence (до MAX_CERTIFICATE_ISSUE_ATTEMPTS разів). Повтор
+ * безпечний: upsert завершення уроку й видача сертифіката ідемпотентні.
  */
 export async function completeLesson(userId: string, lessonId: string): Promise<CompleteLessonResult> {
-  return prisma.$transaction(async (tx) => {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await completeLessonOnce(userId, lessonId, attempt);
+    } catch (error) {
+      if (!shouldRetryCertificateIssue(error, attempt)) {
+        throw error;
+      }
+    }
+  }
+}
+
+async function completeLessonOnce(
+  userId: string,
+  lessonId: string,
+  attempt: number,
+): Promise<CompleteLessonResult> {
+  return prisma.$transaction(async (tx): Promise<CompleteLessonResult> => {
     const lesson = await tx.lesson.findUnique({
       where: { id: lessonId },
       select: { module: { select: { course: { select: { id: true, isPublished: true } } } } },
@@ -203,10 +232,21 @@ export async function completeLesson(userId: string, lessonId: string): Promise<
       completions.map((completion) => completion.lessonId),
     );
 
-    if (state.courseCompleted && enrollment.status !== "COMPLETED") {
-      await tx.enrollment.update({ where: { id: enrollment.id }, data: { status: "COMPLETED" } });
+    let certificateNumber: string | null = null;
+    if (state.courseCompleted) {
+      if (enrollment.status !== "COMPLETED") {
+        await tx.enrollment.update({ where: { id: enrollment.id }, data: { status: "COMPLETED" } });
+      }
+      // Видаємо й тоді, коли запис уже COMPLETED: курси, завершені до появи Епіка 11,
+      // отримають сертифікат при наступному натисканні "Завершити урок".
+      certificateNumber = await issueCertificateIfMissing(tx, {
+        userId,
+        courseId: course.id,
+        attempt,
+        now: new Date(),
+      });
     }
 
-    return { type: "ok", state };
+    return { type: "ok", state, certificateNumber };
   });
 }

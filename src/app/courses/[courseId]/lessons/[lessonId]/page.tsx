@@ -84,6 +84,17 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
         <h1 className="mt-3 text-2xl font-semibold">{data.lesson.title}</h1>
 
+        {data.enrollmentStatus === "COMPLETED" && (
+          <p role="status" className="mt-4 rounded bg-green-50 px-3 py-2 text-sm text-green-800">
+            Курс завершено.{" "}
+            {data.certificateNumber && (
+              <Link className="underline" href={`/certificates/${data.certificateNumber}`}>
+                Переглянути сертифікат
+              </Link>
+            )}
+          </p>
+        )}
+
         <div className="mt-4">
           <div className="flex justify-between text-sm">
             <span>Прогрес курсу</span>
