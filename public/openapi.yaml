@@ -1,0 +1,557 @@
+openapi: 3.0.3
+info:
+  title: Prometheus-клон API
+  version: 1.0.0
+  description: REST API documentation for the Next.js LMS application.
+servers:
+  - url: http://localhost:3000
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: authjs.session-token
+  schemas:
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+        fieldErrors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        reason:
+          type: string
+paths:
+  /api/assignments/{assignmentId}/submit:
+    post:
+      summary: Submit a practical assignment answer
+      tags:
+        - Assignments
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: assignmentId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                answerText:
+                  type: string
+      responses:
+        "201":
+          description: Submission saved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  submission:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      status:
+                        type: string
+                      submittedAt:
+                        type: string
+                        format: date-time
+        "400":
+          description: Invalid JSON or validation error (empty or too long)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Відповідь не може бути порожньою
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Потрібно увійти
+        "403":
+          description: Forbidden (not enrolled)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Спочатку запишіться на курс
+        "404":
+          description: Assignment or course not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Завдання не знайдено
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Не вдалося надіслати відповідь. Спробуйте пізніше.
+  /api/enroll:
+    post:
+      summary: Enroll in a course
+      tags:
+        - Enrollment
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - courseId
+              properties:
+                courseId:
+                  type: string
+      responses:
+        "200":
+          description: User is already enrolled
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  enrollment:
+                    type: object
+        "201":
+          description: Enrollment created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  enrollment:
+                    type: object
+        "400":
+          description: Invalid JSON or invalid payload data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Некоректні дані
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Неавторизовано
+        "402":
+          description: Payment required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Потрібна оплата
+                reason: payment_required
+        "404":
+          description: Course not found or not published
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Курс не знайдено
+        "409":
+          description: User is blocked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Користувач заблокований
+                reason: blocked
+        "503":
+          description: Service temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Сервіс тимчасово недоступний. Спробуйте пізніше.
+  /api/lessons/{lessonId}/complete:
+    post:
+      summary: Complete a lesson
+      tags:
+        - Lessons
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lesson completed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  progressPercent:
+                    type: number
+                  nextLessonId:
+                    type: string
+                    nullable: true
+                  courseCompleted:
+                    type: boolean
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Потрібно увійти
+        "403":
+          description: Forbidden (not enrolled)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Спочатку запишіться на курс
+        "404":
+          description: Lesson not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Урок не знайдено
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Не вдалося зберегти прогрес. Спробуйте пізніше.
+  /api/password-reset/confirm:
+    post:
+      summary: Confirm password reset
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - token
+                - password
+              properties:
+                token:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Password reset successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Пароль змінено. Тепер можна увійти з новим паролем.
+        "400":
+          description: Invalid token, invalid JSON, or validation errors
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Посилання недійсне або прострочене. Запросіть скидання пароля ще раз.
+  /api/password-reset/request:
+    post:
+      summary: Request password reset link
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+      responses:
+        "200":
+          description: Password reset link generated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Якщо акаунт з таким email існує, для нього створено посилання для скидання пароля.
+                  resetUrl:
+                    type: string
+                    nullable: true
+        "400":
+          description: Invalid JSON or validation errors
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Перевірте правильність заповнення полів
+  /api/register:
+    post:
+      summary: Register a new student
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - firstName
+                - lastName
+                - email
+                - password
+              properties:
+                firstName:
+                  type: string
+                lastName:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "201":
+          description: User successfully registered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      email:
+                        type: string
+                      firstName:
+                        type: string
+                      lastName:
+                        type: string
+                      role:
+                        type: string
+        "400":
+          description: Invalid JSON or validation errors
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Перевірте правильність заповнення полів
+        "409":
+          description: Email already in use
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Користувач з таким email уже існує
+  /api/tests/{testId}/submit:
+    post:
+      summary: Submit test answers
+      tags:
+        - Tests
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: testId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - answers
+              properties:
+                answers:
+                  type: object
+                  additionalProperties:
+                    type: array
+                    items:
+                      type: string
+      responses:
+        "200":
+          description: Test evaluated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  attemptId:
+                    type: string
+                  correctCount:
+                    type: integer
+                  wrongCount:
+                    type: integer
+                  totalCount:
+                    type: integer
+                  percent:
+                    type: number
+                  resultLabel:
+                    type: string
+                  perQuestion:
+                    type: object
+                    additionalProperties:
+                      type: boolean
+        "400":
+          description: Invalid JSON or incorrectly formatted answers
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Некоректний формат відповідей
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Потрібно увійти в акаунт
+        "403":
+          description: Forbidden (not enrolled)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Спершу запишіться на курс
+        "404":
+          description: Test not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Тест не знайдено
+        "503":
+          description: Database unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: База даних тимчасово недоступна
+  /api/auth/csrf:
+    get:
+      summary: Retrieve Auth.js CSRF token
+      tags:
+        - Auth
+      responses:
+        "200":
+          description: CSRF token successfully generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  csrfToken:
+                    type: string
+  /api/auth/session:
+    get:
+      summary: Retrieve current Auth.js user session
+      tags:
+        - Auth
+      responses:
+        "200":
+          description: Active session or null
+          content:
+            application/json:
+              schema:
+                type: object
+                nullable: true
+                properties:
+                  id:
+                    type: string
+                  email:
+                    type: string
+                  name:
+                    type: string
+                  role:
+                    type: string
+                  firstName:
+                    type: string
+                  lastName:
+                    type: string
+  /api/auth/callback/credentials:
+    post:
+      summary: Sign in using email and password credentials
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                csrfToken:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+                callbackUrl:
+                  type: string
+                json:
+                  type: string
+      responses:
+        "302":
+          description: Redirects to callbackUrl and sets session cookie
+          headers:
+            Location:
+              schema:
+                type: string
