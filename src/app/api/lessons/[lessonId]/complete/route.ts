@@ -1,0 +1,29 @@
+import { NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth-guards";
+import { completeLesson } from "@/lib/lesson-progress-data";
+
+// "Завершити урок" — Епік 7. POST -> { progressPercent, nextLessonId, courseCompleted }.
+// 401 — не авторизований, 403 — не записаний на курс, 404 — урок не знайдено.
+export async function POST(_request: Request, { params }: RouteContext<"/api/lessons/[lessonId]/complete">) {
+  // getCurrentUser, а не requireUser: API має відповідати 401 JSON, а не редиректом на /login.
+  const user = await getCurrentUser();
+  if (!user) {
+    return NextResponse.json({ error: "Потрібно увійти" }, { status: 401 });
+  }
+  const { lessonId } = await params;
+
+  try {
+    const result = await completeLesson(user.id, lessonId);
+    if (result.type === "not_found") {
+      return NextResponse.json({ error: "Урок не знайдено" }, { status: 404 });
+    }
+    if (result.type === "not_enrolled") {
+      return NextResponse.json({ error: "Спочатку запишіться на курс" }, { status: 403 });
+    }
+    const { progressPercent, nextLessonId, courseCompleted } = result.state;
+    return NextResponse.json({ progressPercent, nextLessonId, courseCompleted });
+  } catch (error) {
+    console.error("[lesson] completeLesson:", error);
+    return NextResponse.json({ error: "Не вдалося зберегти прогрес. Спробуйте пізніше." }, { status: 500 });
+  }
+}
