@@ -23,6 +23,8 @@ export const config = {
   matcher: [
     "/dashboard/:path*",
     "/admin/:path*",
+    "/courses/:courseId/lessons/:path*",
+    "/courses/:courseId/modules/:path*",
     "/login",
     "/register",
     "/forgot-password",
