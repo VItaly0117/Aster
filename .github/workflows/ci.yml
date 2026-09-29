@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Потрібні лише для того, щоб prisma.config.ts і збірка стартували; у job "checks" БД не використовується.
+  DATABASE_URL: postgresql://prometheus:prometheus@localhost:5432/prometheus_ci?schema=public
+  AUTH_SECRET: ci-secret-not-used-in-production
+
+jobs:
+  checks:
+    name: lint, test, build, typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      # tsc після збірки: Next.js генерує типи маршрутів (PageProps, LayoutProps...) під час build.
+      - run: npx tsc --noEmit -p tsconfig.json
+
+  database:
+    name: migrations, schema drift, seed
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: prometheus
+          POSTGRES_PASSWORD: prometheus
+          POSTGRES_DB: prometheus_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U prometheus -d prometheus_ci"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Apply migrations to an empty database
+        run: npx prisma migrate deploy
+      - name: Fail if prisma/schema.prisma has changes that no migration creates
+        run: npx prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --exit-code
+      - name: Seed demo data
+        run: npm run db:seed
