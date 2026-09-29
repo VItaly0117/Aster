@@ -44,3 +44,12 @@ export const changePasswordSchema = z
   });
 
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+
+/** Стан Server Action для форм профілю (useActionState). */
+export interface ProfileFormState {
+  status: "idle" | "success" | "error";
+  message?: string;
+  fieldErrors?: Record<string, string>;
+}
+
+export const INITIAL_PROFILE_FORM_STATE: ProfileFormState = { status: "idle" };
