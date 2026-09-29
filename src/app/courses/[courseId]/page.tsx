@@ -1,6 +1,8 @@
 import type { CourseLevel } from "@prisma/client";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EnrollButton } from "@/app/courses/[courseId]/enroll-button";
+import { getCurrentUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +13,7 @@ const COURSE_LEVEL_LABELS: Record<CourseLevel, string> = {
   ADVANCED: "Просунутий",
 };
 
-async function getCourse(courseId: string) {
+async function getCourse(courseId: string, userId: string | undefined) {
   try {
     const course = await prisma.course.findFirst({
       where: {
@@ -34,6 +36,10 @@ async function getCourse(courseId: string) {
               },
             },
           },
+        },
+        enrollments: {
+          where: { userId: userId ?? "" },
+          select: { id: true },
         },
       },
     });
@@ -68,7 +74,8 @@ export default async function CoursePage({
   params: Promise<{ courseId: string }>;
 }) {
   const { courseId } = await params;
-  const result = await getCourse(courseId);
+  const currentUser = await getCurrentUser();
+  const result = await getCourse(courseId, currentUser?.id);
 
   if (result.status === "unavailable") {
     return <DataUnavailable />;
@@ -83,6 +90,8 @@ export default async function CoursePage({
   const categoryHref = course.category
     ? `/catalog?category=${encodeURIComponent(course.category.slug)}`
     : "/catalog";
+  const existingEnrollment = course.enrollments[0] ?? null;
+  const firstLessonId = course.modules[0]?.lessons[0]?.id;
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
@@ -126,13 +135,35 @@ export default async function CoursePage({
 
           <aside className="rounded-lg border border-slate-200 p-5">
             <p className="text-2xl font-semibold">{formatPrice(course.price)}</p>
-            {/* Enrollment is implemented in Epic 6; this link only routes guests to authentication. */}
-            <Link
-              className="mt-4 block rounded-md bg-blue-700 px-4 py-3 text-center font-medium text-white"
-              href="/login"
-            >
-              Записатися на курс
-            </Link>
+            {!currentUser ? (
+              <Link
+                className="mt-4 block rounded-md bg-blue-700 px-4 py-3 text-center font-medium text-white"
+                href={`/login?callbackUrl=${encodeURIComponent(`/courses/${course.id}`)}`}
+              >
+                Записатися на курс
+              </Link>
+            ) : existingEnrollment ? (
+              <Link
+                className="mt-4 block rounded-md bg-blue-700 px-4 py-3 text-center font-medium text-white"
+                href={
+                  firstLessonId
+                    ? `/courses/${course.id}/lessons/${firstLessonId}`
+                    : "/dashboard"
+                }
+              >
+                Продовжити навчання
+              </Link>
+            ) : course.price > 0 ? (
+              <button
+                className="mt-4 w-full cursor-not-allowed rounded-md bg-slate-300 px-4 py-3 font-medium text-slate-700"
+                disabled
+                type="button"
+              >
+                Платний курс — демо-оплата буде пізніше
+              </button>
+            ) : (
+              <EnrollButton courseId={course.id} />
+            )}
           </aside>
         </div>
 
