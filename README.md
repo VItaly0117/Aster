@@ -55,9 +55,15 @@ src/app/                 — сторінки (App Router), заглушки з�
   courses/[courseId]/lessons/[lessonId]/ — Епік 7: сторінка уроку
   dashboard/              — Епік 2: особистий кабінет
   login/, register/       — Епік 1: авторизація
+  forgot-password/, reset-password/ — Епік 1: спрощене відновлення пароля (посилання на екрані/в консолі)
+  api/auth/[...nextauth]/ — Auth.js (NextAuth v5), credentials-провайдер, JWT-сесія
+  api/register/, api/password-reset/ — Епік 1: реєстрація, скидання пароля
   admin/, admin/users/, admin/courses/ — Епіки 13–15: адмін-панель
   certificates/[number]/  — Епік 11: перевірка сертифіката (опційно)
   blog/                   — Епік 17: блог (опційно)
+src/auth.ts, src/auth.config.ts — конфігурація Auth.js (роль у JWT -> session.user.role)
+src/proxy.ts             — Епік 1: доступ за ролями (/dashboard — будь-який вхід, /admin — ADMIN)
+src/lib/auth-guards.ts   — requireUser()/requireAdmin() для сторінок, Server Actions і API наступних епіків
 src/lib/prisma.ts        — інстанс PrismaClient
 prisma/schema.prisma      — модель даних (див. docs/02-data-model.md)
 prisma/seed.ts            — тестові дані для локальної розробки
