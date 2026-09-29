@@ -1,0 +1,86 @@
+"use client";
+
+import { useActionState } from "react";
+import { FormError, FormField, submitButtonClassName } from "@/components/form-field";
+import { INITIAL_PROFILE_FORM_STATE, type ProfileFormState } from "@/lib/profile";
+import { changePassword, updateProfile } from "./actions";
+
+function FormSuccess({ state }: { state: ProfileFormState }) {
+  if (state.status !== "success" || !state.message) {
+    return null;
+  }
+  return (
+    <p role="status" className="rounded bg-green-50 px-3 py-2 text-sm text-green-700">
+      {state.message}
+    </p>
+  );
+}
+
+export function ProfileForm({
+  firstName,
+  lastName,
+  avatarUrl,
+}: {
+  firstName: string;
+  lastName: string;
+  avatarUrl: string | null;
+}) {
+  const [state, formAction, isPending] = useActionState(updateProfile, INITIAL_PROFILE_FORM_STATE);
+  const errors = state.fieldErrors ?? {};
+
+  return (
+    <form action={formAction} noValidate className="mt-4 space-y-4">
+      <FormSuccess state={state} />
+      <FormError message={state.status === "error" ? (state.message ?? null) : null} />
+      <FormField label="Ім'я" name="firstName" defaultValue={firstName} autoComplete="given-name" error={errors.firstName} />
+      <FormField label="Прізвище" name="lastName" defaultValue={lastName} autoComplete="family-name" error={errors.lastName} />
+      <FormField
+        label="Посилання на аватар (необов'язково)"
+        name="avatarUrl"
+        type="url"
+        placeholder="https://..."
+        defaultValue={avatarUrl ?? ""}
+        error={errors.avatarUrl}
+      />
+      <button type="submit" disabled={isPending} className={submitButtonClassName}>
+        {isPending ? "Збереження..." : "Зберегти"}
+      </button>
+    </form>
+  );
+}
+
+export function ChangePasswordForm() {
+  const [state, formAction, isPending] = useActionState(changePassword, INITIAL_PROFILE_FORM_STATE);
+  const errors = state.fieldErrors ?? {};
+
+  return (
+    <form action={formAction} noValidate className="mt-4 space-y-4">
+      <FormSuccess state={state} />
+      <FormError message={state.status === "error" ? (state.message ?? null) : null} />
+      <FormField
+        label="Поточний пароль"
+        name="currentPassword"
+        type="password"
+        autoComplete="current-password"
+        error={errors.currentPassword}
+      />
+      <FormField
+        label="Новий пароль"
+        name="newPassword"
+        type="password"
+        autoComplete="new-password"
+        error={errors.newPassword}
+      />
+      <FormField
+        label="Підтвердіть новий пароль"
+        name="confirmPassword"
+        type="password"
+        autoComplete="new-password"
+        error={errors.confirmPassword}
+      />
+      <button type="submit" disabled={isPending} className={submitButtonClassName}>
+        {isPending ? "Збереження..." : "Змінити пароль"}
+      </button>
+    </form>
+  );
+}
