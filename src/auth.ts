@@ -13,7 +13,7 @@ class AccountBlockedError extends CredentialsSignin {
   code = LOGIN_ERROR_CODES.accountBlocked;
 }
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
   ...authConfig,
   providers: [
     Credentials({

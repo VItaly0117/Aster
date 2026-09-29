@@ -199,6 +199,14 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
                   </li>
                 ))}
               </ol>
+              {module.hasTest && (
+                <Link
+                  className="mt-1 inline-block text-blue-600 underline"
+                  href={`/courses/${courseId}/modules/${module.id}/test`}
+                >
+                  Пройти тест модуля
+                </Link>
+              )}
             </li>
           ))}
         </ol>

@@ -15,6 +15,10 @@ function isUnder(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
 
+// Навчальні сторінки курсу (уроки, тести модулів) — лише для авторизованих. Сама сторінка
+// курсу /courses/<id> лишається публічною (каталог, запис на курс).
+const COURSE_LEARNING_PATH = /^\/courses\/[^/]+\/(lessons|modules)\/.+/;
+
 const GUEST_ONLY_PATHS = ["/login", "/register", "/forgot-password", "/reset-password"];
 
 export function resolveRouteAccess(
@@ -23,7 +27,8 @@ export function resolveRouteAccess(
   role: Role | null,
 ): AccessDecision {
   const isAdminArea = isUnder(pathname, "/admin");
-  const isProtected = isAdminArea || isUnder(pathname, "/dashboard");
+  const isProtected =
+    isAdminArea || isUnder(pathname, "/dashboard") || COURSE_LEARNING_PATH.test(pathname);
 
   if (role === null) {
     if (!isProtected) {

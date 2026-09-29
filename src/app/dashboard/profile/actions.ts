@@ -2,6 +2,7 @@
 
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
+import { unstable_update } from "@/auth";
 import { requireUser } from "@/lib/auth-guards";
 import { validateInput } from "@/lib/auth-validation";
 import { prisma } from "@/lib/prisma";
@@ -36,7 +37,16 @@ export async function updateProfile(
     console.error("[profile] updateProfile:", error);
     return SERVER_ERROR;
   }
-  revalidatePath("/dashboard", "layout");
+  try {
+    // Ім'я в шапці береться з JWT-сесії — оновлюємо токен, інакше старе ім'я видно до перевходу.
+    await unstable_update({
+      user: { firstName: validation.data.firstName, lastName: validation.data.lastName },
+    });
+  } catch (error) {
+    // Дані в БД уже збережено; застаріле ім'я в шапці — не привід показувати помилку.
+    console.error("[profile] unstable_update:", error);
+  }
+  revalidatePath("/", "layout");
   return { status: "success", message: "Дані збережено." };
 }
 

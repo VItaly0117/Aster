@@ -26,6 +26,25 @@ describe("resolveRouteAccess", () => {
       }
     });
 
+    it("is redirected from a lesson page to /login with a callbackUrl back to the lesson", () => {
+      expect(resolveRouteAccess("/courses/c1/lessons/l1", "", null)).toEqual({
+        type: "redirect",
+        location: "/login?callbackUrl=%2Fcourses%2Fc1%2Flessons%2Fl1",
+      });
+    });
+
+    it("is redirected from a module test page to /login with a callbackUrl", () => {
+      expect(resolveRouteAccess("/courses/c1/modules/m1/test", "", null)).toEqual({
+        type: "redirect",
+        location: "/login?callbackUrl=%2Fcourses%2Fc1%2Fmodules%2Fm1%2Ftest",
+      });
+    });
+
+    it("can still open the public course page", () => {
+      expect(resolveRouteAccess("/courses/c1", "", null)).toEqual({ type: "allow" });
+      expect(resolveRouteAccess("/courses/c1/lessons", "", null)).toEqual({ type: "allow" });
+    });
+
     it("does not treat paths that merely start with the same letters as protected", () => {
       expect(resolveRouteAccess("/administration-info", "", null)).toEqual({ type: "allow" });
       expect(resolveRouteAccess("/dashboards", "", null)).toEqual({ type: "allow" });
@@ -36,6 +55,11 @@ describe("resolveRouteAccess", () => {
     it("can open the dashboard and nested pages", () => {
       expect(resolveRouteAccess("/dashboard", "", "STUDENT")).toEqual({ type: "allow" });
       expect(resolveRouteAccess("/dashboard/certificates", "", "STUDENT")).toEqual({ type: "allow" });
+    });
+
+    it("can open lessons and module tests", () => {
+      expect(resolveRouteAccess("/courses/c1/lessons/l1", "", "STUDENT")).toEqual({ type: "allow" });
+      expect(resolveRouteAccess("/courses/c1/modules/m1/test", "", "STUDENT")).toEqual({ type: "allow" });
     });
 
     it("is redirected from /admin to /dashboard with an access-denied flag", () => {

@@ -25,6 +25,8 @@ export interface CourseOutlineModule {
   id: string;
   title: string;
   lessons: CourseOutlineLesson[];
+  /** У модуля є тест (Test.moduleId унікальний — максимум один). */
+  hasTest: boolean;
 }
 
 export interface LessonAssignmentView {
@@ -65,15 +67,17 @@ async function loadCourseOutline(
   db: PrismaTransaction,
   courseId: string,
 ): Promise<CourseOutlineModule[]> {
-  return db.module.findMany({
+  const modules = await db.module.findMany({
     where: { courseId },
     orderBy: { orderIndex: "asc" },
     select: {
       id: true,
       title: true,
       lessons: { orderBy: { orderIndex: "asc" }, select: { id: true, title: true } },
+      test: { select: { id: true } },
     },
   });
+  return modules.map(({ test, ...module }) => ({ ...module, hasTest: test !== null }));
 }
 
 export async function loadLessonPageData(
