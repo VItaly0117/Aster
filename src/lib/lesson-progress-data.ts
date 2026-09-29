@@ -48,6 +48,8 @@ export interface LessonPageData {
   orderedLessonIds: string[];
   enrollmentStatus: EnrollmentStatus | null;
   completedLessonIds: string[];
+  /** Номер сертифіката за цей курс (Епік 11), якщо вже виданий. */
+  certificateNumber: string | null;
 }
 
 export type LessonPageResult =
@@ -116,7 +118,7 @@ export async function loadLessonPageData(
       return { type: "not_found" };
     }
 
-    const [outline, enrollment, completions] = await Promise.all([
+    const [outline, enrollment, completions, certificate] = await Promise.all([
       loadCourseOutline(prisma, courseId),
       prisma.enrollment.findUnique({
         where: { userId_courseId: { userId, courseId } },
@@ -125,6 +127,10 @@ export async function loadLessonPageData(
       prisma.lessonCompletion.findMany({
         where: { userId, lesson: { module: { courseId } } },
         select: { lessonId: true },
+      }),
+      prisma.certificate.findFirst({
+        where: { userId, courseId },
+        select: { certificateNumber: true },
       }),
     ]);
 
@@ -149,6 +155,7 @@ export async function loadLessonPageData(
         orderedLessonIds: flattenOutline(outline),
         enrollmentStatus: enrollment?.status ?? null,
         completedLessonIds: completions.map((completion) => completion.lessonId),
+        certificateNumber: certificate?.certificateNumber ?? null,
       },
     };
   } catch (error) {
