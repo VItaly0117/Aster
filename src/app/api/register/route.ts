@@ -3,6 +3,8 @@ import { Prisma, Role } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { validateRegistrationInput } from "@/lib/auth-validation";
 import { prisma } from "@/lib/prisma";
+import { getClientIp } from "@/lib/rate-limit";
+import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 
 // Реєстрація — Епік 1. POST { firstName, lastName, email, password }.
 // 201 — створено, 400 — помилки валідації (fieldErrors), 409 — email уже зайнятий.
@@ -11,6 +13,11 @@ const BCRYPT_COST = 10; // як у prisma/seed.ts
 const EMAIL_TAKEN_MESSAGE = "Користувач з таким email уже існує";
 
 export async function POST(request: Request) {
+  const limit = limiters.register.check(getClientIp(request.headers));
+  if (!limit.allowed) {
+    return tooManyRequestsResponse(limit.retryAfterSeconds);
+  }
+
   let body: unknown;
   try {
     body = await request.json();
