@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth-guards";
@@ -66,21 +67,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
   return (
     <main className="mx-auto grid w-full max-w-5xl gap-8 px-4 py-8 lg:grid-cols-[1fr_16rem]">
       <article className="min-w-0">
-        <nav aria-label="Навігація" className="text-sm text-neutral-500">
-          <ol className="flex flex-wrap gap-1">
-            <li>
-              <Link className="underline" href={`/courses/${courseId}`}>
-                {data.course.title}
-              </Link>
-            </li>
-            <li aria-hidden>/</li>
-            <li>{data.module.title}</li>
-            <li aria-hidden>/</li>
-            <li aria-current="page" className="text-neutral-800">
-              {data.lesson.title}
-            </li>
-          </ol>
-        </nav>
+        <Breadcrumbs items={[{ label: data.course.title, href: `/courses/${courseId}` }, { label: data.module.title }, { label: data.lesson.title }]} />
 
         <h1 className="mt-3 text-2xl font-semibold">{data.lesson.title}</h1>
 

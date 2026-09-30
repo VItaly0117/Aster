@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { cache } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -27,6 +28,7 @@ export default async function ArticlePage({ params }: Props) {
   let related: { id: string; title: string }[] = [];
   try { related = await prisma.blogPost.findMany({ where: { isPublished: true, id: { not: post.id } }, orderBy: { publishedAt: "desc" }, take: 3, select: { id: true, title: true } }); } catch {}
   return <main className="mx-auto max-w-3xl px-4 py-10">
+    <Breadcrumbs items={[{ label: "Блог", href: "/blog" }, { label: post.title }]} />
     <Link className="underline" href="/blog">Назад до блогу</Link>
     <article className="mt-6 break-words"><h1 className="text-3xl font-semibold">{post.title}</h1><p className="my-3">{post.category}</p>
       <time dateTime={(post.publishedAt ?? post.createdAt).toISOString()}>{(post.publishedAt ?? post.createdAt).toLocaleDateString("uk-UA")}</time>

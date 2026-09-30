@@ -1,15 +1,21 @@
 import Link from "next/link";
+import { CourseCard } from "@/components/course-card";
+import { mapCourseRow } from "@/lib/catalog-data";
 import { categoryCatalogHref } from "@/lib/category-links";
 import { sortCategoryNames } from "@/lib/categories";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Онлайн-курси українською", description: "Знайдіть курс, оберіть напрям і навчайтеся у власному темпі." };
 
 interface CourseCardData {
   id: string;
   title: string;
   shortDescription: string;
   imageUrl: string | null;
+  level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+  durationHours: number;
+  createdAt: Date;
   price: number;
   ratingAvg: number;
   ratingCount: number;
@@ -23,6 +29,9 @@ const courseCardSelect = {
   title: true,
   shortDescription: true,
   imageUrl: true,
+  level: true,
+  durationHours: true,
+  createdAt: true,
   price: true,
   ratingAvg: true,
   ratingCount: true,
@@ -104,62 +113,6 @@ async function getProfessionalPrograms(): Promise<CourseCardData[]> {
   }
 }
 
-function formatPrice(price: number): string {
-  if (price === 0) {
-    return "Безкоштовно";
-  }
-
-  return `${new Intl.NumberFormat("uk-UA").format(price)} грн`;
-}
-
-function CourseCard({ course }: { course: CourseCardData }) {
-  return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-transform duration-200 hover:-translate-y-1 dark:border-slate-800 dark:bg-slate-900">
-      {course.imageUrl ? (
-        <div
-          aria-label={`Обкладинка курсу «${course.title}»`}
-          className="aspect-[16/9] bg-slate-200 bg-cover bg-center dark:bg-slate-800"
-          role="img"
-          style={{ backgroundImage: `url(${JSON.stringify(course.imageUrl)})` }}
-        />
-      ) : (
-        <div className="flex aspect-[16/9] items-end bg-blue-700 p-5 text-4xl font-bold text-blue-100 dark:bg-blue-800">
-          {course.title.charAt(0).toUpperCase()}
-        </div>
-      )}
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-          <span className="font-semibold text-blue-700 dark:text-blue-300">
-            {formatPrice(course.price)}
-          </span>
-          {course.category ? (
-            <span className="text-slate-500 dark:text-slate-400">{course.category.name}</span>
-          ) : null}
-        </div>
-        <h3 className="mt-4 text-xl font-bold tracking-tight text-slate-950 dark:text-slate-50">
-          <Link
-            className="outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-            href={`/courses/${course.id}`}
-          >
-            {course.title}
-          </Link>
-        </h3>
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
-          {course.shortDescription}
-        </p>
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-6 text-sm text-slate-500 dark:text-slate-400">
-          <span>{course.instructor?.fullName ?? "Команда платформи"}</span>
-          <span className="text-right">
-            {course.ratingAvg > 0 ? `${(course.ratingAvg / 2).toFixed(1)} / 5 (${course.ratingCount} відгуків)` : "Новий курс"}
-            <br />
-            {new Intl.NumberFormat("uk-UA").format(course.studentsCount)} слухачів
-          </span>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 function CourseSection({
   id,
   title,
@@ -190,13 +143,13 @@ function CourseSection({
                 className={`relative ${courseGridSpans[index] ?? "lg:col-span-4"}`}
                 key={course.id}
               >
-                <CourseCard course={course} />
+                <CourseCard course={mapCourseRow(course)} />
               </div>
             ))}
           </div>
         ) : (
           <div className="mt-10 rounded-2xl border border-dashed border-slate-300 px-6 py-10 text-slate-600 dark:border-slate-700 dark:text-slate-300">
-            Курси з’являться тут після підключення бази даних.
+            Курсів поки немає. Завітайте пізніше.
           </div>
         )}
       </div>
@@ -216,43 +169,6 @@ export default async function Home() {
 
   return (
     <div className="min-h-[100dvh] bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-slate-50">
-      <header className="border-b border-slate-200 bg-slate-50/95 dark:border-slate-800 dark:bg-slate-950/95">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 lg:h-20 lg:flex-row lg:items-center lg:gap-6 lg:py-0">
-          <Link className="shrink-0 text-lg font-black tracking-tight" href="/">
-            Prometheus-клон
-          </Link>
-          <nav
-            aria-label="Головна навігація"
-            className="flex items-center gap-5 text-sm font-semibold lg:ml-auto lg:whitespace-nowrap"
-          >
-            <Link className="hover:text-blue-700 dark:hover:text-blue-300" href="/catalog">
-              Каталог
-            </Link>
-            <Link className="hover:text-blue-700 dark:hover:text-blue-300" href="/login">
-              Увійти
-            </Link>
-            <Link
-              className="rounded-xl bg-blue-700 px-4 py-2 text-white hover:bg-blue-800 active:translate-y-px dark:bg-blue-500 dark:text-slate-950 dark:hover:bg-blue-400"
-              href="/register"
-            >
-              Зареєструватися
-            </Link>
-          </nav>
-          <label className="relative block w-full lg:w-64">
-            <span className="sr-only">Пошук курсів</span>
-            <input
-              aria-describedby="search-helper"
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-950 outline-none placeholder:text-slate-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-50 dark:placeholder:text-slate-400"
-              placeholder="Пошук курсів"
-              readOnly
-              type="search"
-            />
-            <span className="sr-only" id="search-helper">
-              Пошук буде доступний у наступній версії.
-            </span>
-          </label>
-        </div>
-      </header>
 
       <main>
         <section className="px-4 py-12 sm:px-6 lg:py-20">
@@ -306,7 +222,7 @@ export default async function Home() {
               </div>
             ) : (
               <div className="mt-8 rounded-2xl border border-dashed border-blue-300 px-6 py-8 text-slate-600 dark:border-slate-700 dark:text-slate-300">
-                Категорії з’являться тут після підключення бази даних.
+                Категорії незабаром з’являться тут.
               </div>
             )}
           </div>
@@ -377,40 +293,6 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-800 bg-slate-950 px-4 py-12 text-slate-300 sm:px-6">
-        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
-          <div>
-            <p className="text-lg font-black text-white">Prometheus-клон</p>
-            <p className="mt-3 max-w-sm text-sm leading-6 text-slate-400">
-              Навчальний веб-застосунок для онлайн-освіти та професійного розвитку.
-            </p>
-          </div>
-          <div>
-            <h2 className="font-bold text-white">Навігація</h2>
-            <nav
-              aria-label="Навігація у футері"
-              className="mt-4 flex flex-col items-start gap-3 text-sm"
-            >
-              <Link className="hover:text-white" href="/catalog">
-                Каталог
-              </Link>
-              <Link className="hover:text-white" href="/login">
-                Увійти
-              </Link>
-              <Link className="hover:text-white" href="/register">
-                Зареєструватися
-              </Link>
-            </nav>
-          </div>
-          <div>
-            <h2 className="font-bold text-white">Контакти</h2>
-            <address className="mt-4 space-y-2 text-sm not-italic text-slate-400">
-              <p>hello@prometheus-clone.local</p>
-              <p>+380 (00) 000-00-00</p>
-            </address>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

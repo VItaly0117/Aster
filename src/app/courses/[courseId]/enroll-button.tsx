@@ -2,9 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useToast } from "@/components/toast-provider";
 
 export function EnrollButton({ courseId }: { courseId: string }) {
   const router = useRouter();
+  const notify = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -27,13 +29,16 @@ export function EnrollButton({ courseId }: { courseId: string }) {
 
       if (!response.ok) {
         setError("Не вдалося записатися на курс. Спробуйте ще раз пізніше.");
+      notify("Не вдалося записатися на курс.", "error");
         return;
       }
 
+      notify("Ви успішно записалися на курс.");
       router.push("/dashboard");
       router.refresh();
     } catch {
       setError("Не вдалося записатися на курс. Спробуйте ще раз пізніше.");
+      notify("Не вдалося записатися на курс.", "error");
     } finally {
       setIsSubmitting(false);
     }

@@ -1,11 +1,17 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { useToast } from "@/components/toast-provider";
 import { FormError, FormField, submitButtonClassName } from "@/components/form-field";
 import { INITIAL_PROFILE_FORM_STATE, type ProfileFormState } from "@/lib/profile";
 import { changePassword, updateProfile } from "./actions";
 
 function FormSuccess({ state }: { state: ProfileFormState }) {
+  const notify = useToast();
+  useEffect(() => {
+    if (state.status === "success") notify(state.message ?? "Зміни збережено.");
+    if (state.status === "error") notify(state.message ?? "Перевірте дані форми.", "error");
+  }, [state, notify]);
   if (state.status !== "success" || !state.message) {
     return null;
   }

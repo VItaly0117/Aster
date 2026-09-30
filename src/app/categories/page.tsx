@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { sortCategoryNames } from "@/lib/categories";
@@ -16,6 +17,7 @@ export default async function CategoriesPage() {
   const names = data ? sortCategoryNames(data.map((item) => item.name)) : [];
   const categories = data?.sort((a, b) => names.indexOf(a.name) - names.indexOf(b.name));
   return <main className="mx-auto max-w-5xl px-4 py-10">
+    <Breadcrumbs items={[{ label: "Категорії" }]} />
     <h1 className="text-3xl font-semibold">Категорії курсів</h1>
     {!categories ? <p role="status">Категорії тимчасово недоступні. Спробуйте пізніше.</p>
       : categories.length === 0 ? <p className="mt-6">Категорій поки немає.</p>

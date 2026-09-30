@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { CourseLevel } from "@prisma/client";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,6 +8,12 @@ import { prisma } from "@/lib/prisma";
 import { ReviewsSection } from "./reviews-section";
 
 export const dynamic = "force-dynamic";
+export async function generateMetadata({ params }: { params: Promise<{ courseId: string }> }) {
+  const result = await getCourse((await params).courseId, undefined);
+  return result.status === "success" && result.course
+    ? { title: result.course.title, description: result.course.shortDescription }
+    : { title: "Курс", description: "Інформація про навчальний курс." };
+}
 
 const COURSE_LEVEL_LABELS: Record<CourseLevel, string> = {
   BEGINNER: "Початковий",
@@ -99,31 +106,7 @@ export default async function CoursePage({
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <nav aria-label="Хлібні крихти" className="text-sm text-slate-600">
-        <ol className="flex flex-wrap items-center gap-2">
-          <li>
-            <Link className="underline" href="/">
-              Головна
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <Link className="underline" href="/catalog">
-              Каталог
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <Link className="underline" href={categoryHref}>
-              {categoryName}
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="text-slate-900">
-            {course.title}
-          </li>
-        </ol>
-      </nav>
+      <Breadcrumbs items={[{ label: "Каталог", href: "/catalog" }, { label: categoryName, href: categoryHref }, { label: course.title }]} />
 
       <article className="mt-8">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_18rem]">

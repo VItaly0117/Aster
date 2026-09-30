@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useToast } from "@/components/toast-provider";
 import type { ClientQuizQuestion } from "@/lib/quiz";
 
 // Форма проходження тесту — Епік 9. Правильних відповідей у браузері немає взагалі:
@@ -16,6 +17,7 @@ interface SubmitResult {
 }
 
 export function QuizForm({ testId, questions }: { testId: string; questions: ClientQuizQuestion[] }) {
+  const notify = useToast();
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmitResult | null>(null);
@@ -51,10 +53,13 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
             ? data.error
             : "Не вдалося надіслати відповіді";
         setError(message);
+        notify(message, "error");
         return;
       }
       setResult(data as SubmitResult);
+      notify("Відповіді збережено. Результат тесту готовий.");
     } catch {
+      notify("Не вдалося надіслати відповіді.", "error");
       setError("Не вдалося надіслати відповіді. Перевірте з'єднання.");
     } finally {
       setSubmitting(false);

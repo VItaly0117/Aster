@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
@@ -73,16 +73,7 @@ export default async function ModuleTestPage({
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-12">
-      <nav aria-label="Навігація" className="mb-4 text-sm text-neutral-500">
-        <Link href="/" className="underline">
-          Головна
-        </Link>{" "}
-        /{" "}
-        <Link href={`/courses/${test.courseId}`} className="underline">
-          {test.courseTitle}
-        </Link>{" "}
-        / Тест: {test.moduleTitle}
-      </nav>
+      <Breadcrumbs items={[{ label: test.courseTitle, href: `/courses/${test.courseId}` }, { label: test.moduleTitle }, { label: test.title }]} />
       <h1 className="text-2xl font-semibold">{test.title}</h1>
       {lastAttempt && (
         <p className="mt-2 text-sm text-neutral-600">

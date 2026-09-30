@@ -1,0 +1,29 @@
+"use client";
+import { createContext, useCallback, useContext, useEffect, useReducer, useRef } from "react";
+import { notificationReducer, type Notification } from "@/lib/notifications";
+
+type Notify = (message: string, kind?: Notification["kind"]) => void;
+const ToastContext = createContext<Notify>(() => {});
+export const useToast = () => useContext(ToastContext);
+
+export function ToastProvider({ children }: { children: React.ReactNode }) {
+  const [messages, dispatch] = useReducer(notificationReducer, []);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const notify = useCallback<Notify>((message, kind = "success") => {
+    const id = crypto.randomUUID();
+    dispatch({ type: "add", item: { id, message, kind } });
+    const timer = setTimeout(() => {
+      dispatch({ type: "dismiss", id });
+      timers.current = timers.current.filter(item => item !== timer);
+    }, 7000);
+    timers.current.push(timer);
+  }, []);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  return <ToastContext.Provider value={notify}>{children}
+    <div className="fixed right-4 bottom-4 left-4 z-50 grid gap-3 sm:left-auto sm:w-96" aria-label="Сповіщення">
+      {messages.map(item => <div key={item.id} role={item.kind === "error" ? "alert" : "status"} className={`flex items-start gap-3 rounded-lg border p-4 shadow-lg ${item.kind === "error" ? "border-red-300 bg-red-50 text-red-950" : "border-green-300 bg-green-50 text-green-950"}`}>
+        <p className="min-w-0 flex-1 break-words">{item.message}</p><button aria-label="Закрити сповіщення" onClick={() => dispatch({ type: "dismiss", id: item.id })}>×</button>
+      </div>)}
+    </div>
+  </ToastContext.Provider>;
+}

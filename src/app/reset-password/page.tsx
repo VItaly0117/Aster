@@ -1,3 +1,4 @@
+export const metadata = { title: "Новий пароль", description: "Встановіть новий пароль облікового запису." };
 import Link from "next/link";
 import { ResetPasswordForm } from "./reset-password-form";
 

@@ -1,13 +1,15 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { filterCourses, sortCourses } from "@/lib/catalog";
 import { loadCatalogData } from "@/lib/catalog-data";
 import { parseCatalogParams } from "@/lib/catalog-query";
 import { sortCategoryNames } from "@/lib/categories";
-import { formatDuration, formatLevel, formatPrice } from "@/lib/format";
+import { CourseCard } from "@/components/course-card";
 import { paginate } from "@/lib/pagination";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Каталог курсів", description: "Пошук, фільтри та добірки онлайн-курсів українською." };
 
 const PAGE_SIZE = 12;
 
@@ -87,6 +89,7 @@ export default async function CatalogPage({
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <Breadcrumbs items={filters.category ? [{ label: "Категорії", href: "/categories" }, { label: filters.category }] : [{ label: "Каталог" }]} />
       <h1 className="text-3xl font-semibold">Каталог курсів</h1>
 
       <Link className="mt-4 inline-block underline" href="/categories">Усі категорії</Link>
@@ -226,37 +229,7 @@ export default async function CatalogPage({
       ) : (
         <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {coursesPage.items.map((course) => (
-            <article className="rounded-lg border border-slate-200 p-5" key={course.id}>
-              <p className="text-sm text-slate-500">{course.categoryName || "Без категорії"}</p>
-              <h2 className="mt-2 text-xl font-semibold">
-                <Link className="underline" href={`/courses/${course.id}`}>
-                  {course.title}
-                </Link>
-              </h2>
-              <p className="mt-3 text-sm text-slate-600">{course.description}</p>
-              <dl className="mt-5 space-y-2 text-sm">
-                <div className="flex justify-between gap-3">
-                  <dt>Викладач</dt>
-                  <dd className="text-right">{course.instructorName || "Не вказано"}</dd>
-                </div>
-                <div className="flex justify-between gap-3">
-                  <dt>Рівень</dt>
-                  <dd>{formatLevel(course.level)}</dd>
-                </div>
-                <div className="flex justify-between gap-3">
-                  <dt>Тривалість</dt>
-                  <dd>{formatDuration(course.durationHours)}</dd>
-                </div>
-                <div className="flex justify-between gap-3">
-                  <dt>Рейтинг</dt>
-                  <dd>{(course.ratingAvg / 2).toFixed(1)} / 5 ({course.ratingCount ?? 0} відгуків)</dd>
-                </div>
-                <div className="flex justify-between gap-3 font-medium">
-                  <dt>Вартість</dt>
-                  <dd>{formatPrice(course.price)}</dd>
-                </div>
-              </dl>
-            </article>
+            <CourseCard course={course} key={course.id} />
           ))}
         </div>
       )}
