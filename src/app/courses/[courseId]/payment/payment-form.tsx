@@ -20,7 +20,7 @@ export function DemoPaymentForm({ courseId }: { courseId: string }) {
       notify("Не вдалося виконати демо-оплату.", "error");
     } finally { setPending(false); }
   }
-  if (success) return <section className="mt-6"><h2 className="text-2xl font-semibold" role="status">Навчальний платіж успішний</h2><p className="my-4">Ви записані на курс. Реальні кошти не списувалися.</p><Link className="rounded bg-blue-700 px-4 py-3 text-white" href="/dashboard">Перейти до моїх курсів</Link></section>;
+  if (success) return <section className="mt-6" role="status"><h2 className="text-2xl font-semibold">Навчальний платіж успішний</h2><p className="my-4">Ви записані на курс. Реальні кошти не списувалися.</p><Link className="rounded bg-blue-700 px-4 py-3 text-white" href="/dashboard">Перейти до моїх курсів</Link></section>;
   return <form onSubmit={submit} className="grid gap-4">
     <label className="grid gap-1">Демо-картка<input aria-describedby="demo-card-help" className="rounded border p-3" value="DEMO •••• •••• 0000" disabled readOnly /></label>
     <p id="demo-card-help" className="text-sm">Реквізити фіксовані й нікуди не надсилаються.</p>
