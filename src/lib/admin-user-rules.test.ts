@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   checkAdminUserAction,
+  parseAdminUserIntent,
   toUserUpdateData,
   type AdminUserAction,
   type AdminUserRuleInput,
@@ -153,5 +154,23 @@ describe("toUserUpdateData", () => {
   it("maps a block change to the isBlocked column only", () => {
     expect(toUserUpdateData(block)).toEqual({ isBlocked: true });
     expect(toUserUpdateData(unblock)).toEqual({ isBlocked: false });
+  });
+});
+
+describe("parseAdminUserIntent", () => {
+  it("parses role changes", () => {
+    expect(parseAdminUserIntent("role:ADMIN")).toEqual({ type: "setRole", role: "ADMIN" });
+    expect(parseAdminUserIntent("role:STUDENT")).toEqual({ type: "setRole", role: "STUDENT" });
+  });
+
+  it("parses block and unblock", () => {
+    expect(parseAdminUserIntent("block")).toEqual({ type: "setBlocked", blocked: true });
+    expect(parseAdminUserIntent("unblock")).toEqual({ type: "setBlocked", blocked: false });
+  });
+
+  it("rejects anything else (forged form values)", () => {
+    for (const value of ["role:ROOT", "delete", "", null, 42]) {
+      expect(parseAdminUserIntent(value)).toBeNull();
+    }
   });
 });

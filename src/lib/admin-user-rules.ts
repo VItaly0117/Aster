@@ -84,3 +84,19 @@ export function checkAdminUserAction(input: AdminUserRuleInput): AdminUserRuleRe
 export function toUserUpdateData(action: AdminUserAction): { role: UserRole } | { isBlocked: boolean } {
   return action.type === "setRole" ? { role: action.role } : { isBlocked: action.blocked };
 }
+
+/** Parse the `intent` button value of the admin users form; anything unknown -> null. */
+export function parseAdminUserIntent(value: unknown): AdminUserAction | null {
+  switch (value) {
+    case "role:ADMIN":
+      return { type: "setRole", role: "ADMIN" };
+    case "role:STUDENT":
+      return { type: "setRole", role: "STUDENT" };
+    case "block":
+      return { type: "setBlocked", blocked: true };
+    case "unblock":
+      return { type: "setBlocked", blocked: false };
+    default:
+      return null;
+  }
+}
