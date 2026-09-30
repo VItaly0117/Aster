@@ -13,6 +13,7 @@ const ERROR_SERVER = "Сервіс тимчасово недоступний. С
 
 const enrollSchema = z.object({
   courseId: z.string().trim().min(1),
+  demoPayment: z.boolean().optional(),
 }).strict();
 
 /**
@@ -50,10 +51,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: ERROR_INVALID_DATA }, { status: 400 });
   }
 
-  const { courseId } = parsed.data;
+  const { courseId, demoPayment = false } = parsed.data;
 
   try {
     const result = await prisma.$transaction(async (tx) => {
+      // Серіалізуємо повторні запити та зміну кешованого лічильника.
+      await tx.$queryRaw`SELECT id FROM courses WHERE id = ${courseId} FOR UPDATE`;
       const [dbUser, course, existingEnrollment] = await Promise.all([
         tx.user.findUnique({ where: { id: userId }, select: { isBlocked: true } }),
         tx.course.findUnique({ where: { id: courseId }, select: { id: true, isPublished: true, price: true } }),
@@ -64,6 +67,8 @@ export async function POST(request: Request) {
         return { type: "UNAUTHORIZED" as const };
       }
 
+      if (dbUser.isBlocked) return { type: "DENIED" as const, reason: "blocked" as const };
+
       if (!course) {
         return { type: "NOT_FOUND" as const };
       }
@@ -73,6 +78,7 @@ export async function POST(request: Request) {
         price: course.price,
         alreadyEnrolled: existingEnrollment !== null,
         isBlocked: dbUser.isBlocked,
+        demoPayment,
       });
 
       if (!decision.ok) {
@@ -87,6 +93,7 @@ export async function POST(request: Request) {
           userId,
           courseId,
           status: "ACTIVE",
+          paymentStatus: course.price > 0 && demoPayment ? "DEMO_PAID" : "NONE",
         },
       });
 

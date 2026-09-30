@@ -3,6 +3,8 @@ export interface EnrollmentInput {
   price: number;
   alreadyEnrolled: boolean;
   isBlocked: boolean;
+  /** Тільки для демо: прапорець симуляції тестової оплати. */
+  demoPayment?: boolean;
 }
 
 export type EnrollmentFailureReason =
@@ -16,7 +18,7 @@ export type EnrollmentDecision =
   | { ok: false; reason: EnrollmentFailureReason };
 
 /**
- * Evaluates whether a user can enroll in a course based on strict precedence rules.
+ * Оцінює можливість запису користувача на курс на основі суворих правил пріоритету.
  */
 export function canEnroll(input: EnrollmentInput): EnrollmentDecision {
   if (!input.isPublished) {
@@ -31,7 +33,8 @@ export function canEnroll(input: EnrollmentInput): EnrollmentDecision {
     return { ok: false, reason: "blocked" };
   }
 
-  if (input.price > 0) {
+  // Тільки для демо: дозволяє симулювати оплату курсу без залучення реальної платіжної системи.
+  if (input.price > 0 && input.demoPayment !== true) {
     return { ok: false, reason: "payment_required" };
   }
 

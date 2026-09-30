@@ -141,13 +141,9 @@ export default async function CoursePage({
                 Продовжити навчання
               </Link>
             ) : course.price > 0 ? (
-              <button
-                className="mt-4 w-full cursor-not-allowed rounded-md bg-slate-300 px-4 py-3 font-medium text-slate-700"
-                disabled
-                type="button"
-              >
-                Платний курс — демо-оплата буде пізніше
-              </button>
+              <Link className="mt-4 block rounded-md bg-blue-700 px-4 py-3 text-center font-medium text-white" href={`/courses/${course.id}/payment`}>
+                Записатися на курс (демо-оплата)
+              </Link>
             ) : (
               <EnrollButton courseId={course.id} />
             )}
