@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { categoryCatalogHref } from "@/lib/category-links";
 import { sortCategoryNames } from "@/lib/categories";
 import { prisma } from "@/lib/prisma";
 
@@ -294,7 +295,7 @@ export default async function Home() {
                 {categories.map((category) => (
                   <Link
                     className="rounded-xl border border-blue-200 bg-white px-5 py-3 font-semibold text-slate-800 hover:border-blue-600 hover:text-blue-700 active:translate-y-px dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-blue-400 dark:hover:text-blue-300"
-                    href="/catalog"
+                    href={categoryCatalogHref(category)}
                     key={category}
                   >
                     {category}

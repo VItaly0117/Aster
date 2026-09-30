@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { filterCourses, sortCourses } from "@/lib/catalog";
 import { loadCatalogData } from "@/lib/catalog-data";
 import { parseCatalogParams } from "@/lib/catalog-query";
@@ -78,6 +79,7 @@ export default async function CatalogPage({
   }
 
   const { filters, sort } = parseCatalogParams(rawParams);
+  if (filters.category && !catalogData.categories.includes(filters.category)) notFound();
   const filteredCourses = filterCourses(catalogData.courses, filters);
   const sortedCourses = sortCourses(filteredCourses, sort);
   const coursesPage = paginate(sortedCourses, parsePage(rawParams.page), PAGE_SIZE);
@@ -86,6 +88,9 @@ export default async function CatalogPage({
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <h1 className="text-3xl font-semibold">Каталог курсів</h1>
+
+      <Link className="mt-4 inline-block underline" href="/categories">Усі категорії</Link>
+      {filters.category ? <p className="mt-4">Категорія: {filters.category}</p> : null}
 
       <nav aria-label="Швидкі фільтри" className="mt-6 flex flex-wrap gap-3">
         {quickLinks.map((link) => (
