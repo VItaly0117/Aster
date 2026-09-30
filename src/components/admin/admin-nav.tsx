@@ -1,0 +1,45 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+// Навігація адмін-панелі (Епіки 13–15). Клієнтський компонент лише заради підсвічування
+// активного розділу; доступ перевіряє сервер (admin/layout.tsx і кожен Server Action).
+
+export const ADMIN_NAV_ITEMS = [
+  { href: "/admin", label: "Дашборд", exact: true },
+  { href: "/admin/users", label: "Користувачі" },
+  { href: "/admin/courses", label: "Курси" },
+  { href: "/admin/blog", label: "Блог" },
+] as const;
+
+function isActive(pathname: string, href: string, exact: boolean): boolean {
+  return exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function AdminNav() {
+  const pathname = usePathname();
+  return (
+    <ul className="flex flex-col gap-1 text-sm">
+      {ADMIN_NAV_ITEMS.map((item) => {
+        const active = isActive(pathname, item.href, "exact" in item && item.exact);
+        return (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={`block rounded px-3 py-2 ${active ? "bg-neutral-900 text-white" : "hover:bg-neutral-100"}`}
+            >
+              {item.label}
+            </Link>
+          </li>
+        );
+      })}
+      <li className="mt-2 border-t border-neutral-200 pt-2">
+        <Link href="/" className="block rounded px-3 py-2 text-neutral-600 hover:bg-neutral-100">
+          ← На сайт
+        </Link>
+      </li>
+    </ul>
+  );
+}
