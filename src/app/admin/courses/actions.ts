@@ -8,7 +8,7 @@ import {
   setCoursePublished,
   updateCourse,
 } from "@/lib/admin-courses-data";
-import { formString, SERVER_ERROR_STATE, type AdminFormState } from "@/lib/admin-form-state";
+import { formString, formValues, SERVER_ERROR_STATE, type AdminFormState } from "@/lib/admin-form-state";
 import { requireAdmin } from "@/lib/auth-guards";
 import { validateCourseForm } from "@/lib/course-validation";
 
@@ -41,21 +41,22 @@ function revalidateCoursePages(courseId?: string) {
 export async function saveCourse(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const courseId = formString(formData, "courseId") || null;
-  const validation = validateCourseForm(Object.fromEntries(COURSE_FIELDS.map((field) => [field, formString(formData, field)])));
+  const values = formValues(formData, COURSE_FIELDS);
+  const validation = validateCourseForm(values);
   if (!validation.success) {
-    return { status: "error", message: "Перевірте поля форми.", fieldErrors: validation.fieldErrors };
+    return { status: "error", message: "Перевірте поля форми.", fieldErrors: validation.fieldErrors, values };
   }
 
   let savedId: string;
   try {
     const result = courseId ? await updateCourse(courseId, validation.data) : await createCourse(validation.data);
     if (!result.ok) {
-      return { status: "error", message: result.message ?? "Перевірте поля форми.", fieldErrors: result.fieldErrors };
+      return { status: "error", message: result.message ?? "Перевірте поля форми.", fieldErrors: result.fieldErrors, values };
     }
     savedId = result.courseId;
   } catch (error) {
     console.error("[admin/courses] saveCourse:", error);
-    return SERVER_ERROR_STATE;
+    return { ...SERVER_ERROR_STATE, values };
   }
 
   revalidateCoursePages(savedId);

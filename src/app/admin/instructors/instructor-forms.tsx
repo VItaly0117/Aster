@@ -12,16 +12,17 @@ export function InstructorForm({
 }) {
   const [state, formAction, isPending] = useActionState(saveInstructorAction, INITIAL_ADMIN_FORM_STATE);
   const errors = state.fieldErrors ?? {};
+  const submitted = state.status === "error" ? state.values : undefined;
   const prefix = instructor ? `i-${instructor.id}-` : "new-";
   return (
     <form action={formAction} noValidate className="space-y-3">
       {instructor && <input type="hidden" name="instructorId" value={instructor.id} />}
       <FormMessage state={state} />
       <div className="grid gap-3 sm:grid-cols-2">
-        <TextInput label="Ім'я та прізвище" name="fullName" id={`${prefix}fullName`} defaultValue={instructor?.fullName ?? ""} maxLength={150} error={errors.fullName} />
-        <TextInput label="Фото (URL)" name="photoUrl" id={`${prefix}photoUrl`} type="url" placeholder="https://..." defaultValue={instructor?.photoUrl ?? ""} error={errors.photoUrl} />
+        <TextInput label="Ім'я та прізвище" name="fullName" id={`${prefix}fullName`} defaultValue={submitted?.fullName ?? instructor?.fullName ?? ""} maxLength={150} error={errors.fullName} />
+        <TextInput label="Фото (URL)" name="photoUrl" id={`${prefix}photoUrl`} type="url" placeholder="https://..." defaultValue={submitted?.photoUrl ?? instructor?.photoUrl ?? ""} error={errors.photoUrl} />
       </div>
-      <TextArea label="Біографія" name="bio" id={`${prefix}bio`} rows={2} defaultValue={instructor?.bio ?? ""} maxLength={2000} error={errors.bio} />
+      <TextArea label="Біографія" name="bio" id={`${prefix}bio`} rows={2} defaultValue={submitted?.bio ?? instructor?.bio ?? ""} maxLength={2000} error={errors.bio} />
       <button type="submit" disabled={isPending} className={primaryButtonClassName}>
         {instructor ? "Зберегти" : "Додати викладача"}
       </button>

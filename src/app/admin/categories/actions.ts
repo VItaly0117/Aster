@@ -11,14 +11,15 @@ import { validateCategoryName } from "@/lib/category-admin";
 export async function saveCategoryAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const categoryId = formString(formData, "categoryId") || null;
-  const validation = validateCategoryName(formString(formData, "name"));
+  const values = { name: formString(formData, "name") };
+  const validation = validateCategoryName(values.name);
   if (!validation.ok) {
-    return { status: "error", message: validation.message, fieldErrors: { name: validation.message } };
+    return { status: "error", message: validation.message, fieldErrors: { name: validation.message }, values };
   }
   try {
     const result = await saveCategory(categoryId, validation.name);
     if (!result.ok) {
-      return { status: "error", message: result.message };
+      return { status: "error", message: result.message, values };
     }
   } catch (error) {
     console.error("[admin/categories] saveCategory:", error);

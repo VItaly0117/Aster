@@ -14,7 +14,13 @@ export function NewCategoryForm() {
       <div className="flex flex-wrap items-end gap-2">
         <label className="flex flex-col text-sm">
           <span className="mb-1 font-medium">Нова категорія</span>
-          <input name="name" required maxLength={100} className={`${inputClassName} w-64 max-w-full`} />
+          <input
+            name="name"
+            required
+            maxLength={100}
+            defaultValue={state.status === "error" ? state.values?.name : ""}
+            className={`${inputClassName} w-64 max-w-full`}
+          />
         </label>
         <button type="submit" disabled={isPending} className={primaryButtonClassName}>
           Додати
@@ -33,7 +39,7 @@ export function CategoryRow({ id, name }: { id: string; name: string }) {
       <div className="flex flex-wrap items-center gap-2">
         <form action={saveAction} className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="categoryId" value={id} />
-          <input name="name" defaultValue={name} aria-label="Назва категорії" maxLength={100} className={`${inputClassName} w-56 max-w-full`} />
+          <input name="name" defaultValue={saveState.status === "error" ? (saveState.values?.name ?? name) : name} aria-label="Назва категорії" maxLength={100} className={`${inputClassName} w-56 max-w-full`} />
           <button type="submit" disabled={isSaving} className={secondaryButtonClassName}>
             Перейменувати
           </button>

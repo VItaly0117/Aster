@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { deleteInstructor, saveInstructor } from "@/lib/admin-courses-data";
-import { formString, SERVER_ERROR_STATE, type AdminFormState } from "@/lib/admin-form-state";
+import { formString, formValues, SERVER_ERROR_STATE, type AdminFormState } from "@/lib/admin-form-state";
 import { requireAdmin } from "@/lib/auth-guards";
 import { validateInstructorForm } from "@/lib/instructor-validation";
 
@@ -11,22 +11,19 @@ import { validateInstructorForm } from "@/lib/instructor-validation";
 export async function saveInstructorAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const instructorId = formString(formData, "instructorId") || null;
-  const validation = validateInstructorForm({
-    fullName: formString(formData, "fullName"),
-    bio: formString(formData, "bio"),
-    photoUrl: formString(formData, "photoUrl"),
-  });
+  const values = formValues(formData, ["fullName", "bio", "photoUrl"]);
+  const validation = validateInstructorForm(values);
   if (!validation.success) {
-    return { status: "error", message: "Перевірте поля форми.", fieldErrors: validation.fieldErrors };
+    return { status: "error", message: "Перевірте поля форми.", fieldErrors: validation.fieldErrors, values };
   }
   try {
     const result = await saveInstructor(instructorId, validation.data);
     if (!result.ok) {
-      return { status: "error", message: result.message };
+      return { status: "error", message: result.message, values };
     }
   } catch (error) {
     console.error("[admin/instructors] saveInstructor:", error);
-    return SERVER_ERROR_STATE;
+    return { ...SERVER_ERROR_STATE, values };
   }
   revalidatePath("/admin", "layout");
   revalidatePath("/", "layout");
