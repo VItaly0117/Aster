@@ -115,6 +115,9 @@ export default async function AdminCoursesPage({ searchParams }: PageProps<"/adm
                       <Link href={`/admin/courses/${course.id}/edit`} className="rounded border border-neutral-300 px-3 py-1.5 hover:bg-neutral-100">
                         Редагувати
                       </Link>
+                      <Link href={`/admin/courses/${course.id}/content`} className="rounded border border-neutral-300 px-3 py-1.5 hover:bg-neutral-100">
+                        Структура
+                      </Link>
                       <PublishToggle courseId={course.id} isPublished={course.isPublished} compact />
                       <Link href={`/admin/courses/${course.id}/delete`} className="px-1 py-1.5 text-red-700 underline">
                         Видалити
