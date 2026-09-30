@@ -15,28 +15,38 @@ export function getTopCourses(
   courses: CourseRef[],
   limit: number,
 ): CourseEnrollmentCount[] {
+  const enrollmentCounts = new Map<string, number>();
+  for (const courseId of enrolledCourseIds) {
+    enrollmentCounts.set(courseId, (enrollmentCounts.get(courseId) ?? 0) + 1);
+  }
+  return rankCourseCounts(
+    [...enrollmentCounts].map(([courseId, count]) => ({ courseId, count })),
+    courses,
+    limit,
+  );
+}
+
+/**
+ * Rank already aggregated counts (e.g. Prisma enrollment.groupBy) — the dashboard does not
+ * have to load every enrollment row just to count them.
+ */
+export function rankCourseCounts(
+  counts: { courseId: string; count: number }[],
+  courses: CourseRef[],
+  limit: number,
+): CourseEnrollmentCount[] {
   if (limit <= 0) {
     return [];
   }
 
-  const enrollmentCounts = new Map<string, number>();
-  for (const courseId of enrolledCourseIds) {
-    const currentCount = enrollmentCounts.get(courseId) ?? 0;
-    enrollmentCounts.set(courseId, currentCount + 1);
-  }
-
+  const countByCourseId = new Map(counts.map(({ courseId, count }) => [courseId, count]));
   const courseCounts: CourseEnrollmentCount[] = [];
   for (const course of courses) {
-    const count = enrollmentCounts.get(course.id);
+    const count = countByCourseId.get(course.id);
     if (!count) {
       continue;
     }
-
-    courseCounts.push({
-      courseId: course.id,
-      title: course.title,
-      count,
-    });
+    courseCounts.push({ courseId: course.id, title: course.title, count });
   }
 
   // Stable sort preserves original courses array sequence for identical enrollment counts
