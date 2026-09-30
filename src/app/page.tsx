@@ -12,6 +12,7 @@ interface CourseCardData {
   imageUrl: string | null;
   price: number;
   ratingAvg: number;
+  ratingCount: number;
   studentsCount: number;
   category: { name: string } | null;
   instructor: { fullName: string } | null;
@@ -24,6 +25,7 @@ const courseCardSelect = {
   imageUrl: true,
   price: true,
   ratingAvg: true,
+  ratingCount: true,
   studentsCount: true,
   category: { select: { name: true } },
   instructor: { select: { fullName: true } },
@@ -148,7 +150,7 @@ function CourseCard({ course }: { course: CourseCardData }) {
         <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-6 text-sm text-slate-500 dark:text-slate-400">
           <span>{course.instructor?.fullName ?? "Команда платформи"}</span>
           <span className="text-right">
-            {course.ratingAvg > 0 ? `${course.ratingAvg.toFixed(1)} / 10` : "Новий курс"}
+            {course.ratingAvg > 0 ? `${(course.ratingAvg / 2).toFixed(1)} / 5 (${course.ratingCount} відгуків)` : "Новий курс"}
             <br />
             {new Intl.NumberFormat("uk-UA").format(course.studentsCount)} слухачів
           </span>

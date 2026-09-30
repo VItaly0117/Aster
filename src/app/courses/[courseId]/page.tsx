@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { EnrollButton } from "@/app/courses/[courseId]/enroll-button";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
+import { ReviewsSection } from "./reviews-section";
 
 export const dynamic = "force-dynamic";
 
@@ -70,11 +71,14 @@ function DataUnavailable() {
 
 export default async function CoursePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ courseId: string }>;
+  searchParams: Promise<{ reviewsPage?: string; review?: string }>;
 }) {
   const { courseId } = await params;
   const currentUser = await getCurrentUser();
+  const query = await searchParams;
   const result = await getCourse(courseId, currentUser?.id);
 
   if (result.status === "unavailable") {
@@ -88,7 +92,7 @@ export default async function CoursePage({
   const course = result.course;
   const categoryName = course.category?.name ?? "Без категорії";
   const categoryHref = course.category
-    ? `/catalog?category=${encodeURIComponent(course.category.slug)}`
+    ? `/catalog?category=${encodeURIComponent(course.category.name)}`
     : "/catalog";
   const existingEnrollment = course.enrollments[0] ?? null;
   const firstLessonId = course.modules[0]?.lessons[0]?.id;
@@ -201,7 +205,7 @@ export default async function CoursePage({
           </div>
           <div>
             <dt className="text-sm text-slate-500">Рейтинг</dt>
-            <dd className="mt-1 font-medium">{course.ratingAvg.toFixed(1)} / 10</dd>
+            <dd className="mt-1 font-medium">{(course.ratingAvg / 2).toFixed(1)} / 5 ({course.ratingCount} відгуків)</dd>
           </div>
           <div>
             <dt className="text-sm text-slate-500">Слухачі</dt>
@@ -265,6 +269,7 @@ export default async function CoursePage({
           )}
         </section>
       </article>
+      <ReviewsSection courseId={courseId} user={currentUser} enrolled={Boolean(existingEnrollment)} page={Number(query.reviewsPage)} status={query.review} />
     </main>
   );
 }

@@ -16,6 +16,9 @@ const completeRow = {
 };
 
 describe("mapCourseRow", () => {
+  it("preserves the review count for course cards", () => {
+    expect(mapCourseRow({ ...completeRow, ratingCount: 7 }).ratingCount).toBe(7);
+  });
   it("maps a Prisma course row to CourseFilterInput", () => {
     expect(mapCourseRow(completeRow)).toEqual({
       id: "course-1",

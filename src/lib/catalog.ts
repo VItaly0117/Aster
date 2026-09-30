@@ -8,6 +8,7 @@ export interface CourseFilterInput {
   price: number;
   durationHours: number;
   ratingAvg: number;
+  ratingCount?: number;
   createdAt: string;
   studentsCount: number;
 }

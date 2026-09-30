@@ -9,6 +9,7 @@ export interface CatalogCourseRow {
   price: number;
   durationHours: number;
   ratingAvg: number;
+  ratingCount?: number;
   createdAt: Date;
   studentsCount: number;
   instructor: { fullName: string } | null;
@@ -36,6 +37,7 @@ export function mapCourseRow(row: CatalogCourseRow): CourseFilterInput {
     price: row.price,
     durationHours: row.durationHours,
     ratingAvg: row.ratingAvg,
+    ...(row.ratingCount !== undefined ? { ratingCount: row.ratingCount } : {}),
     createdAt: row.createdAt.toISOString(),
     studentsCount: row.studentsCount,
   };
@@ -54,6 +56,7 @@ export async function loadCatalogData(): Promise<CatalogSuccess | CatalogUnavail
           price: true,
           durationHours: true,
           ratingAvg: true,
+          ratingCount: true,
           createdAt: true,
           studentsCount: true,
           instructor: { select: { fullName: true } },

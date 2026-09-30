@@ -182,9 +182,9 @@ export default async function CatalogPage({
               name="rating"
             >
               <option value="">Будь-який</option>
-              <option value="9to10">9-10</option>
-              <option value="8to9">8-9</option>
-              <option value="7to8">7-8</option>
+              <option value="9to10">4,5–5</option>
+              <option value="8to9">4–4,5</option>
+              <option value="7to8">3,5–4</option>
             </select>
           </label>
 
@@ -249,7 +249,7 @@ export default async function CatalogPage({
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt>Рейтинг</dt>
-                  <dd>{course.ratingAvg.toFixed(1)} / 10</dd>
+                  <dd>{(course.ratingAvg / 2).toFixed(1)} / 5 ({course.ratingCount ?? 0} відгуків)</dd>
                 </div>
                 <div className="flex justify-between gap-3 font-medium">
                   <dt>Вартість</dt>
