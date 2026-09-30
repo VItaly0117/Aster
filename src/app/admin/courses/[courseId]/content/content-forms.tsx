@@ -93,7 +93,11 @@ export function LessonForm({
   const [state, formAction, isPending] = useActionState(saveLessonAction, INITIAL_ADMIN_FORM_STATE);
   const errors = state.fieldErrors ?? {};
   const submitted = state.status === "error" ? state.values : undefined;
-  const [contentType, setContentType] = useState(submitted?.contentType ?? lesson?.contentType ?? "TEXT");
+  const initialType = submitted?.contentType ?? lesson?.contentType ?? "TEXT";
+  // Select неконтрольований (defaultValue): React 19 після Server Action робить form.reset(),
+  // і контрольований select у DOM «відскочив» би до першої опції, розійшовшись зі станом —
+  // урок-відео зберігся б як TEXT. Стан лише вирішує, яке поле вмісту показати.
+  const [contentType, setContentType] = useState(initialType);
 
   return (
     <form action={formAction} noValidate className="space-y-4">
@@ -105,7 +109,8 @@ export function LessonForm({
       <Select
         label="Тип уроку"
         name="contentType"
-        value={contentType}
+        key={`${state.status}-${initialType}`}
+        defaultValue={initialType}
         onChange={(event) => setContentType(event.target.value)}
         options={CONTENT_TYPE_OPTIONS}
         error={errors.contentType}
