@@ -51,7 +51,7 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
 
       {deleted && (
         <p role="status" className="mt-4 rounded bg-green-50 px-3 py-2 text-sm text-green-700">
-          {deleted === "module" ? "Модуль видалено." : "Урок видалено."}
+          {deleted === "module" ? "Модуль видалено." : deleted === "test" ? "Тест видалено." : "Урок видалено."}
         </p>
       )}
 
@@ -81,6 +81,10 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
 
               <p className="mt-2 text-xs text-neutral-500">
                 {module.test ? `✓ Є тест (${module.test._count.questions} пит.)` : "Тесту немає"}
+                {" · "}
+                <Link href={`${base}/modules/${module.id}/test`} className="text-blue-600 underline">
+                  {module.test ? "Редагувати тест" : "Створити тест"}
+                </Link>
               </p>
 
               {module.lessons.length === 0 ? (

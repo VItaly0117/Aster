@@ -2,8 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionButton } from "@/components/admin/action-button";
 import { loadLessonForEdit } from "@/lib/admin-content-data";
+import { loadLessonAssignments } from "@/lib/admin-tests-data";
 import { deleteMaterialAction } from "../../actions";
 import { AddMaterialForm, LessonForm } from "../../content-forms";
+import { deleteAssignmentAction } from "../../test-actions";
+import { AssignmentForm } from "../../test-forms";
 
 // Редагування уроку та його матеріалів — Епік 14. Урок шукається лише всередині courseId.
 export const dynamic = "force-dynamic";
@@ -12,8 +15,9 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
   const { courseId, lessonId } = await params;
   const { created } = await searchParams;
   let lesson: Awaited<ReturnType<typeof loadLessonForEdit>> = null;
+  let assignments: Awaited<ReturnType<typeof loadLessonAssignments>> = [];
   try {
-    lesson = await loadLessonForEdit(courseId, lessonId);
+    [lesson, assignments] = await Promise.all([loadLessonForEdit(courseId, lessonId), loadLessonAssignments(courseId, lessonId)]);
   } catch (error) {
     console.error("[admin/content] Не вдалося завантажити урок:", error);
     return (
@@ -76,6 +80,30 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
         )}
         <div className="mt-4">
           <AddMaterialForm courseId={courseId} lessonId={lesson.id} />
+        </div>
+      </section>
+
+      <section className="mt-10 border-t border-neutral-200 pt-6">
+        <h2 className="text-lg font-semibold">Практичні завдання</h2>
+        {assignments.length === 0 && <p className="mt-2 text-sm text-neutral-500">Завдань до уроку немає.</p>}
+        <ul className="mt-3 space-y-4">
+          {assignments.map((assignment) => (
+            <li key={assignment.id} className="rounded border border-neutral-200 p-3">
+              <AssignmentForm courseId={courseId} lessonId={lesson.id} assignment={assignment} />
+              <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-neutral-500">
+                <span>Відповідей студентів: {assignment._count.submissions}</span>
+                <ActionButton
+                  action={deleteAssignmentAction}
+                  fields={{ courseId, assignmentId: assignment.id }}
+                  label="Видалити завдання"
+                  className="text-red-700 underline"
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4">
+          <AssignmentForm courseId={courseId} lessonId={lesson.id} />
         </div>
       </section>
 
