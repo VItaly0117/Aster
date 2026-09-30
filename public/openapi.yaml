@@ -110,7 +110,13 @@ paths:
                 error: Не вдалося надіслати відповідь. Спробуйте пізніше.
   /api/enroll:
     post:
-      summary: Enroll in a course
+      summary: Enroll in a course (free course, or paid course via the training demo payment)
+      description: >-
+        Requires an Auth.js session. A repeated request returns the existing enrollment.
+        `demoPayment: true` lets a paid course be enrolled without any real charge
+        (paymentStatus becomes DEMO_PAID); without it a paid course answers 402.
+        This is a training stub, NOT a payment gateway: card data is never accepted,
+        unknown body fields are rejected with 400.
       tags:
         - Enrollment
       security:
@@ -121,11 +127,16 @@ paths:
           application/json:
             schema:
               type: object
+              additionalProperties: false
               required:
                 - courseId
               properties:
                 courseId:
                   type: string
+                  minLength: 1
+                demoPayment:
+                  type: boolean
+                  default: false
       responses:
         "200":
           description: User is already enrolled
