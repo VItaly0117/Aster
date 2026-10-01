@@ -32,6 +32,11 @@ describe("parseCatalogParams", () => {
     });
   });
 
+  it("parses the discount section flag only for discount=1", () => {
+    expect(parseCatalogParams({ discount: "1" }).filters).toEqual({ discounted: true });
+    expect(parseCatalogParams({ discount: "yes" }).filters).toEqual({});
+  });
+
   it("drops invalid enum values and falls back to the default sort", () => {
     expect(
       parseCatalogParams({

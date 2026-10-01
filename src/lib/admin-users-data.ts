@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { checkAdminUserAction, toUserUpdateData, type AdminUserAction, type AdminUserRuleResult, type AdminUserTarget } from "./admin-user-rules";
 import { resolvePageWindow, type PageWindow } from "./pagination";
+import { summarizeUserLearning } from "./admin-user-profile";
 import { prisma } from "./prisma";
 import { toUserWhereInput, type AdminUserRow, type UserFilters } from "./users";
 
@@ -66,4 +67,46 @@ export async function applyAdminUserAction(
     }
     return decision;
   });
+}
+
+export async function loadAdminUserProfile(userId: string) {
+  const [user, completions] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true, email: true, firstName: true, lastName: true, avatarUrl: true,
+        role: true, isBlocked: true, createdAt: true,
+        enrollments: {
+          orderBy: { enrolledAt: "desc" },
+          select: {
+            status: true, enrolledAt: true, paymentStatus: true,
+            course: { select: { id: true, title: true, modules: { select: { _count: { select: { lessons: true } } } } } },
+          },
+        },
+        certificates: {
+          orderBy: { issuedAt: "desc" },
+          select: { certificateNumber: true, issuedAt: true, course: { select: { title: true } } },
+        },
+        _count: { select: { testAttempts: true, assignmentAnswers: true, reviews: true } },
+      },
+    }),
+    prisma.lessonCompletion.findMany({ where: { userId }, select: { lesson: { select: { module: { select: { courseId: true } } } } } }),
+  ]);
+  if (!user) {
+    return null;
+  }
+  const completedByCourse = new Map<string, number>();
+  for (const { lesson } of completions) {
+    const courseId = lesson.module.courseId;
+    completedByCourse.set(courseId, (completedByCourse.get(courseId) ?? 0) + 1);
+  }
+  const learning = summarizeUserLearning(
+    user.enrollments.map(({ status, course }) => ({
+      courseId: course.id,
+      status,
+      completedLessons: completedByCourse.get(course.id) ?? 0,
+      totalLessons: course.modules.reduce((sum, module) => sum + module._count.lessons, 0),
+    })),
+  );
+  return { user, learning };
 }

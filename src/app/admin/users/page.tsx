@@ -85,7 +85,9 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
                 <tr key={user.id} className="border-b border-neutral-100 align-top">
                   <td className="py-2 pr-3">
                     <p className="font-medium">
-                      {user.firstName} {user.lastName}
+                      <Link className="text-blue-600 underline" href={`/admin/users/${user.id}`}>
+                        {user.firstName} {user.lastName}
+                      </Link>
                       {user.id === admin.id && <span className="ml-1 text-xs text-neutral-500">(ви)</span>}
                     </p>
                     <p className="text-neutral-500">{user.email}</p>

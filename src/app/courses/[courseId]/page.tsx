@@ -1,15 +1,18 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PriceTag } from "@/components/price-tag";
+import { cache } from "react";
 import type { CourseLevel } from "@prisma/client";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnrollButton } from "@/app/courses/[courseId]/enroll-button";
 import { getCurrentUser } from "@/lib/auth-guards";
+import { formatCourseType } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { ReviewsSection } from "./reviews-section";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ courseId: string }> }) {
-  const result = await getCourse((await params).courseId, undefined);
+  const result = await getCourse((await params).courseId);
   return result.status === "success" && result.course
     ? { title: result.course.title, description: result.course.shortDescription }
     : { title: "Курс", description: "Інформація про навчальний курс." };
@@ -21,16 +24,30 @@ const COURSE_LEVEL_LABELS: Record<CourseLevel, string> = {
   ADVANCED: "Просунутий",
 };
 
-async function getCourse(courseId: string, userId: string | undefined) {
+const getCourse = cache(async (courseId: string) => {
   try {
     const course = await prisma.course.findFirst({
       where: {
         id: courseId,
         isPublished: true,
       },
-      include: {
-        instructor: true,
-        category: true,
+      select: {
+        id: true,
+        title: true,
+        shortDescription: true,
+        fullDescription: true,
+        imageUrl: true,
+        price: true,
+        isDiscounted: true,
+        discountPrice: true,
+        level: true,
+        durationHours: true,
+        learningOutcomes: true,
+        ratingAvg: true,
+        ratingCount: true,
+        studentsCount: true,
+        instructor: { select: { fullName: true } },
+        category: { select: { name: true, slug: true } },
         modules: {
           orderBy: { orderIndex: "asc" },
           select: {
@@ -45,10 +62,6 @@ async function getCourse(courseId: string, userId: string | undefined) {
             },
           },
         },
-        enrollments: {
-          where: { userId: userId ?? "" },
-          select: { id: true },
-        },
       },
     });
 
@@ -56,11 +69,7 @@ async function getCourse(courseId: string, userId: string | undefined) {
   } catch {
     return { status: "unavailable" as const };
   }
-}
-
-function formatPrice(price: number): string {
-  return price === 0 ? "Безкоштовно" : `${price} грн`;
-}
+});
 
 function DataUnavailable() {
   return (
@@ -86,7 +95,7 @@ export default async function CoursePage({
   const { courseId } = await params;
   const currentUser = await getCurrentUser();
   const query = await searchParams;
-  const result = await getCourse(courseId, currentUser?.id);
+  const result = await getCourse(courseId);
 
   if (result.status === "unavailable") {
     return <DataUnavailable />;
@@ -97,11 +106,21 @@ export default async function CoursePage({
   }
 
   const course = result.course;
+  let existingEnrollment = null;
+  if (currentUser) {
+    try {
+      existingEnrollment = await prisma.enrollment.findUnique({
+        where: { userId_courseId: { userId: currentUser.id, courseId } },
+        select: { id: true },
+      });
+    } catch {
+      return <DataUnavailable />;
+    }
+  }
   const categoryName = course.category?.name ?? "Без категорії";
   const categoryHref = course.category
     ? `/catalog?category=${encodeURIComponent(course.category.name)}`
     : "/catalog";
-  const existingEnrollment = course.enrollments[0] ?? null;
   const firstLessonId = course.modules[0]?.lessons[0]?.id;
 
   return (
@@ -121,7 +140,7 @@ export default async function CoursePage({
           </div>
 
           <aside className="rounded-lg border border-slate-200 p-5">
-            <p className="text-2xl font-semibold">{formatPrice(course.price)}</p>
+            <p className="text-2xl font-semibold"><PriceTag price={course.price} discountPrice={course.isDiscounted ? course.discountPrice : null} /></p>
             {!currentUser ? (
               <Link
                 className="mt-4 block rounded-md bg-blue-700 px-4 py-3 text-center font-medium text-white"
@@ -193,8 +212,12 @@ export default async function CoursePage({
             </dd>
           </div>
           <div>
+            <dt className="text-sm text-slate-500">Тип курсу</dt>
+            <dd className="mt-1 font-medium">{formatCourseType(course.price)}</dd>
+          </div>
+          <div>
             <dt className="text-sm text-slate-500">Вартість</dt>
-            <dd className="mt-1 font-medium">{formatPrice(course.price)}</dd>
+            <dd className="mt-1 font-medium"><PriceTag price={course.price} discountPrice={course.isDiscounted ? course.discountPrice : null} /></dd>
           </div>
         </dl>
 
