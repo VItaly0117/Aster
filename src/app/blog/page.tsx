@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { makeExcerpt } from "@/lib/blog";
-import { blogSlug, selectBlogPosts } from "@/lib/blog-public";
-import { paginate } from "@/lib/pagination";
+import { blogSlug } from "@/lib/blog-public";
+import { buildBlogWhere, normalizeListingPage } from "@/lib/blog-query";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Блог", description: "Статті про навчання та професійний розвиток." };
@@ -10,13 +10,41 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
   const params = await searchParams;
   const query = typeof params.search === "string" ? params.search : "";
   const category = typeof params.category === "string" ? params.category : "";
-  const posts = await (async () => {
-    try { return await prisma.blogPost.findMany({ where: { isPublished: true }, orderBy: [{ publishedAt: "desc" }, { id: "asc" }] }); }
+  const data = await (async () => {
+    try {
+      const where = buildBlogWhere(query, category);
+      const [totalItems, categoryRows] = await Promise.all([
+        prisma.blogPost.count({ where }),
+        prisma.blogPost.findMany({
+          where: { isPublished: true, category: { not: null } },
+          distinct: ["category"],
+          select: { category: true },
+          orderBy: { category: "asc" },
+        }),
+      ]);
+      const totalPages = Math.ceil(totalItems / 9);
+      const requestedPage = normalizeListingPage(params.page);
+      const page = totalPages === 0 ? 1 : Math.min(requestedPage, totalPages);
+      const posts = await prisma.blogPost.findMany({
+        where,
+        orderBy: [{ publishedAt: "desc" }, { id: "asc" }],
+        skip: (page - 1) * 9,
+        take: 9,
+        select: { id: true, title: true, body: true, category: true, publishedAt: true, createdAt: true },
+      });
+      return {
+        posts,
+        categories: categoryRows.flatMap(row => row.category ? [row.category] : []),
+        page,
+        totalItems,
+        totalPages,
+      };
+    }
     catch { return null; }
   })();
-  if (!posts) return <main className="p-8"><h1>Блог тимчасово недоступний</h1><p>Спробуйте пізніше.</p></main>;
-  const categories = [...new Set(posts.flatMap(post => post.category ? [post.category] : []))].sort();
-  const result = paginate(selectBlogPosts(posts, query, category), Number(params.page), 9);
+  if (!data) return <main className="p-8"><h1>Блог тимчасово недоступний</h1><p>Спробуйте пізніше.</p></main>;
+  const { posts, categories, page, totalItems, totalPages } = data;
+  const result = { items: posts, page, totalItems, totalPages, hasPrev: page > 1, hasNext: page < totalPages };
   const href = (page: number) => `/blog?${new URLSearchParams({ search: query, category, page: String(page) })}`;
   return <main className="mx-auto max-w-5xl px-4 py-10">
     <h1 className="text-3xl font-semibold">Блог</h1>

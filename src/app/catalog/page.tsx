@@ -1,12 +1,10 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { filterCourses, sortCourses } from "@/lib/catalog";
 import { loadCatalogData } from "@/lib/catalog-data";
 import { parseCatalogParams } from "@/lib/catalog-query";
 import { sortCategoryNames } from "@/lib/categories";
 import { CourseCard } from "@/components/course-card";
-import { paginate } from "@/lib/pagination";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Каталог курсів", description: "Пошук, фільтри та добірки онлайн-курсів українською." };
@@ -74,17 +72,20 @@ export default async function CatalogPage({
   searchParams: Promise<CatalogSearchParams>;
 }) {
   const rawParams = await searchParams;
-  const catalogData = await loadCatalogData();
+  const { filters, sort } = parseCatalogParams(rawParams);
+  const catalogData = await loadCatalogData(
+    filters,
+    sort,
+    parsePage(rawParams.page),
+    PAGE_SIZE,
+  );
 
   if (catalogData.status === "unavailable") {
     return <DataUnavailable />;
   }
 
-  const { filters, sort } = parseCatalogParams(rawParams);
   if (filters.category && !catalogData.categories.includes(filters.category)) notFound();
-  const filteredCourses = filterCourses(catalogData.courses, filters);
-  const sortedCourses = sortCourses(filteredCourses, sort);
-  const coursesPage = paginate(sortedCourses, parsePage(rawParams.page), PAGE_SIZE);
+  const coursesPage = catalogData;
   const categories = sortCategoryNames(catalogData.categories);
 
   return (
@@ -222,13 +223,13 @@ export default async function CatalogPage({
         <p className="text-sm text-slate-600">Знайдено курсів: {coursesPage.totalItems}</p>
       </div>
 
-      {coursesPage.items.length === 0 ? (
+      {coursesPage.courses.length === 0 ? (
         <p className="mt-8 rounded-lg border border-slate-200 p-8 text-center">
           Курсів не знайдено
         </p>
       ) : (
         <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {coursesPage.items.map((course) => (
+          {coursesPage.courses.map((course) => (
             <CourseCard course={course} key={course.id} />
           ))}
         </div>
