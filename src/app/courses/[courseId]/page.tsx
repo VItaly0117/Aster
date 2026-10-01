@@ -10,6 +10,10 @@ import { formatCourseType } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { courseStructuredData, resolveBaseUrl } from "@/lib/seo";
 import { ReviewsSection } from "./reviews-section";
+import { formatCountUk } from "@/lib/plural";
+import { SimilarCourses } from "./similar-courses";
+
+const REVIEW_FORMS: [string, string, string] = ["відгук", "відгуки", "відгуків"];
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ courseId: string }> }) {
@@ -48,6 +52,9 @@ const getCourse = cache(async (courseId: string) => {
         ratingAvg: true,
         ratingCount: true,
         studentsCount: true,
+        // Потрібні для блоку «Схожі курси» (порівняння категорії та викладача).
+        categoryId: true,
+        instructorId: true,
         instructor: { select: { fullName: true } },
         category: { select: { name: true, slug: true } },
         modules: {
@@ -211,7 +218,7 @@ export default async function CoursePage({
           </div>
           <div>
             <dt className="text-sm text-slate-500">Рейтинг</dt>
-            <dd className="mt-1 font-medium">{(course.ratingAvg / 2).toFixed(1)} / 5 ({course.ratingCount} відгуків)</dd>
+            <dd className="mt-1 font-medium">{(course.ratingAvg / 2).toFixed(1)} / 5 ({formatCountUk(course.ratingCount, REVIEW_FORMS)})</dd>
           </div>
           <div>
             <dt className="text-sm text-slate-500">Слухачі</dt>
@@ -280,6 +287,16 @@ export default async function CoursePage({
         </section>
       </article>
       <ReviewsSection courseId={courseId} user={currentUser} enrolled={Boolean(existingEnrollment)} page={Number(query.reviewsPage)} status={query.review} />
+      <SimilarCourses
+        current={{
+          id: course.id,
+          categoryId: course.categoryId,
+          instructorId: course.instructorId,
+          level: course.level,
+          price: course.price,
+        }}
+        userId={currentUser?.id}
+      />
     </main>
   );
 }

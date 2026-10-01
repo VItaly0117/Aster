@@ -1,5 +1,6 @@
 import type { CourseFilterInput, CourseFilters, CourseSort } from "./catalog";
 import { buildCatalogQuery } from "./catalog-db-query";
+import { searchCatalog } from "./catalog-search";
 import { prisma } from "./prisma";
 
 export interface CatalogCourseRow {
@@ -67,13 +68,40 @@ const courseSelect = {
   category: { select: { name: true } },
 } as const;
 
+// Скільки курсів максимум беремо в памʼять для текстового пошуку (після нетекстових фільтрів).
+const SEARCH_FETCH_LIMIT = 500;
+
 export async function loadCatalogData(
   filters: CourseFilters,
   sort: CourseSort,
   requestedPage: number,
   pageSize: number,
+  options: { relevance?: boolean } = {},
 ): Promise<CatalogSuccess | CatalogUnavailable> {
   try {
+    const searchText = filters.search?.trim();
+    if (searchText) {
+      // Текстовий пошук: БД не вміє ні апострофи/ґ, ні ранжування за релевантністю, тож беремо курси
+      // після нетекстових фільтрів (до SEARCH_FETCH_LIMIT) і шукаємо та сторінкуємо в памʼяті.
+      // Звичайний перегляд без запиту далі пагінується у БД.
+      const { where, orderBy } = buildCatalogQuery({ ...filters, search: undefined }, sort);
+      const [rows, categoryRows] = await Promise.all([
+        prisma.course.findMany({ where, orderBy, take: SEARCH_FETCH_LIMIT, select: courseSelect }),
+        prisma.category.findMany({ select: { name: true } }),
+      ]);
+      return {
+        status: "success",
+        ...searchCatalog(rows.map(mapCourseRow), {
+          search: searchText,
+          sort,
+          relevance: options.relevance ?? false,
+          page: requestedPage,
+          pageSize,
+        }),
+        categories: categoryRows.map((row) => row.name),
+      };
+    }
+
     const { where, orderBy } = buildCatalogQuery(filters, sort);
     const [totalItems, categoryRows] = await Promise.all([
       prisma.course.count({ where }),

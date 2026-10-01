@@ -2,6 +2,9 @@ import Link from "next/link";
 import type { CourseFilterInput } from "@/lib/catalog";
 import { formatDuration, formatLevel } from "@/lib/format";
 import { PriceTag } from "./price-tag";
+import { formatCountUk } from "@/lib/plural";
+
+const REVIEW_FORMS: [string, string, string] = ["відгук", "відгуки", "відгуків"];
 export function CourseCard({ course }: { course: CourseFilterInput }) {
   return (
             <article className="h-full min-w-0 rounded-lg border border-slate-200 bg-white p-5 text-slate-950">
@@ -27,7 +30,7 @@ export function CourseCard({ course }: { course: CourseFilterInput }) {
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt>Рейтинг</dt>
-                  <dd>{(course.ratingAvg / 2).toFixed(1)} / 5 ({course.ratingCount ?? 0} відгуків)</dd>
+                  <dd>{(course.ratingAvg / 2).toFixed(1)} / 5 ({formatCountUk(course.ratingCount ?? 0, REVIEW_FORMS)})</dd>
                 </div>
                 <div className="flex justify-between gap-3 font-medium">
                   <dt>Вартість</dt>
