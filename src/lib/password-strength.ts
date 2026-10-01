@@ -44,9 +44,10 @@ export function evaluatePasswordStrength(password: string, userInputs: string[] 
   const rules = {
     hasLength8: password.length >= 8,
     hasLength12: password.length >= 12,
-    hasMixedCase: /[a-z]/.test(password) && /[A-Z]/.test(password),
+    // \p{…} замість [a-zA-Z]: кирилиця — теж літери з регістром, а не спецсимволи.
+    hasMixedCase: /\p{Ll}/u.test(password) && /\p{Lu}/u.test(password),
     hasDigit: /\d/.test(password),
-    hasSymbol: /[^a-zA-Z0-9]/.test(password),
+    hasSymbol: /[^\p{L}\p{N}]/u.test(password),
     isCommon: COMMON_PASSWORDS.has(lowerPassword),
     containsUserInput: userInputs.some(
       (input) => input.length >= 3 && lowerPassword.includes(input.toLowerCase())

@@ -59,6 +59,13 @@ describe("evaluatePasswordStrength", () => {
   });
 });
 
+describe("evaluatePasswordStrength with Cyrillic", () => {
+  it("counts Ukrainian letters as letters with case, not as symbols", () => {
+    expect(evaluatePasswordStrength("Слоненятко7").suggestions).toEqual(["Додайте спеціальний символ"]);
+    expect(evaluatePasswordStrength("слоненятко7!").suggestions).toEqual(["Додайте великі та малі літери"]);
+  });
+});
+
 describe("passwordMeterView", () => {
   it("shows nothing until the user starts typing", () => {
     expect(passwordMeterView("")).toBeNull();
