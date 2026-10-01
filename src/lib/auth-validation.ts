@@ -11,6 +11,7 @@ const NAME_MAX_LENGTH = 100;
 export const LOGIN_ERROR_CODES = {
   invalidCredentials: "invalid_credentials",
   accountBlocked: "account_blocked",
+  tooManyAttempts: "too_many_attempts",
 } as const;
 
 export type LoginErrorCode = (typeof LOGIN_ERROR_CODES)[keyof typeof LOGIN_ERROR_CODES];
@@ -122,6 +123,9 @@ export function loginErrorMessage(error: string | undefined, code: string | unde
   }
   if (code === LOGIN_ERROR_CODES.accountBlocked) {
     return "Ваш акаунт заблоковано. Зверніться до адміністратора.";
+  }
+  if (code === LOGIN_ERROR_CODES.tooManyAttempts) {
+    return "Забагато спроб входу. Спробуйте пізніше.";
   }
   return "Невірний email або пароль";
 }

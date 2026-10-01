@@ -6,6 +6,8 @@ import {
   resetTokenExpiresAt,
 } from "@/lib/password-reset";
 import { prisma } from "@/lib/prisma";
+import { getClientIp } from "@/lib/rate-limit";
+import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 
 // Запит на скидання пароля — Епік 1. POST { email } -> { message, resetUrl }.
 //
@@ -18,6 +20,11 @@ const GENERIC_MESSAGE =
   "Якщо акаунт з таким email існує, для нього створено посилання для скидання пароля.";
 
 export async function POST(request: Request) {
+  const limit = limiters.resetRequest.check(getClientIp(request.headers));
+  if (!limit.allowed) {
+    return tooManyRequestsResponse(limit.retryAfterSeconds);
+  }
+
   let body: unknown;
   try {
     body = await request.json();

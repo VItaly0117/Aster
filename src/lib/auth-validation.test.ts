@@ -161,6 +161,10 @@ describe("loginErrorMessage", () => {
     expect(loginErrorMessage("CredentialsSignin", LOGIN_ERROR_CODES.accountBlocked)).toMatch(/заблоковано/);
   });
 
+  it("tells the user to wait after too many login attempts", () => {
+    expect(loginErrorMessage("CredentialsSignin", LOGIN_ERROR_CODES.tooManyAttempts)).toMatch(/Забагато спроб/);
+  });
+
   it("returns a generic message that does not reveal which field was wrong", () => {
     expect(loginErrorMessage("CredentialsSignin", LOGIN_ERROR_CODES.invalidCredentials)).toBe(
       "Невірний email або пароль",

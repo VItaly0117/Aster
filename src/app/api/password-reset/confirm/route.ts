@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import { resetPasswordSchema, validateInput } from "@/lib/auth-validation";
 import { hashResetToken, isResetTokenValid } from "@/lib/password-reset";
 import { prisma } from "@/lib/prisma";
+import { getClientIp } from "@/lib/rate-limit";
+import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 
 // Встановлення нового пароля за токеном — Епік 1. POST { token, password }.
 // 200 — пароль змінено, 400 — помилки валідації або недійсний/прострочений токен.
@@ -12,6 +14,11 @@ const INVALID_TOKEN_MESSAGE =
   "Посилання недійсне або прострочене. Запросіть скидання пароля ще раз.";
 
 export async function POST(request: Request) {
+  const limit = limiters.resetConfirm.check(getClientIp(request.headers));
+  if (!limit.allowed) {
+    return tooManyRequestsResponse(limit.retryAfterSeconds);
+  }
+
   let body: unknown;
   try {
     body = await request.json();
