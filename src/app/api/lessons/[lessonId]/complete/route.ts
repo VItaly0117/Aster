@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { completeLesson } from "@/lib/lesson-progress-data";
+import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 
 // "Завершити урок" — Епік 7. POST -> { progressPercent, nextLessonId, courseCompleted, certificateNumber }.
 // certificateNumber — номер сертифіката (Епік 11), коли курс пройдено повністю, інакше null.
@@ -10,6 +11,10 @@ export async function POST(_request: Request, { params }: RouteContext<"/api/les
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Потрібно увійти" }, { status: 401 });
+  }
+  const rateLimit = limiters.completeLesson.check(user.id);
+  if (!rateLimit.allowed) {
+    return tooManyRequestsResponse(rateLimit.retryAfterSeconds);
   }
   const { lessonId } = await params;
 

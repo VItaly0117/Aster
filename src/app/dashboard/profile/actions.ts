@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/auth-guards";
 import { validateInput } from "@/lib/auth-validation";
 import { prisma } from "@/lib/prisma";
 import { changePasswordSchema, profileSchema, type ProfileFormState } from "@/lib/profile";
+import { limiters } from "@/lib/rate-limiters";
 
 // Server Actions профілю (Епік 2). Доступ перевіряємо тут, а не лише в proxy:
 // Server Action — це POST на сторінку, і matcher proxy не гарантує його захист.
@@ -22,6 +23,10 @@ export async function updateProfile(
   formData: FormData,
 ): Promise<ProfileFormState> {
   const user = await requireUser();
+  const rateLimit = limiters.updateProfile.check(user.id);
+  if (!rateLimit.allowed) {
+    return { status: "error", message: `Забагато спроб. Повторіть через ${rateLimit.retryAfterSeconds} с.` };
+  }
   const validation = validateInput(profileSchema, {
     firstName: formData.get("firstName"),
     lastName: formData.get("lastName"),
@@ -55,6 +60,10 @@ export async function changePassword(
   formData: FormData,
 ): Promise<ProfileFormState> {
   const user = await requireUser();
+  const rateLimit = limiters.changePassword.check(user.id);
+  if (!rateLimit.allowed) {
+    return { status: "error", message: `Забагато спроб. Повторіть через ${rateLimit.retryAfterSeconds} с.` };
+  }
   const validation = validateInput(changePasswordSchema, {
     currentPassword: formData.get("currentPassword"),
     newPassword: formData.get("newPassword"),
