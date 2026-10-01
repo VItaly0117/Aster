@@ -1,7 +1,567 @@
 {
   "item": [
     {
-      "id": "38f29704-dc74-47bc-904e-5fa26d49fa0d",
+      "id": "dfd8b5cf-928f-427d-9835-40e45296a011",
+      "name": "Admin",
+      "description": {
+        "content": "",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "e7e05f21-5196-46d0-9339-36b0cc015fb0",
+          "name": "Export certificates as CSV",
+          "request": {
+            "name": "Export certificates as CSV",
+            "description": {
+              "content": "All issued certificates with the public verification link. Administrators only.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "certificates",
+                "export"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/csv"
+              }
+            ],
+            "method": "GET",
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "authjs.session-token"
+                },
+                {
+                  "key": "value",
+                  "value": "{{apiKey}}"
+                },
+                {
+                  "key": "in",
+                  "value": "header"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "id": "a2a60848-8b75-4260-aae8-36903e92c3b4",
+              "name": "CSV file (UTF-8 with BOM, CRLF). Cells starting with = + - @ are prefixed with an apostrophe.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "certificates",
+                    "export"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: apikey",
+                      "type": "text/plain"
+                    },
+                    "key": "authjs.session-token",
+                    "value": "<API Key>"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "text/csv"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "disabled": false,
+                  "key": "Content-Disposition",
+                  "value": "attachment; filename=\"certificates-2026-10-01.csv\"",
+                  "description": ""
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "text/csv"
+                }
+              ],
+              "body": "string",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "6301d55a-0f6d-48ba-9db6-e2533c324ee9",
+              "name": "Signed in, but not an administrator (fresh role from the database) — redirect to /dashboard?denied=1",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "certificates",
+                    "export"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: apikey",
+                      "type": "text/plain"
+                    },
+                    "key": "authjs.session-token",
+                    "value": "<API Key>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Temporary Redirect (since HTTP/1.1)",
+              "code": 307,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "2a768ed8-913a-4262-b02d-325b2bbd28e4",
+              "name": "Unauthorized",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "certificates",
+                    "export"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: apikey",
+                      "type": "text/plain"
+                    },
+                    "key": "authjs.session-token",
+                    "value": "<API Key>"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Потрібно увійти\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "3f078b88-a526-4342-9b56-e059d812bfa9",
+              "name": "Server error",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "certificates",
+                    "export"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: apikey",
+                      "type": "text/plain"
+                    },
+                    "key": "authjs.session-token",
+                    "value": "<API Key>"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Не вдалося сформувати файл. Спробуйте пізніше.\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "eb773b21-5c3f-49f9-9b52-d5b57f67a2ab",
+          "name": "Export users as CSV",
+          "request": {
+            "name": "Export users as CSV",
+            "description": {
+              "content": "Users matching the same filters as the /admin/users page. Administrators only.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "users",
+                "export"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "key": "q",
+                  "value": "string",
+                  "description": "Search by name or email (same as /admin/users)"
+                },
+                {
+                  "disabled": false,
+                  "key": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "disabled": false,
+                  "key": "status",
+                  "value": "blocked"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/csv"
+              }
+            ],
+            "method": "GET",
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "authjs.session-token"
+                },
+                {
+                  "key": "value",
+                  "value": "{{apiKey}}"
+                },
+                {
+                  "key": "in",
+                  "value": "header"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "id": "78da7985-df38-42b0-9a60-4f23dc48987e",
+              "name": "CSV file (UTF-8 with BOM, CRLF). Cells starting with = + - @ are prefixed with an apostrophe.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "users",
+                    "export"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "string"
+                    },
+                    {
+                      "key": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "key": "status",
+                      "value": "blocked"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: apikey",
+                      "type": "text/plain"
+                    },
+                    "key": "authjs.session-token",
+                    "value": "<API Key>"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "text/csv"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "disabled": false,
+                  "key": "Content-Disposition",
+                  "value": "attachment; filename=\"users-2026-10-01.csv\"",
+                  "description": ""
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "text/csv"
+                }
+              ],
+              "body": "string",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "98e13a3c-23d3-40f0-b117-cb16fb3a5684",
+              "name": "Signed in, but not an administrator (fresh role from the database) — redirect to /dashboard?denied=1",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "users",
+                    "export"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "string"
+                    },
+                    {
+                      "key": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "key": "status",
+                      "value": "blocked"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: apikey",
+                      "type": "text/plain"
+                    },
+                    "key": "authjs.session-token",
+                    "value": "<API Key>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Temporary Redirect (since HTTP/1.1)",
+              "code": 307,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "c7815add-bcdf-4290-922b-39dc85397f5a",
+              "name": "Unauthorized",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "users",
+                    "export"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "string"
+                    },
+                    {
+                      "key": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "key": "status",
+                      "value": "blocked"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: apikey",
+                      "type": "text/plain"
+                    },
+                    "key": "authjs.session-token",
+                    "value": "<API Key>"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Потрібно увійти\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "18aadd99-9f0e-4baf-b7cb-285d26115fe6",
+              "name": "Server error",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "admin",
+                    "users",
+                    "export"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "string"
+                    },
+                    {
+                      "key": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "key": "status",
+                      "value": "blocked"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: apikey",
+                      "type": "text/plain"
+                    },
+                    "key": "authjs.session-token",
+                    "value": "<API Key>"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Не вдалося сформувати файл. Спробуйте пізніше.\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "a3685fff-811e-4f59-a59f-22d1bcbd7bde",
       "name": "Assignments",
       "description": {
         "content": "",
@@ -9,7 +569,7 @@
       },
       "item": [
         {
-          "id": "272db736-781e-4e21-8928-98acb9a3a45d",
+          "id": "33f539d8-a7d9-4d13-9c93-6b7897b90d4c",
           "name": "Submit a practical assignment answer",
           "request": {
             "name": "Submit a practical assignment answer",
@@ -75,7 +635,7 @@
           },
           "response": [
             {
-              "id": "89770db1-6718-4004-8b6b-36c0d8c1fe7c",
+              "id": "c0fc77e9-34ed-40a8-9401-501f6ba4b156",
               "name": "Submission saved successfully",
               "originalRequest": {
                 "url": {
@@ -132,12 +692,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"submission\": {\n    \"id\": \"string\",\n    \"status\": \"string\",\n    \"submittedAt\": \"1951-10-27T01:33:58.789Z\"\n  }\n}",
+              "body": "{\n  \"submission\": {\n    \"id\": \"string\",\n    \"status\": \"string\",\n    \"submittedAt\": \"2004-07-08T16:51:46.041Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "4170abce-8fdd-40dd-af56-43dcc1f4a1b5",
+              "id": "514a73ab-7c78-482d-a844-2939ed09e60d",
               "name": "Invalid JSON or validation error (empty or too long)",
               "originalRequest": {
                 "url": {
@@ -199,7 +759,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "fb22e312-9f7f-43f2-aef9-26dde4283600",
+              "id": "8fa997ae-531a-40b1-bc43-cce8e1d05f5e",
               "name": "Unauthorized",
               "originalRequest": {
                 "url": {
@@ -261,7 +821,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "94c4951e-f275-4b38-b734-cb63ef0c013f",
+              "id": "fdf4cc76-561e-4b6d-9178-a9d65118e2df",
               "name": "Forbidden (not enrolled)",
               "originalRequest": {
                 "url": {
@@ -323,7 +883,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "226ab4b0-1c92-43fd-a3c7-37bb88ff7856",
+              "id": "501bc7de-dd08-4385-85c7-29b1ac311c6a",
               "name": "Assignment or course not found",
               "originalRequest": {
                 "url": {
@@ -385,7 +945,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "55c21ebd-c4a2-458d-b2f4-a8b8cee66329",
+              "id": "74247e55-856d-4796-ba9c-23efc54158be",
               "name": "Server error",
               "originalRequest": {
                 "url": {
@@ -456,7 +1016,7 @@
       "event": []
     },
     {
-      "id": "9a37542b-1c62-4391-916a-02c51db4356a",
+      "id": "c8fc0c09-62d9-41a0-87be-bd4ec196fe3b",
       "name": "Enrollment",
       "description": {
         "content": "",
@@ -464,11 +1024,14 @@
       },
       "item": [
         {
-          "id": "459c6de6-1136-46ff-8ee0-d745c3624078",
-          "name": "Enroll in a course",
+          "id": "3fdd5274-ed8b-43b9-ac09-6bd6364018ee",
+          "name": "Enroll in a course (free course, or paid course via the training demo payment)",
           "request": {
-            "name": "Enroll in a course",
-            "description": {},
+            "name": "Enroll in a course (free course, or paid course via the training demo payment)",
+            "description": {
+              "content": "Requires an Auth.js session. A repeated request returns the existing enrollment. `demoPayment: true` lets a paid course be enrolled without any real charge (paymentStatus becomes DEMO_PAID); without it a paid course answers 402. This is a training stub, NOT a payment gateway: card data is never accepted, unknown body fields are rejected with 400.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "api",
@@ -510,7 +1073,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"courseId\": \"string\"\n}",
+              "raw": "{\n  \"courseId\": \"string\",\n  \"demoPayment\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -520,7 +1083,7 @@
           },
           "response": [
             {
-              "id": "e46e5045-5d2c-48dc-b36f-924581f24053",
+              "id": "24363020-de51-432f-9634-2a061148adfb",
               "name": "User is already enrolled",
               "originalRequest": {
                 "url": {
@@ -551,7 +1114,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"courseId\": \"string\"\n}",
+                  "raw": "{\n  \"courseId\": \"string\",\n  \"demoPayment\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -572,7 +1135,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "256517f5-4e51-4beb-8518-970f0ef8fcf2",
+              "id": "9155cf49-ff9c-4f0d-a76f-7e5364d8c039",
               "name": "Enrollment created successfully",
               "originalRequest": {
                 "url": {
@@ -603,7 +1166,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"courseId\": \"string\"\n}",
+                  "raw": "{\n  \"courseId\": \"string\",\n  \"demoPayment\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -624,7 +1187,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "87207ec9-f138-41d7-b842-c5acf426257e",
+              "id": "eab8b814-71c8-4b17-80ae-d991b5535de4",
               "name": "Invalid JSON or invalid payload data",
               "originalRequest": {
                 "url": {
@@ -655,7 +1218,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"courseId\": \"string\"\n}",
+                  "raw": "{\n  \"courseId\": \"string\",\n  \"demoPayment\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -676,7 +1239,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "542b067a-8fa2-4ee3-a0e4-2a823441b017",
+              "id": "c159613e-56fc-4bd4-88ee-00a5ae440730",
               "name": "Unauthorized",
               "originalRequest": {
                 "url": {
@@ -707,7 +1270,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"courseId\": \"string\"\n}",
+                  "raw": "{\n  \"courseId\": \"string\",\n  \"demoPayment\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -728,7 +1291,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "c2ea61d3-0d0a-4322-ab3f-862385e6c168",
+              "id": "9f699a52-ff22-445f-9783-5139fc77397f",
               "name": "Payment required",
               "originalRequest": {
                 "url": {
@@ -759,7 +1322,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"courseId\": \"string\"\n}",
+                  "raw": "{\n  \"courseId\": \"string\",\n  \"demoPayment\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -780,7 +1343,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "81892c36-ed59-41b9-b9dd-1d1571917045",
+              "id": "3982ebfd-ddb9-4578-b13b-27d4bf3f205f",
               "name": "Course not found or not published",
               "originalRequest": {
                 "url": {
@@ -811,7 +1374,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"courseId\": \"string\"\n}",
+                  "raw": "{\n  \"courseId\": \"string\",\n  \"demoPayment\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -832,7 +1395,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "d519a309-3e26-45ed-b41f-7a70a08c35dc",
+              "id": "b080b123-9952-4c8b-8a0f-9b310f1abfba",
               "name": "User is blocked",
               "originalRequest": {
                 "url": {
@@ -863,7 +1426,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"courseId\": \"string\"\n}",
+                  "raw": "{\n  \"courseId\": \"string\",\n  \"demoPayment\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -884,7 +1447,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "63b9bd30-8761-4ab2-aab8-cc2e990fab1a",
+              "id": "7725e6a8-a933-43ae-be2e-34bc71be47d2",
               "name": "Service temporarily unavailable",
               "originalRequest": {
                 "url": {
@@ -915,7 +1478,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"courseId\": \"string\"\n}",
+                  "raw": "{\n  \"courseId\": \"string\",\n  \"demoPayment\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -945,7 +1508,7 @@
       "event": []
     },
     {
-      "id": "6098be58-8012-49d3-9864-618b15ffc2c1",
+      "id": "a0a2562c-4b6c-442a-9303-cb93ae5901f3",
       "name": "Lessons",
       "description": {
         "content": "",
@@ -953,7 +1516,7 @@
       },
       "item": [
         {
-          "id": "94a1c3ea-f9f8-4f7f-bf4c-280f5de3e9c2",
+          "id": "8fc954af-1f3f-4414-9cef-0e80390e9baa",
           "name": "Complete a lesson",
           "request": {
             "name": "Complete a lesson",
@@ -1006,7 +1569,7 @@
           },
           "response": [
             {
-              "id": "b9840252-c87a-4e00-869c-f094a1bbad30",
+              "id": "f616c309-4b3d-4f3e-938b-258a804d27cd",
               "name": "Lesson completed successfully",
               "originalRequest": {
                 "url": {
@@ -1055,12 +1618,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"progressPercent\": 7214.145407047232,\n  \"nextLessonId\": \"string\",\n  \"courseCompleted\": true\n}",
+              "body": "{\n  \"progressPercent\": 2237.220452268396,\n  \"nextLessonId\": \"string\",\n  \"courseCompleted\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "9aaa074b-8fb1-488b-b3e3-385c61a94da8",
+              "id": "fbb5ba48-d337-4d41-977d-3bd0941548a2",
               "name": "Unauthorized",
               "originalRequest": {
                 "url": {
@@ -1114,7 +1677,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "49e7bc18-f5a4-459a-adaf-5a97df884ab7",
+              "id": "d93fd7b2-3cae-4667-a77a-dbd2a867491f",
               "name": "Forbidden (not enrolled)",
               "originalRequest": {
                 "url": {
@@ -1168,7 +1731,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "5162a4d2-0250-4cc7-8bd9-af3366b83b94",
+              "id": "fc84fd26-891f-4216-8517-a55d5609b7c3",
               "name": "Lesson not found",
               "originalRequest": {
                 "url": {
@@ -1222,7 +1785,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "b7ff7e1a-7001-423b-9c7c-e1f2cd208bcd",
+              "id": "863aa49f-d335-42ce-8652-3ea1f413819a",
               "name": "Server error",
               "originalRequest": {
                 "url": {
@@ -1285,7 +1848,7 @@
       "event": []
     },
     {
-      "id": "73b333ce-fd09-4609-86ff-e6f1703b84b4",
+      "id": "add2886c-354d-4b79-b1c1-d4b48f1302aa",
       "name": "Auth",
       "description": {
         "content": "",
@@ -1293,7 +1856,7 @@
       },
       "item": [
         {
-          "id": "068cca22-6bf4-44fa-9fb5-a086e65760ec",
+          "id": "78664b0f-69c9-46bf-8f30-77469c2979c9",
           "name": "Confirm password reset",
           "request": {
             "name": "Confirm password reset",
@@ -1334,7 +1897,7 @@
           },
           "response": [
             {
-              "id": "db7471b9-aa10-4aea-8b79-0cbbeea64e03",
+              "id": "2371ee62-1e51-43de-aaed-f915ea9078ab",
               "name": "Password reset successfully",
               "originalRequest": {
                 "url": {
@@ -1379,7 +1942,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "677f4af6-8059-4905-99e2-63ec422431aa",
+              "id": "c49d56c7-02ef-47a2-86d4-7d928126e957",
               "name": "Invalid token, invalid JSON, or validation errors",
               "originalRequest": {
                 "url": {
@@ -1430,7 +1993,7 @@
           }
         },
         {
-          "id": "5d163bad-e613-424c-a60e-27cf09fd2885",
+          "id": "e6029162-8a61-4942-b1c9-befa8e25a8f5",
           "name": "Request password reset link",
           "request": {
             "name": "Request password reset link",
@@ -1471,7 +2034,7 @@
           },
           "response": [
             {
-              "id": "7ad17cd1-7a0d-41a7-ab38-3317e8a6b079",
+              "id": "7f4c2f4a-86a9-4228-b739-e7bc89da18aa",
               "name": "Password reset link generated successfully",
               "originalRequest": {
                 "url": {
@@ -1516,7 +2079,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "0dacd11c-c42b-4550-b874-f04f563c5bf4",
+              "id": "d8895326-51d0-4ef0-af67-313935eff5cf",
               "name": "Invalid JSON or validation errors",
               "originalRequest": {
                 "url": {
@@ -1567,7 +2130,7 @@
           }
         },
         {
-          "id": "af80ef39-eb59-48fa-8646-b2e2485d8a82",
+          "id": "febb2efd-9b55-453c-ae26-d6239d219ab3",
           "name": "Register a new student",
           "request": {
             "name": "Register a new student",
@@ -1607,7 +2170,7 @@
           },
           "response": [
             {
-              "id": "c0b6c324-7cd5-42f2-8413-7e26ea354fc5",
+              "id": "9b29010c-f7be-4d02-ad1e-0300eb487d55",
               "name": "User successfully registered",
               "originalRequest": {
                 "url": {
@@ -1651,7 +2214,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "6823214a-7fc6-480d-903d-25883967fbaa",
+              "id": "bb20bc29-02ca-40aa-b0e4-5137a013d5ca",
               "name": "Invalid JSON or validation errors",
               "originalRequest": {
                 "url": {
@@ -1695,7 +2258,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "1996d0c6-183a-4bb5-bd20-cf71265f8fba",
+              "id": "c30faa89-5dc6-47f4-9e2d-678c9d43acd8",
               "name": "Email already in use",
               "originalRequest": {
                 "url": {
@@ -1745,7 +2308,7 @@
           }
         },
         {
-          "id": "67a0ebd8-fefb-45de-a41c-9090633d4465",
+          "id": "2fc8086d-1c16-4865-abf8-ad22feef791d",
           "name": "Retrieve Auth.js CSRF token",
           "request": {
             "name": "Retrieve Auth.js CSRF token",
@@ -1773,7 +2336,7 @@
           },
           "response": [
             {
-              "id": "cc8f300e-1c67-4504-abe1-a7ab21e8ca00",
+              "id": "8ff8e3a8-845a-49dc-8be7-4b68dfd86e8a",
               "name": "CSRF token successfully generated",
               "originalRequest": {
                 "url": {
@@ -1816,7 +2379,7 @@
           }
         },
         {
-          "id": "6fea2d01-7712-4f48-a331-3d90191ecc0a",
+          "id": "3ea2170a-64f8-4942-aa78-05465693a351",
           "name": "Retrieve current Auth.js user session",
           "request": {
             "name": "Retrieve current Auth.js user session",
@@ -1844,7 +2407,7 @@
           },
           "response": [
             {
-              "id": "cc110aae-0fc9-4522-8c6e-542f6f17b428",
+              "id": "7918375f-7aa0-4e0d-b409-f72b424b6c58",
               "name": "Active session or null",
               "originalRequest": {
                 "url": {
@@ -1887,7 +2450,7 @@
           }
         },
         {
-          "id": "ed63857a-e4f6-462a-8eb7-6a578433a355",
+          "id": "2921f732-67b7-4d8e-992d-4772120d8373",
           "name": "Sign in using email and password credentials",
           "request": {
             "name": "Sign in using email and password credentials",
@@ -1946,7 +2509,7 @@
           },
           "response": [
             {
-              "id": "a859584c-6ac3-4411-a384-f17b6aabb7ed",
+              "id": "8118d694-faaf-48e3-a185-c67b6c32f0e8",
               "name": "Redirects to callbackUrl and sets session cookie",
               "originalRequest": {
                 "url": {
@@ -2022,7 +2585,7 @@
       "event": []
     },
     {
-      "id": "78a4764a-019d-48f9-8aa3-6094aa52aa4e",
+      "id": "a5fe4284-75ad-4f3a-94f5-dd6d0703c264",
       "name": "Tests",
       "description": {
         "content": "",
@@ -2030,7 +2593,7 @@
       },
       "item": [
         {
-          "id": "ac9217cc-1714-42ae-a4e3-f58f78d0949a",
+          "id": "a17e739a-5c71-45c7-b690-cd41b688fb4b",
           "name": "Submit test answers",
           "request": {
             "name": "Submit test answers",
@@ -2096,7 +2659,7 @@
           },
           "response": [
             {
-              "id": "ea89b925-ee80-4d80-9f4d-40b91dc03b30",
+              "id": "25b2c513-aaf0-4902-970b-60bc92cad9d9",
               "name": "Test evaluated successfully",
               "originalRequest": {
                 "url": {
@@ -2137,7 +2700,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_1\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_2\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
+                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2153,12 +2716,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"attemptId\": \"string\",\n  \"correctCount\": 1340,\n  \"wrongCount\": 8374,\n  \"totalCount\": 6700,\n  \"percent\": 7398.284640414899,\n  \"resultLabel\": \"string\",\n  \"perQuestion\": {\n    \"key_0\": false,\n    \"key_1\": true\n  }\n}",
+              "body": "{\n  \"attemptId\": \"string\",\n  \"correctCount\": 813,\n  \"wrongCount\": 8407,\n  \"totalCount\": 5419,\n  \"percent\": 568.7596238017778,\n  \"resultLabel\": \"string\",\n  \"perQuestion\": {\n    \"key_0\": false,\n    \"key_1\": true\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "943941d8-5668-45e6-92f7-5ebee4f90801",
+              "id": "c88f0a3d-044d-4c53-879f-0fcf4fe26224",
               "name": "Invalid JSON or incorrectly formatted answers",
               "originalRequest": {
                 "url": {
@@ -2199,7 +2762,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_1\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_2\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
+                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2220,7 +2783,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a819d765-d423-4ba1-b828-7f2c017014fd",
+              "id": "7b5ff5ba-e17e-41ce-96aa-52a0b31a8aa3",
               "name": "Unauthorized",
               "originalRequest": {
                 "url": {
@@ -2261,7 +2824,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_1\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_2\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
+                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2282,7 +2845,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "1ad55ef2-e806-455d-b4dd-e7c94ccd8617",
+              "id": "1232a248-f286-4983-8d2f-8368502c0ef1",
               "name": "Forbidden (not enrolled)",
               "originalRequest": {
                 "url": {
@@ -2323,7 +2886,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_1\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_2\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
+                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2344,7 +2907,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "2aa9d45f-792c-4af0-a3eb-6fe9586f2bd4",
+              "id": "397c3950-25bb-4b8e-87ab-df71c28974cc",
               "name": "Test not found",
               "originalRequest": {
                 "url": {
@@ -2385,7 +2948,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_1\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_2\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
+                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2406,7 +2969,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "d2fa692b-5736-4235-a1c2-b3c2f5c50006",
+              "id": "40138aac-5d55-4460-baf1-9816b2516c52",
               "name": "Database unavailable",
               "originalRequest": {
                 "url": {
@@ -2447,7 +3010,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_1\": [\n      \"string\",\n      \"string\"\n    ],\n    \"key_2\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
+                  "raw": "{\n  \"answers\": {\n    \"key_0\": [\n      \"string\",\n      \"string\"\n    ]\n  }\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2486,7 +3049,7 @@
     }
   ],
   "info": {
-    "_postman_id": "9b3e2aea-6163-4250-a0b1-7a20cd5da74b",
+    "_postman_id": "9e1f3424-53f5-4aa6-a949-86893fcf3d0a",
     "name": "Prometheus-клон API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": {

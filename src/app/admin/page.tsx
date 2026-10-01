@@ -34,7 +34,12 @@ export default async function AdminDashboardPage() {
 
   return (
     <main>
-      <h1 className="text-2xl font-semibold">Дашборд</h1>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h1 className="text-2xl font-semibold">Дашборд</h1>
+        <a className="text-sm text-blue-600 underline" href="/api/admin/certificates/export" download>
+          Експорт сертифікатів (CSV)
+        </a>
+      </div>
 
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {cards.map((card) => (

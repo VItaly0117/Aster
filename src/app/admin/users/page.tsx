@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buildUserExportHref } from "@/lib/admin-export";
 import { ADMIN_USERS_PAGE_SIZE, loadAdminUsers } from "@/lib/admin-users-data";
 import { requireAdmin } from "@/lib/auth-guards";
 import { buildUserListHref, parseUserListParams } from "@/lib/users";
@@ -64,7 +65,13 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
         </p>
       )}
 
-      <p className="mt-4 text-sm text-neutral-500">Знайдено: {window.totalItems}</p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <p className="text-neutral-500">Знайдено: {window.totalItems}</p>
+        {/* Звичайне посилання, не Link: файл із route handler, без клієнтської навігації й prefetch. */}
+        <a className="text-blue-600 underline" href={buildUserExportHref(filters)} download>
+          Експорт у CSV{hasFilters ? " (з фільтрами)" : ""}
+        </a>
+      </div>
 
       {users.length === 0 ? (
         loaded && <p className="mt-3 text-sm text-neutral-500">Нікого не знайдено.</p>
