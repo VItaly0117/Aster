@@ -244,7 +244,7 @@ export default async function CatalogPage({
               Попередня
             </Link>
           ) : (
-            <span className="text-slate-400">Попередня</span>
+            <span className="text-slate-500">Попередня</span>
           )}
           <span>
             Сторінка {coursesPage.page} з {coursesPage.totalPages}
@@ -254,7 +254,7 @@ export default async function CatalogPage({
               Наступна
             </Link>
           ) : (
-            <span className="text-slate-400">Наступна</span>
+            <span className="text-slate-500">Наступна</span>
           )}
         </nav>
       ) : null}

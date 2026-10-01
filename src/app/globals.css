@@ -3,6 +3,10 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Інтерфейс спроєктовано лише під світлу тему (білі картки, сірі підписи Tailwind). Автоперемикання
+     на темну за prefers-color-scheme лишилося від шаблону create-next-app і давало нечитабельний
+     контраст на всіх сторінках, тож тему зафіксовано. Темну тему варто додавати разом із дизайнерами. */
+  color-scheme: light;
 }
 
 @theme inline {
@@ -12,12 +16,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
