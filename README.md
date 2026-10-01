@@ -41,6 +41,63 @@ npm run dev             # http://localhost:3000
 - `admin@prometheus-clone.local` / `Admin123!`
 - `student@prometheus-clone.local` / `Student123!`
 
+## Що вміє застосунок
+
+Prometheus-клон охоплює повний навчальний сценарій: гість знаходить курс у каталозі,
+реєструється, записується на безкоштовний або платний демо-курс, проходить уроки й тести,
+стежить за прогресом та отримує сертифікат. Окремо реалізовані блог, відгуки й рольова
+адмін-панель для керування користувачами та навчальним контентом.
+
+![Головна сторінка Prometheus-клону](docs/screenshots/app/home-1440.jpg)
+
+| Роль | Основні сценарії |
+|---|---|
+| Гість | Перегляд головної, каталогу, категорій, курсу й блогу; пошук і фільтри; реєстрація та вхід |
+| Студент | Запис на курс, демо-оплата, уроки, практичні завдання, тести, прогрес, відгуки, профіль і сертифікати |
+| Адміністратор | Статистика, користувачі та ролі, блокування, CRUD курсів/категорій/викладачів, модулів, уроків, тестів і блогу |
+
+| Каталог | Навчальний кабінет | Адмін-панель |
+|---|---|---|
+| ![Каталог курсів](docs/screenshots/app/catalog-375.jpg) | ![Кабінет студента](docs/screenshots/app/dashboard-375.jpg) | ![Адмін-панель](docs/screenshots/app/admin-dashboard-375.jpg) |
+
+Повний набір desktop- і mobile-знімків для матеріалів захисту лежить у
+[`docs/screenshots/app/`](docs/screenshots/app). Відтворити їх на запущеному застосунку:
+
+```bash
+SCREENSHOT_BASE_URL=http://127.0.0.1:3000 node scripts/screenshots.mjs
+```
+
+Скрипт очікує застосовані міграції, seed-дані та встановлений Playwright Chromium
+(`npx playwright install chromium`). За потреби шлях до системного Chrome можна передати
+через `SCREENSHOT_BROWSER_PATH`.
+
+## Архітектура
+
+```mermaid
+flowchart LR
+    Browser[Браузер] --> Next[Next.js 16 App Router]
+    Next --> RSC[Server Components]
+    Next --> Actions[Server Actions]
+    Next --> Routes[Route handlers]
+    Browser --> Proxy[proxy.ts: сесія та ролі]
+    Proxy --> Next
+    Next --> Auth[Auth.js v5]
+    RSC --> Logic[src/lib: чиста бізнес-логіка]
+    Actions --> Logic
+    Routes --> Logic
+    RSC --> Prisma[Prisma 6]
+    Actions --> Prisma
+    Routes --> Prisma
+    Auth --> Prisma
+    Prisma --> Postgres[(PostgreSQL)]
+```
+
+Сторінки та обробники залишаються тонкими: вони перевіряють сесію й права, валідовують
+вхідні дані, викликають функції домену та формують відповідь. Правила фільтрації,
+оцінювання, прогресу, доступу й валідації винесені в чисті модулі `src/lib` і тестуються
+Vitest без браузера та бази даних. Prisma відповідає за типізований доступ до PostgreSQL
+і транзакції, Auth.js — за JWT-сесію, а `proxy.ts` — за раннє розмежування маршрутів.
+
 ## Локальна база даних
 
 Потрібна PostgreSQL. Три способи, `DATABASE_URL` у `.env` підставляється відповідно:
@@ -111,7 +168,7 @@ DATABASE_URL="postgresql://.../prometheus_e2e?schema=public" npm run test:e2e
 ## Структура
 
 ```
-src/app/                 — сторінки (App Router), заглушки за епіками з беклогу
+src/app/                 — сторінки й route handlers Next.js App Router
   catalog/                — Епік 4: каталог курсів
   courses/[courseId]/     — Епік 5: сторінка курсу
   courses/[courseId]/lessons/[lessonId]/ — Епік 7: сторінка уроку

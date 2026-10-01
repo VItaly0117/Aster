@@ -4,6 +4,7 @@ import { Prisma } from "@prisma/client";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 import { canEnroll, type EnrollmentFailureReason } from "@/lib/enrollment";
+import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 
 const ERROR_UNAUTHORIZED = "Неавторизовано";
 const ERROR_INVALID_JSON = "Некоректний JSON";
@@ -37,6 +38,10 @@ export async function POST(request: Request) {
   const userId = user?.id;
   if (!user || !userId) {
     return NextResponse.json({ error: ERROR_UNAUTHORIZED }, { status: 401 });
+  }
+  const rateLimit = limiters.enroll.check(userId);
+  if (!rateLimit.allowed) {
+    return tooManyRequestsResponse(rateLimit.retryAfterSeconds);
   }
 
   let body: unknown;

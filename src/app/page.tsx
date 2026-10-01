@@ -184,11 +184,25 @@ export default async function Home() {
                 Обирайте практичні курси, навчайтеся онлайн і розвивайте навички для
                 наступного професійного кроку.
               </p>
-              <Link
-                className="mt-8 inline-flex rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-800 active:translate-y-px dark:bg-blue-500 dark:text-slate-950 dark:hover:bg-blue-400"
-                href="/catalog"
-              >
-                Каталог
+              {/* ТЗ, розділ 19: пошук курсів на головній — та сама GET-форма, що й у каталозі. */}
+              <form action="/catalog" method="get" role="search" className="mt-8 flex max-w-xl flex-wrap gap-3">
+                <label className="sr-only" htmlFor="home-search">Пошук курсів</label>
+                <input
+                  id="home-search"
+                  name="search"
+                  type="search"
+                  placeholder="Наприклад, Python"
+                  className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-950"
+                />
+                <button
+                  type="submit"
+                  className="rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-800 active:translate-y-px dark:bg-blue-500 dark:text-slate-950 dark:hover:bg-blue-400"
+                >
+                  Знайти
+                </button>
+              </form>
+              <Link className="mt-4 inline-block font-semibold text-blue-700 underline dark:text-blue-300" href="/catalog">
+                Увесь каталог
               </Link>
             </div>
           </div>

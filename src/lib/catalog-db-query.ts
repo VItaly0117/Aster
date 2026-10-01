@@ -31,6 +31,10 @@ export function buildCatalogQuery(
   if (filters.ratingBucket === "9to10") where.ratingAvg = { gte: 9, lte: 10 };
   if (filters.ratingBucket === "8to9") where.ratingAvg = { gte: 8, lt: 9 };
   if (filters.ratingBucket === "7to8") where.ratingAvg = { gte: 7, lt: 8 };
+  if (filters.discounted) {
+    where.isDiscounted = true;
+    where.discountPrice = { not: null };
+  }
 
   const primary: Prisma.CourseOrderByWithRelationInput =
     sort === "popular" ? { studentsCount: "desc" }

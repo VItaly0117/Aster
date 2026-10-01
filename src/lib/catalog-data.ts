@@ -9,6 +9,8 @@ export interface CatalogCourseRow {
   shortDescription: string;
   level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
   price: number;
+  isDiscounted?: boolean;
+  discountPrice?: number | null;
   durationHours: number;
   ratingAvg: number;
   ratingCount?: number;
@@ -40,6 +42,7 @@ export function mapCourseRow(row: CatalogCourseRow): CourseFilterInput {
     categoryName: row.category?.name ?? "",
     level: row.level,
     price: row.price,
+    ...(row.isDiscounted && row.discountPrice != null ? { discountPrice: row.discountPrice } : {}),
     durationHours: row.durationHours,
     ratingAvg: row.ratingAvg,
     ...(row.ratingCount !== undefined ? { ratingCount: row.ratingCount } : {}),
@@ -54,6 +57,8 @@ const courseSelect = {
   shortDescription: true,
   level: true,
   price: true,
+  isDiscounted: true,
+  discountPrice: true,
   durationHours: true,
   ratingAvg: true,
   ratingCount: true,

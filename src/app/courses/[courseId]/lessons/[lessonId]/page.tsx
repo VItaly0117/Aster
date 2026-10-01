@@ -1,6 +1,7 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { SUBMISSION_STATUS_LABELS } from "@/lib/assignment-review";
 import { requireUser } from "@/lib/auth-guards";
 import { canViewLesson, getPrevNextLessonIds } from "@/lib/lesson-nav";
 import { getCourseCompletionState } from "@/lib/lesson-progress";
@@ -15,11 +16,6 @@ import { CompleteLessonButton } from "./complete-lesson-button";
 export const dynamic = "force-dynamic";
 
 const dateFormatter = new Intl.DateTimeFormat("uk-UA", { dateStyle: "long", timeStyle: "short" });
-
-const SUBMISSION_STATUS_LABELS = {
-  SUBMITTED: "Надіслано, очікує перевірки",
-  REVIEWED: "Перевірено",
-} as const;
 
 // URL з контенту/матеріалів вводить адміністратор; усе, що не http(s) чи відносний шлях
 // (напр. javascript:), не робимо посиланням.
@@ -132,8 +128,11 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
             <p className="mt-2 whitespace-pre-line text-sm">{assignment.taskText}</p>
             {assignment.lastSubmission && (
               <p className="mt-3 text-sm text-neutral-600">
-                Остання відповідь: {SUBMISSION_STATUS_LABELS[assignment.lastSubmission.status]} (
-                {dateFormatter.format(assignment.lastSubmission.submittedAt)})
+                Статус:{" "}
+                <strong className={assignment.lastSubmission.status === "REVIEWED" ? "text-green-700" : "text-amber-800"}>
+                  {SUBMISSION_STATUS_LABELS[assignment.lastSubmission.status]}
+                </strong>{" "}
+                (остання відповідь {dateFormatter.format(assignment.lastSubmission.submittedAt)})
               </p>
             )}
             {isEnrolled ? (

@@ -19,6 +19,7 @@ const quickLinks = [
   { label: "Платні", href: "/catalog?type=paid" },
   { label: "Нові", href: "/catalog?sort=newest" },
   { label: "Популярні", href: "/catalog?sort=popular" },
+  { label: "Зі знижкою", href: "/catalog?discount=1" },
 ];
 
 function firstParam(value: string | string[] | undefined): string | undefined {
@@ -111,6 +112,7 @@ export default async function CatalogPage({
       </nav>
 
       <form action="/catalog" className="mt-8 rounded-lg border border-slate-200 p-4" method="get">
+        {filters.discounted && <input type="hidden" name="discount" value="1" />}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="flex flex-col gap-2 sm:col-span-2">
             <span className="text-sm font-medium">Пошук</span>
@@ -244,7 +246,7 @@ export default async function CatalogPage({
               Попередня
             </Link>
           ) : (
-            <span className="text-slate-400">Попередня</span>
+            <span className="text-slate-500">Попередня</span>
           )}
           <span>
             Сторінка {coursesPage.page} з {coursesPage.totalPages}
@@ -254,7 +256,7 @@ export default async function CatalogPage({
               Наступна
             </Link>
           ) : (
-            <span className="text-slate-400">Наступна</span>
+            <span className="text-slate-500">Наступна</span>
           )}
         </nav>
       ) : null}

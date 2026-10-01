@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CourseFilterInput } from "@/lib/catalog";
-import { formatDuration, formatLevel, formatPrice } from "@/lib/format";
+import { formatDuration, formatLevel } from "@/lib/format";
+import { PriceTag } from "./price-tag";
 import { formatCountUk } from "@/lib/plural";
 
 const REVIEW_FORMS: [string, string, string] = ["відгук", "відгуки", "відгуків"];
@@ -33,7 +34,7 @@ export function CourseCard({ course }: { course: CourseFilterInput }) {
                 </div>
                 <div className="flex justify-between gap-3 font-medium">
                   <dt>Вартість</dt>
-                  <dd>{formatPrice(course.price)}</dd>
+                  <dd><PriceTag price={course.price} discountPrice={course.discountPrice} /></dd>
                 </div>
               </dl>
             </article>

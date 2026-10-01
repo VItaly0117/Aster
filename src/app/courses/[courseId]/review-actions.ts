@@ -6,12 +6,17 @@ import { prisma } from "@/lib/prisma";
 import { calculateAverageRating } from "@/lib/reviews";
 import { validateReview } from "@/lib/review-validation";
 import { normalizeUserText } from "@/lib/text-normalize";
+import { limiters } from "@/lib/rate-limiters";
 
 export async function saveReview(form: FormData) {
   const user = await requireUser();
   const courseId = form.get("courseId");
   if (typeof courseId !== "string" || !courseId) redirect("/catalog");
   const path = `/courses/${encodeURIComponent(courseId)}`;
+  const rateLimit = limiters.saveReview.check(user.id);
+  if (!rateLimit.allowed) {
+    redirect(`${path}?review=rate_limited&retryAfter=${rateLimit.retryAfterSeconds}#reviews`);
+  }
   // Текст відгуку чистимо від невидимих/керівних символів до валідації.
   const rawText = form.get("text");
   const result = validateReview({

@@ -1,10 +1,12 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PriceTag } from "@/components/price-tag";
 import { cache } from "react";
 import type { CourseLevel } from "@prisma/client";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnrollButton } from "@/app/courses/[courseId]/enroll-button";
 import { getCurrentUser } from "@/lib/auth-guards";
+import { formatCourseType } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { courseStructuredData, resolveBaseUrl } from "@/lib/seo";
 import { ReviewsSection } from "./reviews-section";
@@ -77,10 +79,6 @@ const getCourse = cache(async (courseId: string) => {
     return { status: "unavailable" as const };
   }
 });
-
-function formatPrice(price: number): string {
-  return price === 0 ? "Безкоштовно" : `${price} грн`;
-}
 
 function DataUnavailable() {
   return (
@@ -157,7 +155,7 @@ export default async function CoursePage({
           </div>
 
           <aside className="rounded-lg border border-slate-200 p-5">
-            <p className="text-2xl font-semibold">{formatPrice(course.price)}</p>
+            <p className="text-2xl font-semibold"><PriceTag price={course.price} discountPrice={course.isDiscounted ? course.discountPrice : null} /></p>
             {!currentUser ? (
               <Link
                 className="mt-4 block rounded-md bg-blue-700 px-4 py-3 text-center font-medium text-white"
@@ -229,8 +227,12 @@ export default async function CoursePage({
             </dd>
           </div>
           <div>
+            <dt className="text-sm text-slate-500">Тип курсу</dt>
+            <dd className="mt-1 font-medium">{formatCourseType(course.price)}</dd>
+          </div>
+          <div>
             <dt className="text-sm text-slate-500">Вартість</dt>
-            <dd className="mt-1 font-medium">{formatPrice(course.price)}</dd>
+            <dd className="mt-1 font-medium"><PriceTag price={course.price} discountPrice={course.isDiscounted ? course.discountPrice : null} /></dd>
           </div>
         </dl>
 

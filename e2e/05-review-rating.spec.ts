@@ -19,6 +19,6 @@ test("відгук записаного студента оновлює рейт
   const updated = await db.course.findUniqueOrThrow({ where: { id: course.id } });
   expect(updated.ratingAvg).toBe(8);
   await page.reload();
-  await expect(page.locator("main")).toContainText("4.0 / 5 (1 відгуків)");
+  await expect(page.locator("main")).toContainText("4.0 / 5 (1 відгук)");
   await expect(page.locator("main")).toContainText("Корисний курс, усе зрозуміло.");
 });

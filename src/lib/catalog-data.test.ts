@@ -35,6 +35,11 @@ describe("mapCourseRow", () => {
     });
   });
 
+  it("keeps the discount price only for a course marked as discounted", () => {
+    expect(mapCourseRow({ ...completeRow, price: 1000, isDiscounted: true, discountPrice: 700 }).discountPrice).toBe(700);
+    expect(mapCourseRow({ ...completeRow, price: 1000, isDiscounted: false, discountPrice: 700 })).not.toHaveProperty("discountPrice");
+  });
+
   it("uses an empty instructor name when the relation is null", () => {
     expect(mapCourseRow({ ...completeRow, instructor: null }).instructorName).toBe("");
   });
