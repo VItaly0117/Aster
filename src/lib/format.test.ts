@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDuration, formatLevel, formatPrice } from "./format";
+import { formatCourseType, formatDuration, formatLevel, formatPrice } from "./format";
 
 // Тести — специфікація спільних форматерів для карток курсу (ТЗ, розділ 8):
 // ціна, тривалість, рівень складності.
@@ -50,5 +50,12 @@ describe("formatLevel", () => {
     expect(formatLevel("BEGINNER")).toBe("Початковий");
     expect(formatLevel("INTERMEDIATE")).toBe("Середній");
     expect(formatLevel("ADVANCED")).toBe("Просунутий");
+  });
+});
+
+describe("formatCourseType", () => {
+  it("labels a course by price (ТЗ, розділ 8: «тип курсу»)", () => {
+    expect(formatCourseType(0)).toBe("Безкоштовний");
+    expect(formatCourseType(1500)).toBe("Платний");
   });
 });

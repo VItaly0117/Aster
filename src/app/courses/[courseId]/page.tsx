@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnrollButton } from "@/app/courses/[courseId]/enroll-button";
 import { getCurrentUser } from "@/lib/auth-guards";
+import { formatCourseType } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { ReviewsSection } from "./reviews-section";
 
@@ -188,6 +189,10 @@ export default async function CoursePage({
             <dd className="mt-1 font-medium">
               {new Intl.NumberFormat("uk-UA").format(course.studentsCount)}
             </dd>
+          </div>
+          <div>
+            <dt className="text-sm text-slate-500">Тип курсу</dt>
+            <dd className="mt-1 font-medium">{formatCourseType(course.price)}</dd>
           </div>
           <div>
             <dt className="text-sm text-slate-500">Вартість</dt>

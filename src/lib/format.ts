@@ -42,3 +42,8 @@ export function formatDuration(hours: number): string {
 export function formatLevel(level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED"): string {
   return LEVEL_LABELS[level];
 }
+
+/** Тип курсу для картки курсу: безкоштовний чи платний (ТЗ, розділ 8). */
+export function formatCourseType(price: number): string {
+  return price > 0 ? "Платний" : "Безкоштовний";
+}
