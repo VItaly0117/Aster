@@ -26,6 +26,15 @@ describe("buildCatalogQuery", () => {
     expect(buildCatalogQuery({ durationBucket: "over20", ratingBucket: "7to8" }, "name").where).toMatchObject({ durationHours: { gt: 20 }, ratingAvg: { gte: 7, lt: 8 } });
   });
 
+  it("filters the discount section by an active discount (ТЗ, розділ 3)", () => {
+    // isDiscounted ⇔ 0 ≤ discountPrice < price гарантує course-validation.ts при збереженні курсу.
+    expect(buildCatalogQuery({ discounted: true }, "newest").where).toEqual({
+      isPublished: true,
+      isDiscounted: true,
+      discountPrice: { not: null },
+    });
+  });
+
   it.each([
     ["newest", [{ createdAt: "desc" }, { id: "asc" }]],
     ["price-asc", [{ price: "asc" }, { id: "asc" }]],

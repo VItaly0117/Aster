@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterCourses, sortCourses, type CourseFilterInput } from "./catalog";
+import { effectivePrice, filterCourses, sortCourses, type CourseFilterInput } from "./catalog";
 
 // Тести — специфікація для Епіка 4 "Каталог курсів" (docs/07-task-backlog.md).
 // Правила пошуку/фільтрів/сортування — ТЗ, розділи 5, 6, 7.
@@ -215,5 +215,25 @@ describe("sortCourses", () => {
     const copy = [...courses];
     sortCourses(courses, "popular");
     expect(courses).toEqual(copy);
+  });
+});
+
+// ТЗ, розділ 3: «курси зі знижкою». Ціна зі знижкою діє, лише якщо вона менша за звичайну.
+describe("discounts", () => {
+  const discounted: CourseFilterInput[] = [
+    { ...courses[1], id: "d1", price: 1500, discountPrice: 900 },
+    { ...courses[1], id: "d2", price: 1000 },
+    { ...courses[1], id: "d3", price: 1200, discountPrice: null },
+    { ...courses[1], id: "d4", price: 800, discountPrice: 800 },
+  ];
+
+  it("effectivePrice uses the discount only when it is lower than the price", () => {
+    expect(discounted.map(effectivePrice)).toEqual([900, 1000, 1200, 800]);
+    expect(effectivePrice({ price: 500, discountPrice: -1 })).toBe(500);
+  });
+
+  it("filters courses with an active discount", () => {
+    expect(ids(filterCourses(discounted, { discounted: true }))).toEqual(["d1"]);
+    expect(ids(filterCourses(discounted, {}))).toEqual(["d1", "d2", "d3", "d4"]);
   });
 });

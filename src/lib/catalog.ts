@@ -6,6 +6,8 @@ export interface CourseFilterInput {
   categoryName: string;
   level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
   price: number;
+  /** Ціна зі знижкою (ТЗ, розділ 3); діє, лише якщо менша за price. */
+  discountPrice?: number | null;
   durationHours: number;
   ratingAvg: number;
   ratingCount?: number;
@@ -20,6 +22,7 @@ export interface CourseFilters {
   level?: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
   durationBucket?: "under5" | "5to20" | "over20";
   ratingBucket?: "9to10" | "8to9" | "7to8";
+  discounted?: boolean;
 }
 
 export type CourseSort =
@@ -34,6 +37,16 @@ type CourseComparator = (
   first: CourseFilterInput,
   second: CourseFilterInput,
 ) => number;
+
+/** Ціна, яку фактично сплачує студент: зі знижкою, якщо вона коректна й менша за звичайну. */
+export function effectivePrice(course: { price: number; discountPrice?: number | null }): number {
+  const { price, discountPrice } = course;
+  return discountPrice != null && discountPrice >= 0 && discountPrice < price ? discountPrice : price;
+}
+
+function hasDiscount(course: CourseFilterInput): boolean {
+  return effectivePrice(course) < course.price;
+}
 
 function matchesSearch(course: CourseFilterInput, query: string): boolean {
   if (query === "") {
@@ -159,7 +172,8 @@ export function filterCourses(
       matchesType(course, filters.type) &&
       matchesLevel(course, filters.level) &&
       matchesDurationBucket(course.durationHours, filters.durationBucket) &&
-      matchesRatingBucket(course.ratingAvg, filters.ratingBucket),
+      matchesRatingBucket(course.ratingAvg, filters.ratingBucket) &&
+      (!filters.discounted || hasDiscount(course)),
   );
 }
 

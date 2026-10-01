@@ -107,6 +107,10 @@ export function parseCatalogParams(
     filters.ratingBucket = ratingBucket;
   }
 
+  if (getFirstParam(params.discount) === "1") {
+    filters.discounted = true;
+  }
+
   const sort = parseSortValue(params.sort);
 
   return { filters, sort };
