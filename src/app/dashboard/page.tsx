@@ -137,6 +137,7 @@ function CourseCard({
           </div>
           <div
             role="progressbar"
+            aria-label={`Прогрес курсу «${course.title}»`}
             aria-valuenow={progress.percent}
             aria-valuemin={0}
             aria-valuemax={100}
