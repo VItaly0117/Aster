@@ -1,161 +1,299 @@
 /**
- * Seed-скрипт для локальної розробки (Епік 0 з docs/07-task-backlog.md).
- * Створює: категорії, викладача, один курс з модулем/уроком/тестом,
- * тестового адміністратора та тестового студента.
+ * Seed-скрипт для локальної розробки та демонстрації (Епік 0 з docs/07-task-backlog.md).
+ *
+ * Дані курсів/тестів/блогу лежать у prisma/seed-data.ts (перевіряються тестами), тут — лише
+ * запис у БД. Скрипт ідемпотентний: повторний запуск нічого не дублює й не перезаписує вже
+ * створені курси. Усе виконується ПОСЛІДОВНО, а не через Promise.all: так він працює і на
+ * БД з єдиним з'єднанням (наприклад, `prisma dev`).
  *
  * Запуск: npm run db:seed
  */
-import { PrismaClient, Role, CourseLevel, LessonContentType } from "@prisma/client";
+import { CourseLevel, LessonContentType, PrismaClient, Role, type Prisma } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { generateCertificateNumber } from "../src/lib/certificate";
+import { addRating } from "../src/lib/rating-aggregate";
 import { slugify } from "../src/lib/slug";
+import { CATEGORY_NAMES, seedBlogPosts, seedCourses, seedInstructors, type SeedCourse } from "./seed-data";
 
 const prisma = new PrismaClient();
 
-async function main() {
-  console.log("Seeding database...");
+const ADMIN = { email: "admin@prometheus-clone.local", password: "Admin123!" };
+const STUDENT = { email: "student@prometheus-clone.local", password: "Student123!" };
 
-  // --- Категорії (ТЗ, розділ 4) ---
-  const categoryNames = [
-    "IT",
-    "Програмування",
-    "Штучний інтелект",
-    "Data Science",
-    "Бізнес",
-    "Менеджмент",
-    "Маркетинг",
-    "Англійська мова",
-    "Особистий розвиток",
-    "Освіта",
-    "Професійний розвиток",
-  ];
+// Додаткові студенти для таблиці користувачів в адмінці й для відгуків. Останній заблокований.
+const EXTRA_STUDENTS = [
+  { email: "olena.koval@prometheus-clone.local", firstName: "Олена", lastName: "Коваль", isBlocked: false },
+  { email: "andrii.melnyk@prometheus-clone.local", firstName: "Андрій", lastName: "Мельник", isBlocked: false },
+  { email: "iryna.bondar@prometheus-clone.local", firstName: "Ірина", lastName: "Бондар", isBlocked: false },
+  { email: "petro.ivanenko@prometheus-clone.local", firstName: "Петро", lastName: "Іваненко", isBlocked: true },
+];
 
-  const categories = await Promise.all(
-    categoryNames.map((name) =>
-      prisma.category.upsert({
-        where: { slug: slugify(name) },
-        update: {},
-        create: { name, slug: slugify(name) },
-      })
-    )
-  );
+// Оцінки (за шкалою 1–10) від трьох перших додаткових студентів для перших курсів каталогу.
+const REVIEW_RATINGS: number[][] = [
+  [9, 10, 9],
+  [8, 9, 8],
+  [10, 9, 10],
+  [7, 8, 8],
+  [9, 9, 10],
+  [8, 8, 9],
+  [7, 7, 8],
+  [10, 10, 9],
+];
+const REVIEW_TEXTS = [
+  "Дуже зрозуміло пояснено, багато практики.",
+  "Хороший курс, після нього впевнено взявся за реальний проєкт.",
+  "Структуровано й без води. Тести допомагають закріпити матеріал.",
+];
 
-  // --- Викладач ---
-  const instructor = await prisma.instructor.upsert({
-    where: { id: "demo-instructor" },
-    update: {},
-    create: {
-      id: "demo-instructor",
-      fullName: "Олена Ковальчук",
-      bio: "Ментор курсу, 8 років досвіду в індустрії.",
-    },
-  });
+// Імітація популярності для сортування «Популярні» (це кешований лічильник, реальні
+// записи на курс він не відображає; після запису через застосунок збільшується на 1).
+const DEMO_STUDENTS_COUNT = [420, 260, 380, 150, 90, 0, 210, 330, 75, 120, 60, 180];
 
-  // --- Курс з модулем, уроком, тестом ---
-  const course = await prisma.course.upsert({
-    where: { id: "demo-course-python" },
-    update: {},
-    create: {
-      id: "demo-course-python",
-      title: "Python для початківців",
-      shortDescription: "Перші кроки в програмуванні на Python.",
-      fullDescription:
-        "Курс охоплює основи синтаксису Python, змінні, умовні оператори, функції та перші практичні завдання.",
-      instructorId: instructor.id,
-      categoryId: categories.find((c) => c.slug === slugify("Програмування"))!.id,
-      level: CourseLevel.BEGINNER,
-      durationHours: 12,
-      price: 0,
-      isPublished: true,
-      learningOutcomes: [
-        "Розуміти базовий синтаксис Python",
-        "Працювати зі змінними та умовними операторами",
-        "Писати прості функції",
-      ],
-      modules: {
-        create: [
-          {
-            title: "Модуль 1. Основи програмування",
-            orderIndex: 0,
-            lessons: {
-              create: [
-                {
-                  title: "Урок 1. Вступ",
-                  orderIndex: 0,
-                  contentType: LessonContentType.TEXT,
-                  content: "Ласкаво просимо до курсу Python для початківців!",
-                },
-                {
-                  title: "Урок 2. Змінні",
-                  orderIndex: 1,
-                  contentType: LessonContentType.TEXT,
-                  content: "Змінні в Python не потребують оголошення типу.",
-                },
-              ],
-            },
-            test: {
-              create: {
-                title: "Тест: Основи програмування",
-                questions: {
-                  create: [
-                    {
-                      text: "Як оголосити змінну x зі значенням 5 у Python?",
-                      allowMultiple: false,
-                      answers: {
-                        create: [
-                          { text: "x = 5", isCorrect: true },
-                          { text: "int x = 5;", isCorrect: false },
-                          { text: "var x = 5", isCorrect: false },
-                        ],
-                      },
-                    },
-                  ],
-                },
-              },
-            },
-          },
-        ],
-      },
-    },
-  });
+const LEVELS: Record<SeedCourse["level"], CourseLevel> = {
+  BEGINNER: CourseLevel.BEGINNER,
+  INTERMEDIATE: CourseLevel.INTERMEDIATE,
+  ADVANCED: CourseLevel.ADVANCED,
+};
+const CONTENT_TYPES: Record<string, LessonContentType> = {
+  VIDEO: LessonContentType.VIDEO,
+  TEXT: LessonContentType.TEXT,
+  PRESENTATION: LessonContentType.PRESENTATION,
+};
 
-  // --- Адміністратор ---
-  const adminPassword = await bcrypt.hash("Admin123!", 10);
-  await prisma.user.upsert({
-    where: { email: "admin@prometheus-clone.local" },
-    update: {},
-    create: {
-      email: "admin@prometheus-clone.local",
-      passwordHash: adminPassword,
-      firstName: "Admin",
-      lastName: "Demo",
-      role: Role.ADMIN,
-    },
-  });
-
-  // --- Тестовий студент ---
-  const studentPassword = await bcrypt.hash("Student123!", 10);
-  await prisma.user.upsert({
-    where: { email: "student@prometheus-clone.local" },
-    update: {},
-    create: {
-      email: "student@prometheus-clone.local",
-      passwordHash: studentPassword,
-      firstName: "Тест",
-      lastName: "Студентов",
-      role: Role.STUDENT,
-    },
-  });
-
-  console.log("Seed завершено:");
-  console.log("  admin:   admin@prometheus-clone.local / Admin123!");
-  console.log("  student: student@prometheus-clone.local / Student123!");
-  console.log(`  course:  ${course.title}`);
+async function seedCategories(): Promise<Map<string, string>> {
+  const ids = new Map<string, string>();
+  for (const name of CATEGORY_NAMES) {
+    const category = await prisma.category.upsert({
+      where: { slug: slugify(name) },
+      update: {},
+      create: { name, slug: slugify(name) },
+    });
+    ids.set(name, category.id);
+  }
+  return ids;
 }
 
+async function seedInstructorRows() {
+  for (const instructor of seedInstructors) {
+    await prisma.instructor.upsert({ where: { id: instructor.id }, update: {}, create: instructor });
+  }
+}
+
+function courseCreateInput(
+  course: SeedCourse,
+  categoryId: string,
+  studentsCount: number,
+): Prisma.CourseUncheckedCreateInput {
+  return {
+    id: course.id,
+    title: course.title,
+    shortDescription: course.shortDescription,
+    fullDescription: course.fullDescription,
+    instructorId: course.instructorId,
+    categoryId,
+    level: LEVELS[course.level],
+    durationHours: course.durationHours,
+    price: course.price,
+    isPublished: course.isPublished,
+    learningOutcomes: course.learningOutcomes,
+    isDiscounted: course.discountPrice !== undefined,
+    discountPrice: course.discountPrice ?? null,
+    studentsCount,
+    modules: {
+      create: course.modules.map((module, moduleIndex) => ({
+        title: module.title,
+        orderIndex: moduleIndex,
+        lessons: {
+          create: module.lessons.map((lesson, lessonIndex) => ({
+            title: lesson.title,
+            orderIndex: lessonIndex,
+            contentType: CONTENT_TYPES[lesson.contentType],
+            content: lesson.content,
+          })),
+        },
+        ...(module.test
+          ? {
+              test: {
+                create: {
+                  title: module.test.title,
+                  questions: {
+                    create: module.test.questions.map((question) => ({
+                      text: question.text,
+                      allowMultiple: question.allowMultiple,
+                      answers: { create: question.answers },
+                    })),
+                  },
+                },
+              },
+            }
+          : {}),
+      })),
+    },
+  };
+}
+
+async function seedCourseRows(categoryIds: Map<string, string>) {
+  for (const [index, course] of seedCourses.entries()) {
+    const categoryId = categoryIds.get(course.categoryName);
+    if (!categoryId) {
+      throw new Error(`Unknown category "${course.categoryName}" in course ${course.id}`);
+    }
+    // update: {} — вже створений курс (і його модулі/тести) повторний запуск не чіпає.
+    await prisma.course.upsert({
+      where: { id: course.id },
+      update: {},
+      create: courseCreateInput(course, categoryId, DEMO_STUDENTS_COUNT[index] ?? 0),
+    });
+  }
+}
+
+async function upsertUser(data: {
+  email: string;
+  passwordHash: string;
+  firstName: string;
+  lastName: string;
+  role: Role;
+  isBlocked?: boolean;
+}) {
+  return prisma.user.upsert({ where: { email: data.email }, update: {}, create: data });
+}
+
+async function seedUsers() {
+  await upsertUser({
+    email: ADMIN.email,
+    passwordHash: await bcrypt.hash(ADMIN.password, 10),
+    firstName: "Admin",
+    lastName: "Demo",
+    role: Role.ADMIN,
+  });
+  const studentHash = await bcrypt.hash(STUDENT.password, 10); // один хеш на всіх демо-студентів
+  const student = await upsertUser({
+    email: STUDENT.email,
+    passwordHash: studentHash,
+    firstName: "Тест",
+    lastName: "Студентов",
+    role: Role.STUDENT,
+  });
+  const extras = [];
+  for (const extra of EXTRA_STUDENTS) {
+    extras.push(await upsertUser({ ...extra, passwordHash: studentHash, role: Role.STUDENT }));
+  }
+  return { student, extras };
+}
+
+/** Відгуки + узгоджений середній рейтинг курсу (через addRating, а не «намальоване» число). */
+async function seedReviews(reviewers: { id: string }[]) {
+  const published = seedCourses.filter((course) => course.isPublished);
+  for (const [courseIndex, ratings] of REVIEW_RATINGS.entries()) {
+    const course = published[courseIndex];
+    if (!course) continue;
+    for (const [reviewerIndex, rating] of ratings.entries()) {
+      const reviewer = reviewers[reviewerIndex];
+      const already = await prisma.review.findFirst({ where: { userId: reviewer.id, courseId: course.id } });
+      if (already) continue;
+      await prisma.review.create({
+        data: { userId: reviewer.id, courseId: course.id, rating, text: REVIEW_TEXTS[reviewerIndex] },
+      });
+      const current = await prisma.course.findUniqueOrThrow({
+        where: { id: course.id },
+        select: { ratingAvg: true, ratingCount: true },
+      });
+      await prisma.course.update({
+        where: { id: course.id },
+        data: addRating(current.ratingAvg, current.ratingCount, rating),
+      });
+    }
+  }
+}
+
+/** Демо-студент: один завершений курс із сертифікатом і один курс, пройдений наполовину. */
+async function seedStudentProgress(studentId: string) {
+  const completed = await prisma.course.findUniqueOrThrow({
+    where: { id: "demo-course-python" },
+    include: { modules: { include: { lessons: true, test: true } } },
+  });
+  await prisma.enrollment.upsert({
+    where: { userId_courseId: { userId: studentId, courseId: completed.id } },
+    update: {},
+    create: { userId: studentId, courseId: completed.id, status: "COMPLETED" },
+  });
+  for (const lesson of completed.modules.flatMap((module) => module.lessons)) {
+    await prisma.lessonCompletion.upsert({
+      where: { userId_lessonId: { userId: studentId, lessonId: lesson.id } },
+      update: {},
+      create: { userId: studentId, lessonId: lesson.id },
+    });
+  }
+  for (const test of completed.modules.flatMap((module) => (module.test ? [module.test] : []))) {
+    if (!(await prisma.testAttempt.findFirst({ where: { userId: studentId, testId: test.id } }))) {
+      await prisma.testAttempt.create({
+        data: { userId: studentId, testId: test.id, correctCount: 1, wrongCount: 0, percent: 100 },
+      });
+    }
+  }
+  if (!(await prisma.certificate.findFirst({ where: { userId: studentId, courseId: completed.id } }))) {
+    const sequence = (await prisma.certificate.count()) + 1;
+    await prisma.certificate.create({
+      data: {
+        userId: studentId,
+        courseId: completed.id,
+        certificateNumber: generateCertificateNumber(new Date(), sequence),
+      },
+    });
+  }
+
+  const inProgress = await prisma.course.findUniqueOrThrow({
+    where: { id: "course-ai-intro" },
+    include: { modules: { orderBy: { orderIndex: "asc" }, include: { lessons: { orderBy: { orderIndex: "asc" } } } } },
+  });
+  await prisma.enrollment.upsert({
+    where: { userId_courseId: { userId: studentId, courseId: inProgress.id } },
+    update: {},
+    create: { userId: studentId, courseId: inProgress.id },
+  });
+  for (const lesson of inProgress.modules[0]?.lessons ?? []) {
+    await prisma.lessonCompletion.upsert({
+      where: { userId_lessonId: { userId: studentId, lessonId: lesson.id } },
+      update: {},
+      create: { userId: studentId, lessonId: lesson.id },
+    });
+  }
+}
+
+async function seedBlog() {
+  for (const post of seedBlogPosts) {
+    if (await prisma.blogPost.findFirst({ where: { title: post.title } })) continue;
+    await prisma.blogPost.create({
+      data: { ...post, publishedAt: post.isPublished ? new Date() : null },
+    });
+  }
+}
+
+async function main() {
+  console.log("Seeding database...");
+  const categoryIds = await seedCategories();
+  await seedInstructorRows();
+  await seedCourseRows(categoryIds);
+  const { student, extras } = await seedUsers();
+  await seedReviews(extras.slice(0, 3));
+  await seedStudentProgress(student.id);
+  await seedBlog();
+
+  const courses = await prisma.course.count();
+  const users = await prisma.user.count();
+  const reviews = await prisma.review.count();
+  const posts = await prisma.blogPost.count();
+  console.log("Seed завершено:");
+  console.log(`  курсів: ${courses}, користувачів: ${users}, відгуків: ${reviews}, постів блогу: ${posts}`);
+  console.log(`  admin:   ${ADMIN.email} / ${ADMIN.password}`);
+  console.log(`  student: ${STUDENT.email} / ${STUDENT.password}`);
+  console.log(`           курс "Python" завершено + сертифікат, курс "Вступ до ШІ" пройдено наполовину`);
+  console.log(`  заблокований демо-користувач: petro.ivanenko@prometheus-clone.local`);
+}
 
 main()
-  .catch((e) => {
-    console.error(e);
+  .catch((error) => {
+    console.error(error);
     process.exit(1);
   })
   .finally(async () => {
