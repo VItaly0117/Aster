@@ -17,7 +17,8 @@
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
     "test": "vitest run",
-    "docs:postman": "node scripts/generate-postman.mjs"
+    "docs:postman": "node scripts/generate-postman.mjs",
+    "test:e2e": "next build && playwright test"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
@@ -30,6 +31,7 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.56.1",
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.20.4",

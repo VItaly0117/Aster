@@ -43,3 +43,8 @@ yarn-error.log*
 
 # prisma generated client (regenerated via `npm run db:generate`)
 /src/generated/prisma
+
+# playwright e2e (npm run test:e2e)
+/e2e/.auth/
+/test-results/
+/playwright-report/
