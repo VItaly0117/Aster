@@ -10,6 +10,7 @@ export const ADMIN_NAV_ITEMS = [
   { href: "/admin", label: "Дашборд", exact: true },
   { href: "/admin/users", label: "Користувачі" },
   { href: "/admin/courses", label: "Курси" },
+  { href: "/admin/assignments", label: "Завдання" },
   { href: "/admin/categories", label: "Категорії" },
   { href: "/admin/instructors", label: "Викладачі" },
   { href: "/admin/blog", label: "Блог" },
