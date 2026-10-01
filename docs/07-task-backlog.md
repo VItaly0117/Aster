@@ -7,6 +7,7 @@
 ---
 
 ## Эпик 0. Инфраструктура (сделать первой, до раздачи задач)
+> ✅ Базова інфраструктура, CI, rich seed та документація розгортання завершені. Індекси БД і аудит важких запитів винесені в [PR #28](https://github.com/VItaly0117/prometheus-clone/pull/28), очікує злиття.
 - [S] Репозиторий на GitHub, `main` защищена, ветки `feature/*`
 - [S] Инициализация Next.js + TS + Tailwind + ESLint/Prettier
 - [S] Подключение PostgreSQL (Neon/Supabase) + `.env` шаблон
@@ -214,7 +215,7 @@
 ---
 
 ## Эпик 19. API-документация и тестирование (сквозная, обязательно)
-> ✅ **Сделано** — OpenAPI + Swagger UI + Postman [#11](https://github.com/VItaly0117/prometheus-clone/pull/11) (контракт-тест сверяет `openapi.yaml` с route handlers); CI [#14](https://github.com/VItaly0117/prometheus-clone/pull/14); Vitest ≈660 тестов; Playwright — 10 сценариев и job в CI [#29](https://github.com/VItaly0117/prometheus-clone/pull/29). Тест-план — [10-test-plan.md](10-test-plan.md).
+> ✅ **Сделано** — OpenAPI + Swagger UI + Postman [#11](https://github.com/VItaly0117/prometheus-clone/pull/11) (контракт-тест сверяет `openapi.yaml` с route handlers); CI [#14](https://github.com/VItaly0117/prometheus-clone/pull/14); Vitest ≈660 тестов; Playwright — 10 сценариев и job в CI [#29](https://github.com/VItaly0117/prometheus-clone/pull/29). Тест-план — [10-test-plan.md](10-test-plan.md). Лимиты мутаций и ответы 429 — [#32](https://github.com/VItaly0117/prometheus-clone/pull/32); материалы защиты и воспроизводимый скрипт скриншотов — [#35](https://github.com/VItaly0117/prometheus-clone/pull/35).
 - [ongoing] Пополнять `openapi.yaml` по мере готовности каждого эндпоинта
 - [x] Postman-коллекция с примерами запросов на все обязательные эндпоинты
 - [x] Vitest: unit-тесты на расчёт прогресса, проверку теста, генерацию номера сертификата
