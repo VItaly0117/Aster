@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterCourses, sortCourses, type CourseFilterInput } from "./catalog";
+import { filterCourses, orderBySearchRelevance, sortCourses, type CourseFilterInput } from "./catalog";
 
 // Тести — специфікація для Епіка 4 "Каталог курсів" (docs/07-task-backlog.md).
 // Правила пошуку/фільтрів/сортування — ТЗ, розділи 5, 6, 7.
@@ -215,5 +215,39 @@ describe("sortCourses", () => {
     const copy = [...courses];
     sortCourses(courses, "popular");
     expect(courses).toEqual(copy);
+  });
+});
+
+describe("search normalization and relevance", () => {
+  const withApostrophe: CourseFilterInput = {
+    ...courses[0],
+    id: "c9",
+    title: "Об'єктно-орієнтоване програмування",
+    description: "ООП",
+    instructorName: "Марко Ґалан",
+    categoryName: "Програмування",
+  };
+
+  it("finds a title across apostrophe variants and ґ/г", () => {
+    expect(ids(filterCourses([withApostrophe], { search: "обʼєкт" }))).toEqual(["c9"]);
+    expect(ids(filterCourses([withApostrophe], { search: "Марко Галан" }))).toEqual(["c9"]);
+  });
+
+  it("orders by relevance: a title that starts with the query comes first", () => {
+    const found = filterCourses(courses, { search: "python" });
+    expect(ids(orderBySearchRelevance(found, "python"))).toEqual(["c1", "c5"]);
+  });
+
+  it("keeps instructor-only matches (the filter let them through) after ranked ones", () => {
+    const found = filterCourses(courses, { search: "Іван" });
+    expect(ids(orderBySearchRelevance(found, "Іван")).sort()).toEqual(ids(found).sort());
+  });
+
+  it("does not mutate its input and returns original course objects", () => {
+    const found = filterCourses(courses, { search: "python" });
+    const copy = [...found];
+    const ordered = orderBySearchRelevance(found, "python");
+    expect(found).toEqual(copy);
+    expect(ordered[0]).toBe(found.find((c) => c.id === "c1"));
   });
 });

@@ -1,3 +1,5 @@
+import { normalizeSearchText, rankCourses } from "./search-rank";
+
 export interface CourseFilterInput {
   id: string;
   title: string;
@@ -40,12 +42,13 @@ function matchesSearch(course: CourseFilterInput, query: string): boolean {
     return true;
   }
 
+  // Поле і запит нормалізуються однаково (регістр, апострофи, ґ→г), інакше "об'єкт" не знайде "обʼєкт".
   return [
     course.title,
     course.description,
     course.instructorName,
     course.categoryName,
-  ].some((value) => value.toLowerCase().includes(query));
+  ].some((value) => normalizeSearchText(value).includes(query));
 }
 
 function matchesCategory(
@@ -150,7 +153,7 @@ export function filterCourses(
   courses: CourseFilterInput[],
   filters: CourseFilters,
 ): CourseFilterInput[] {
-  const normalizedSearch = filters.search?.trim().toLowerCase() ?? "";
+  const normalizedSearch = normalizeSearchText(filters.search ?? "");
 
   return courses.filter(
     (course) =>
@@ -169,4 +172,23 @@ export function sortCourses(
   sort: CourseSort,
 ): CourseFilterInput[] {
   return [...courses].sort(getComparator(sort));
+}
+
+/**
+ * Порядок за релевантністю для вже відфільтрованих курсів: спочатку ті, що пройшли ранжування
+ * (назва > опис > категорія), потім збіги лише за ім'ям викладача — rankCourses їх не бачить,
+ * але фільтр їх уже пропустив, тож губити їх не можна.
+ */
+export function orderBySearchRelevance(
+  courses: CourseFilterInput[],
+  search: string,
+): CourseFilterInput[] {
+  const ranked = rankCourses(
+    search,
+    courses.map((course) => ({ ...course, shortDescription: course.description })),
+  );
+  const rankedIds = new Set(ranked.map((course) => course.id));
+  const byId = new Map(courses.map((course) => [course.id, course]));
+  const rest = courses.filter((course) => !rankedIds.has(course.id));
+  return [...ranked.map((course) => byId.get(course.id) as CourseFilterInput), ...rest];
 }

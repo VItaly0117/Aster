@@ -5,13 +5,19 @@ import { requireUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 import { calculateAverageRating } from "@/lib/reviews";
 import { validateReview } from "@/lib/review-validation";
+import { normalizeUserText } from "@/lib/text-normalize";
 
 export async function saveReview(form: FormData) {
   const user = await requireUser();
   const courseId = form.get("courseId");
   if (typeof courseId !== "string" || !courseId) redirect("/catalog");
   const path = `/courses/${encodeURIComponent(courseId)}`;
-  const result = validateReview({ rating: form.get("rating"), text: form.get("text") });
+  // Текст відгуку чистимо від невидимих/керівних символів до валідації (як і довжину рахуємо вже по чистому).
+  const rawText = form.get("text");
+  const result = validateReview({
+    rating: form.get("rating"),
+    text: typeof rawText === "string" ? normalizeUserText(rawText, { multiline: true }) : rawText,
+  });
   if (!result.ok) redirect(`${path}?review=invalid#reviews`);
   let outcome = "saved";
   try {

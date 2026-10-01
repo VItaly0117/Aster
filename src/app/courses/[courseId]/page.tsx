@@ -6,6 +6,11 @@ import { EnrollButton } from "@/app/courses/[courseId]/enroll-button";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 import { ReviewsSection } from "./reviews-section";
+import { SimilarCourses } from "./similar-courses";
+import { formatCountUk } from "@/lib/plural";
+import { courseJsonLd, resolveBaseUrl, serializeJsonLd } from "@/lib/seo";
+
+const REVIEW_FORMS: [string, string, string] = ["відгук", "відгуки", "відгуків"];
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ courseId: string }> }) {
@@ -103,9 +108,27 @@ export default async function CoursePage({
     : "/catalog";
   const existingEnrollment = course.enrollments[0] ?? null;
   const firstLessonId = course.modules[0]?.lessons[0]?.id;
+  // Структуровані дані schema.org для пошукових систем (курс уже перевірено як опублікований).
+  const jsonLd = serializeJsonLd(
+    courseJsonLd(
+      {
+        id: course.id,
+        title: course.title,
+        shortDescription: course.shortDescription,
+        price: course.price,
+        discountPrice: course.isDiscounted ? course.discountPrice : null,
+        instructorName: course.instructor?.fullName ?? null,
+      },
+      resolveBaseUrl({
+        NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+        VERCEL_URL: process.env.VERCEL_URL,
+      }),
+    ),
+  );
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <Breadcrumbs items={[{ label: "Каталог", href: "/catalog" }, { label: categoryName, href: categoryHref }, { label: course.title }]} />
 
       <article className="mt-8">
@@ -184,7 +207,7 @@ export default async function CoursePage({
           </div>
           <div>
             <dt className="text-sm text-slate-500">Рейтинг</dt>
-            <dd className="mt-1 font-medium">{(course.ratingAvg / 2).toFixed(1)} / 5 ({course.ratingCount} відгуків)</dd>
+            <dd className="mt-1 font-medium">{(course.ratingAvg / 2).toFixed(1)} / 5 ({formatCountUk(course.ratingCount, REVIEW_FORMS)})</dd>
           </div>
           <div>
             <dt className="text-sm text-slate-500">Слухачі</dt>
@@ -249,6 +272,16 @@ export default async function CoursePage({
         </section>
       </article>
       <ReviewsSection courseId={courseId} user={currentUser} enrolled={Boolean(existingEnrollment)} page={Number(query.reviewsPage)} status={query.review} />
+      <SimilarCourses
+        current={{
+          id: course.id,
+          categoryId: course.categoryId,
+          instructorId: course.instructorId,
+          level: course.level,
+          price: course.price,
+        }}
+        userId={currentUser?.id}
+      />
     </main>
   );
 }

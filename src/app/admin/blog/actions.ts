@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 import { validateBlogPost } from "@/lib/blog-validation";
+import { normalizeUserText } from "@/lib/text-normalize";
 
 async function checkAdmin(id: string) {
   const admin = await prisma.user.findUnique({ where: { id }, select: { role: true, isBlocked: true } });
@@ -14,7 +15,11 @@ export async function savePost(form: FormData) {
   const user = await requireAdmin();
   const id = form.get("id"), title = form.get("title"), body = form.get("body"), category = form.get("category");
   if (typeof title !== "string" || typeof body !== "string" || typeof category !== "string" || typeof id !== "string") redirect("/admin/blog?error=invalid");
-  const result = validateBlogPost({ title, body, category });
+  const result = validateBlogPost({
+    title: normalizeUserText(title),
+    body: normalizeUserText(body, { multiline: true }),
+    category: normalizeUserText(category),
+  });
   if (!result.ok) redirect(`/admin/blog${id ? `/${encodeURIComponent(id)}` : "/new"}?error=invalid`);
   try {
     await checkAdmin(user.id);

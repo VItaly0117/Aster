@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { MAX_SUBMISSION_LENGTH, validateSubmission } from "@/lib/assignments";
+import { normalizeUserText } from "@/lib/text-normalize";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 
@@ -26,7 +27,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/assi
   }
   const answerText =
     typeof body === "object" && body !== null && "answerText" in body && typeof body.answerText === "string"
-      ? body.answerText
+      ? normalizeUserText(body.answerText, { multiline: true })
       : "";
   const validation = validateSubmission(answerText);
   if (!validation.ok) {

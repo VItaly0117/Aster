@@ -2,9 +2,10 @@
 
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { FormError, FormField, submitButtonClassName } from "@/components/form-field";
 import { DEFAULT_AUTHENTICATED_PATH } from "@/lib/access-control";
+import { PasswordStrengthMeter } from "@/components/password-strength-meter";
 import { registerFormSchema, validateInput, type FieldErrors } from "@/lib/auth-validation";
 
 type RegisterErrorResponse = { error?: string; fieldErrors?: FieldErrors };
@@ -14,6 +15,11 @@ export function RegisterForm() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Для індикатора надійності: пароль не повинен містити ім'я чи email користувача.
+  const [password, setPassword] = useState("");
+  const [personal, setPersonal] = useState({ firstName: "", lastName: "", email: "" });
+  const updatePersonal = (key: keyof typeof personal) => (event: ChangeEvent<HTMLInputElement>) =>
+    setPersonal((current) => ({ ...current, [key]: event.target.value }));
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -70,15 +76,39 @@ export function RegisterForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
       <FormError message={formError} />
-      <FormField label="Ім'я" name="firstName" autoComplete="given-name" error={fieldErrors.firstName} />
-      <FormField label="Прізвище" name="lastName" autoComplete="family-name" error={fieldErrors.lastName} />
-      <FormField label="Email" name="email" type="email" autoComplete="email" error={fieldErrors.email} />
+      <FormField
+        label="Ім'я"
+        name="firstName"
+        autoComplete="given-name"
+        onChange={updatePersonal("firstName")}
+        error={fieldErrors.firstName}
+      />
+      <FormField
+        label="Прізвище"
+        name="lastName"
+        autoComplete="family-name"
+        onChange={updatePersonal("lastName")}
+        error={fieldErrors.lastName}
+      />
+      <FormField
+        label="Email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        onChange={updatePersonal("email")}
+        error={fieldErrors.email}
+      />
       <FormField
         label="Пароль"
         name="password"
         type="password"
         autoComplete="new-password"
+        onChange={(event) => setPassword(event.target.value)}
         error={fieldErrors.password}
+      />
+      <PasswordStrengthMeter
+        password={password}
+        userInputs={[personal.firstName, personal.lastName, personal.email.split("@")[0] ?? ""]}
       />
       <FormField
         label="Підтвердіть пароль"

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ADMIN_USERS_PAGE_SIZE, loadAdminUsers } from "@/lib/admin-users-data";
 import { requireAdmin } from "@/lib/auth-guards";
 import { buildUserListHref, parseUserListParams } from "@/lib/users";
+import { buildUserExportHref } from "@/lib/users-export";
 import { UserRowActions } from "./user-row-actions";
 
 // Адмін-панель: користувачі — Епік 13 (docs/07-task-backlog.md). Пошук, фільтри та сторінка
@@ -64,7 +65,13 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
         </p>
       )}
 
-      <p className="mt-4 text-sm text-neutral-500">Знайдено: {window.totalItems}</p>
+      <p className="mt-4 flex flex-wrap items-center gap-4 text-sm text-neutral-500">
+        <span>Знайдено: {window.totalItems}</span>
+        {/* Експорт бере ті самі фільтри, що застосовані зараз; це GET-посилання на route handler. */}
+        <a className="text-blue-600 underline" href={buildUserExportHref(buildUserListHref(filters, 1))} download>
+          Експорт CSV
+        </a>
+      </p>
 
       {users.length === 0 ? (
         loaded && <p className="mt-3 text-sm text-neutral-500">Нікого не знайдено.</p>

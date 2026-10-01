@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useToast } from "@/components/toast-provider";
 import { FormError, FormField, submitButtonClassName } from "@/components/form-field";
+import { PasswordStrengthMeter } from "@/components/password-strength-meter";
 import { INITIAL_PROFILE_FORM_STATE, type ProfileFormState } from "@/lib/profile";
 import { changePassword, updateProfile } from "./actions";
 
@@ -58,6 +59,7 @@ export function ProfileForm({
 export function ChangePasswordForm() {
   const [state, formAction, isPending] = useActionState(changePassword, INITIAL_PROFILE_FORM_STATE);
   const errors = state.fieldErrors ?? {};
+  const [newPassword, setNewPassword] = useState("");
 
   return (
     <form action={formAction} noValidate className="mt-4 space-y-4">
@@ -75,8 +77,10 @@ export function ChangePasswordForm() {
         name="newPassword"
         type="password"
         autoComplete="new-password"
+        onChange={(event) => setNewPassword(event.target.value)}
         error={errors.newPassword}
       />
+      <PasswordStrengthMeter password={newPassword} />
       <FormField
         label="Підтвердіть новий пароль"
         name="confirmPassword"

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ACCESS_DENIED_PARAM } from "@/lib/access-control";
 import { requireUser } from "@/lib/auth-guards";
 import { loadDashboardData, type DashboardCourse } from "@/lib/dashboard-data";
+import { StreakBadge } from "./streak-badge";
 
 // Особистий кабінет студента — Епік 2 (docs/07-task-backlog.md):
 // "Мої курси", "Завершені курси", "Отримані сертифікати". Профіль — /dashboard/profile.
@@ -36,6 +37,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       <p className="mt-2 text-sm text-neutral-500">
         Вітаємо, {user.firstName} {user.lastName}!
       </p>
+      <StreakBadge userId={user.id} />
       {!loaded && (
         <p role="alert" className="mt-4 rounded bg-yellow-50 px-3 py-2 text-sm text-yellow-800">
           Не вдалося завантажити дані. Спробуйте оновити сторінку пізніше.

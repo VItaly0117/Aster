@@ -28,6 +28,76 @@ components:
         reason:
           type: string
 paths:
+  /api/admin/users/export:
+    get:
+      summary: Export users as CSV (admin only)
+      description: >-
+        Returns the users matching the same filters as the /admin/users page as a CSV file
+        (UTF-8 with BOM, at most 10000 rows). Cells starting with = + - @ are neutralised
+        against spreadsheet formula injection. The response is never cached.
+      tags:
+        - Admin
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: q
+          in: query
+          required: false
+          description: Search by first name, last name or email.
+          schema:
+            type: string
+        - name: role
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - STUDENT
+              - ADMIN
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - active
+              - blocked
+      responses:
+        "200":
+          description: CSV file
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+              description: attachment; filename="users-YYYY-MM-DD.csv"
+          content:
+            text/csv:
+              schema:
+                type: string
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Потрібна авторизація
+        "403":
+          description: Not an administrator
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Недостатньо прав
+        "503":
+          description: Service temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Сервіс тимчасово недоступний
   /api/assignments/{assignmentId}/submit:
     post:
       summary: Submit a practical assignment answer

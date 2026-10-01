@@ -1,7 +1,7 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { filterCourses, sortCourses } from "@/lib/catalog";
+import { filterCourses, orderBySearchRelevance, sortCourses } from "@/lib/catalog";
 import { loadCatalogData } from "@/lib/catalog-data";
 import { parseCatalogParams } from "@/lib/catalog-query";
 import { sortCategoryNames } from "@/lib/categories";
@@ -83,7 +83,12 @@ export default async function CatalogPage({
   const { filters, sort } = parseCatalogParams(rawParams);
   if (filters.category && !catalogData.categories.includes(filters.category)) notFound();
   const filteredCourses = filterCourses(catalogData.courses, filters);
-  const sortedCourses = sortCourses(filteredCourses, sort);
+  // Без явного вибору сортування пошуковий запит впорядковує курси за релевантністю.
+  const hasExplicitSort = typeof rawParams.sort === "string" && rawParams.sort !== "";
+  const sortedCourses =
+    filters.search && !hasExplicitSort
+      ? orderBySearchRelevance(filteredCourses, filters.search)
+      : sortCourses(filteredCourses, sort);
   const coursesPage = paginate(sortedCourses, parsePage(rawParams.page), PAGE_SIZE);
   const categories = sortCategoryNames(catalogData.categories);
 
