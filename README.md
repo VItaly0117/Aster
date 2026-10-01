@@ -27,24 +27,70 @@ Next.js (App Router) + TypeScript + Prisma + PostgreSQL + Tailwind CSS.
 ## Швидкий старт
 
 ```bash
-npm install
-cp .env.example .env   # заповнити DATABASE_URL і AUTH_SECRET
-npm run db:push        # застосувати схему до БД (або db:migrate для міграцій)
-npm run db:seed        # тестові дані: адмін, студент, демо-курс
-npm run dev            # http://localhost:3000
+nvm use                 # Node 22 (файл .nvmrc)
+npm install             # заодно генерує Prisma Client (postinstall)
+cp .env.example .env    # DATABASE_URL уже збігається з docker-compose.yml; змініть AUTH_SECRET
+npm run db:up           # локальна PostgreSQL у Docker (інші варіанти — нижче)
+npm run db:deploy       # застосувати міграції
+npm run db:seed         # демо-дані: 12 курсів, тести, блог, відгуки, користувачі
+npm run dev             # http://localhost:3000
 ```
 
 Тестові акаунти після `db:seed`:
 - `admin@prometheus-clone.local` / `Admin123!`
 - `student@prometheus-clone.local` / `Student123!`
 
-## Корисні команди
+## Локальна база даних
+
+Потрібна PostgreSQL. Три способи, `DATABASE_URL` у `.env` підставляється відповідно:
+
+1. **Docker (рекомендовано).** `npm run db:up` піднімає `postgres:16` з `docker-compose.yml`; логін, пароль і назва БД
+   збігаються з `.env.example`. Зупинити: `npm run db:down`. Дані лежать у томі `pgdata`; повністю скинути: `docker compose down -v`.
+2. **Без Docker: `prisma dev`.** Локальна PostgreSQL від самого Prisma: `npx prisma dev` (у фоні: `--detach --name dev`).
+   Вона приймає **одне з'єднання за раз** і не підтримує prepared statements, тому в рядок підключення обов'язково додайте
+   `connection_limit=1&pgbouncer=true`:
+   `DATABASE_URL="postgres://postgres:postgres@localhost:51214/template1?sslmode=disable&connection_limit=1&pool_timeout=60&pgbouncer=true"`
+   (порт дивіться у виводі команди).
+3. **Хмара:** Neon або Supabase — вставте їхній рядок підключення (для Neon беріть прямий, не pooled).
+
+Міграції й схема:
+
+| Команда | Коли |
+|---|---|
+| `npm run db:deploy` (`prisma migrate deploy`) | застосувати наявні міграції з `prisma/migrations` — для нової БД, CI, прод |
+| `npm run db:migrate` (`prisma migrate dev`) | ви змінили `prisma/schema.prisma` — створює нову міграцію; **закомітьте її** |
+| `npm run db:push` | лише для швидких експериментів: міграцію не створює, тому CI (перевірка розбіжності схеми) впаде |
+
+## Скрипти
 
 ```bash
-npm run lint         # ESLint
+npm run dev           # dev-сервер
 npm run build         # прод-збірка
+npm run lint          # ESLint
+npm test              # Vitest
 npm run db:studio     # Prisma Studio — переглянути дані в БД
+npm run db:generate   # перегенерувати Prisma Client (якщо postinstall його пропустив)
 ```
+
+## CI
+
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) на кожен push у `main` і кожен pull request:
+
+- **checks:** `lint` → `test` → `build` → `tsc --noEmit` (tsc йде після збірки: Next.js генерує типи маршрутів під час `build`).
+- **database:** на порожній PostgreSQL застосовує всі міграції, падає, якщо `schema.prisma` містить зміни без міграції
+  (`prisma migrate diff --exit-code`), і запускає `db:seed`.
+
+Те саме локально: `npm run lint && npm test && npm run build && npx tsc --noEmit -p tsconfig.json`.
+
+## Деплой (Vercel + Neon)
+
+1. У Neon створіть проєкт і скопіюйте **прямий** (не pooled) рядок підключення.
+2. У Vercel: Import Project з GitHub. **Build Command:** `prisma migrate deploy && next build`
+   (міграції застосуються до збірки; `postinstall` сам згенерує Prisma Client).
+3. Змінні середовища (Production і Preview): `DATABASE_URL` (рядок із Neon) і `AUTH_SECRET`
+   (`openssl rand -base64 32`). `AUTH_URL` не потрібен — Auth.js налаштований на `trustHost`.
+4. Демо-дані на прод-БД: `DATABASE_URL="<рядок із Neon>" npm run db:seed` з вашого комп'ютера.
+   Увага: сид створює акаунти з відомими паролями з цього README — для публічного сайту змініть їх або не запускайте сид.
 
 ## Структура
 

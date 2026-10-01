@@ -1,0 +1,23 @@
+# Локальна PostgreSQL для розробки: `npm run db:up` (зупинити: `npm run db:down`).
+# Логін/пароль/назва БД збігаються з DATABASE_URL у .env.example.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: prometheus-clone-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: prometheus
+      POSTGRES_PASSWORD: prometheus
+      POSTGRES_DB: prometheus_clone
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prometheus -d prometheus_clone"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
