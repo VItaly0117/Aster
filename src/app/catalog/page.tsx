@@ -78,6 +78,8 @@ export default async function CatalogPage({
     sort,
     parsePage(rawParams.page),
     PAGE_SIZE,
+    // Без явного вибору сортування пошуковий запит впорядковує курси за релевантністю.
+    { relevance: !(typeof rawParams.sort === "string" && rawParams.sort !== "") },
   );
 
   if (catalogData.status === "unavailable") {

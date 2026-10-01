@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { MAX_SUBMISSION_LENGTH, validateSubmission } from "@/lib/assignments";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
+import { normalizeUserText } from "@/lib/text-normalize";
 
 // Практичне завдання — Епік 10. POST { answerText } -> 201 { submission }.
 // Без автоперевірки (ТЗ не вимагає): відповідь зберігається зі статусом SUBMITTED.
@@ -26,7 +27,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/assi
   }
   const answerText =
     typeof body === "object" && body !== null && "answerText" in body && typeof body.answerText === "string"
-      ? body.answerText
+      ? normalizeUserText(body.answerText, { multiline: true })
       : "";
   const validation = validateSubmission(answerText);
   if (!validation.ok) {
