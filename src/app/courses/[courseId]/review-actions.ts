@@ -5,12 +5,17 @@ import { requireUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 import { calculateAverageRating } from "@/lib/reviews";
 import { validateReview } from "@/lib/review-validation";
+import { limiters } from "@/lib/rate-limiters";
 
 export async function saveReview(form: FormData) {
   const user = await requireUser();
   const courseId = form.get("courseId");
   if (typeof courseId !== "string" || !courseId) redirect("/catalog");
   const path = `/courses/${encodeURIComponent(courseId)}`;
+  const rateLimit = limiters.saveReview.check(user.id);
+  if (!rateLimit.allowed) {
+    redirect(`${path}?review=rate_limited&retryAfter=${rateLimit.retryAfterSeconds}#reviews`);
+  }
   const result = validateReview({ rating: form.get("rating"), text: form.get("text") });
   if (!result.ok) redirect(`${path}?review=invalid#reviews`);
   let outcome = "saved";

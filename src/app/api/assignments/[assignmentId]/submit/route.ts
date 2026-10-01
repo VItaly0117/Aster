@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { MAX_SUBMISSION_LENGTH, validateSubmission } from "@/lib/assignments";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
+import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 
 // Практичне завдання — Епік 10. POST { answerText } -> 201 { submission }.
 // Без автоперевірки (ТЗ не вимагає): відповідь зберігається зі статусом SUBMITTED.
@@ -15,6 +16,10 @@ export async function POST(request: Request, { params }: RouteContext<"/api/assi
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Потрібно увійти" }, { status: 401 });
+  }
+  const rateLimit = limiters.submitAssignment.check(user.id);
+  if (!rateLimit.allowed) {
+    return tooManyRequestsResponse(rateLimit.retryAfterSeconds);
   }
   const { assignmentId } = await params;
 

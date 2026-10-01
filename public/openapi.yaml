@@ -100,6 +100,17 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: Завдання не знайдено
+        "429":
+          description: Too many submissions by the authenticated user
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds until another request is allowed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "500":
           description: Server error
           content:
@@ -198,6 +209,17 @@ paths:
               example:
                 error: Користувач заблокований
                 reason: blocked
+        "429":
+          description: Too many enrollment requests by the authenticated user
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds until another request is allowed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "503":
           description: Service temporarily unavailable
           content:
@@ -258,6 +280,17 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: Урок не знайдено
+        "429":
+          description: Too many completion requests by the authenticated user
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds until another request is allowed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "500":
           description: Server error
           content:
@@ -488,6 +521,17 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: Тест не знайдено
+        "429":
+          description: Too many test submissions by the authenticated user
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+              description: Seconds until another request is allowed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "503":
           description: Database unavailable
           content:

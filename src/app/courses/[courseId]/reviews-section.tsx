@@ -18,7 +18,7 @@ export async function ReviewsSection({ courseId, user, enrolled, page, status }:
     <h2 className="text-2xl font-semibold">Відгуки</h2>
     <p className="my-3">Середня оцінка: {(calculateAverageRating(reviews.map(r => r.rating)) / 2).toFixed(1)} / 5 · Відгуків: {reviews.length}</p>
     {status === "saved" && <p role="status">Відгук збережено.</p>}
-    {status && status !== "saved" && <p role="alert">{status === "invalid" ? "Оберіть оцінку 1–5 і текст до 2000 символів." : status === "forbidden" ? "Відгук може залишити лише студент, записаний на курс." : "Не вдалося зберегти відгук. Спробуйте пізніше."}</p>}
+    {status && status !== "saved" && <p role="alert">{status === "invalid" ? "Оберіть оцінку 1–5 і текст до 2000 символів." : status === "forbidden" ? "Відгук може залишити лише студент, записаний на курс." : status === "rate_limited" ? "Забагато спроб зберегти відгук. Спробуйте пізніше." : "Не вдалося зберегти відгук. Спробуйте пізніше."}</p>}
     {!user ? <Link className="underline" href={`/login?callbackUrl=${encodeURIComponent(`/courses/${courseId}`)}`}>Увійдіть, щоб залишити відгук</Link>
       : !enrolled ? <p>Запишіться на курс</p>
       : user.role !== "STUDENT" ? <p>Відгуки залишають студенти курсу.</p>

@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 import { canAccessCourse, loadTest } from "@/lib/test-data";
 import { evaluateSubmission, parseSubmissionBody } from "@/lib/test-submission";
+import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 
 // Відправка відповідей на тест модуля — Епік 9. POST { answers: { [questionId]: string[] } }.
 // 200 — результат (правильні відповіді НЕ повертаємо), 400 — некоректне тіло, 401 — не увійшов,
@@ -12,6 +13,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ tes
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Потрібно увійти в акаунт" }, { status: 401 });
+  }
+  const rateLimit = limiters.submitTest.check(user.id);
+  if (!rateLimit.allowed) {
+    return tooManyRequestsResponse(rateLimit.retryAfterSeconds);
   }
 
   let body: unknown;
