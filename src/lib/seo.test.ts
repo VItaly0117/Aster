@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildSitemapEntries, courseJsonLd, resolveBaseUrl, serializeJsonLd } from "./seo";
+import { buildSitemapEntries, courseJsonLd, courseStructuredData, resolveBaseUrl, serializeJsonLd } from "./seo";
 
 describe("resolveBaseUrl", () => {
   it("бере NEXT_PUBLIC_SITE_URL і зрізає шлях та кінцевий слеш", () => {
@@ -100,5 +100,35 @@ describe("serializeJsonLd", () => {
     expect(json).not.toContain(" ");
     expect(json).not.toContain(" ");
     expect(JSON.parse(json)).toEqual({ t: "a b c" });
+  });
+});
+
+describe("courseStructuredData", () => {
+  const course = {
+    id: "c1",
+    title: "Python",
+    shortDescription: "Основи",
+    price: 1000,
+    isDiscounted: false,
+    discountPrice: 700,
+    isPublished: true,
+    instructorName: null,
+  };
+
+  it("не віддає розмітку для неопублікованого курсу", () => {
+    expect(courseStructuredData({ ...course, isPublished: false }, "https://prom.example")).toBeNull();
+  });
+
+  it("бере discountPrice лише для курсу з активною знижкою", () => {
+    const price = (input: typeof course) =>
+      (JSON.parse(courseStructuredData(input, "https://prom.example") ?? "{}") as { offers: { price: string } }).offers.price;
+    expect(price(course)).toBe("1000");
+    expect(price({ ...course, isDiscounted: true })).toBe("700");
+  });
+
+  it("повертає JSON, безпечний для вставки в <script>", () => {
+    const json = courseStructuredData({ ...course, title: "</script><script>alert(1)</script>" }, "https://prom.example");
+    expect(json).not.toContain("</script>");
+    expect((JSON.parse(json ?? "{}") as { name: string }).name).toBe("</script><script>alert(1)</script>");
   });
 });

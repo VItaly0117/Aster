@@ -117,3 +117,22 @@ export function serializeJsonLd(data: unknown): string {
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
 }
+
+export interface CourseStructuredDataInput extends Omit<CourseData, "discountPrice"> {
+  isPublished: boolean;
+  isDiscounted: boolean;
+  discountPrice: number | null;
+}
+
+/**
+ * JSON-LD для сторінки курсу, готовий до вставки в <script type="application/ld+json">.
+ * Неопублікований курс не індексуємо (null); ціну зі знижкою беремо лише за isDiscounted.
+ */
+export function courseStructuredData(course: CourseStructuredDataInput, baseUrl: string): string | null {
+  if (!course.isPublished) {
+    return null;
+  }
+  const { id, title, shortDescription, price, instructorName } = course;
+  const discountPrice = course.isDiscounted ? course.discountPrice : null;
+  return serializeJsonLd(courseJsonLd({ id, title, shortDescription, price, discountPrice, instructorName }, baseUrl));
+}
