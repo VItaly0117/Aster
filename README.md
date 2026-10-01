@@ -29,7 +29,8 @@ Next.js (App Router) + TypeScript + Prisma + PostgreSQL + Tailwind CSS.
 ```bash
 nvm use                 # Node 22 (файл .nvmrc)
 npm install             # заодно генерує Prisma Client (postinstall)
-cp .env.example .env    # DATABASE_URL уже збігається з docker-compose.yml; змініть AUTH_SECRET
+cp .env.example .env    # DATABASE_URL уже збігається з docker-compose.yml; змініть AUTH_SECRET;
+                        # AUTH_URL — адреса, на якій відкриваєте сайт (без неї не працює «Вийти» по http)
 npm run db:up           # локальна PostgreSQL у Docker (інші варіанти — нижче)
 npm run db:deploy       # застосувати міграції
 npm run db:seed         # демо-дані: 12 курсів, тести, блог, відгуки, користувачі
@@ -68,6 +69,7 @@ npm run dev           # dev-сервер
 npm run build         # прод-збірка
 npm run lint          # ESLint
 npm test              # Vitest
+npm run test:e2e      # Playwright: next build + next start на окремій БД (див. «E2E-тести» нижче)
 npm run db:studio     # Prisma Studio — переглянути дані в БД
 npm run db:generate   # перегенерувати Prisma Client (якщо postinstall його пропустив)
 ```
@@ -79,8 +81,21 @@ GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) на к�
 - **checks:** `lint` → `test` → `build` → `tsc --noEmit` (tsc йде після збірки: Next.js генерує типи маршрутів під час `build`).
 - **database:** на порожній PostgreSQL застосовує всі міграції, падає, якщо `schema.prisma` містить зміни без міграції
   (`prisma migrate diff --exit-code`), і запускає `db:seed`.
+- **e2e:** 10 браузерних сценаріїв Playwright (Chromium) на production-збірці та окремій БД `prometheus_e2e`;
+  при падінні — артефакт `playwright-report` (HTML-звіт, скриншоти, trace).
 
 Те саме локально: `npm run lint && npm test && npm run build && npx tsc --noEmit -p tsconfig.json`.
+
+### E2E-тести
+
+```bash
+createdb prometheus_e2e                       # або будь-яка БД, у назві якої є "e2e" чи "test"
+DATABASE_URL="postgresql://.../prometheus_e2e?schema=public" npm run test:e2e
+```
+
+`e2e/global-setup.ts` сам застосовує міграції й seed і **відмовляється** працювати з БД без "e2e"/"test" у назві —
+сценарії створюють користувачів і курси. Сервер стартує на порту `E2E_PORT` (за замовчуванням 3100);
+якщо Chromium для Playwright ще не встановлено — `npx playwright install chromium`. Сценарії — у [docs/10-test-plan.md](docs/10-test-plan.md).
 
 ## Деплой (Vercel + Neon)
 
@@ -88,7 +103,8 @@ GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) на к�
 2. У Vercel: Import Project з GitHub. **Build Command:** `prisma migrate deploy && next build`
    (міграції застосуються до збірки; `postinstall` сам згенерує Prisma Client).
 3. Змінні середовища (Production і Preview): `DATABASE_URL` (рядок із Neon) і `AUTH_SECRET`
-   (`openssl rand -base64 32`). `AUTH_URL` не потрібен — Auth.js налаштований на `trustHost`.
+   (`openssl rand -base64 32`). `AUTH_URL` на Vercel не потрібен: Auth.js налаштований на `trustHost`, а протокол
+   береться із заголовка `x-forwarded-proto`. Локально по http без `AUTH_URL` серверний `signOut()` не видаляє cookie сесії.
 4. Демо-дані на прод-БД: `DATABASE_URL="<рядок із Neon>" npm run db:seed` з вашого комп'ютера.
    Увага: сид створює акаунти з відомими паролями з цього README — для публічного сайту змініть їх або не запускайте сид.
 
