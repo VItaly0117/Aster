@@ -124,6 +124,9 @@ model Course {
   reviews      Review[]
   certificates Certificate[]
 
+  @@index([categoryId])
+  @@index([instructorId])
+  @@index([isPublished])
   @@map("courses")
 }
 
@@ -138,6 +141,7 @@ model Module {
   lessons Lesson[]
   test    Test?
 
+  @@index([courseId, orderIndex])
   @@map("modules")
 }
 
@@ -155,6 +159,7 @@ model Lesson {
   assignments       Assignment[]
   lessonCompletions LessonCompletion[]
 
+  @@index([moduleId, orderIndex])
   @@map("lessons")
 }
 
@@ -227,6 +232,7 @@ model AssignmentSubmission {
   assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([assignmentId, userId])
   @@map("assignment_submissions")
 }
 
@@ -242,6 +248,7 @@ model Enrollment {
   course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
   @@unique([userId, courseId])
+  @@index([courseId])
   @@map("enrollments")
 }
 
@@ -256,6 +263,7 @@ model LessonCompletion {
   lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
   @@unique([userId, lessonId])
+  @@index([lessonId])
   @@map("lesson_completions")
 }
 
@@ -271,6 +279,7 @@ model TestAttempt {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   test Test @relation(fields: [testId], references: [id], onDelete: Cascade)
 
+  @@index([userId, testId])
   @@map("test_attempts")
 }
 
@@ -284,6 +293,7 @@ model Certificate {
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
+  @@index([userId])
   @@map("certificates")
 }
 
@@ -299,6 +309,7 @@ model Review {
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
+  @@index([courseId, userId])
   @@map("reviews")
 }
 
@@ -312,5 +323,6 @@ model BlogPost {
   publishedAt DateTime?
   createdAt   DateTime  @default(now())
 
+  @@index([isPublished, publishedAt])
   @@map("blog_posts")
 }

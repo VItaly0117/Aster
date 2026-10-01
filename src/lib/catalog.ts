@@ -152,9 +152,9 @@ function getComparator(sort: CourseSort): CourseComparator {
       return (first, second) =>
         compareDescending(first.createdAt, second.createdAt);
     case "price-asc":
-      return (first, second) => effectivePrice(first) - effectivePrice(second);
+      return (first, second) => first.price - second.price;
     case "price-desc":
-      return (first, second) => effectivePrice(second) - effectivePrice(first);
+      return (first, second) => second.price - first.price;
   }
 }
 

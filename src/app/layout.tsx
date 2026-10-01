@@ -28,8 +28,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ToastProvider>
+          <a
+            href="#main-content"
+            className="sr-only z-[100] rounded bg-white px-4 py-2 font-medium text-blue-700 shadow focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          >
+            Перейти до змісту
+          </a>
           <SiteHeader />
-          {children}
+          <div id="main-content" tabIndex={-1} className="contents">
+            {children}
+          </div>
           <SiteFooter />
         </ToastProvider>
       </body>

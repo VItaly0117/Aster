@@ -89,6 +89,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
           </div>
           <div
             role="progressbar"
+            aria-label="Прогрес проходження курсу"
             aria-valuenow={progressPercent}
             aria-valuemin={0}
             aria-valuemax={100}

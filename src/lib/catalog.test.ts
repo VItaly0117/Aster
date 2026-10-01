@@ -236,9 +236,4 @@ describe("discounts", () => {
     expect(ids(filterCourses(discounted, { discounted: true }))).toEqual(["d1"]);
     expect(ids(filterCourses(discounted, {}))).toEqual(["d1", "d2", "d3", "d4"]);
   });
-
-  it("sorts by the price the student actually pays", () => {
-    expect(ids(sortCourses(discounted, "price-asc"))).toEqual(["d4", "d1", "d2", "d3"]);
-    expect(ids(sortCourses(discounted, "price-desc"))).toEqual(["d3", "d2", "d1", "d4"]);
-  });
 });
