@@ -1,3 +1,4 @@
+export const metadata = { title: "Вхід", description: "Увійдіть, щоб продовжити навчання." };
 import Link from "next/link";
 import { safeCallbackUrl } from "@/lib/access-control";
 import { LoginForm } from "./login-form";

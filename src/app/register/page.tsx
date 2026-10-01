@@ -1,3 +1,4 @@
+export const metadata = { title: "Реєстрація", description: "Створіть обліковий запис для навчання." };
 import Link from "next/link";
 import { RegisterForm } from "./register-form";
 

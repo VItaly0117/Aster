@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { MobileNavigation } from "./mobile-navigation";
+import { requireUser } from "@/lib/auth-guards";
 import { auth, signOut } from "@/auth";
 
 // Мінімальна шапка (Епік 1: вхід/вихід). Повноцінний дизайн — Епіки 16/18.
@@ -7,12 +9,15 @@ export async function SiteHeader() {
   const user = session?.user;
 
   return (
-    <header className="border-b border-neutral-200">
-      <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-sm">
+    <header className="relative border-b border-neutral-200 bg-white text-slate-950">
+      <nav className="mx-auto flex max-w-7xl items-center gap-x-4 gap-y-2 px-4 py-3 text-sm">
         <Link href="/" className="font-semibold">
           Prometheus-клон
         </Link>
+        <MobileNavigation>
         <Link href="/catalog">Каталог</Link>
+        <Link href="/categories">Категорії</Link>
+        <Link href="/blog">Блог</Link>
         <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2">
           {user ? (
             <>
@@ -23,6 +28,7 @@ export async function SiteHeader() {
               <form
                 action={async () => {
                   "use server";
+                  await requireUser();
                   await signOut({ redirectTo: "/" });
                 }}
               >
@@ -38,6 +44,7 @@ export async function SiteHeader() {
             </>
           )}
         </div>
+        </MobileNavigation>
       </nav>
     </header>
   );

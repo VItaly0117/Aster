@@ -1,11 +1,19 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { CourseLevel } from "@prisma/client";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnrollButton } from "@/app/courses/[courseId]/enroll-button";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
+import { ReviewsSection } from "./reviews-section";
 
 export const dynamic = "force-dynamic";
+export async function generateMetadata({ params }: { params: Promise<{ courseId: string }> }) {
+  const result = await getCourse((await params).courseId, undefined);
+  return result.status === "success" && result.course
+    ? { title: result.course.title, description: result.course.shortDescription }
+    : { title: "Курс", description: "Інформація про навчальний курс." };
+}
 
 const COURSE_LEVEL_LABELS: Record<CourseLevel, string> = {
   BEGINNER: "Початковий",
@@ -70,11 +78,14 @@ function DataUnavailable() {
 
 export default async function CoursePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ courseId: string }>;
+  searchParams: Promise<{ reviewsPage?: string; review?: string }>;
 }) {
   const { courseId } = await params;
   const currentUser = await getCurrentUser();
+  const query = await searchParams;
   const result = await getCourse(courseId, currentUser?.id);
 
   if (result.status === "unavailable") {
@@ -88,38 +99,14 @@ export default async function CoursePage({
   const course = result.course;
   const categoryName = course.category?.name ?? "Без категорії";
   const categoryHref = course.category
-    ? `/catalog?category=${encodeURIComponent(course.category.slug)}`
+    ? `/catalog?category=${encodeURIComponent(course.category.name)}`
     : "/catalog";
   const existingEnrollment = course.enrollments[0] ?? null;
   const firstLessonId = course.modules[0]?.lessons[0]?.id;
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <nav aria-label="Хлібні крихти" className="text-sm text-slate-600">
-        <ol className="flex flex-wrap items-center gap-2">
-          <li>
-            <Link className="underline" href="/">
-              Головна
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <Link className="underline" href="/catalog">
-              Каталог
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <Link className="underline" href={categoryHref}>
-              {categoryName}
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="text-slate-900">
-            {course.title}
-          </li>
-        </ol>
-      </nav>
+      <Breadcrumbs items={[{ label: "Каталог", href: "/catalog" }, { label: categoryName, href: categoryHref }, { label: course.title }]} />
 
       <article className="mt-8">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_18rem]">
@@ -154,13 +141,9 @@ export default async function CoursePage({
                 Продовжити навчання
               </Link>
             ) : course.price > 0 ? (
-              <button
-                className="mt-4 w-full cursor-not-allowed rounded-md bg-slate-300 px-4 py-3 font-medium text-slate-700"
-                disabled
-                type="button"
-              >
-                Платний курс — демо-оплата буде пізніше
-              </button>
+              <Link className="mt-4 block rounded-md bg-blue-700 px-4 py-3 text-center font-medium text-white" href={`/courses/${course.id}/payment`}>
+                Записатися на курс (демо-оплата)
+              </Link>
             ) : (
               <EnrollButton courseId={course.id} />
             )}
@@ -201,7 +184,7 @@ export default async function CoursePage({
           </div>
           <div>
             <dt className="text-sm text-slate-500">Рейтинг</dt>
-            <dd className="mt-1 font-medium">{course.ratingAvg.toFixed(1)} / 10</dd>
+            <dd className="mt-1 font-medium">{(course.ratingAvg / 2).toFixed(1)} / 5 ({course.ratingCount} відгуків)</dd>
           </div>
           <div>
             <dt className="text-sm text-slate-500">Слухачі</dt>
@@ -265,6 +248,7 @@ export default async function CoursePage({
           )}
         </section>
       </article>
+      <ReviewsSection courseId={courseId} user={currentUser} enrolled={Boolean(existingEnrollment)} page={Number(query.reviewsPage)} status={query.review} />
     </main>
   );
 }

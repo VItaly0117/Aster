@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useToast } from "@/components/toast-provider";
 
 type CompleteResponse = {
   progressPercent?: number;
@@ -20,6 +21,7 @@ export function CompleteLessonButton({
   isCompleted: boolean;
 }) {
   const router = useRouter();
+  const notify = useToast();
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -30,10 +32,12 @@ export function CompleteLessonButton({
       const response = await fetch(`/api/lessons/${encodeURIComponent(lessonId)}/complete`, { method: "POST" });
       const body = (await response.json().catch(() => ({}))) as CompleteResponse;
       if (!response.ok) {
+        notify("Не вдалося зберегти прогрес.", "error");
         setError(body.error ?? "Не вдалося зберегти прогрес. Спробуйте ще раз.");
         setIsSubmitting(false);
         return;
       }
+      notify("Урок завершено. Прогрес збережено.");
       if (body.courseCompleted) {
         router.push("/dashboard");
       } else if (body.nextLessonId && body.nextLessonId !== lessonId) {
@@ -43,6 +47,7 @@ export function CompleteLessonButton({
       router.refresh();
     } catch {
       setError("Помилка мережі. Спробуйте ще раз.");
+      notify("Помилка мережі. Спробуйте ще раз.", "error");
       setIsSubmitting(false);
     }
   }
