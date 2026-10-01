@@ -28,6 +28,101 @@ components:
         reason:
           type: string
 paths:
+  /api/admin/certificates/export:
+    get:
+      summary: Export certificates as CSV
+      description: All issued certificates with the public verification link. Administrators only.
+      tags:
+        - Admin
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: CSV file (UTF-8 with BOM, CRLF). Cells starting with = + - @ are prefixed with an apostrophe.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+              example: attachment; filename="certificates-2026-10-01.csv"
+          content:
+            text/csv:
+              schema:
+                type: string
+        "307":
+          description: Signed in, but not an administrator (fresh role from the database) — redirect to /dashboard?denied=1
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Потрібно увійти
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Не вдалося сформувати файл. Спробуйте пізніше.
+  /api/admin/users/export:
+    get:
+      summary: Export users as CSV
+      description: Users matching the same filters as the /admin/users page. Administrators only.
+      tags:
+        - Admin
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: q
+          in: query
+          required: false
+          description: Search by name or email (same as /admin/users)
+          schema:
+            type: string
+        - name: role
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [STUDENT, ADMIN]
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [active, blocked]
+      responses:
+        "200":
+          description: CSV file (UTF-8 with BOM, CRLF). Cells starting with = + - @ are prefixed with an apostrophe.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+              example: attachment; filename="users-2026-10-01.csv"
+          content:
+            text/csv:
+              schema:
+                type: string
+        "307":
+          description: Signed in, but not an administrator (fresh role from the database) — redirect to /dashboard?denied=1
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Потрібно увійти
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: Не вдалося сформувати файл. Спробуйте пізніше.
   /api/assignments/{assignmentId}/submit:
     post:
       summary: Submit a practical assignment answer

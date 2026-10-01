@@ -8,6 +8,7 @@ import { EnrollButton } from "@/app/courses/[courseId]/enroll-button";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { formatCourseType } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
+import { courseStructuredData, resolveBaseUrl } from "@/lib/seo";
 import { ReviewsSection } from "./reviews-section";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +34,7 @@ const getCourse = cache(async (courseId: string) => {
       },
       select: {
         id: true,
+        isPublished: true,
         title: true,
         shortDescription: true,
         fullDescription: true,
@@ -122,9 +124,15 @@ export default async function CoursePage({
     ? `/catalog?category=${encodeURIComponent(course.category.name)}`
     : "/catalog";
   const firstLessonId = course.modules[0]?.lessons[0]?.id;
+  const jsonLd = courseStructuredData(
+    { ...course, instructorName: course.instructor?.fullName },
+    resolveBaseUrl({ NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL, VERCEL_URL: process.env.VERCEL_URL }),
+  );
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      {/* schema.org Course для пошукових систем; serializeJsonLd екранує "<" (див. Next docs json-ld.md). */}
+      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />}
       <Breadcrumbs items={[{ label: "Каталог", href: "/catalog" }, { label: categoryName, href: categoryHref }, { label: course.title }]} />
 
       <article className="mt-8">
