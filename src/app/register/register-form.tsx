@@ -4,6 +4,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { FormError, FormField, submitButtonClassName } from "@/components/form-field";
+import { PasswordStrengthMeter } from "@/components/password-strength-meter";
 import { DEFAULT_AUTHENTICATED_PATH } from "@/lib/access-control";
 import { registerFormSchema, validateInput, type FieldErrors } from "@/lib/auth-validation";
 
@@ -14,6 +15,17 @@ export function RegisterForm() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Поля лишаються некерованими; для індикатора лише читаємо поточні значення з форми.
+  const [meterInput, setMeterInput] = useState({ password: "", userInputs: [] as string[] });
+
+  function handleChange(event: FormEvent<HTMLFormElement>) {
+    const formData = new FormData(event.currentTarget);
+    const field = (name: string) => String(formData.get(name) ?? "");
+    setMeterInput({
+      password: field("password"),
+      userInputs: [field("firstName"), field("lastName"), field("email").split("@")[0]],
+    });
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,7 +80,7 @@ export function RegisterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+    <form onSubmit={handleSubmit} onChange={handleChange} noValidate className="mt-6 space-y-4">
       <FormError message={formError} />
       <FormField label="Ім'я" name="firstName" autoComplete="given-name" error={fieldErrors.firstName} />
       <FormField label="Прізвище" name="lastName" autoComplete="family-name" error={fieldErrors.lastName} />
@@ -80,6 +92,7 @@ export function RegisterForm() {
         autoComplete="new-password"
         error={fieldErrors.password}
       />
+      <PasswordStrengthMeter password={meterInput.password} userInputs={meterInput.userInputs} />
       <FormField
         label="Підтвердіть пароль"
         name="confirmPassword"

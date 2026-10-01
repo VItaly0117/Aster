@@ -84,3 +84,21 @@ export function evaluatePasswordStrength(password: string, userInputs: string[] 
     suggestions,
   };
 }
+
+export interface PasswordMeterView {
+  score: PasswordScore;
+  label: string;
+  /** Ширина смуги індикатора, 20–100 %. */
+  percent: number;
+  /** Перша порада або null, якщо пароль уже надійний. */
+  hint: string | null;
+}
+
+/** Стан індикатора під полем пароля; null, поки поле порожнє. */
+export function passwordMeterView(password: string, userInputs: string[] = []): PasswordMeterView | null {
+  if (password === "") {
+    return null;
+  }
+  const { score, label, suggestions } = evaluatePasswordStrength(password, userInputs);
+  return { score, label, percent: (score + 1) * 20, hint: suggestions[0] ?? null };
+}

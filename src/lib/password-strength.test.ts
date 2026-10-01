@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evaluatePasswordStrength } from "./password-strength";
+import { evaluatePasswordStrength, passwordMeterView } from "./password-strength";
 
 describe("evaluatePasswordStrength", () => {
   it("порожній пароль: оцінка 0", () => {
@@ -56,5 +56,20 @@ describe("evaluatePasswordStrength", () => {
 
   it("для надійного пароля порад немає", () => {
     expect(evaluatePasswordStrength("Tr0ub4dor&3x").suggestions).toEqual([]);
+  });
+});
+
+describe("passwordMeterView", () => {
+  it("shows nothing until the user starts typing", () => {
+    expect(passwordMeterView("")).toBeNull();
+  });
+
+  it("maps the score to a bar width, label and the first suggestion", () => {
+    expect(passwordMeterView("abcDEF1")).toEqual({ score: 1, label: "Слабкий", percent: 40, hint: "Використайте щонайменше 8 символів" });
+    expect(passwordMeterView("Str0ng!Passw0rd")).toEqual({ score: 4, label: "Надійний", percent: 100, hint: null });
+  });
+
+  it("passes the user's name and email to the evaluation", () => {
+    expect(passwordMeterView("Ivanenko2026!", ["ivanenko"])?.hint).toBe("Не використовуйте ім'я чи email у паролі");
   });
 });

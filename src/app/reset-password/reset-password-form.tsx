@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { FormError, FormField, submitButtonClassName } from "@/components/form-field";
+import { PasswordStrengthMeter } from "@/components/password-strength-meter";
 import { resetPasswordFormSchema, validateInput, type FieldErrors } from "@/lib/auth-validation";
 
 type ResetConfirmResponse = { error?: string; fieldErrors?: FieldErrors };
@@ -12,6 +13,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [password, setPassword] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,7 +60,9 @@ export function ResetPasswordForm({ token }: { token: string }) {
         type="password"
         autoComplete="new-password"
         error={fieldErrors.password}
+        onChange={(event) => setPassword(event.target.value)}
       />
+      <PasswordStrengthMeter password={password} />
       <FormField
         label="Підтвердіть пароль"
         name="confirmPassword"
