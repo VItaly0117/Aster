@@ -47,6 +47,10 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
           <p className="mt-1 text-sm text-neutral-500">
             {course.isPublished ? "Опубліковано" : "Чернетка"} · модулів: {course._count.modules} · записів:{" "}
             {course._count.enrollments}
+            {" · "}
+            <Link href={`/admin/courses/${course.id}/content`} className="text-blue-600 underline">
+              Структура курсу (модулі й уроки)
+            </Link>
             {course.isPublished && (
               <>
                 {" · "}
