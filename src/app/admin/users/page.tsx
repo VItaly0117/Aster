@@ -121,7 +121,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
               ← Попередня
             </Link>
           ) : (
-            <span className="text-neutral-400">← Попередня</span>
+            <span className="text-neutral-500">← Попередня</span>
           )}
           <span>
             Сторінка {window.page} з {window.totalPages} (по {ADMIN_USERS_PAGE_SIZE})
@@ -131,7 +131,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
               Наступна →
             </Link>
           ) : (
-            <span className="text-neutral-400">Наступна →</span>
+            <span className="text-neutral-500">Наступна →</span>
           )}
         </nav>
       )}
