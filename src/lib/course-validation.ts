@@ -1,4 +1,5 @@
 import { z } from "zod";
+import "./zod-config";
 import { validateInput, type ValidationResult } from "./auth-validation";
 import { integerField, optionalHttpUrl, optionalId, requiredText } from "./form-fields";
 

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import "./zod-config";
 import { validateInput, type ValidationResult } from "./auth-validation";
 import { optionalHttpUrl, requiredText } from "./form-fields";
 import { getYouTubeEmbedUrl } from "./video";
