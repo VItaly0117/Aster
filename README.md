@@ -156,14 +156,15 @@ DATABASE_URL="postgresql://.../prometheus_e2e?schema=public" npm run test:e2e
 
 ## Деплой (Vercel + Neon)
 
-1. У Neon створіть проєкт і скопіюйте **прямий** (не pooled) рядок підключення.
-2. У Vercel: Import Project з GitHub. **Build Command:** `prisma migrate deploy && next build`
-   (міграції застосуються до збірки; `postinstall` сам згенерує Prisma Client).
-3. Змінні середовища (Production і Preview): `DATABASE_URL` (рядок із Neon) і `AUTH_SECRET`
-   (`openssl rand -base64 32`). `AUTH_URL` на Vercel не потрібен: Auth.js налаштований на `trustHost`, а протокол
-   береться із заголовка `x-forwarded-proto`. Локально по http без `AUTH_URL` серверний `signOut()` не видаляє cookie сесії.
-4. Демо-дані на прод-БД: `DATABASE_URL="<рядок із Neon>" npm run db:seed` з вашого комп'ютера.
-   Увага: сид створює акаунти з відомими паролями з цього README — для публічного сайту змініть їх або не запускайте сид.
+Повна інструкція з перевірками й відкатом: [docs/15-deploy.md](docs/15-deploy.md). Коротко:
+
+1. **Neon:** проєкт Postgres 16 у регіоні Frankfurt, скопіюйте **прямий** (не pooled) рядок підключення.
+2. **Vercel:** Import Project з GitHub; команду збірки (`npm run build:vercel`) і регіон бере `vercel.json`.
+   Змінні лише для **Production**: `DATABASE_URL` і `AUTH_SECRET` (`openssl rand -base64 32`). У Preview базу не підключайте:
+   гілки збираються без неї, а міграції виконуються лише в Production.
+3. **Демо-дані** (один раз, з вашого комп'ютера):
+   `SEED_ADMIN_PASSWORD='<сильний пароль, мінімум 12 символів>' DATABASE_URL='<рядок із Neon>' npm run db:seed`.
+   На віддаленій БД сид без власного пароля адміна не запуститься: пароль `Admin123!` з цього README публічний.
 
 ## Структура
 
