@@ -84,10 +84,10 @@ function DataUnavailable() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-16">
       <h1 className="text-2xl font-semibold">Дані курсу тимчасово недоступні</h1>
-      <p className="mt-3 text-slate-600">
+      <p className="mt-3 text-muted-strong">
         Не вдалося завантажити курс. Спробуйте відкрити сторінку пізніше.
       </p>
-      <Link className="mt-6 inline-block text-blue-700 underline" href="/catalog">
+      <Link className="mt-6 inline-block text-brand-strong underline" href="/catalog">
         Повернутися до каталогу
       </Link>
     </main>
@@ -145,7 +145,7 @@ export default async function CoursePage({
       <article className="mt-8">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_18rem]">
           <div>
-            <p className="text-sm font-medium text-blue-700">{categoryName}</p>
+            <p className="text-sm font-medium text-brand-strong">{categoryName}</p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               {course.title}
             </h1>
@@ -154,18 +154,18 @@ export default async function CoursePage({
             </p>
           </div>
 
-          <aside className="rounded-lg border border-slate-200 p-5">
+          <aside className="rounded-card border border-line p-5">
             <p className="text-2xl font-semibold"><PriceTag price={course.price} discountPrice={course.isDiscounted ? course.discountPrice : null} /></p>
             {!currentUser ? (
               <Link
-                className="mt-4 block rounded-md bg-blue-700 px-4 py-3 text-center font-medium text-white"
+                className="mt-4 block rounded-md bg-brand-strong px-4 py-3 text-center font-medium text-white"
                 href={`/login?callbackUrl=${encodeURIComponent(`/courses/${course.id}`)}`}
               >
                 Записатися на курс
               </Link>
             ) : existingEnrollment ? (
               <Link
-                className="mt-4 block rounded-md bg-blue-700 px-4 py-3 text-center font-medium text-white"
+                className="mt-4 block rounded-md bg-brand-strong px-4 py-3 text-center font-medium text-white"
                 href={
                   firstLessonId
                     ? `/courses/${course.id}/lessons/${firstLessonId}`
@@ -175,7 +175,7 @@ export default async function CoursePage({
                 Продовжити навчання
               </Link>
             ) : course.price > 0 ? (
-              <Link className="mt-4 block rounded-md bg-blue-700 px-4 py-3 text-center font-medium text-white" href={`/courses/${course.id}/payment`}>
+              <Link className="mt-4 block rounded-md bg-brand-strong px-4 py-3 text-center font-medium text-white" href={`/courses/${course.id}/payment`}>
                 Записатися на курс (демо-оплата)
               </Link>
             ) : (
@@ -187,51 +187,51 @@ export default async function CoursePage({
         {course.imageUrl ? (
           <div
             aria-label={`Зображення курсу «${course.title}»`}
-            className="mt-8 aspect-[16/7] rounded-lg bg-slate-200 bg-cover bg-center"
+            className="mt-8 aspect-[16/7] rounded-card bg-slate-200 bg-cover bg-center"
             role="img"
             style={{ backgroundImage: `url(${JSON.stringify(course.imageUrl)})` }}
           />
         ) : null}
 
-        <dl className="mt-8 grid gap-4 border-y border-slate-200 py-6 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-8 grid gap-4 border-y border-line py-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <dt className="text-sm text-slate-500">Викладач</dt>
+            <dt className="text-sm text-muted">Викладач</dt>
             <dd className="mt-1 font-medium">
               {course.instructor?.fullName ?? "Не вказано"}
             </dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-500">Категорія</dt>
+            <dt className="text-sm text-muted">Категорія</dt>
             <dd className="mt-1 font-medium">{categoryName}</dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-500">Рівень</dt>
+            <dt className="text-sm text-muted">Рівень</dt>
             <dd className="mt-1 font-medium">{COURSE_LEVEL_LABELS[course.level]}</dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-500">Тривалість</dt>
+            <dt className="text-sm text-muted">Тривалість</dt>
             <dd className="mt-1 font-medium">{course.durationHours} годин</dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-500">Модулі</dt>
+            <dt className="text-sm text-muted">Модулі</dt>
             <dd className="mt-1 font-medium">{course.modules.length}</dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-500">Рейтинг</dt>
+            <dt className="text-sm text-muted">Рейтинг</dt>
             <dd className="mt-1 font-medium">{(course.ratingAvg / 2).toFixed(1)} / 5 ({formatCountUk(course.ratingCount, REVIEW_FORMS)})</dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-500">Слухачі</dt>
+            <dt className="text-sm text-muted">Слухачі</dt>
             <dd className="mt-1 font-medium">
               {new Intl.NumberFormat("uk-UA").format(course.studentsCount)}
             </dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-500">Тип курсу</dt>
+            <dt className="text-sm text-muted">Тип курсу</dt>
             <dd className="mt-1 font-medium">{formatCourseType(course.price)}</dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-500">Вартість</dt>
+            <dt className="text-sm text-muted">Вартість</dt>
             <dd className="mt-1 font-medium"><PriceTag price={course.price} discountPrice={course.isDiscounted ? course.discountPrice : null} /></dd>
           </div>
         </dl>
@@ -252,7 +252,7 @@ export default async function CoursePage({
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-slate-600">Результати навчання ще не додані.</p>
+            <p className="mt-4 text-muted-strong">Результати навчання ще не додані.</p>
           )}
         </section>
 
@@ -262,7 +262,7 @@ export default async function CoursePage({
             <div className="mt-4 space-y-3">
               {course.modules.map((module, index) => (
                 <details
-                  className="rounded-lg border border-slate-200 p-4"
+                  className="rounded-card border border-line p-4"
                   key={module.id}
                   open={index === 0}
                 >
@@ -274,7 +274,7 @@ export default async function CoursePage({
                       ))}
                     </ol>
                   ) : (
-                    <p className="mt-4 text-sm text-slate-600">
+                    <p className="mt-4 text-sm text-muted-strong">
                       У цьому модулі ще немає уроків.
                     </p>
                   )}
@@ -282,7 +282,7 @@ export default async function CoursePage({
               ))}
             </div>
           ) : (
-            <p className="mt-4 text-slate-600">Програму курсу ще не додано.</p>
+            <p className="mt-4 text-muted-strong">Програму курсу ще не додано.</p>
           )}
         </section>
       </article>

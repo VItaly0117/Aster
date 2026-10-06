@@ -55,23 +55,23 @@ export function AssignmentForm({ assignmentId }: { assignmentId: string }) {
           name="answerText"
           rows={6}
           maxLength={MAX_SUBMISSION_LENGTH}
-          className="mt-1 block w-full rounded border border-neutral-300 px-3 py-2 font-mono text-sm"
+          className="mt-1 block w-full rounded-control border border-line-strong px-3 py-2 font-mono text-sm"
         />
       </label>
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
       {success && (
-        <p role="status" className="text-sm text-green-700">
+        <p role="status" className="text-sm text-success">
           Відповідь надіслано.
         </p>
       )}
       <button
         type="submit"
         disabled={isSubmitting}
-        className="rounded bg-blue-600 px-4 py-2 font-medium text-white disabled:opacity-60"
+        className="rounded-control bg-brand px-4 py-2 font-medium text-white disabled:opacity-60"
       >
         {isSubmitting ? "Надсилання..." : "Надіслати"}
       </button>

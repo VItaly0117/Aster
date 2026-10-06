@@ -30,7 +30,7 @@ export default async function PaymentPage({ params }: { params: Promise<{ course
     <Breadcrumbs items={[{ label: data.course.title, href: `/courses/${courseId}` }, { label: "Демо-оплата" }]} />
     <h1 className="text-3xl font-semibold">Навчальна демо-оплата</h1>
     <p className="mt-4">{data.course.title} — <PriceTag price={data.course.price} discountPrice={data.course.isDiscounted ? data.course.discountPrice : null} /></p>
-    <p className="my-4 rounded border border-amber-300 bg-amber-50 p-4 text-amber-950">Це навчальна демонстрація. Гроші не списуються. Не вводьте справжні банківські дані.</p>
+    <p className="my-4 rounded-control border border-amber-300 bg-amber-50 p-4 text-amber-950">Це навчальна демонстрація. Гроші не списуються. Не вводьте справжні банківські дані.</p>
     <DemoPaymentForm courseId={courseId} />
     <Link className="mt-6 inline-block underline" href={`/courses/${courseId}`}>Назад до курсу</Link>
   </main>;

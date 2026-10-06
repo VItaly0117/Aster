@@ -10,7 +10,7 @@ export default function RegisterPage() {
       <RegisterForm />
       <p className="mt-6 text-sm">
         Уже маєте акаунт?{" "}
-        <Link className="text-blue-600 underline" href="/login">
+        <Link className="text-brand underline" href="/login">
           Увійти
         </Link>
       </p>

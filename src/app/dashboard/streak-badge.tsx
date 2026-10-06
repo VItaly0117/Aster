@@ -29,7 +29,7 @@ export async function StreakBadge({ userId }: { userId: string }) {
   }
 
   return (
-    <p className="mt-4 rounded border border-orange-200 bg-orange-50 px-3 py-2 text-sm text-orange-900" data-testid="streak">
+    <p className="mt-4 rounded-control border border-orange-200 bg-orange-50 px-3 py-2 text-sm text-orange-900" data-testid="streak">
       {streak.current > 0 ? (
         <>
           <strong>Серія навчання: {formatCountUk(streak.current, DAY_FORMS)} поспіль.</strong>{" "}

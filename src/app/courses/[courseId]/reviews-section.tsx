@@ -24,11 +24,11 @@ export async function ReviewsSection({ courseId, user, enrolled, page, status }:
       : user.role !== "STUDENT" ? <p>Відгуки залишають студенти курсу.</p>
       : <form action={saveReview} className="my-6 grid max-w-xl gap-3">
         <input type="hidden" name="courseId" value={courseId} />
-        <label className="grid gap-1">Оцінка<select required name="rating" className="rounded border p-2" defaultValue={own ? String(Math.round(own.rating / 2)) : ""}><option value="" disabled>Оберіть оцінку</option>{[1,2,3,4,5].map(n => <option key={n} value={n}>{n} / 5</option>)}</select></label>
-        <label className="grid gap-1">Ваш відгук (до 2000 символів)<textarea className="rounded border p-2" name="text" rows={4} maxLength={2000} defaultValue={own?.text ?? ""} /></label>
-        <button className="justify-self-start rounded bg-blue-700 px-4 py-2 text-white">{own ? "Оновити відгук" : "Залишити відгук"}</button>
+        <label className="grid gap-1">Оцінка<select required name="rating" className="rounded-control border p-2" defaultValue={own ? String(Math.round(own.rating / 2)) : ""}><option value="" disabled>Оберіть оцінку</option>{[1,2,3,4,5].map(n => <option key={n} value={n}>{n} / 5</option>)}</select></label>
+        <label className="grid gap-1">Ваш відгук (до 2000 символів)<textarea className="rounded-control border p-2" name="text" rows={4} maxLength={2000} defaultValue={own?.text ?? ""} /></label>
+        <button className="justify-self-start rounded-control bg-brand-strong px-4 py-2 text-white">{own ? "Оновити відгук" : "Залишити відгук"}</button>
       </form>}
-    {reviews.length === 0 ? <p className="mt-4">Відгуків поки немає. Поділіться своїм досвідом.</p> : <ul className="mt-6 space-y-4">{result.items.map(review => <li key={review.id} className="rounded border p-4">
+    {reviews.length === 0 ? <p className="mt-4">Відгуків поки немає. Поділіться своїм досвідом.</p> : <ul className="mt-6 space-y-4">{result.items.map(review => <li key={review.id} className="rounded-control border p-4">
       <p className="font-semibold">{review.user.firstName} {review.user.lastName} · {(review.rating / 2).toFixed(1)} / 5</p>
       <time dateTime={review.createdAt.toISOString()}>{review.createdAt.toLocaleDateString("uk-UA")}</time><p className="mt-2 whitespace-pre-wrap break-words">{review.text}</p>
     </li>)}</ul>}

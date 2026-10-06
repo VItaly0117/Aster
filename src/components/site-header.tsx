@@ -9,7 +9,7 @@ export async function SiteHeader() {
   const user = session?.user;
 
   return (
-    <header className="relative border-b border-neutral-200 bg-white text-slate-950">
+    <header className="relative border-b border-line bg-white text-slate-950">
       <nav className="mx-auto flex max-w-7xl items-center gap-x-4 gap-y-2 px-4 py-3 text-sm">
         <Link href="/" className="font-semibold">
           Prometheus-клон
@@ -32,7 +32,7 @@ export async function SiteHeader() {
                   await signOut({ redirectTo: "/" });
                 }}
               >
-                <button type="submit" className="text-blue-600 underline">
+                <button type="submit" className="text-brand underline">
                   Вийти
                 </button>
               </form>

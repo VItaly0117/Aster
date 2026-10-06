@@ -8,13 +8,13 @@ export default function ForgotPasswordPage() {
   return (
     <main className="mx-auto w-full max-w-sm px-4 py-12">
       <h1 className="text-2xl font-semibold">Відновлення пароля</h1>
-      <p className="mt-2 text-sm text-neutral-500">
+      <p className="mt-2 text-sm text-muted">
         Вкажіть email, з яким ви реєструвалися. У навчальній версії посилання для скидання
         пароля з&apos;явиться просто тут, а не в листі.
       </p>
       <ForgotPasswordForm />
       <p className="mt-6 text-sm">
-        <Link className="text-blue-600 underline" href="/login">
+        <Link className="text-brand underline" href="/login">
           Повернутися до входу
         </Link>
       </p>

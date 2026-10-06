@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadDeleteImpact, loadLessonForEdit } from "@/lib/admin-content-data";
 import { DeleteImpact } from "../../../delete-impact";
+import { alertClassName } from "@/lib/ui-variants";
 
 // Підтвердження видалення уроку — Епік 14.
 export const dynamic = "force-dynamic";
@@ -18,7 +19,7 @@ export default async function DeleteLessonPage({ params }: PageProps<"/admin/cou
   if (!data) {
     return (
       <main>
-        <p role="alert" className="rounded bg-yellow-50 px-3 py-2 text-sm text-yellow-800">
+        <p role="alert" className={alertClassName("warning")}>
           Не вдалося завантажити урок. Спробуйте оновити сторінку пізніше.
         </p>
       </main>
@@ -29,7 +30,7 @@ export default async function DeleteLessonPage({ params }: PageProps<"/admin/cou
   }
   return (
     <main className="max-w-2xl">
-      <Link href={`/admin/courses/${courseId}/content/lessons/${lessonId}`} className="text-sm text-blue-600 underline">
+      <Link href={`/admin/courses/${courseId}/content/lessons/${lessonId}`} className="text-sm text-brand underline">
         ← До уроку
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">Видалити урок «{data.lesson.title}»?</h1>

@@ -30,7 +30,7 @@ export function ActionButton({
         {label}
       </button>
       {state.status === "error" && state.message && (
-        <span role="alert" className="mt-1 max-w-64 text-xs text-red-700">
+        <span role="alert" className="mt-1 max-w-64 text-xs text-danger">
           {state.message}
         </span>
       )}

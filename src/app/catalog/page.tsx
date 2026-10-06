@@ -60,7 +60,7 @@ function DataUnavailable() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12">
       <h1 className="text-3xl font-semibold">Каталог курсів</h1>
-      <p className="mt-4 text-slate-600">
+      <p className="mt-4 text-muted-strong">
         Каталог тимчасово недоступний. Спробуйте відкрити сторінку пізніше.
       </p>
     </main>
@@ -102,7 +102,7 @@ export default async function CatalogPage({
       <nav aria-label="Швидкі фільтри" className="mt-6 flex flex-wrap gap-3">
         {quickLinks.map((link) => (
           <Link
-            className="rounded-md border border-slate-300 px-3 py-2 text-sm underline"
+            className="rounded-md border border-line-strong px-3 py-2 text-sm underline"
             href={link.href}
             key={link.href}
           >
@@ -111,13 +111,13 @@ export default async function CatalogPage({
         ))}
       </nav>
 
-      <form action="/catalog" className="mt-8 rounded-lg border border-slate-200 p-4" method="get">
+      <form action="/catalog" className="mt-8 rounded-card border border-line p-4" method="get">
         {filters.discounted && <input type="hidden" name="discount" value="1" />}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="flex flex-col gap-2 sm:col-span-2">
             <span className="text-sm font-medium">Пошук</span>
             <input
-              className="rounded-md border border-slate-300 px-3 py-2"
+              className="rounded-md border border-line-strong px-3 py-2"
               defaultValue={filters.search ?? ""}
               name="search"
               placeholder="Назва, викладач або категорія"
@@ -128,7 +128,7 @@ export default async function CatalogPage({
           <label className="flex flex-col gap-2">
             <span className="text-sm font-medium">Категорія</span>
             <select
-              className="rounded-md border border-slate-300 px-3 py-2"
+              className="rounded-md border border-line-strong px-3 py-2"
               defaultValue={filters.category ?? ""}
               name="category"
             >
@@ -144,7 +144,7 @@ export default async function CatalogPage({
           <label className="flex flex-col gap-2">
             <span className="text-sm font-medium">Тип курсу</span>
             <select
-              className="rounded-md border border-slate-300 px-3 py-2"
+              className="rounded-md border border-line-strong px-3 py-2"
               defaultValue={filters.type ?? ""}
               name="type"
             >
@@ -157,7 +157,7 @@ export default async function CatalogPage({
           <label className="flex flex-col gap-2">
             <span className="text-sm font-medium">Рівень</span>
             <select
-              className="rounded-md border border-slate-300 px-3 py-2"
+              className="rounded-md border border-line-strong px-3 py-2"
               defaultValue={filters.level ?? ""}
               name="level"
             >
@@ -171,7 +171,7 @@ export default async function CatalogPage({
           <label className="flex flex-col gap-2">
             <span className="text-sm font-medium">Тривалість</span>
             <select
-              className="rounded-md border border-slate-300 px-3 py-2"
+              className="rounded-md border border-line-strong px-3 py-2"
               defaultValue={filters.durationBucket ?? ""}
               name="duration"
             >
@@ -185,7 +185,7 @@ export default async function CatalogPage({
           <label className="flex flex-col gap-2">
             <span className="text-sm font-medium">Рейтинг</span>
             <select
-              className="rounded-md border border-slate-300 px-3 py-2"
+              className="rounded-md border border-line-strong px-3 py-2"
               defaultValue={filters.ratingBucket ?? ""}
               name="rating"
             >
@@ -199,7 +199,7 @@ export default async function CatalogPage({
           <label className="flex flex-col gap-2">
             <span className="text-sm font-medium">Сортування</span>
             <select
-              className="rounded-md border border-slate-300 px-3 py-2"
+              className="rounded-md border border-line-strong px-3 py-2"
               defaultValue={sort}
               name="sort"
             >
@@ -214,21 +214,21 @@ export default async function CatalogPage({
         </div>
 
         <div className="mt-4 flex flex-wrap gap-3">
-          <button className="rounded-md bg-blue-700 px-4 py-2 text-white" type="submit">
+          <button className="rounded-md bg-brand-strong px-4 py-2 text-white" type="submit">
             Застосувати
           </button>
-          <Link className="rounded-md border border-slate-300 px-4 py-2 underline" href="/catalog">
+          <Link className="rounded-md border border-line-strong px-4 py-2 underline" href="/catalog">
             Скинути
           </Link>
         </div>
       </form>
 
       <div className="mt-8 flex items-center justify-between gap-4">
-        <p className="text-sm text-slate-600">Знайдено курсів: {coursesPage.totalItems}</p>
+        <p className="text-sm text-muted-strong">Знайдено курсів: {coursesPage.totalItems}</p>
       </div>
 
       {coursesPage.courses.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-slate-200 p-8 text-center">
+        <p className="mt-8 rounded-card border border-line p-8 text-center">
           Курсів не знайдено
         </p>
       ) : (
@@ -246,7 +246,7 @@ export default async function CatalogPage({
               Попередня
             </Link>
           ) : (
-            <span className="text-slate-500">Попередня</span>
+            <span className="text-muted">Попередня</span>
           )}
           <span>
             Сторінка {coursesPage.page} з {coursesPage.totalPages}
@@ -256,7 +256,7 @@ export default async function CatalogPage({
               Наступна
             </Link>
           ) : (
-            <span className="text-slate-500">Наступна</span>
+            <span className="text-muted">Наступна</span>
           )}
         </nav>
       ) : null}

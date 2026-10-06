@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useToast } from "@/components/toast-provider";
 import type { ClientQuizQuestion } from "@/lib/quiz";
+import { alertClassName } from "@/lib/ui-variants";
 
 // Форма проходження тесту — Епік 9. Правильних відповідей у браузері немає взагалі:
 // питання приходять через toClientQuiz(), а оцінку рахує сервер (/api/tests/[id]/submit).
@@ -87,14 +88,14 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
             return (
               <li key={question.id}>
                 {question.text}{" "}
-                <span className={item?.isCorrect ? "text-green-700" : "text-red-700"}>
+                <span className={item?.isCorrect ? "text-success" : "text-danger"}>
                   {item?.isCorrect ? "— вірно" : "— невірно"}
                 </span>
               </li>
             );
           })}
         </ol>
-        <button type="button" onClick={retry} className="rounded border px-4 py-2 text-sm">
+        <button type="button" onClick={retry} className="rounded-control border px-4 py-2 text-sm">
           Спробувати ще раз
         </button>
       </section>
@@ -109,7 +110,7 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
             {index + 1}. {question.text}
           </legend>
           {question.allowMultiple && (
-            <p className="text-xs text-neutral-500">Можна обрати кілька відповідей</p>
+            <p className="text-xs text-muted">Можна обрати кілька відповідей</p>
           )}
           {question.answers.map((answer) => {
             const checked = (answers[question.id] ?? []).includes(answer.id);
@@ -128,14 +129,14 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
         </fieldset>
       ))}
       {error && (
-        <p role="alert" className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className={alertClassName("danger")}>
           {error}
         </p>
       )}
       <button
         type="submit"
         disabled={submitting}
-        className="rounded bg-blue-600 px-4 py-2 text-sm text-white disabled:opacity-50"
+        className="rounded-control bg-brand px-4 py-2 text-sm text-white disabled:opacity-50"
       >
         {submitting ? "Надсилаємо…" : "Завершити тест"}
       </button>

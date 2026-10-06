@@ -15,13 +15,13 @@ export function MarkReviewedButton({ submissionId, reviewed }: { submissionId: s
         <button
           type="submit"
           disabled={isPending}
-          className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="rounded-control bg-brand px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
           {isPending ? "Збереження..." : "Позначити перевіреним"}
         </button>
       )}
       {state.message && (
-        <p role={state.status === "error" ? "alert" : "status"} className={state.status === "error" ? "text-sm text-red-700" : "text-sm text-green-700"}>
+        <p role={state.status === "error" ? "alert" : "status"} className={state.status === "error" ? "text-sm text-danger" : "text-sm text-success"}>
           {state.message}
         </p>
       )}

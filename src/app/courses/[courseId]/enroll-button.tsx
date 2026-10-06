@@ -47,14 +47,14 @@ export function EnrollButton({ courseId }: { courseId: string }) {
   return (
     <form className="mt-4" onSubmit={handleSubmit}>
       <button
-        className="w-full rounded-md bg-blue-700 px-4 py-3 font-medium text-white disabled:cursor-not-allowed disabled:bg-slate-400"
+        className="w-full rounded-md bg-brand-strong px-4 py-3 font-medium text-white disabled:cursor-not-allowed disabled:bg-slate-400"
         disabled={isSubmitting}
         type="submit"
       >
         {isSubmitting ? "Записуємо..." : "Записатися на курс"}
       </button>
       {error ? (
-        <p className="mt-2 text-sm text-red-700" role="alert">
+        <p className="mt-2 text-sm text-danger" role="alert">
           {error}
         </p>
       ) : null}

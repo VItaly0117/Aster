@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadModuleInCourse } from "@/lib/admin-content-data";
 import { LessonForm } from "../../content-forms";
+import { alertClassName } from "@/lib/ui-variants";
 
 // Новий урок у модулі — Епік 14. moduleId з URL перевіряємо на належність курсу (IDOR).
 export const dynamic = "force-dynamic";
@@ -17,7 +18,7 @@ export default async function NewLessonPage({ params, searchParams }: PageProps<
     console.error("[admin/content] Не вдалося завантажити модуль:", error);
     return (
       <main>
-        <p role="alert" className="rounded bg-yellow-50 px-3 py-2 text-sm text-yellow-800">
+        <p role="alert" className={alertClassName("warning")}>
           Не вдалося завантажити модуль. Спробуйте оновити сторінку пізніше.
         </p>
       </main>
@@ -29,11 +30,11 @@ export default async function NewLessonPage({ params, searchParams }: PageProps<
 
   return (
     <main className="max-w-3xl">
-      <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-blue-600 underline">
+      <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand underline">
         ← До структури курсу
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">Новий урок</h1>
-      <p className="mt-1 text-sm text-neutral-500">
+      <p className="mt-1 text-sm text-muted">
         {moduleRow.course.title} → {moduleRow.title}
       </p>
       <div className="mt-6">

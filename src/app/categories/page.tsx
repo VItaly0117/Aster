@@ -22,7 +22,7 @@ export default async function CategoriesPage() {
     {!categories ? <p role="status">Категорії тимчасово недоступні. Спробуйте пізніше.</p>
       : categories.length === 0 ? <p className="mt-6">Категорій поки немає.</p>
       : <ul className="mt-6 grid gap-4 sm:grid-cols-2">{categories.map((category) =>
-        <li key={category.id} className="rounded border p-4">
+        <li key={category.id} className="rounded-control border p-4">
           <Link className="underline" href={`/categories/${encodeURIComponent(category.slug)}`}>{category.name}</Link>
           <p>Опублікованих курсів: {category._count.courses}</p>
         </li>)}</ul>}

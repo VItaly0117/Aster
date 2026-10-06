@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { loadCourseForEdit, loadCourseFormOptions } from "@/lib/admin-courses-data";
 import { PublishToggle } from "../../course-controls";
 import { CourseForm } from "../../course-form";
+import { alertClassName, cx } from "@/lib/ui-variants";
 
 // Редагування курсу — Епік 14: дані курсу, публікація, перехід до видалення.
 export const dynamic = "force-dynamic";
@@ -25,7 +26,7 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
   if (data.type === "error") {
     return (
       <main>
-        <p role="alert" className="rounded bg-yellow-50 px-3 py-2 text-sm text-yellow-800">
+        <p role="alert" className={alertClassName("warning")}>
           Не вдалося завантажити курс. Спробуйте оновити сторінку пізніше.
         </p>
       </main>
@@ -38,23 +39,23 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
 
   return (
     <main className="max-w-3xl">
-      <Link href="/admin/courses" className="text-sm text-blue-600 underline">
+      <Link href="/admin/courses" className="text-sm text-brand underline">
         ← До курсів
       </Link>
       <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold">{course.title}</h1>
-          <p className="mt-1 text-sm text-neutral-500">
+          <p className="mt-1 text-sm text-muted">
             {course.isPublished ? "Опубліковано" : "Чернетка"} · модулів: {course._count.modules} · записів:{" "}
             {course._count.enrollments}
             {" · "}
-            <Link href={`/admin/courses/${course.id}/content`} className="text-blue-600 underline">
+            <Link href={`/admin/courses/${course.id}/content`} className="text-brand underline">
               Структура курсу (модулі й уроки)
             </Link>
             {course.isPublished && (
               <>
                 {" · "}
-                <Link href={`/courses/${course.id}`} className="text-blue-600 underline">
+                <Link href={`/courses/${course.id}`} className="text-brand underline">
                   Сторінка курсу
                 </Link>
               </>
@@ -65,7 +66,7 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
       </div>
 
       {created === "1" && (
-        <p role="status" className="mt-4 rounded bg-green-50 px-3 py-2 text-sm text-green-700">
+        <p role="status" className={cx(alertClassName("success"), "mt-4")}>
           Курс створено як чернетку. Додайте модулі та уроки, потім опублікуйте.
         </p>
       )}
@@ -78,9 +79,9 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
         />
       </div>
 
-      <section className="mt-10 border-t border-neutral-200 pt-6">
-        <h2 className="text-lg font-semibold text-red-700">Небезпечна зона</h2>
-        <Link href={`/admin/courses/${course.id}/delete`} className="mt-2 inline-block text-sm text-red-700 underline">
+      <section className="mt-10 border-t border-line pt-6">
+        <h2 className="text-lg font-semibold text-danger">Небезпечна зона</h2>
+        <Link href={`/admin/courses/${course.id}/delete`} className="mt-2 inline-block text-sm text-danger underline">
           Видалити курс…
         </Link>
       </section>

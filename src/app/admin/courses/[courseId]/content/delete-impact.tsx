@@ -1,5 +1,6 @@
 import { canDeleteContent, type ContentDeleteInput } from "@/lib/content-rules";
 import { ConfirmDeleteForm } from "./content-forms";
+import { alertClassName, cx } from "@/lib/ui-variants";
 
 // Спільна частина сторінок підтвердження видалення модуля/уроку: пояснює наслідки каскаду.
 // Server Action ще раз перевіряє правило в транзакції під блокуванням рядка.
@@ -19,7 +20,7 @@ export function DeleteImpact({
   const rule = canDeleteContent(kind, impact);
   if (!rule.ok) {
     return (
-      <p role="alert" className="mt-4 rounded bg-red-50 px-3 py-2 text-sm text-red-700">
+      <p role="alert" className={cx(alertClassName("danger"), "mt-4")}>
         {rule.message}
       </p>
     );

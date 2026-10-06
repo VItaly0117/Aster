@@ -21,7 +21,7 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
 
   return (
     <main className="space-y-8">
-      <Link className="text-sm text-blue-600 underline" href={`/admin/users?q=${encodeURIComponent(user.email)}`}>
+      <Link className="text-sm text-brand underline" href={`/admin/users?q=${encodeURIComponent(user.email)}`}>
         ← До списку користувачів
       </Link>
       <section className="flex flex-wrap items-center gap-4">
@@ -31,8 +31,8 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
         )}
         <div>
           <h1 className="text-2xl font-semibold">{user.firstName} {user.lastName}</h1>
-          <p className="text-neutral-600">{user.email}</p>
-          <p className="text-sm text-neutral-500">
+          <p className="text-muted-strong">{user.email}</p>
+          <p className="text-sm text-muted">
             {user.role === "ADMIN" ? "Адміністратор" : "Студент"} · {user.isBlocked ? "Заблокований" : "Активний"} ·
             зареєстровано {dateFormatter.format(user.createdAt)}
           </p>
@@ -48,8 +48,8 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
           ["Відповідей на завдання", user._count.assignmentAnswers],
           ["Відгуків", user._count.reviews],
         ].map(([label, value]) => (
-          <div key={label} className="rounded border border-neutral-200 p-3">
-            <dt className="text-neutral-500">{label}</dt>
+          <div key={label} className="rounded-control border border-line p-3">
+            <dt className="text-muted">{label}</dt>
             <dd className="text-xl font-semibold">{value}</dd>
           </div>
         ))}
@@ -58,13 +58,13 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
       <section>
         <h2 className="text-lg font-semibold">Курси</h2>
         {user.enrollments.length === 0 ? (
-          <p className="mt-2 text-sm text-neutral-500">Користувач ще не записаний на курси.</p>
+          <p className="mt-2 text-sm text-muted">Користувач ще не записаний на курси.</p>
         ) : (
-          <ul className="mt-2 divide-y divide-neutral-100 text-sm">
+          <ul className="mt-2 divide-y divide-line-soft text-sm">
             {user.enrollments.map((enrollment) => (
               <li key={enrollment.course.id} className="flex flex-wrap justify-between gap-2 py-2">
-                <Link className="text-blue-600 underline" href={`/courses/${enrollment.course.id}`}>{enrollment.course.title}</Link>
-                <span className="text-neutral-600">
+                <Link className="text-brand underline" href={`/courses/${enrollment.course.id}`}>{enrollment.course.title}</Link>
+                <span className="text-muted-strong">
                   {enrollment.status === "COMPLETED" ? "Завершено" : "Навчається"} · {percentByCourse.get(enrollment.course.id) ?? 0}% ·
                   з {dateFormatter.format(enrollment.enrolledAt)}{enrollment.paymentStatus === "DEMO_PAID" ? " · демо-оплата" : ""}
                 </span>
@@ -77,12 +77,12 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
       <section>
         <h2 className="text-lg font-semibold">Сертифікати</h2>
         {user.certificates.length === 0 ? (
-          <p className="mt-2 text-sm text-neutral-500">Сертифікатів немає.</p>
+          <p className="mt-2 text-sm text-muted">Сертифікатів немає.</p>
         ) : (
           <ul className="mt-2 space-y-1 text-sm">
             {user.certificates.map((certificate) => (
               <li key={certificate.certificateNumber}>
-                <Link className="text-blue-600 underline" href={`/certificates/${certificate.certificateNumber}`}>
+                <Link className="text-brand underline" href={`/certificates/${certificate.certificateNumber}`}>
                   {certificate.certificateNumber}
                 </Link>{" "}
                 — {certificate.course.title}, {dateFormatter.format(certificate.issuedAt)}
