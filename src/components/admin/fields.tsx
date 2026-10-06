@@ -4,14 +4,14 @@ import type { AdminFormState } from "@/lib/admin-form-state";
 // Поля форм адмінки (Епіки 3, 13–14). Лише розмітка; валідує сервер.
 
 const controlClassName =
-  "mt-1 block w-full rounded border border-neutral-300 px-3 py-2 text-sm aria-invalid:border-red-500";
+  "mt-1 block w-full rounded-control border border-line-strong px-3 py-2 text-sm aria-invalid:border-red-500";
 
 function FieldShell({ label, fieldId, error, hint, children }: { label: string; fieldId: string; error?: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block" htmlFor={fieldId}>
       <span className="text-sm font-medium">{label}</span>
       {children}
-      {hint && !error && <span className="mt-1 block text-xs text-neutral-500">{hint}</span>}
+      {hint && !error && <span className="mt-1 block text-xs text-muted">{hint}</span>}
       {error && (
         <span id={`${fieldId}-error`} className="mt-1 block text-sm text-red-600">
           {error}
@@ -73,7 +73,7 @@ export function FormMessage({ state }: { state: AdminFormState }) {
   return (
     <p
       role={isError ? "alert" : "status"}
-      className={`rounded px-3 py-2 text-sm ${isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"}`}
+      className={`rounded-control px-3 py-2 text-sm ${isError ? "bg-danger-soft text-danger" : "bg-success-soft text-success"}`}
     >
       {state.message}
     </p>
@@ -81,8 +81,8 @@ export function FormMessage({ state }: { state: AdminFormState }) {
 }
 
 export const primaryButtonClassName =
-  "rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-60";
+  "rounded-control bg-brand px-4 py-2 text-sm font-medium text-white disabled:opacity-60";
 export const secondaryButtonClassName =
-  "rounded border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-100 disabled:opacity-60";
+  "rounded-control border border-line-strong px-3 py-1.5 text-sm hover:bg-surface-muted disabled:opacity-60";
 export const dangerButtonClassName =
-  "rounded border border-red-300 px-3 py-1.5 text-sm text-red-700 hover:bg-red-50 disabled:opacity-60";
+  "rounded-control border border-danger-line px-3 py-1.5 text-sm text-danger hover:bg-danger-soft disabled:opacity-60";

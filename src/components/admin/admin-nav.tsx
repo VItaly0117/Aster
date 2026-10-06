@@ -31,15 +31,15 @@ export function AdminNav() {
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`block rounded px-3 py-2 ${active ? "bg-neutral-900 text-white" : "hover:bg-neutral-100"}`}
+              className={`block rounded-control px-3 py-2 ${active ? "bg-neutral-900 text-white" : "hover:bg-surface-muted"}`}
             >
               {item.label}
             </Link>
           </li>
         );
       })}
-      <li className="mt-2 border-t border-neutral-200 pt-2">
-        <Link href="/" className="block rounded px-3 py-2 text-neutral-600 hover:bg-neutral-100">
+      <li className="mt-2 border-t border-line pt-2">
+        <Link href="/" className="block rounded-control px-3 py-2 text-muted-strong hover:bg-surface-muted">
           ← На сайт
         </Link>
       </li>

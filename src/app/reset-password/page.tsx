@@ -14,9 +14,9 @@ export default async function ResetPasswordPage({ searchParams }: PageProps<"/re
       {tokenValue ? (
         <ResetPasswordForm token={tokenValue} />
       ) : (
-        <p className="mt-4 text-sm text-red-700">
+        <p className="mt-4 text-sm text-danger">
           Посилання неповне: відсутній токен.{" "}
-          <Link className="text-blue-600 underline" href="/forgot-password">
+          <Link className="text-brand underline" href="/forgot-password">
             Запросіть нове посилання
           </Link>
           .

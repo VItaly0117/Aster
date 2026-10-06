@@ -9,7 +9,7 @@ import { SubmissionStatusBadge } from "./status-badge";
 export const dynamic = "force-dynamic";
 
 const dateFormatter = new Intl.DateTimeFormat("uk-UA", { dateStyle: "medium", timeStyle: "short" });
-const inputClassName = "rounded border border-neutral-300 px-3 py-2 text-sm";
+const inputClassName = "rounded-control border border-line-strong px-3 py-2 text-sm";
 
 export default async function AdminAssignmentsPage({ searchParams }: PageProps<"/admin/assignments">) {
   await requireAdmin();
@@ -23,7 +23,7 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
 
       <form action="/admin/assignments" method="get" className="mt-4 flex flex-wrap items-end gap-3">
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-neutral-600">Курс</span>
+          <span className="mb-1 text-muted-strong">Курс</span>
           <select name="course" defaultValue={filters.courseId ?? ""} className={inputClassName}>
             <option value="">Усі курси</option>
             {courses.map((course) => (
@@ -32,32 +32,32 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
           </select>
         </label>
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-neutral-600">Статус</span>
+          <span className="mb-1 text-muted-strong">Статус</span>
           <select name="status" defaultValue={filters.status ?? ""} className={inputClassName}>
             <option value="">Усі</option>
             <option value="SUBMITTED">{SUBMISSION_STATUS_LABELS.SUBMITTED}</option>
             <option value="REVIEWED">{SUBMISSION_STATUS_LABELS.REVIEWED}</option>
           </select>
         </label>
-        <button type="submit" className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white">
+        <button type="submit" className="rounded-control bg-brand px-4 py-2 text-sm font-medium text-white">
           Застосувати
         </button>
         {hasFilters && (
-          <Link href="/admin/assignments" className="py-2 text-sm text-blue-600 underline">
+          <Link href="/admin/assignments" className="py-2 text-sm text-brand underline">
             Скинути фільтри
           </Link>
         )}
       </form>
 
       {!loaded ? (
-        <p role="alert" className="mt-6 text-sm text-red-700">Не вдалося завантажити відповіді. Спробуйте оновити сторінку.</p>
+        <p role="alert" className="mt-6 text-sm text-danger">Не вдалося завантажити відповіді. Спробуйте оновити сторінку.</p>
       ) : submissions.length === 0 ? (
-        <p className="mt-6 text-sm text-neutral-500">{hasFilters ? "За цими фільтрами відповідей немає." : "Студенти ще не надсилали відповідей."}</p>
+        <p className="mt-6 text-sm text-muted">{hasFilters ? "За цими фільтрами відповідей немає." : "Студенти ще не надсилали відповідей."}</p>
       ) : (
         <div className="mt-6 overflow-x-auto">
-          <p className="mb-2 text-sm text-neutral-500">Знайдено: {window.totalItems}</p>
+          <p className="mb-2 text-sm text-muted">Знайдено: {window.totalItems}</p>
           <table className="w-full min-w-[40rem] text-left text-sm">
-            <thead className="border-b border-neutral-200 text-neutral-500">
+            <thead className="border-b border-line text-muted">
               <tr>
                 <th className="py-2 pr-3 font-medium">Студент</th>
                 <th className="py-2 pr-3 font-medium">Курс і урок</th>
@@ -68,19 +68,19 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
             </thead>
             <tbody>
               {submissions.map((submission) => (
-                <tr key={submission.id} className="border-b border-neutral-100 align-top">
+                <tr key={submission.id} className="border-b border-line-soft align-top">
                   <td className="py-2 pr-3">
                     <p className="font-medium">{submission.user.firstName} {submission.user.lastName}</p>
-                    <p className="text-neutral-500">{submission.user.email}</p>
+                    <p className="text-muted">{submission.user.email}</p>
                   </td>
                   <td className="py-2 pr-3">
                     <p>{submission.assignment.lesson.module.course.title}</p>
-                    <p className="text-neutral-500">{submission.assignment.lesson.title}</p>
+                    <p className="text-muted">{submission.assignment.lesson.title}</p>
                   </td>
-                  <td className="py-2 pr-3 text-neutral-500">{dateFormatter.format(submission.submittedAt)}</td>
+                  <td className="py-2 pr-3 text-muted">{dateFormatter.format(submission.submittedAt)}</td>
                   <td className="py-2 pr-3"><SubmissionStatusBadge status={submission.status} /></td>
                   <td className="py-2">
-                    <Link className="text-blue-600 underline" href={`/admin/assignments/${submission.id}`}>
+                    <Link className="text-brand underline" href={`/admin/assignments/${submission.id}`}>
                       Переглянути
                     </Link>
                   </td>
@@ -93,9 +93,9 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
 
       {window.totalPages > 1 && (
         <nav aria-label="Сторінки відповідей" className="mt-6 flex items-center gap-4 text-sm">
-          {window.hasPrev && <Link className="text-blue-600 underline" href={buildSubmissionListHref(filters, window.page - 1)}>← Попередня</Link>}
+          {window.hasPrev && <Link className="text-brand underline" href={buildSubmissionListHref(filters, window.page - 1)}>← Попередня</Link>}
           <span>Сторінка {window.page} з {window.totalPages}</span>
-          {window.hasNext && <Link className="text-blue-600 underline" href={buildSubmissionListHref(filters, window.page + 1)}>Наступна →</Link>}
+          {window.hasNext && <Link className="text-brand underline" href={buildSubmissionListHref(filters, window.page + 1)}>Наступна →</Link>}
         </nav>
       )}
     </main>

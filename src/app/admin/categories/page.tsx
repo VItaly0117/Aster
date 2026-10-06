@@ -1,5 +1,6 @@
 import { loadCategoriesWithCounts } from "@/lib/admin-courses-data";
 import { CategoryRow, NewCategoryForm } from "./category-forms";
+import { alertClassName, cx } from "@/lib/ui-variants";
 
 // Довідник категорій — Епік 3 (адмінська частина): створення, перейменування, видалення.
 // Категорію з курсами видалити не можна (canDeleteReference).
@@ -20,17 +21,17 @@ export default async function AdminCategoriesPage() {
         <NewCategoryForm />
       </div>
       {categories === null ? (
-        <p role="alert" className="mt-4 rounded bg-yellow-50 px-3 py-2 text-sm text-yellow-800">
+        <p role="alert" className={cx(alertClassName("warning"), "mt-4")}>
           Не вдалося завантажити категорії. Спробуйте оновити сторінку пізніше.
         </p>
       ) : categories.length === 0 ? (
-        <p className="mt-6 text-sm text-neutral-500">Категорій ще немає.</p>
+        <p className="mt-6 text-sm text-muted">Категорій ще немає.</p>
       ) : (
-        <ul className="mt-6 divide-y divide-neutral-100">
+        <ul className="mt-6 divide-y divide-line-soft">
           {categories.map((category) => (
             <li key={category.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-start sm:justify-between">
               <CategoryRow id={category.id} name={category.name} />
-              <p className="text-sm text-neutral-500">
+              <p className="text-sm text-muted">
                 <code>{category.slug}</code> · курсів: {category._count.courses}
               </p>
             </li>

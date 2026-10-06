@@ -12,10 +12,10 @@ export function PasswordStrengthMeter({ password, userInputs = [] }: { password:
   }
   return (
     <div className="-mt-2 text-sm" aria-live="polite">
-      <div className="h-1.5 rounded bg-neutral-200" aria-hidden>
-        <div className={`h-1.5 rounded ${BAR_COLORS[view.score]}`} style={{ width: `${view.percent}%` }} />
+      <div className="h-1.5 rounded-control bg-neutral-200" aria-hidden>
+        <div className={`h-1.5 rounded-control ${BAR_COLORS[view.score]}`} style={{ width: `${view.percent}%` }} />
       </div>
-      <p className="mt-1 text-neutral-600">
+      <p className="mt-1 text-muted-strong">
         Надійність: <strong>{view.label}</strong>
         {view.hint && <span>. {view.hint}</span>}
       </p>

@@ -9,8 +9,8 @@ export function PriceTag({ price, discountPrice }: { price: number; discountPric
   }
   return (
     <>
-      <s className="mr-2 font-normal text-slate-500">{formatPrice(price)}</s>
-      <span className="text-red-700">{formatPrice(actual)}</span>
+      <s className="mr-2 font-normal text-muted">{formatPrice(price)}</s>
+      <span className="text-danger">{formatPrice(actual)}</span>
     </>
   );
 }

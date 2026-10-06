@@ -11,7 +11,7 @@ export default async function AdminBlogPage({ searchParams }: { searchParams: Pr
     {status.error && <p role="alert">Не вдалося виконати дію. Перевірте дані та повторіть спробу.</p>}
     {status.success && <p role="status">Зміни збережено.</p>}
     <Link className="my-4 inline-block underline" href="/admin/blog/new">Створити статтю</Link>
-    {!posts ? <p>Блог тимчасово недоступний.</p> : posts.length === 0 ? <p>Статей поки немає.</p> : <ul className="space-y-4">{posts.map(post => <li key={post.id} className="rounded border p-4">
+    {!posts ? <p>Блог тимчасово недоступний.</p> : posts.length === 0 ? <p>Статей поки немає.</p> : <ul className="space-y-4">{posts.map(post => <li key={post.id} className="rounded-control border p-4">
       <h2 className="text-xl"><Link className="underline" href={`/admin/blog/${post.id}`}>{post.title}</Link></h2><p>{post.isPublished ? "Опубліковано" : "Чернетка"}</p>
       <form action={changePublication} className="mt-2"><input type="hidden" name="id" value={post.id} /><input type="hidden" name="mode" value={post.isPublished ? "unpublish" : "publish"} /><button className="underline">{post.isPublished ? "Зняти з публікації" : "Опублікувати"}</button></form>
     </li>)}</ul>}

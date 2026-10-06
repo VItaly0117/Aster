@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { canDeleteCourse } from "@/lib/course-rules";
 import { prisma } from "@/lib/prisma";
 import { DeleteCourseForm, PublishToggle } from "../../course-controls";
+import { alertClassName } from "@/lib/ui-variants";
 
 // Окремий крок підтвердження видалення курсу — Епік 14. Правило (canDeleteCourse) ще раз
 // перевіряється в Server Action у транзакції, ця сторінка лише пояснює наслідки.
@@ -32,7 +33,7 @@ export default async function DeleteCoursePage({ params }: PageProps<"/admin/cou
   if (data.type === "error") {
     return (
       <main>
-        <p role="alert" className="rounded bg-yellow-50 px-3 py-2 text-sm text-yellow-800">
+        <p role="alert" className={alertClassName("warning")}>
           Не вдалося завантажити курс. Спробуйте оновити сторінку пізніше.
         </p>
       </main>
@@ -46,7 +47,7 @@ export default async function DeleteCoursePage({ params }: PageProps<"/admin/cou
 
   return (
     <main className="max-w-2xl">
-      <Link href={`/admin/courses/${course.id}/edit`} className="text-sm text-blue-600 underline">
+      <Link href={`/admin/courses/${course.id}/edit`} className="text-sm text-brand underline">
         ← До редагування
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">Видалити курс «{course.title}»?</h1>
@@ -61,7 +62,7 @@ export default async function DeleteCoursePage({ params }: PageProps<"/admin/cou
         </div>
       ) : (
         <div className="mt-4 space-y-4">
-          <p role="alert" className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p role="alert" className={alertClassName("danger")}>
             Видалити не можна. {rule.message}
           </p>
           {rule.suggestUnpublish && <PublishToggle courseId={course.id} isPublished={course.isPublished} />}

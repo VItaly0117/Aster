@@ -59,12 +59,12 @@ export async function SimilarCourses({ current, userId }: { current: SimilarBase
       </h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-3">
         {similar.map((course) => (
-          <li key={course.id} className="rounded-lg border border-slate-200 p-4">
-            <Link className="font-medium text-blue-700 underline" href={`/courses/${course.id}`}>
+          <li key={course.id} className="rounded-card border border-line p-4">
+            <Link className="font-medium text-brand-strong underline" href={`/courses/${course.id}`}>
               {course.title}
             </Link>
-            <p className="mt-2 line-clamp-3 text-sm text-slate-600">{course.shortDescription}</p>
-            <p className="mt-3 text-sm text-slate-500">
+            <p className="mt-2 line-clamp-3 text-sm text-muted-strong">{course.shortDescription}</p>
+            <p className="mt-3 text-sm text-muted">
               {formatLevel(course.level)} · {formatPrice(course.price)}
             </p>
           </li>

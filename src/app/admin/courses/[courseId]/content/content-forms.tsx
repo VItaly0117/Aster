@@ -20,7 +20,7 @@ import {
   saveLessonAction,
 } from "./actions";
 
-const inlineInputClassName = "rounded border border-neutral-300 px-3 py-1.5 text-sm";
+const inlineInputClassName = "rounded-control border border-line-strong px-3 py-1.5 text-sm";
 
 export function AddModuleForm({ courseId }: { courseId: string }) {
   const [state, formAction, isPending] = useActionState(addModuleAction, INITIAL_ADMIN_FORM_STATE);
@@ -64,7 +64,7 @@ export function RenameModuleForm({ courseId, moduleId, title }: { courseId: stri
           Перейменувати
         </button>
       </div>
-      {state.status === "error" && <span role="alert" className="text-xs text-red-700">{state.message}</span>}
+      {state.status === "error" && <span role="alert" className="text-xs text-danger">{state.message}</span>}
     </form>
   );
 }

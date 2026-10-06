@@ -5,6 +5,7 @@ import { useToast } from "@/components/toast-provider";
 import { FormError, FormField, submitButtonClassName } from "@/components/form-field";
 import { INITIAL_PROFILE_FORM_STATE, type ProfileFormState } from "@/lib/profile";
 import { changePassword, updateProfile } from "./actions";
+import { alertClassName } from "@/lib/ui-variants";
 
 function FormSuccess({ state }: { state: ProfileFormState }) {
   const notify = useToast();
@@ -16,7 +17,7 @@ function FormSuccess({ state }: { state: ProfileFormState }) {
     return null;
   }
   return (
-    <p role="status" className="rounded bg-green-50 px-3 py-2 text-sm text-green-700">
+    <p role="status" className={alertClassName("success")}>
       {state.message}
     </p>
   );

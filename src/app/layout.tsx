@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ToastProvider>
           <a
             href="#main-content"
-            className="sr-only z-[100] rounded bg-white px-4 py-2 font-medium text-blue-700 shadow focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+            className="sr-only z-[100] rounded-control bg-white px-4 py-2 font-medium text-brand-strong shadow focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
           >
             Перейти до змісту
           </a>

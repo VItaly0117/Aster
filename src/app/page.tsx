@@ -129,10 +129,10 @@ function CourseSection({
   return (
     <section className={`px-4 py-16 sm:px-6 lg:py-24 ${className}`} id={id}>
       <div className="mx-auto max-w-7xl">
-        <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-slate-50">
+        <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
           {title}
         </h2>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">
+        <p className="mt-3 max-w-2xl text-base leading-7 text-muted-strong">
           {description}
         </p>
 
@@ -148,7 +148,7 @@ function CourseSection({
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 px-6 py-10 text-slate-600 dark:border-slate-700 dark:text-slate-300">
+          <div className="mt-10 rounded-2xl border border-dashed border-line-strong px-6 py-10 text-muted-strong">
             Курсів поки немає. Завітайте пізніше.
           </div>
         )}
@@ -168,19 +168,19 @@ export default async function Home() {
     ]);
 
   return (
-    <div className="min-h-[100dvh] bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-slate-50">
+    <div className="min-h-[100dvh] bg-slate-50 text-slate-950">
 
       <main>
         <section className="px-4 py-12 sm:px-6 lg:py-20">
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl">
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-strong">
                 Навчання у власному темпі
               </p>
-              <h1 className="mt-5 text-4xl font-black leading-[1.05] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl dark:text-slate-50">
+              <h1 className="mt-5 text-4xl font-black leading-[1.05] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
                 Знання, що допомагають рухатися далі
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300">
+              <p className="mt-6 max-w-xl text-lg leading-8 text-muted-strong">
                 Обирайте практичні курси, навчайтеся онлайн і розвивайте навички для
                 наступного професійного кроку.
               </p>
@@ -192,16 +192,16 @@ export default async function Home() {
                   name="search"
                   type="search"
                   placeholder="Наприклад, Python"
-                  className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-950"
+                  className="min-w-0 flex-1 rounded-xl border border-line-strong bg-white px-4 py-3 text-slate-950"
                 />
                 <button
                   type="submit"
-                  className="rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-800 active:translate-y-px dark:bg-blue-500 dark:text-slate-950 dark:hover:bg-blue-400"
+                  className="rounded-xl bg-brand-strong px-6 py-3 font-bold text-white hover:bg-blue-800 active:translate-y-px"
                 >
                   Знайти
                 </button>
               </form>
-              <Link className="mt-4 inline-block font-semibold text-blue-700 underline dark:text-blue-300" href="/catalog">
+              <Link className="mt-4 inline-block font-semibold text-brand-strong underline" href="/catalog">
                 Увесь каталог
               </Link>
             </div>
@@ -209,24 +209,24 @@ export default async function Home() {
         </section>
 
         <CourseSection
-          className="border-t border-slate-200 dark:border-slate-800"
+          className="border-t border-line"
           courses={popularCourses}
           description="Курси, які зараз збирають найбільшу навчальну спільноту."
           id="popular-courses"
           title="Популярні курси"
         />
 
-        <section className="bg-blue-50 px-4 py-16 sm:px-6 lg:py-20 dark:bg-slate-900">
+        <section className="bg-blue-50 px-4 py-16 sm:px-6 lg:py-20">
           <div className="mx-auto max-w-7xl">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Популярні категорії</h2>
-            <p className="mt-3 max-w-2xl leading-7 text-slate-600 dark:text-slate-300">
+            <p className="mt-3 max-w-2xl leading-7 text-muted-strong">
               Почніть із теми, яка відповідає вашим цілям та інтересам.
             </p>
             {categories.length > 0 ? (
               <div className="mt-8 flex flex-wrap gap-3">
                 {categories.map((category) => (
                   <Link
-                    className="rounded-xl border border-blue-200 bg-white px-5 py-3 font-semibold text-slate-800 hover:border-blue-600 hover:text-blue-700 active:translate-y-px dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-blue-400 dark:hover:text-blue-300"
+                    className="rounded-xl border border-blue-200 bg-white px-5 py-3 font-semibold text-slate-800 hover:border-blue-600 hover:text-brand-strong active:translate-y-px"
                     href={categoryCatalogHref(category)}
                     key={category}
                   >
@@ -235,7 +235,7 @@ export default async function Home() {
                 ))}
               </div>
             ) : (
-              <div className="mt-8 rounded-2xl border border-dashed border-blue-300 px-6 py-8 text-slate-600 dark:border-slate-700 dark:text-slate-300">
+              <div className="mt-8 rounded-2xl border border-dashed border-blue-300 px-6 py-8 text-muted-strong">
                 Категорії незабаром з’являться тут.
               </div>
             )}
@@ -250,7 +250,7 @@ export default async function Home() {
         />
 
         <CourseSection
-          className="bg-slate-100 dark:bg-slate-900"
+          className="bg-slate-100"
           courses={freeCourses}
           description="Навчайтеся без оплати та формуйте корисні навички крок за кроком."
           id="free-courses"
@@ -264,7 +264,7 @@ export default async function Home() {
           title="Професійні програми"
         />
 
-        <section className="border-y border-slate-200 bg-blue-950 px-4 py-16 text-blue-50 sm:px-6 lg:py-24 dark:border-slate-800">
+        <section className="border-y border-line bg-blue-950 px-4 py-16 text-blue-50 sm:px-6 lg:py-24">
           <div className="mx-auto max-w-7xl">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Відгуки</h2>
             <div className="mt-10 grid gap-5 md:grid-cols-[1.2fr_0.8fr]">
@@ -293,7 +293,7 @@ export default async function Home() {
         <section className="px-4 py-16 sm:px-6 lg:py-24">
           <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[0.7fr_1.3fr] md:items-start">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Про платформу</h2>
-            <div className="max-w-3xl space-y-5 text-lg leading-8 text-slate-600 dark:text-slate-300">
+            <div className="max-w-3xl space-y-5 text-lg leading-8 text-muted-strong">
               <p>
                 Prometheus-клон створено як навчальну платформу, де якісні онлайн-курси
                 легко знайти, пройти та завершити у зручному темпі.

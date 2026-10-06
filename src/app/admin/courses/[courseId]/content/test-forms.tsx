@@ -6,7 +6,7 @@ import { INITIAL_ADMIN_FORM_STATE } from "@/lib/admin-form-state";
 import { MAX_ANSWERS } from "@/lib/test-validation";
 import { createTestAction, renameTestAction, saveAssignmentAction, saveQuestionAction } from "./test-actions";
 
-const inputClassName = "rounded border border-neutral-300 px-3 py-1.5 text-sm";
+const inputClassName = "rounded-control border border-line-strong px-3 py-1.5 text-sm";
 
 interface QuestionValue {
   text: string;
@@ -61,7 +61,7 @@ function QuestionFields({ initial, idPrefix }: { initial: QuestionValue; idPrefi
         </label>
       </fieldset>
       <div className="space-y-2">
-        <p className="text-sm text-neutral-600">
+        <p className="text-sm text-muted-strong">
           Варіанти (2–{MAX_ANSWERS}; порожні рядки ігноруються). Позначте {multiple ? "правильні" : "правильний"}:
         </p>
         {rows.map((row, index) => (

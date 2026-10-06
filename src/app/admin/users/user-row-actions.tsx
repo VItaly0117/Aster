@@ -5,8 +5,11 @@ import { updateAdminUser, type AdminUserFormState } from "./actions";
 
 const INITIAL_STATE: AdminUserFormState = { status: "idle" };
 
-const buttonClassName =
-  "rounded border border-neutral-300 px-2 py-1 text-xs hover:bg-neutral-100 disabled:opacity-50";
+// Колір межі НЕ входить у базовий набір: два класи border-* на одному елементі конфліктують, а переможця
+// визначає порядок у згенерованому CSS, а не порядок у атрибуті class.
+const baseButtonClassName = "rounded-control border px-2 py-1 text-xs disabled:opacity-50";
+const buttonClassName = `${baseButtonClassName} border-line-strong hover:bg-surface-muted`;
+const dangerButtonClassName = `${baseButtonClassName} border-danger-line text-danger hover:bg-danger-soft`;
 
 export function UserRowActions({
   userId,
@@ -48,7 +51,7 @@ export function UserRowActions({
               name="intent"
               value="block"
               disabled={isPending}
-              className={`${buttonClassName} border-red-300 text-red-700 hover:bg-red-50`}
+              className={dangerButtonClassName}
             >
               Заблокувати
             </button>
@@ -56,7 +59,7 @@ export function UserRowActions({
         )}
       </div>
       {state.status !== "idle" && state.message && (
-        <p role={state.status === "error" ? "alert" : "status"} className={`text-xs ${state.status === "error" ? "text-red-700" : "text-green-700"}`}>
+        <p role={state.status === "error" ? "alert" : "status"} className={`text-xs ${state.status === "error" ? "text-danger" : "text-success"}`}>
           {state.message}
         </p>
       )}

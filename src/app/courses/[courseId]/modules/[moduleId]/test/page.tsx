@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { toClientQuiz } from "@/lib/quiz";
 import { canAccessCourse, loadTest, type LoadedTest } from "@/lib/test-data";
 import { QuizForm } from "./quiz-form";
+import { alertClassName } from "@/lib/ui-variants";
 
 export const dynamic = "force-dynamic";
 
@@ -56,7 +57,7 @@ export default async function ModuleTestPage({
   if (data.status === "unavailable") {
     return (
       <main className="mx-auto w-full max-w-3xl px-4 py-12">
-        <p role="alert" className="rounded bg-yellow-50 px-3 py-2 text-sm text-yellow-800">
+        <p role="alert" className={alertClassName("warning")}>
           Дані тимчасово недоступні. Спробуйте пізніше.
         </p>
       </main>
@@ -76,13 +77,13 @@ export default async function ModuleTestPage({
       <Breadcrumbs items={[{ label: test.courseTitle, href: `/courses/${test.courseId}` }, { label: test.moduleTitle }, { label: test.title }]} />
       <h1 className="text-2xl font-semibold">{test.title}</h1>
       {lastAttempt && (
-        <p className="mt-2 text-sm text-neutral-600">
+        <p className="mt-2 text-sm text-muted-strong">
           Останній результат: {lastAttempt.correctCount}/
           {lastAttempt.correctCount + lastAttempt.wrongCount} — {lastAttempt.percent}%
         </p>
       )}
       {test.questions.length === 0 ? (
-        <p className="mt-6 text-sm text-neutral-500">У цьому тесті ще немає питань.</p>
+        <p className="mt-6 text-sm text-muted">У цьому тесті ще немає питань.</p>
       ) : (
         <QuizForm testId={test.id} questions={toClientQuiz(test.questions)} />
       )}

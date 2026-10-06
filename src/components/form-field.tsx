@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from "react";
+import { alertClassName } from "@/lib/ui-variants";
 
 // Мінімальне поле форми для сторінок авторизації (Епік 1). Дизайн — окремий етап (Епік 18).
 
@@ -17,7 +18,7 @@ export function FormField({ label, name, error, ...inputProps }: FormFieldProps)
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className="mt-1 block w-full rounded border border-neutral-300 px-3 py-2 aria-invalid:border-red-500"
+        className="mt-1 block w-full rounded-control border border-line-strong px-3 py-2 aria-invalid:border-red-500"
         {...inputProps}
       />
       {error && (
@@ -34,11 +35,11 @@ export function FormError({ message }: { message: string | null }) {
     return null;
   }
   return (
-    <p role="alert" className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">
+    <p role="alert" className={alertClassName("danger")}>
       {message}
     </p>
   );
 }
 
 export const submitButtonClassName =
-  "w-full rounded bg-blue-600 px-4 py-2 font-medium text-white disabled:opacity-60";
+  "w-full rounded-control bg-brand px-4 py-2 font-medium text-white disabled:opacity-60";

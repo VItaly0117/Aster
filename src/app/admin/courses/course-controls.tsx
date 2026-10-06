@@ -15,7 +15,7 @@ export function PublishToggle({ courseId, isPublished, compact = false }: { cour
         {isPublished ? "Зняти з публікації" : "Опублікувати"}
       </button>
       {compact ? (
-        state.status === "error" && <p role="alert" className="max-w-56 text-xs text-red-700">{state.message}</p>
+        state.status === "error" && <p role="alert" className="max-w-56 text-xs text-danger">{state.message}</p>
       ) : (
         <FormMessage state={state} />
       )}
