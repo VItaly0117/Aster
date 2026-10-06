@@ -1,4 +1,5 @@
 import { z } from "zod";
+import "./zod-config";
 import { registerSchema } from "./auth-validation";
 
 // Чиста валідація профілю (Епік 2). Правила імені та пароля беремо з реєстрації
