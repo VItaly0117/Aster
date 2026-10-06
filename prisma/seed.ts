@@ -12,13 +12,26 @@ import { CourseLevel, LessonContentType, PrismaClient, Role, type Prisma } from 
 import bcrypt from "bcryptjs";
 import { generateCertificateNumber } from "../src/lib/certificate";
 import { addRating } from "../src/lib/rating-aggregate";
+import { resolveSeedCredentials } from "../src/lib/seed-credentials";
 import { slugify } from "../src/lib/slug";
 import { CATEGORY_NAMES, seedBlogPosts, seedCourses, seedInstructors, type SeedCourse } from "./seed-data";
 
 const prisma = new PrismaClient();
 
-const ADMIN = { email: "admin@prometheus-clone.local", password: "Admin123!" };
-const STUDENT = { email: "student@prometheus-clone.local", password: "Student123!" };
+// Паролі демо-акаунтів. Локально — з README; на віддаленій БД (Neon тощо) сид вимагає власний сильний пароль
+// адміна в SEED_ADMIN_PASSWORD, інакше на публічному сайті з'явився б адмін з відомим паролем.
+const resolvedCredentials = resolveSeedCredentials({
+  DATABASE_URL: process.env.DATABASE_URL,
+  SEED_ADMIN_PASSWORD: process.env.SEED_ADMIN_PASSWORD,
+  SEED_STUDENT_PASSWORD: process.env.SEED_STUDENT_PASSWORD,
+});
+if (!resolvedCredentials.ok) {
+  console.error(`Сид зупинено: ${resolvedCredentials.message}`);
+  process.exit(1);
+}
+const credentials = resolvedCredentials; // const після звуження типу: так ok:true видно й усередині функцій нижче
+const ADMIN = { email: "admin@prometheus-clone.local", password: credentials.admin };
+const STUDENT = { email: "student@prometheus-clone.local", password: credentials.student };
 
 // Додаткові студенти для таблиці користувачів в адмінці й для відгуків. Останній заблокований.
 const EXTRA_STUDENTS = [
@@ -285,8 +298,9 @@ async function main() {
   const posts = await prisma.blogPost.count();
   console.log("Seed завершено:");
   console.log(`  курсів: ${courses}, користувачів: ${users}, відгуків: ${reviews}, постів блогу: ${posts}`);
-  console.log(`  admin:   ${ADMIN.email} / ${ADMIN.password}`);
-  console.log(`  student: ${STUDENT.email} / ${STUDENT.password}`);
+  // Свій пароль адміна у вивід не друкуємо: лог може потрапити в історію терміналу чи CI.
+  console.log(`  admin:   ${ADMIN.email} / ${credentials.adminIsDefault ? ADMIN.password : "(пароль із SEED_ADMIN_PASSWORD)"}`);
+  console.log(`  student: ${STUDENT.email} / ${STUDENT.password === "Student123!" ? STUDENT.password : "(пароль із SEED_STUDENT_PASSWORD)"}`);
   console.log(`           курс "Python" завершено + сертифікат, курс "Вступ до ШІ" пройдено наполовину`);
   console.log(`  заблокований демо-користувач: petro.ivanenko@prometheus-clone.local`);
 }
