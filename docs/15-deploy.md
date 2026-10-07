@@ -52,11 +52,12 @@ SEED_ADMIN_PASSWORD='<ваш сильний пароль>' DATABASE_URL='<ряд
 
 ```bash
 curl -sI https://<ваш-домен>/ | grep -iE "^HTTP|content-security|strict-transport|x-frame"
+curl -s https://<ваш-домен>/api/health
 curl -s -o /dev/null -w "%{http_code}\n" https://<ваш-домен>/catalog
 curl -s https://<ваш-домен>/sitemap.xml | grep -c "/courses/"
 ```
 
-Очікувано: 200, заголовки безпеки (HSTS з'явиться завдяки https-адресі Vercel), у sitemap 11 курсів. Далі вручну: вхід студентом,
+Очікувано: `{"status":"ok","checks":{"database":"up"}}` (503 і `degraded`, якщо немає зв'язку з БД), 200, заголовки безпеки (HSTS з'явиться завдяки https-адресі Vercel), у sitemap 11 курсів. Далі вручну: вхід студентом,
 запис на безкоштовний курс, вхід адміном (`/admin`), сторінка `/api-docs.html`. Для заміру швидкості:
 `npx lighthouse https://<ваш-домен>/catalog --only-categories=performance`.
 
