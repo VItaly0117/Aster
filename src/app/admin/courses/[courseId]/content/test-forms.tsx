@@ -5,8 +5,9 @@ import { FormMessage, primaryButtonClassName, secondaryButtonClassName, TextArea
 import { INITIAL_ADMIN_FORM_STATE } from "@/lib/admin-form-state";
 import { MAX_ANSWERS } from "@/lib/test-validation";
 import { createTestAction, renameTestAction, saveAssignmentAction, saveQuestionAction } from "./test-actions";
+import { ADMIN_INPUT } from "@/lib/admin-styles";
 
-const inputClassName = "rounded-control border border-line-strong px-3 py-1.5 text-sm";
+const inputClassName = ADMIN_INPUT;
 
 interface QuestionValue {
   text: string;

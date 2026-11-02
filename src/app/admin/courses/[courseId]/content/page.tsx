@@ -44,10 +44,10 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
 
   return (
     <main className="max-w-4xl">
-      <Link href={`/admin/courses/${course.id}/edit`} className="text-sm text-brand underline">
+      <Link href={`/admin/courses/${course.id}/edit`} className="text-sm text-brand font-semibold hover:text-brand-strong">
         ← Back to course
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Structure: {course.title}</h1>
+      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">Structure: {course.title}</h1>
       <p className="mt-1 text-sm text-muted">{course.isPublished ? "Published" : "Draft"}</p>
 
       {deleted && (
@@ -61,7 +61,7 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
       ) : (
         <ol className="mt-6 space-y-4">
           {course.modules.map((module, moduleIndex) => (
-            <li key={module.id} className="rounded-control border border-line p-4">
+            <li key={module.id} className="rounded-card bg-white shadow-card p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex items-start gap-2">
                   <span className="pt-1.5 text-sm text-muted">{moduleIndex + 1}.</span>
@@ -74,7 +74,7 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
                   {moduleIndex < course.modules.length - 1 && (
                     <ActionButton action={moveModuleAction} fields={{ courseId: course.id, moduleId: module.id, direction: "down" }} label="↓" ariaLabel={`Move module “${module.title}” down`} className={moveButtonClassName} />
                   )}
-                  <Link href={`${base}/modules/${module.id}/delete`} className="px-2 text-xs text-danger underline">
+                  <Link href={`${base}/modules/${module.id}/delete`} className="px-2 text-xs text-danger font-semibold hover:underline">
                     Delete module
                   </Link>
                 </div>
@@ -83,7 +83,7 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
               <p className="mt-2 text-xs text-muted">
                 {module.test ? `✓ Has a test (${module.test._count.questions} questions)` : "No test"}
                 {" · "}
-                <Link href={`${base}/modules/${module.id}/test`} className="text-brand underline">
+                <Link href={`${base}/modules/${module.id}/test`} className="text-brand font-semibold hover:text-brand-strong">
                   {module.test ? "Edit test" : "Create test"}
                 </Link>
               </p>
@@ -115,10 +115,10 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
                         {lessonIndex < module.lessons.length - 1 && (
                           <ActionButton action={moveLessonAction} fields={{ courseId: course.id, lessonId: lesson.id, direction: "down" }} label="↓" ariaLabel={`Move lesson “${lesson.title}” down`} className={moveButtonClassName} />
                         )}
-                        <Link href={`${base}/lessons/${lesson.id}`} className="px-2 text-xs text-brand underline">
+                        <Link href={`${base}/lessons/${lesson.id}`} className="px-2 text-xs text-brand font-semibold hover:text-brand-strong">
                           Edit
                         </Link>
-                        <Link href={`${base}/lessons/${lesson.id}/delete`} className="px-2 text-xs text-danger underline">
+                        <Link href={`${base}/lessons/${lesson.id}/delete`} className="px-2 text-xs text-danger font-semibold hover:underline">
                           Delete
                         </Link>
                       </span>
@@ -126,7 +126,7 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
                   ))}
                 </ol>
               )}
-              <Link href={`${base}/lessons/new?moduleId=${module.id}`} className="mt-3 inline-block text-sm text-brand underline">
+              <Link href={`${base}/lessons/new?moduleId=${module.id}`} className="mt-3 inline-block text-sm text-brand font-semibold hover:text-brand-strong">
                 + Add lesson
               </Link>
             </li>

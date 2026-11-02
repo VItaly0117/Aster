@@ -16,12 +16,12 @@ export default async function NewCoursePage() {
 
   return (
     <main className="max-w-3xl">
-      <Link href="/admin/courses" className="text-sm text-brand underline">
+      <Link href="/admin/courses" className="text-sm text-brand font-semibold hover:text-brand-strong">
         ← Back to courses
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">New course</h1>
+      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">New course</h1>
       {options ? (
-        <div className="mt-6">
+        <div className="mt-6 rounded-card bg-white p-6 shadow-card lg:p-8">
           <CourseForm course={EMPTY_COURSE} categories={options.categories} instructors={options.instructors} />
         </div>
       ) : (

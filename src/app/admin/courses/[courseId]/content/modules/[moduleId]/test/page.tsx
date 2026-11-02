@@ -6,6 +6,7 @@ import { canDeleteTest } from "@/lib/test-validation";
 import { deleteQuestionAction, deleteTestAction } from "../../../test-actions";
 import { CreateTestForm, QuestionForm, TestTitleForm } from "../../../test-forms";
 import { alertClassName, cx } from "@/lib/ui-variants";
+import { ADMIN_BUTTON_DANGER_SM } from "@/lib/admin-styles";
 
 // Редактор тесту модуля — Епік 14, частина 3. Модуль шукається лише в courseId з URL.
 export const dynamic = "force-dynamic";
@@ -33,14 +34,14 @@ export default async function ModuleTestEditorPage({ params }: PageProps<"/admin
 
   return (
     <main className="max-w-3xl">
-      <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand underline">
+      <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand font-semibold hover:text-brand-strong">
         ← Back to course structure
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Module test “{moduleRow.title}”</h1>
+      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">Module test “{moduleRow.title}”</h1>
       <p className="mt-1 text-sm text-muted">{moduleRow.course.title}</p>
 
       {!test ? (
-        <section className="mt-6 rounded-control border border-line p-4">
+        <section className="mt-6 rounded-card bg-white shadow-card p-4">
           <p className="mb-4 text-sm text-muted-strong">This module has no test yet. A test is created together with its first question.</p>
           <CreateTestForm courseId={courseId} moduleId={moduleRow.id} />
         </section>
@@ -55,21 +56,21 @@ export default async function ModuleTestEditorPage({ params }: PageProps<"/admin
             </p>
           )}
           <p className="mt-4 text-sm">
-            <Link href={`/courses/${courseId}/modules/${moduleRow.id}/test`} className="text-brand underline">
+            <Link href={`/courses/${courseId}/modules/${moduleRow.id}/test`} className="text-brand font-semibold hover:text-brand-strong">
               Preview as student
             </Link>
           </p>
 
           <ol className="mt-6 space-y-4">
             {test.questions.map((question, index) => (
-              <li key={question.id} className="rounded-control border border-line p-4">
+              <li key={question.id} className="rounded-card bg-white shadow-card p-4">
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <h2 className="font-semibold">Question {index + 1}</h2>
                   <ActionButton
                     action={deleteQuestionAction}
                     fields={{ courseId, testId: test.id, questionId: question.id }}
                     label="Delete question"
-                    className="text-xs text-danger underline"
+                    className="text-xs text-danger font-semibold hover:underline"
                   />
                 </div>
                 <QuestionForm courseId={courseId} testId={test.id} question={question} />
@@ -77,20 +78,20 @@ export default async function ModuleTestEditorPage({ params }: PageProps<"/admin
             ))}
           </ol>
 
-          <section className="mt-8 rounded-control border border-dashed border-line-strong p-4">
+          <section className="mt-8 rounded-card border border-dashed border-line-strong bg-white p-5">
             <h2 className="mb-3 font-semibold">New question</h2>
             <QuestionForm courseId={courseId} testId={test.id} />
           </section>
 
           <section className="mt-10 border-t border-line pt-6">
-            <h2 className="text-lg font-semibold text-danger">Delete test</h2>
+            <h2 className="font-serif text-2xl text-danger">Delete test</h2>
             {deleteRule?.ok ? (
               <div className="mt-2">
                 <ActionButton
                   action={deleteTestAction}
                   fields={{ courseId, testId: test.id }}
                   label="Delete the test with all its questions"
-                  className="rounded-control border border-danger-line px-3 py-1.5 text-sm text-danger hover:bg-danger-soft"
+                  className={ADMIN_BUTTON_DANGER_SM}
                 />
               </div>
             ) : (

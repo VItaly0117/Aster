@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { buildUserExportHref } from "@/lib/admin-export";
-import { ADMIN_USERS_PAGE_SIZE, loadAdminUsers } from "@/lib/admin-users-data";
+import { loadAdminUsers } from "@/lib/admin-users-data";
 import { requireAdmin } from "@/lib/auth-guards";
 import { buildUserListHref, parseUserListParams } from "@/lib/users";
 import { UserRowActions } from "./user-row-actions";
 import { alertClassName, cx } from "@/lib/ui-variants";
+import { ADMIN_BUTTON, ADMIN_INPUT } from "@/lib/admin-styles";
+import { Pagination } from "@/components/ui/pagination";
 
 // Адмін-панель: користувачі — Епік 13 (docs/07-task-backlog.md). Пошук, фільтри та сторінка
 // — у GET-параметрах (посилання можна скопіювати), зміни — Server Action updateAdminUser.
@@ -12,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" });
 
-const inputClassName = "rounded-control border border-line-strong px-3 py-2 text-sm";
+const inputClassName = ADMIN_INPUT;
 
 export default async function AdminUsersPage({ searchParams }: PageProps<"/admin/users">) {
   // Layout уже перевірив доступ; тут потрібен id поточного адміна (cache() — без зайвого запиту).
@@ -23,7 +25,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
 
   return (
     <main>
-      <h1 className="text-2xl font-semibold">Users</h1>
+      <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Users</h1>
 
       <form method="get" action="/admin/users" className="mt-4 flex flex-wrap items-end gap-2" role="search">
         <label className="flex flex-col text-sm">
@@ -50,11 +52,11 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
             <option value="blocked">Blocked</option>
           </select>
         </label>
-        <button type="submit" className="rounded-control bg-brand px-4 py-2 text-sm font-medium text-white">
+        <button type="submit" className={ADMIN_BUTTON}>
           Search
         </button>
         {hasFilters && (
-          <Link href="/admin/users" className="px-2 py-2 text-sm text-brand underline">
+          <Link href="/admin/users" className="px-2 py-2 text-sm text-brand font-semibold hover:text-brand-strong">
             Reset
           </Link>
         )}
@@ -69,7 +71,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
         <p className="text-muted">Found: {window.totalItems}</p>
         {/* Звичайне посилання, не Link: файл із route handler, без клієнтської навігації й prefetch. */}
-        <a className="text-brand underline" href={buildUserExportHref(filters)} download>
+        <a className="text-brand font-semibold hover:text-brand-strong" href={buildUserExportHref(filters)} download>
           Export to CSV{hasFilters ? " (with filters)" : ""}
         </a>
       </div>
@@ -77,39 +79,39 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
       {users.length === 0 ? (
         loaded && <p className="mt-3 text-sm text-muted">No one found.</p>
       ) : (
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[40rem] text-left text-sm">
-            <thead className="border-b border-line text-muted">
+        <div className="mt-3 overflow-x-auto rounded-card bg-white shadow-card">
+          <table className="w-full min-w-[40rem] text-left text-sm [&_td:first-child]:min-w-[14rem] [&_td:not(:first-child)]:whitespace-nowrap [&_th]:whitespace-nowrap">
+            <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted">
               <tr>
-                <th className="py-2 pr-3 font-medium">User</th>
-                <th className="py-2 pr-3 font-medium">Role</th>
-                <th className="py-2 pr-3 font-medium">Status</th>
-                <th className="py-2 pr-3 font-medium">Registered</th>
-                <th className="py-2 font-medium">Actions</th>
+                <th className="px-3 py-3 font-semibold">User</th>
+                <th className="px-3 py-3 font-semibold">Role</th>
+                <th className="px-3 py-3 font-semibold">Status</th>
+                <th className="px-3 py-3 font-semibold">Registered</th>
+                <th className="px-3 py-3 font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody>
               {users.map((user) => (
-                <tr key={user.id} className="border-b border-line-soft align-top">
-                  <td className="py-2 pr-3">
+                <tr key={user.id} className="border-b border-line-soft align-top last:border-0">
+                  <td className="px-3 py-3">
                     <p className="font-medium">
-                      <Link className="text-brand underline" href={`/admin/users/${user.id}`}>
+                      <Link className="text-brand font-semibold hover:text-brand-strong" href={`/admin/users/${user.id}`}>
                         {user.firstName} {user.lastName}
                       </Link>
                       {user.id === admin.id && <span className="ml-1 text-xs text-muted">(you)</span>}
                     </p>
                     <p className="text-muted">{user.email}</p>
                   </td>
-                  <td className="py-2 pr-3">{user.role === "ADMIN" ? "Administrator" : "Student"}</td>
-                  <td className="py-2 pr-3">
+                  <td className="px-3 py-3">{user.role === "ADMIN" ? "Administrator" : "Student"}</td>
+                  <td className="px-3 py-3">
                     {user.isBlocked ? (
-                      <span className="rounded-control bg-danger-soft px-1.5 py-0.5 text-danger">Blocked</span>
+                      <span className="rounded-full bg-danger-soft px-2.5 py-0.5 text-xs font-semibold text-danger">Blocked</span>
                     ) : (
                       <span className="text-success">Active</span>
                     )}
                   </td>
-                  <td className="py-2 pr-3 text-muted">{dateFormatter.format(user.createdAt)}</td>
-                  <td className="py-2">
+                  <td className="px-3 py-3 text-muted">{dateFormatter.format(user.createdAt)}</td>
+                  <td className="px-3 py-3">
                     <UserRowActions
                       userId={user.id}
                       role={user.role}
@@ -124,27 +126,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
         </div>
       )}
 
-      {window.totalPages > 1 && (
-        <nav aria-label="Pages" className="mt-4 flex items-center gap-4 text-sm">
-          {window.hasPrev ? (
-            <Link className="text-brand underline" href={buildUserListHref(filters, window.page - 1)}>
-              ← Previous
-            </Link>
-          ) : (
-            <span className="text-muted">← Previous</span>
-          )}
-          <span>
-            Page {window.page} of {window.totalPages} ( {ADMIN_USERS_PAGE_SIZE})
-          </span>
-          {window.hasNext ? (
-            <Link className="text-brand underline" href={buildUserListHref(filters, window.page + 1)}>
-              Next →
-            </Link>
-          ) : (
-            <span className="text-muted">Next →</span>
-          )}
-        </nav>
-      )}
+      <Pagination buildHref={(p) => buildUserListHref(filters, p)} label="Pages" page={window.page} totalPages={window.totalPages} className="mt-6" />
     </main>
   );
 }

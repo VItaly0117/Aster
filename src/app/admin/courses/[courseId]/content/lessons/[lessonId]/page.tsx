@@ -35,13 +35,13 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
 
   return (
     <main className="max-w-3xl">
-      <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand underline">
+      <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand font-semibold hover:text-brand-strong">
         ← Back to course structure
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">{lesson.title}</h1>
+      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">{lesson.title}</h1>
       <p className="mt-1 text-sm text-muted">
         {lesson.module.course.title} → {lesson.module.title} ·{" "}
-        <Link href={`/courses/${courseId}/lessons/${lesson.id}`} className="text-brand underline">
+        <Link href={`/courses/${courseId}/lessons/${lesson.id}`} className="text-brand font-semibold hover:text-brand-strong">
           Preview as student
         </Link>
       </p>
@@ -56,7 +56,7 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
       </div>
 
       <section className="mt-10 border-t border-line pt-6">
-        <h2 className="text-lg font-semibold">Additional materials</h2>
+        <h2 className="font-serif text-2xl text-foreground">Additional materials</h2>
         {lesson.materials.length === 0 ? (
           <p className="mt-2 text-sm text-muted">There are no materials yet.</p>
         ) : (
@@ -64,7 +64,7 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
             {lesson.materials.map((material) => (
               <li key={material.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span>
-                  <a href={material.fileUrl} target="_blank" rel="noopener noreferrer" className="text-brand underline">
+                  <a href={material.fileUrl} target="_blank" rel="noopener noreferrer" className="text-brand font-semibold hover:text-brand-strong">
                     {material.title}
                   </a>
                   {material.fileType && <span className="ml-1 text-xs text-muted">({material.fileType})</span>}
@@ -73,7 +73,7 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
                   action={deleteMaterialAction}
                   fields={{ courseId, lessonId: lesson.id, materialId: material.id }}
                   label="Delete"
-                  className="text-xs text-danger underline"
+                  className="text-xs text-danger font-semibold hover:underline"
                 />
               </li>
             ))}
@@ -85,11 +85,11 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
       </section>
 
       <section className="mt-10 border-t border-line pt-6">
-        <h2 className="text-lg font-semibold">Assignments</h2>
+        <h2 className="font-serif text-2xl text-foreground">Assignments</h2>
         {assignments.length === 0 && <p className="mt-2 text-sm text-muted">This lesson has no assignments.</p>}
         <ul className="mt-3 space-y-4">
           {assignments.map((assignment) => (
-            <li key={assignment.id} className="rounded-control border border-line p-3">
+            <li key={assignment.id} className="rounded-card bg-white shadow-card p-3">
               <AssignmentForm courseId={courseId} lessonId={lesson.id} assignment={assignment} />
               <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted">
                 <span>Student answers: {assignment._count.submissions}</span>
@@ -97,7 +97,7 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
                   action={deleteAssignmentAction}
                   fields={{ courseId, assignmentId: assignment.id }}
                   label="Delete assignment"
-                  className="text-danger underline"
+                  className="text-danger font-semibold hover:underline"
                 />
               </div>
             </li>
@@ -109,7 +109,7 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
       </section>
 
       <section className="mt-10 border-t border-line pt-6">
-        <Link href={`/admin/courses/${courseId}/content/lessons/${lesson.id}/delete`} className="text-sm text-danger underline">
+        <Link href={`/admin/courses/${courseId}/content/lessons/${lesson.id}/delete`} className="text-sm text-danger font-semibold hover:underline">
           Delete lesson…
         </Link>
       </section>

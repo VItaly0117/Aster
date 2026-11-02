@@ -15,7 +15,7 @@ export default async function AdminDashboardPage() {
   if (!stats) {
     return (
       <main>
-        <h1 className="text-2xl font-semibold">Overview</h1>
+        <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Overview</h1>
         <p role="alert" className={cx(alertClassName("warning"), "mt-4")}>
           We could not load the statistics. Please refresh the page later.
         </p>
@@ -36,15 +36,15 @@ export default async function AdminDashboardPage() {
   return (
     <main>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Overview</h1>
-        <a className="text-sm text-brand underline" href="/api/admin/certificates/export" download>
+        <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Overview</h1>
+        <a className="text-sm text-brand font-semibold hover:text-brand-strong" href="/api/admin/certificates/export" download>
           Export certificates (CSV)
         </a>
       </div>
 
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {cards.map((card) => (
-          <li key={card.label} className="rounded-control border border-line p-4">
+          <li key={card.label} className="rounded-card bg-white shadow-card p-4">
             <p className="text-sm text-muted">{card.label}</p>
             <p className="mt-1 text-2xl font-semibold">
               {card.href ? (
@@ -61,28 +61,28 @@ export default async function AdminDashboardPage() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
         <section>
-          <h2 className="text-lg font-semibold">Top {TOP_COURSES_LIMIT} courses by enrollments</h2>
+          <h2 className="font-serif text-2xl text-foreground">Top {TOP_COURSES_LIMIT} courses by enrollments</h2>
           {stats.topCourses.length === 0 ? (
             <p className="mt-3 text-sm text-muted">There are no course enrollments yet.</p>
           ) : (
-            <table className="mt-3 w-full text-left text-sm">
-              <thead className="border-b border-line text-muted">
+            <table className="mt-3 w-full text-left text-sm [&_td:first-child]:min-w-[14rem] [&_td:not(:first-child)]:whitespace-nowrap [&_th]:whitespace-nowrap">
+              <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted">
                 <tr>
-                  <th className="py-2 pr-2 font-medium">#</th>
-                  <th className="py-2 pr-2 font-medium">Course</th>
-                  <th className="py-2 text-right font-medium">Enrollments</th>
+                  <th className="px-3 py-3 pr-2 font-semibold">#</th>
+                  <th className="px-3 py-3 pr-2 font-semibold">Course</th>
+                  <th className="px-3 py-3 text-right font-semibold">Enrollments</th>
                 </tr>
               </thead>
               <tbody>
                 {stats.topCourses.map((course, index) => (
                   <tr key={course.courseId} className="border-b border-line-soft">
-                    <td className="py-2 pr-2 text-muted">{index + 1}</td>
-                    <td className="py-2 pr-2">
+                    <td className="px-3 py-3 pr-2 text-muted">{index + 1}</td>
+                    <td className="px-3 py-3 pr-2">
                       <Link className="hover:underline" href={`/courses/${course.courseId}`}>
                         {course.title}
                       </Link>
                     </td>
-                    <td className="py-2 text-right">{numberFormatter.format(course.count)}</td>
+                    <td className="px-3 py-3 text-right">{numberFormatter.format(course.count)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -91,7 +91,7 @@ export default async function AdminDashboardPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold">Recent sign-ups</h2>
+          <h2 className="font-serif text-2xl text-foreground">Recent sign-ups</h2>
           {stats.recentUsers.length === 0 ? (
             <p className="mt-3 text-sm text-muted">There are no users yet.</p>
           ) : (
@@ -104,7 +104,7 @@ export default async function AdminDashboardPage() {
                     </span>{" "}
                     <span className="text-muted">{user.email}</span>
                     {user.role === "ADMIN" && (
-                      <span className="ml-2 rounded-control bg-neutral-900 px-1.5 py-0.5 text-xs text-white">admin</span>
+                      <span className="ml-2 rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-white">admin</span>
                     )}
                   </span>
                   <time className="text-muted" dateTime={user.createdAt.toISOString()}>
