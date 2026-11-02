@@ -24,7 +24,10 @@
 | `danger`, `danger-soft`, `danger-line` | помилка | `text-danger`, `bg-danger-soft`, `border-danger-line` |
 | `success`, `success-soft` | успіх | `text-success`, `bg-success-soft` |
 | `warning`, `warning-soft` | попередження | `text-warning`, `bg-warning-soft` |
-| `radius-control`, `radius-card` | радіуси полів/кнопок і карток | `rounded-control`, `rounded-card` |
+| `star` | зірки рейтингу (декоративні; поруч завжди число) | `text-star` |
+| `night`, `night-muted` | темна поверхня (футер) і текст на ній | `bg-night`, `text-night-muted` |
+| `radius-control`, `radius-card`, `radius-panel` | радіуси полів / карток / великих зображень і панелей. Кнопки, бейджі, чипи: `rounded-full` | `rounded-control`, `rounded-card`, `rounded-panel` |
+| `shadow-card`, `shadow-float` | тінь картки / плаваючого елемента | `shadow-card`, `shadow-float` |
 
 Колір основного тексту й фону сторінки задають змінні `--foreground` і `--background` у тому ж файлі.
 
@@ -35,7 +38,11 @@
 3. Запустіть `npm test`: тест-страж упаде, якщо хтось повернув «сирий» клас (`text-blue-600` замість `text-brand`).
 4. Перевірте контраст тексту (WCAG AA, 4,5:1): приглушені кольори на білому фоні найчастіше його втрачають.
 
-Шрифти задаються через `--font-sans` / `--font-mono` у `@theme inline`.
+Шрифти: `--font-sans` (Inter, текст і інтерфейс), `--font-serif` (Lora, заголовки: клас `font-serif`), `--font-mono`; підключені в `src/app/layout.tsx` через `next/font` **з підмножиною cyrillic** (без неї українські літери рендеряться системним шрифтом).
+
+## Макет Aster (Figma)
+
+Значення токенів взяті з макета «Aster · Home · Desktop» (файл Figma дизайнерів): акцент `#2356d8`, фон `#f8f9fa`, текст `#1e2229`, приглушений `#687484`, межі `#e3e8ef`, футер `#152b4a`. Відхилення від макета тільки одне: зелений текст `success` темніший (`#1f7a60` замість `#238167`), бо на світло-зеленому фоні сповіщень макетний колір дає контраст 4,21:1 (< 4,5:1, WCAG AA).
 
 ## Правила для розробників
 

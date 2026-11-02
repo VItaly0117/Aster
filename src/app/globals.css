@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f9fa;
+  --foreground: #1e2229;
   /* Інтерфейс спроєктовано лише під світлу тему (білі картки, сірі підписи Tailwind). Автоперемикання
      на темну за prefers-color-scheme лишилося від шаблону create-next-app і давало нечитабельний
      контраст на всіх сторінках, тож тему зафіксовано. Темну тему варто додавати разом із дизайнерами. */
@@ -13,43 +13,56 @@
    Дизайн-токени. ЄДИНЕ місце, де задано кольори й радіуси інтерфейсу: компоненти й сторінки
    використовують семантичні класи (bg-brand, text-muted, border-line, rounded-card...), а не палітру
    Tailwind напряму. Нові макети дизайнерів застосовуються зміною значень нижче, без правки сотень класів.
-   Початкові значення збігаються з палітрою Tailwind, яку інтерфейс використовував раніше.
+   Значення відповідають макету дизайнерів «Aster · Home» (Figma): палітра, шрифти Lora/Inter, радіуси, тіні.
    Перелік і приклади — сторінка /ui-kit. Тест src/lib/design-tokens.test.ts забороняє повертати сирі класи.
    --------------------------------------------------------------------------- */
 @theme {
   /* Основний (акцентний) колір: кнопки, посилання, активні елементи */
-  --color-brand: oklch(54.6% 0.245 262.881);
-  --color-brand-strong: oklch(48.8% 0.243 264.376);
-  --color-brand-soft: oklch(97% 0.014 254.604);
+  --color-brand: #2356d8;
+  --color-brand-strong: #1a43b0;
+  --color-brand-soft: #e8f2ff;
 
   /* Текст: основний задається --foreground нижче; приглушений і допоміжний */
-  --color-muted: oklch(55.6% 0 none);
-  --color-muted-strong: oklch(43.9% 0 none);
+  --color-muted: #687484;
+  --color-muted-strong: #475467;
 
   /* Поверхні та лінії */
-  --color-surface-muted: oklch(97% 0 none);
-  --color-line-soft: oklch(97% 0 none);
-  --color-line: oklch(92.2% 0 none);
-  --color-line-strong: oklch(87% 0 none);
+  --color-surface-muted: #f1f4f8;
+  --color-line-soft: #eef1f6;
+  --color-line: #e3e8ef;
+  --color-line-strong: #cbd3df;
 
   /* Стани: помилка, успіх, попередження (текст / фон / межа) */
   --color-danger: oklch(50.5% 0.213 27.518);
   --color-danger-soft: oklch(97.1% 0.013 17.38);
   --color-danger-line: oklch(80.8% 0.114 19.571);
-  --color-success: oklch(52.7% 0.154 150.069);
-  --color-success-soft: oklch(98.2% 0.018 155.826);
+  /* Зелений макета (#238167) на світло-зеленому фоні дає 4,21:1; трохи темніший відтінок проходить AA (4,63:1) */
+  --color-success: #1f7a60;
+  --color-success-soft: #e6f4ef;
   --color-warning: oklch(47.6% 0.114 61.907);
   --color-warning-soft: oklch(98.7% 0.026 102.212);
 
-  /* Радіуси: поля й кнопки / картки й панелі */
-  --radius-control: 0.25rem;
-  --radius-card: 0.5rem;
+  /* Зірки рейтингу й темна поверхня (футер) */
+  --color-star: #b88322;
+  --color-night: #152b4a;
+  --color-night-muted: #b7d9ff;
+
+  /* Радіуси: поля / картки / великі панелі й зображення. Кнопки, бейджі й чипи мають повне
+     скруглення (rounded-full). */
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 2rem;
+
+  /* Тіні: картка й плаваючий елемент */
+  --shadow-card: 0 6px 24px rgba(32, 61, 100, 0.06);
+  --shadow-float: 0 12px 36px rgba(25, 59, 106, 0.13);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-lora);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -57,10 +70,10 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
 
-:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
 main { min-width: 0; width: 100%; overflow-wrap: anywhere; }
 input, select, textarea { max-width: 100%; min-width: 0; }
 img, video, iframe { max-width: 100%; }

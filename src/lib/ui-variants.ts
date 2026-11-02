@@ -10,9 +10,9 @@ export function cx(...parts: Array<string | false | null | undefined>): string {
 }
 
 export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
-export type ButtonSize = "sm" | "md";
+export type ButtonSize = "sm" | "md" | "lg";
 
-const BUTTON_BASE = "inline-flex items-center justify-center rounded-control font-medium disabled:pointer-events-none disabled:opacity-50";
+const BUTTON_BASE = "inline-flex items-center justify-center gap-2 rounded-full font-semibold disabled:pointer-events-none disabled:opacity-50";
 
 // Словники констант замість switch/case гарантують константний час доступу (O(1)) та зменшують цикломатичну складність
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
@@ -23,8 +23,9 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {
-  md: "px-4 py-2 text-sm",
-  sm: "px-2 py-1 text-xs",
+  lg: "px-6 py-3.5 text-sm",
+  md: "px-4.5 py-2.5 text-[13px]",
+  sm: "px-3 py-1.5 text-xs",
 };
 
 /** Генерує стилі для компонента Button на основі обраного варіанту та розміру. */
