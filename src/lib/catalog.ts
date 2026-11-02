@@ -11,6 +11,8 @@ export interface CourseFilterInput {
   durationHours: number;
   ratingAvg: number;
   ratingCount?: number;
+  /** Обкладинка курсу; якщо її немає, на картці показується заглушка. */
+  imageUrl?: string | null;
   createdAt: string;
   studentsCount: number;
 }

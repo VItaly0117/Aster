@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useToast } from "@/components/toast-provider";
+import { alertClassName, buttonClassName } from "@/lib/ui-variants";
 
 export function EnrollButton({ courseId }: { courseId: string }) {
   const router = useRouter();
@@ -45,16 +46,12 @@ export function EnrollButton({ courseId }: { courseId: string }) {
   }
 
   return (
-    <form className="mt-4" onSubmit={handleSubmit}>
-      <button
-        className="w-full rounded-md bg-brand-strong px-4 py-3 font-medium text-white disabled:cursor-not-allowed disabled:bg-slate-400"
-        disabled={isSubmitting}
-        type="submit"
-      >
+    <form onSubmit={handleSubmit}>
+      <button className={buttonClassName({ size: "lg", fullWidth: true })} disabled={isSubmitting} type="submit">
         {isSubmitting ? "Enrolling..." : "Enroll in course"}
       </button>
       {error ? (
-        <p className="mt-2 text-sm text-danger" role="alert">
+        <p className={`${alertClassName("danger")} mt-3`} role="alert">
           {error}
         </p>
       ) : null}

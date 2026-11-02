@@ -1,10 +1,16 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
+import { ArrowRight, BriefcaseBusiness, ChartNoAxesCombined, CodeXml, GraduationCap, Languages, Megaphone, PenTool, Sparkles, Users, type LucideIcon } from "lucide-react";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeading, PageShell } from "@/components/ui/page";
 import { prisma } from "@/lib/prisma";
 import { sortCategoryNames } from "@/lib/categories";
+import { buttonClassName } from "@/lib/ui-variants";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Course categories", description: "Choose a field of study and browse the published courses." };
+
+const ICONS: LucideIcon[] = [CodeXml, Sparkles, ChartNoAxesCombined, BriefcaseBusiness, Megaphone, Languages, Users, GraduationCap, PenTool];
 
 export default async function CategoriesPage() {
   const data = await (async () => {
@@ -16,16 +22,47 @@ export default async function CategoriesPage() {
   })();
   const names = data ? sortCategoryNames(data.map((item) => item.name)) : [];
   const categories = data?.sort((a, b) => names.indexOf(a.name) - names.indexOf(b.name));
-  return <main className="mx-auto max-w-5xl px-4 py-10">
-    <Breadcrumbs items={[{ label: "Categories" }]} />
-    <h1 className="text-3xl font-semibold">Course categories</h1>
-    {!categories ? <p role="status">Categories are temporarily unavailable. Please try again later.</p>
-      : categories.length === 0 ? <p className="mt-6">There are no categories yet.</p>
-      : <ul className="mt-6 grid gap-4 sm:grid-cols-2">{categories.map((category) =>
-        <li key={category.id} className="rounded-control border p-4">
-          <Link className="underline" href={`/categories/${encodeURIComponent(category.slug)}`}>{category.name}</Link>
-          <p>Published courses: {category._count.courses}</p>
-        </li>)}</ul>}
-    <Link className="mt-6 inline-block underline" href="/catalog">All courses</Link>
-  </main>;
+  return (
+    <PageShell width="wide">
+      <Breadcrumbs items={[{ label: "Categories" }]} />
+      <PageHeading
+        eyebrow="Categories"
+        title="Course categories"
+        description="Choose a field of study and browse the published courses."
+        actions={<Link className={buttonClassName({ variant: "secondary" })} href="/catalog">All courses</Link>}
+      />
+      {!categories ? (
+        <EmptyState title="Categories are temporarily unavailable">Please try again later.</EmptyState>
+      ) : categories.length === 0 ? (
+        <EmptyState title="There are no categories yet" />
+      ) : (
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((category, index) => {
+            const Icon = ICONS[index % ICONS.length];
+            return (
+              <li key={category.id} className="relative flex flex-col gap-4 rounded-card bg-white p-6 shadow-card transition-shadow focus-within:shadow-float hover:shadow-float">
+                <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-[14px] bg-brand-soft text-brand">
+                  <Icon className="size-5" />
+                </span>
+                <h2 className="font-serif text-2xl leading-[1.2] text-foreground">
+                  <Link
+                    className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-brand"
+                    href={`/categories/${encodeURIComponent(category.slug)}`}
+                  >
+                    {category.name}
+                  </Link>
+                </h2>
+                <p className="flex items-center justify-between text-sm text-muted">
+                  <span>
+                    Published courses: <strong className="font-semibold text-foreground">{category._count.courses}</strong>
+                  </span>
+                  <ArrowRight aria-hidden="true" className="size-4 text-brand" />
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </PageShell>
+  );
 }

@@ -11,6 +11,7 @@ export interface CatalogCourseRow {
   price: number;
   isDiscounted?: boolean;
   discountPrice?: number | null;
+  imageUrl?: string | null;
   durationHours: number;
   ratingAvg: number;
   ratingCount?: number;
@@ -46,6 +47,7 @@ export function mapCourseRow(row: CatalogCourseRow): CourseFilterInput {
     durationHours: row.durationHours,
     ratingAvg: row.ratingAvg,
     ...(row.ratingCount !== undefined ? { ratingCount: row.ratingCount } : {}),
+    ...(row.imageUrl ? { imageUrl: row.imageUrl } : {}),
     createdAt: row.createdAt.toISOString(),
     studentsCount: row.studentsCount,
   };
@@ -59,6 +61,7 @@ const courseSelect = {
   price: true,
   isDiscounted: true,
   discountPrice: true,
+  imageUrl: true,
   durationHours: true,
   ratingAvg: true,
   ratingCount: true,
