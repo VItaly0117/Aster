@@ -8,9 +8,9 @@ export async function loginViaForm(page: Page, email: string, password: string) 
   await page.waitForURL(/\/dashboard/);
 }
 
-/** Кнопка виходу в шапці сайту (у футері теж є посилання «Увійти», тож шукаємо лише в header). */
+/** Кнопка виходу в шапці сайту (у футері теж є посилання «Log In», тож шукаємо лише в header). */
 export async function logoutViaHeader(page: Page) {
-  await page.locator("header").getByRole("button", { name: "Вийти" }).click();
-  // У шапці два посилання «Увійти» (десктопне й у мобільному меню) — достатньо першого.
-  await expect(page.locator("header").getByRole("link", { name: "Увійти" }).first()).toBeVisible();
+  await page.locator("header").getByRole("button", { name: "Log out" }).click();
+  // У шапці може бути кілька посилань «Log In» — достатньо першого.
+  await expect(page.locator("header").getByRole("link", { name: "Log In" }).first()).toBeVisible();
 }

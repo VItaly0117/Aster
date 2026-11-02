@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isValidCertificateNumberFormat } from "@/lib/certificate-format";
 import { prisma } from "@/lib/prisma";
+import { SITE_NAME } from "@/lib/site-config";
 import { PrintButton } from "./print-button";
 
 // Публічна сторінка перевірки сертифіката — Епік 11 (docs/07-task-backlog.md).
@@ -70,7 +71,7 @@ export default async function CertificatePage({ params }: PageProps<"/certificat
       {/* Друкуємо лише сам сертифікат: шапку сайту ховаємо. */}
       <style>{"@media print { body > header { display: none; } }"}</style>
       <section className="rounded-control border-4 border-double border-neutral-400 px-8 py-12 text-center print:border-neutral-800">
-        <p className="text-sm uppercase tracking-widest text-muted">Prometheus-клон</p>
+        <p className="text-sm uppercase tracking-widest text-muted">{SITE_NAME}</p>
         <h1 className="mt-4 text-3xl font-semibold">Сертифікат</h1>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed">
           Сертифікат підтверджує, що <strong>{fullName}</strong> успішно завершив курс{" "}

@@ -1,3 +1,4 @@
+import { SITE_NAME } from "./site-config";
 import { describe, expect, it } from "vitest";
 import { buildSitemapEntries, courseJsonLd, courseStructuredData, resolveBaseUrl, serializeJsonLd } from "./seo";
 
@@ -63,7 +64,7 @@ describe("courseJsonLd", () => {
       name: "Python",
       description: "Основи",
       url: "https://prom.example.com/courses/c1",
-      provider: { "@type": "Organization", name: "Prometheus-клон" },
+      provider: { "@type": "Organization", name: SITE_NAME },
       offers: { "@type": "Offer", price: "1000", priceCurrency: "UAH", category: "Paid" },
     });
   });
