@@ -1,5 +1,6 @@
 export const metadata = { title: "New password", description: "Set a new password for your account." };
 import Link from "next/link";
+import { AuthShell } from "@/components/auth-shell";
 import { ResetPasswordForm } from "./reset-password-form";
 
 // Встановлення нового пароля за посиланням з /forgot-password — Епік 1.
@@ -9,19 +10,18 @@ export default async function ResetPasswordPage({ searchParams }: PageProps<"/re
   const tokenValue = Array.isArray(token) ? token[0] : token;
 
   return (
-    <main className="mx-auto w-full max-w-sm px-4 py-12">
-      <h1 className="text-2xl font-semibold">New password</h1>
+    <AuthShell title="New password" description="Choose a strong password you have not used before.">
       {tokenValue ? (
         <ResetPasswordForm token={tokenValue} />
       ) : (
-        <p className="mt-4 text-sm text-danger">
+        <p className="mt-5 text-sm text-danger">
           This link is incomplete: the token is missing.{" "}
-          <Link className="text-brand underline" href="/forgot-password">
+          <Link className="font-semibold text-brand hover:text-brand-strong" href="/forgot-password">
             Request a new link
           </Link>
           .
         </p>
       )}
-    </main>
+    </AuthShell>
   );
 }

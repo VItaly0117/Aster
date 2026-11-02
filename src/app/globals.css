@@ -78,3 +78,28 @@ main { min-width: 0; width: 100%; overflow-wrap: anywhere; }
 input, select, textarea { max-width: 100%; min-width: 0; }
 img, video, iframe { max-width: 100%; }
 pre { overflow-x: auto; max-width: 100%; }
+
+/* FORM CONTROLS BASE: єдиний вигляд полів вводу, select і textarea на всіх сторінках (адмінка теж).
+   Утиліти Tailwind на елементі мають вищий пріоритет, тож окремі поля можуть відхилятися від бази. */
+@layer base {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="range"]),
+  select,
+  textarea {
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background-color: #fff;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+  ::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+}

@@ -1,5 +1,24 @@
 "use client";
 import Link from "next/link";
+import { StatusPage } from "@/components/status-page";
+import { buttonClassName } from "@/lib/ui-variants";
+
 export default function ErrorPage({ retry }: { error: Error & { digest?: string }; retry: () => void }) {
-  return <main className="mx-auto max-w-xl px-4 py-20 text-center"><h1 className="text-2xl font-semibold">We could not load this page</h1><p className="my-4">Please try again. If the error keeps happening, come back later.</p><button className="rounded-control bg-brand-strong px-4 py-3 text-white" onClick={retry}>Try again</button><Link className="ml-4 underline" href="/">Go to home page</Link></main>;
+  return (
+    <StatusPage
+      title="We could not load this page"
+      actions={
+        <>
+          <button type="button" className={buttonClassName({ size: "lg" })} onClick={retry}>
+            Try again
+          </button>
+          <Link className={buttonClassName({ size: "lg", variant: "secondary" })} href="/">
+            Go to home page
+          </Link>
+        </>
+      }
+    >
+      Please try again. If the error keeps happening, come back later.
+    </StatusPage>
+  );
 }

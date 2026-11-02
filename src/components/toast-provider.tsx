@@ -26,8 +26,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       aria-label="Notifications"
       aria-live="polite"
     >
-      {messages.map(item => <div key={item.id} role={item.kind === "error" ? "alert" : "status"} className={`flex items-start gap-3 rounded-card border p-4 shadow-lg ${item.kind === "error" ? "border-danger-line bg-danger-soft text-red-950" : "border-green-300 bg-success-soft text-green-950"}`}>
-        <p className="min-w-0 flex-1 break-words">{item.message}</p><button aria-label="Dismiss notification" onClick={() => dispatch({ type: "dismiss", id: item.id })}>×</button>
+      {messages.map(item => <div key={item.id} role={item.kind === "error" ? "alert" : "status"} className={`flex items-start gap-3 rounded-card border p-4 shadow-float ${item.kind === "error" ? "border-danger-line bg-danger-soft text-danger" : "border-line bg-success-soft text-success"}`}>
+        <p className="min-w-0 flex-1 break-words">{item.message}</p><button aria-label="Dismiss notification" className="text-lg leading-none" onClick={() => dispatch({ type: "dismiss", id: item.id })}>×</button>
       </div>)}
     </div>
   </ToastContext.Provider>;
