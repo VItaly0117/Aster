@@ -28,17 +28,17 @@ export function EnrollButton({ courseId }: { courseId: string }) {
       }
 
       if (!response.ok) {
-        setError("Не вдалося записатися на курс. Спробуйте ще раз пізніше.");
-      notify("Не вдалося записатися на курс.", "error");
+        setError("We could not enroll you in this course. Please try again later.");
+      notify("We could not enroll you in this course.", "error");
         return;
       }
 
-      notify("Ви успішно записалися на курс.");
+      notify("You are now enrolled in this course.");
       router.push("/dashboard");
       router.refresh();
     } catch {
-      setError("Не вдалося записатися на курс. Спробуйте ще раз пізніше.");
-      notify("Не вдалося записатися на курс.", "error");
+      setError("We could not enroll you in this course. Please try again later.");
+      notify("We could not enroll you in this course.", "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -51,7 +51,7 @@ export function EnrollButton({ courseId }: { courseId: string }) {
         disabled={isSubmitting}
         type="submit"
       >
-        {isSubmitting ? "Записуємо..." : "Записатися на курс"}
+        {isSubmitting ? "Enrolling..." : "Enroll in course"}
       </button>
       {error ? (
         <p className="mt-2 text-sm text-danger" role="alert">

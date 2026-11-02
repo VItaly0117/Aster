@@ -38,7 +38,7 @@ describe("tooManyRequestsResponse", () => {
     expect(response.status).toBe(429);
     expect(response.headers.get("Retry-After")).toBe("42");
     await expect(response.json()).resolves.toEqual({
-      error: "Забагато запитів. Спробуйте пізніше.",
+      error: "Too many requests. Please try again later.",
     });
   });
 });

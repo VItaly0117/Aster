@@ -21,21 +21,21 @@ export interface CertificateExportRow {
 }
 
 const USER_COLUMNS: CsvColumn[] = [
-  { header: "Ім'я", key: "firstName" },
-  { header: "Прізвище", key: "lastName" },
+  { header: "First name", key: "firstName" },
+  { header: "Last name", key: "lastName" },
   { header: "Email", key: "email" },
-  { header: "Роль", key: "role" },
-  { header: "Статус", key: "status" },
-  { header: "Зареєстровано", key: "createdAt" },
+  { header: "Role", key: "role" },
+  { header: "Status", key: "status" },
+  { header: "Registered", key: "createdAt" },
 ];
 
 const CERTIFICATE_COLUMNS: CsvColumn[] = [
-  { header: "Номер", key: "number" },
-  { header: "Студент", key: "student" },
+  { header: "Number", key: "number" },
+  { header: "Student", key: "student" },
   { header: "Email", key: "email" },
-  { header: "Курс", key: "course" },
-  { header: "Видано", key: "issuedAt" },
-  { header: "Перевірка", key: "verifyUrl" },
+  { header: "Course", key: "course" },
+  { header: "Issued", key: "issuedAt" },
+  { header: "Verification", key: "verifyUrl" },
 ];
 
 export function usersToCsv(users: UserExportRow[]): string {
@@ -43,8 +43,8 @@ export function usersToCsv(users: UserExportRow[]): string {
     USER_COLUMNS,
     users.map((user) => ({
       ...user,
-      role: user.role === "ADMIN" ? "Адміністратор" : "Студент",
-      status: user.isBlocked ? "Заблокований" : "Активний",
+      role: user.role === "ADMIN" ? "Administrator" : "Student",
+      status: user.isBlocked ? "Blocked" : "Active",
     })),
     { bom: true },
   );

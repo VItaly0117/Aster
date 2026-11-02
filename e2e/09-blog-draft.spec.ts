@@ -4,14 +4,14 @@ import { db, uniqueSuffix } from "./helpers/db";
 
 // 9. Чернетка блогу видна лише адміну; після публікації — усім.
 test("чернетка блогу видна тільки адміну", async ({ browser }) => {
-  const title = `E2E чернетка ${uniqueSuffix()}`;
+  const title = `E2E draft ${uniqueSuffix()}`;
 
   const adminContext = await browser.newContext({ storageState: ADMIN_STATE });
   const admin = await adminContext.newPage();
   await admin.goto("/admin/blog/new");
   await admin.locator("main [name=title]").fill(title);
-  await admin.locator("main [name=body]").fill("Текст статті, яку ще не опубліковано.");
-  await admin.getByRole("button", { name: "Зберегти" }).click();
+  await admin.locator("main [name=body]").fill("Article text that is not published yet.");
+  await admin.getByRole("button", { name: "Save" }).click();
   await expect.poll(async () => db.blogPost.count({ where: { title } })).toBe(1);
   const post = await db.blogPost.findFirstOrThrow({ where: { title } });
   expect(post.isPublished).toBe(false);
@@ -31,7 +31,7 @@ test("чернетка блогу видна тільки адміну", async (
 
   // Публікація — стаття з'являється для всіх.
   await admin.goto("/admin/blog");
-  await admin.locator("article, li, div").filter({ hasText: title }).getByRole("button", { name: "Опублікувати" }).first().click();
+  await admin.locator("article, li, div").filter({ hasText: title }).getByRole("button", { name: "Publish" }).first().click();
   await expect.poll(async () => (await db.blogPost.findUniqueOrThrow({ where: { id: post.id } })).isPublished).toBe(true);
   const guestContext = await browser.newContext();
   const guest = await guestContext.newPage();

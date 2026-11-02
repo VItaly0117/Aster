@@ -11,7 +11,7 @@ import { prisma } from "./prisma";
 // всередині цього курсу (where: { id, courseId } / { id, module: { courseId } }). Підмінений
 // id з іншого курсу просто «не знаходиться».
 
-const NOT_FOUND: RuleResult = { ok: false, message: "Запис не знайдено в цьому курсі — можливо, його вже видалено." };
+const NOT_FOUND: RuleResult = { ok: false, message: "This item was not found in this course. It may have been deleted already." };
 
 export async function loadCourseContent(courseId: string) {
   return prisma.course.findUnique({
@@ -183,7 +183,7 @@ export async function createLesson(courseId: string, moduleId: string, data: Les
   return prisma.$transaction(async (tx) => {
     const moduleRow = await tx.module.findFirst({ where: { id: moduleId, courseId }, select: { id: true } });
     if (!moduleRow) {
-      return { ok: false, message: "Модуль не знайдено в цьому курсі." };
+      return { ok: false, message: "Module not found in this course." };
     }
     const last = await tx.lesson.aggregate({ where: { moduleId }, _max: { orderIndex: true } });
     const lesson = await tx.lesson.create({
@@ -199,7 +199,7 @@ export async function updateLesson(courseId: string, lessonId: string, data: Les
     where: { id: lessonId, module: { courseId } },
     data: { ...data, contentType: data.contentType as LessonContentType },
   });
-  return count > 0 ? { ok: true, lessonId } : { ok: false, message: "Урок не знайдено в цьому курсі." };
+  return count > 0 ? { ok: true, lessonId } : { ok: false, message: "Lesson not found in this course." };
 }
 
 export async function moveLesson(courseId: string, lessonId: string, direction: MoveDirection): Promise<RuleResult> {

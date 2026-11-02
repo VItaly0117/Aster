@@ -42,7 +42,7 @@ async function loadSimilar(current: SimilarBase, userId: string | undefined) {
     });
   } catch (error) {
     // Блок другорядний: якщо БД не відповіла, сторінка курсу все одно показується.
-    console.error("[similar-courses] Не вдалося завантажити схожі курси:", error);
+    console.error("[similar-courses] Failed to load similar courses:", error);
     return [];
   }
 }
@@ -55,7 +55,7 @@ export async function SimilarCourses({ current, userId }: { current: SimilarBase
   return (
     <section className="mt-12" aria-labelledby="similar-courses-heading">
       <h2 id="similar-courses-heading" className="text-2xl font-semibold">
-        Схожі курси
+        Similar courses
       </h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-3">
         {similar.map((course) => (

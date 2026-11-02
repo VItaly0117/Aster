@@ -1,4 +1,4 @@
-export const metadata = { title: "Вхід", description: "Увійдіть, щоб продовжити навчання." };
+export const metadata = { title: "Log In", description: "Log in to continue learning." };
 import Link from "next/link";
 import { safeCallbackUrl } from "@/lib/access-control";
 import { LoginForm } from "./login-form";
@@ -13,23 +13,23 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
   return (
     <main className="mx-auto w-full max-w-sm px-4 py-12">
-      <h1 className="text-2xl font-semibold">Увійти</h1>
+      <h1 className="text-2xl font-semibold">Log In</h1>
       {passwordWasReset && (
         <p className={cx(alertClassName("success"), "mt-4")}>
-          Пароль змінено. Увійдіть з новим паролем.
+          Password changed. Log in with your new password.
         </p>
       )}
       <LoginForm callbackUrl={callbackUrl} />
       <div className="mt-6 space-y-2 text-sm">
         <p>
           <Link className="text-brand underline" href="/forgot-password">
-            Забули пароль?
+            Forgot your password?
           </Link>
         </p>
         <p>
-          Немає акаунта?{" "}
+          Don’t have an account?{" "}
           <Link className="text-brand underline" href="/register">
-            Зареєструватися
+            Sign Up
           </Link>
         </p>
       </div>

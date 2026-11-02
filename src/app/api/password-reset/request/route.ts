@@ -17,7 +17,7 @@ import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 // сервісу, а у відповіді — лише загальне повідомлення без посилання.
 
 const GENERIC_MESSAGE =
-  "Якщо акаунт з таким email існує, для нього створено посилання для скидання пароля.";
+  "If an account with this email exists, a password reset link has been created for it.";
 
 export async function POST(request: Request) {
   const limit = limiters.resetRequest.check(getClientIp(request.headers));
@@ -29,13 +29,13 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Некоректний JSON" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
   const validation = validateInput(forgotPasswordSchema, body);
   if (!validation.success) {
     return NextResponse.json(
-      { error: "Перевірте правильність заповнення полів", fieldErrors: validation.fieldErrors },
+      { error: "Please check the fields and try again", fieldErrors: validation.fieldErrors },
       { status: 400 },
     );
   }
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
 
   const resetUrl = new URL(`/reset-password?token=${token}`, request.url).toString();
   // Замінник листа в навчальній версії — див. коментар угорі файлу.
-  console.info(`[password-reset] Посилання для ${validation.data.email}: ${resetUrl}`);
+  console.info(`[password-reset] Link for ${validation.data.email}: ${resetUrl}`);
 
   return NextResponse.json({ message: GENERIC_MESSAGE, resetUrl });
 }

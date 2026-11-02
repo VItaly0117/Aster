@@ -10,7 +10,7 @@ export async function POST(_request: Request, { params }: RouteContext<"/api/les
   // getCurrentUser, а не requireUser: API має відповідати 401 JSON, а не редиректом на /login.
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Потрібно увійти" }, { status: 401 });
+    return NextResponse.json({ error: "You need to log in" }, { status: 401 });
   }
   const rateLimit = limiters.completeLesson.check(user.id);
   if (!rateLimit.allowed) {
@@ -21,10 +21,10 @@ export async function POST(_request: Request, { params }: RouteContext<"/api/les
   try {
     const result = await completeLesson(user.id, lessonId);
     if (result.type === "not_found") {
-      return NextResponse.json({ error: "Урок не знайдено" }, { status: 404 });
+      return NextResponse.json({ error: "Lesson not found" }, { status: 404 });
     }
     if (result.type === "not_enrolled") {
-      return NextResponse.json({ error: "Спочатку запишіться на курс" }, { status: 403 });
+      return NextResponse.json({ error: "Enroll in the course first" }, { status: 403 });
     }
     const { progressPercent, nextLessonId, courseCompleted } = result.state;
     return NextResponse.json({
@@ -35,6 +35,6 @@ export async function POST(_request: Request, { params }: RouteContext<"/api/les
     });
   } catch (error) {
     console.error("[lesson] completeLesson:", error);
-    return NextResponse.json({ error: "Не вдалося зберегти прогрес. Спробуйте пізніше." }, { status: 500 });
+    return NextResponse.json({ error: "We could not save your progress. Please try again later." }, { status: 500 });
   }
 }

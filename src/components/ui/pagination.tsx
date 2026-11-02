@@ -11,7 +11,7 @@ export function Pagination({
   page,
   totalPages,
   buildHref,
-  label = "Сторінки",
+  label = "Pages",
   className,
 }: {
   page: number;
@@ -31,11 +31,11 @@ export function Pagination({
     <nav aria-label={label} className={cx("mt-6 flex flex-wrap items-center gap-1", className)}>
       {hasPrev ? (
         <Link className={cx(itemClassName, "border-line-strong hover:bg-surface-muted")} href={buildHref(page - 1)} rel="prev">
-          ← Назад
+          ← Previous
         </Link>
       ) : (
         <span className={cx(itemClassName, "border-line text-muted")} aria-disabled="true">
-          ← Назад
+          ← Previous
         </span>
       )}
       {items.map((item, index) =>
@@ -48,18 +48,18 @@ export function Pagination({
             {item}
           </span>
         ) : (
-          <Link key={item} className={cx(itemClassName, "border-line-strong hover:bg-surface-muted")} href={buildHref(item)} aria-label={`Сторінка ${item}`}>
+          <Link key={item} className={cx(itemClassName, "border-line-strong hover:bg-surface-muted")} href={buildHref(item)} aria-label={`Page ${item}`}>
             {item}
           </Link>
         ),
       )}
       {hasNext ? (
         <Link className={cx(itemClassName, "border-line-strong hover:bg-surface-muted")} href={buildHref(page + 1)} rel="next">
-          Далі →
+          Next →
         </Link>
       ) : (
         <span className={cx(itemClassName, "border-line text-muted")} aria-disabled="true">
-          Далі →
+          Next →
         </span>
       )}
     </nav>

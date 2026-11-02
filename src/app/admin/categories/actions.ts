@@ -27,14 +27,14 @@ export async function saveCategoryAction(_previous: AdminFormState, formData: Fo
   }
   revalidatePath("/admin", "layout");
   revalidatePath("/", "layout");
-  return { status: "success", message: categoryId ? "Категорію перейменовано." : `Категорію «${validation.name}» створено.` };
+  return { status: "success", message: categoryId ? "Category renamed." : `Category “${validation.name}” created.` };
 }
 
 export async function deleteCategoryAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const categoryId = formString(formData, "categoryId");
   if (!categoryId) {
-    return { status: "error", message: "Некоректний запит." };
+    return { status: "error", message: "Invalid request." };
   }
   try {
     const result = await deleteCategory(categoryId);
@@ -47,5 +47,5 @@ export async function deleteCategoryAction(_previous: AdminFormState, formData: 
   }
   revalidatePath("/admin", "layout");
   revalidatePath("/", "layout");
-  return { status: "success", message: "Категорію видалено." };
+  return { status: "success", message: "Category deleted." };
 }

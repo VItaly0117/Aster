@@ -7,13 +7,13 @@ import { usePathname } from "next/navigation";
 // активного розділу; доступ перевіряє сервер (admin/layout.tsx і кожен Server Action).
 
 export const ADMIN_NAV_ITEMS = [
-  { href: "/admin", label: "Дашборд", exact: true },
-  { href: "/admin/users", label: "Користувачі" },
-  { href: "/admin/courses", label: "Курси" },
-  { href: "/admin/assignments", label: "Завдання" },
-  { href: "/admin/categories", label: "Категорії" },
-  { href: "/admin/instructors", label: "Викладачі" },
-  { href: "/admin/blog", label: "Блог" },
+  { href: "/admin", label: "Overview", exact: true },
+  { href: "/admin/users", label: "Users" },
+  { href: "/admin/courses", label: "Courses" },
+  { href: "/admin/assignments", label: "Assignments" },
+  { href: "/admin/categories", label: "Categories" },
+  { href: "/admin/instructors", label: "Instructors" },
+  { href: "/admin/blog", label: "Blog" },
 ] as const;
 
 function isActive(pathname: string, href: string, exact: boolean): boolean {
@@ -40,7 +40,7 @@ export function AdminNav() {
       })}
       <li className="mt-2 border-t border-line pt-2">
         <Link href="/" className="block rounded-control px-3 py-2 text-muted-strong hover:bg-surface-muted">
-          ← На сайт
+          ← Back to site
         </Link>
       </li>
     </ul>

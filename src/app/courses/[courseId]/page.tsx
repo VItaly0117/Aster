@@ -10,23 +10,23 @@ import { formatCourseType } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { courseStructuredData, resolveBaseUrl } from "@/lib/seo";
 import { ReviewsSection } from "./reviews-section";
-import { formatCountUk } from "@/lib/plural";
+import { formatCount } from "@/lib/plural";
 import { SimilarCourses } from "./similar-courses";
 
-const REVIEW_FORMS: [string, string, string] = ["відгук", "відгуки", "відгуків"];
+const REVIEW_FORMS: [string, string] = ["review", "reviews"];
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ courseId: string }> }) {
   const result = await getCourse((await params).courseId);
   return result.status === "success" && result.course
     ? { title: result.course.title, description: result.course.shortDescription }
-    : { title: "Курс", description: "Інформація про навчальний курс." };
+    : { title: "Course", description: "Information about this course." };
 }
 
 const COURSE_LEVEL_LABELS: Record<CourseLevel, string> = {
-  BEGINNER: "Початковий",
-  INTERMEDIATE: "Середній",
-  ADVANCED: "Просунутий",
+  BEGINNER: "Beginner",
+  INTERMEDIATE: "Intermediate",
+  ADVANCED: "Advanced",
 };
 
 const getCourse = cache(async (courseId: string) => {
@@ -83,12 +83,12 @@ const getCourse = cache(async (courseId: string) => {
 function DataUnavailable() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-16">
-      <h1 className="text-2xl font-semibold">Дані курсу тимчасово недоступні</h1>
+      <h1 className="text-2xl font-semibold">Course data is temporarily unavailable</h1>
       <p className="mt-3 text-muted-strong">
-        Не вдалося завантажити курс. Спробуйте відкрити сторінку пізніше.
+        We could not load the course. Please try again later.
       </p>
       <Link className="mt-6 inline-block text-brand-strong underline" href="/catalog">
-        Повернутися до каталогу
+        Back to the catalog
       </Link>
     </main>
   );
@@ -126,7 +126,7 @@ export default async function CoursePage({
       return <DataUnavailable />;
     }
   }
-  const categoryName = course.category?.name ?? "Без категорії";
+  const categoryName = course.category?.name ?? "Uncategorized";
   const categoryHref = course.category
     ? `/catalog?category=${encodeURIComponent(course.category.name)}`
     : "/catalog";
@@ -140,7 +140,7 @@ export default async function CoursePage({
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       {/* schema.org Course для пошукових систем; serializeJsonLd екранує "<" (див. Next docs json-ld.md). */}
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />}
-      <Breadcrumbs items={[{ label: "Каталог", href: "/catalog" }, { label: categoryName, href: categoryHref }, { label: course.title }]} />
+      <Breadcrumbs items={[{ label: "Catalog", href: "/catalog" }, { label: categoryName, href: categoryHref }, { label: course.title }]} />
 
       <article className="mt-8">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_18rem]">
@@ -161,7 +161,7 @@ export default async function CoursePage({
                 className="mt-4 block rounded-md bg-brand-strong px-4 py-3 text-center font-medium text-white"
                 href={`/login?callbackUrl=${encodeURIComponent(`/courses/${course.id}`)}`}
               >
-                Записатися на курс
+                Enroll in course
               </Link>
             ) : existingEnrollment ? (
               <Link
@@ -172,11 +172,11 @@ export default async function CoursePage({
                     : "/dashboard"
                 }
               >
-                Продовжити навчання
+                Continue learning
               </Link>
             ) : course.price > 0 ? (
               <Link className="mt-4 block rounded-md bg-brand-strong px-4 py-3 text-center font-medium text-white" href={`/courses/${course.id}/payment`}>
-                Записатися на курс (демо-оплата)
+                Enroll in course (demo payment)
               </Link>
             ) : (
               <EnrollButton courseId={course.id} />
@@ -186,7 +186,7 @@ export default async function CoursePage({
 
         {course.imageUrl ? (
           <div
-            aria-label={`Зображення курсу «${course.title}»`}
+            aria-label={`Course image: ${course.title}`}
             className="mt-8 aspect-[16/7] rounded-card bg-slate-200 bg-cover bg-center"
             role="img"
             style={{ backgroundImage: `url(${JSON.stringify(course.imageUrl)})` }}
@@ -195,56 +195,56 @@ export default async function CoursePage({
 
         <dl className="mt-8 grid gap-4 border-y border-line py-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <dt className="text-sm text-muted">Викладач</dt>
+            <dt className="text-sm text-muted">Instructor</dt>
             <dd className="mt-1 font-medium">
-              {course.instructor?.fullName ?? "Не вказано"}
+              {course.instructor?.fullName ?? "Not specified"}
             </dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">Категорія</dt>
+            <dt className="text-sm text-muted">Category</dt>
             <dd className="mt-1 font-medium">{categoryName}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">Рівень</dt>
+            <dt className="text-sm text-muted">Level</dt>
             <dd className="mt-1 font-medium">{COURSE_LEVEL_LABELS[course.level]}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">Тривалість</dt>
-            <dd className="mt-1 font-medium">{course.durationHours} годин</dd>
+            <dt className="text-sm text-muted">Duration</dt>
+            <dd className="mt-1 font-medium">{course.durationHours} hours</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">Модулі</dt>
+            <dt className="text-sm text-muted">Modules</dt>
             <dd className="mt-1 font-medium">{course.modules.length}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">Рейтинг</dt>
-            <dd className="mt-1 font-medium">{(course.ratingAvg / 2).toFixed(1)} / 5 ({formatCountUk(course.ratingCount, REVIEW_FORMS)})</dd>
+            <dt className="text-sm text-muted">Rating</dt>
+            <dd className="mt-1 font-medium">{(course.ratingAvg / 2).toFixed(1)} / 5 ({formatCount(course.ratingCount, REVIEW_FORMS)})</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">Слухачі</dt>
+            <dt className="text-sm text-muted">Students</dt>
             <dd className="mt-1 font-medium">
-              {new Intl.NumberFormat("uk-UA").format(course.studentsCount)}
+              {new Intl.NumberFormat("en-GB").format(course.studentsCount)}
             </dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">Тип курсу</dt>
+            <dt className="text-sm text-muted">Course type</dt>
             <dd className="mt-1 font-medium">{formatCourseType(course.price)}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">Вартість</dt>
+            <dt className="text-sm text-muted">Price</dt>
             <dd className="mt-1 font-medium"><PriceTag price={course.price} discountPrice={course.isDiscounted ? course.discountPrice : null} /></dd>
           </div>
         </dl>
 
         <section className="mt-10">
-          <h2 className="text-2xl font-semibold">Про курс</h2>
+          <h2 className="text-2xl font-semibold">About this course</h2>
           <p className="mt-4 whitespace-pre-line leading-7 text-slate-700">
             {course.fullDescription}
           </p>
         </section>
 
         <section className="mt-10">
-          <h2 className="text-2xl font-semibold">Чого навчиться студент</h2>
+          <h2 className="text-2xl font-semibold">What you will learn</h2>
           {course.learningOutcomes.length > 0 ? (
             <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
               {course.learningOutcomes.map((outcome) => (
@@ -252,12 +252,12 @@ export default async function CoursePage({
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-muted-strong">Результати навчання ще не додані.</p>
+            <p className="mt-4 text-muted-strong">Learning outcomes have not been added yet.</p>
           )}
         </section>
 
         <section className="mt-10">
-          <h2 className="text-2xl font-semibold">Програма курсу</h2>
+          <h2 className="text-2xl font-semibold">Course syllabus</h2>
           {course.modules.length > 0 ? (
             <div className="mt-4 space-y-3">
               {course.modules.map((module, index) => (
@@ -275,14 +275,14 @@ export default async function CoursePage({
                     </ol>
                   ) : (
                     <p className="mt-4 text-sm text-muted-strong">
-                      У цьому модулі ще немає уроків.
+                      This module has no lessons yet.
                     </p>
                   )}
                 </details>
               ))}
             </div>
           ) : (
-            <p className="mt-4 text-muted-strong">Програму курсу ще не додано.</p>
+            <p className="mt-4 text-muted-strong">The course syllabus has not been added yet.</p>
           )}
         </section>
       </article>

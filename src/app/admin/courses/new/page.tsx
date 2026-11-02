@@ -11,22 +11,22 @@ export default async function NewCoursePage() {
   try {
     options = await loadCourseFormOptions();
   } catch (error) {
-    console.error("[admin/courses/new] Не вдалося завантажити довідники:", error);
+    console.error("[admin/courses/new] Failed to load categories and instructors:", error);
   }
 
   return (
     <main className="max-w-3xl">
       <Link href="/admin/courses" className="text-sm text-brand underline">
-        ← До курсів
+        ← Back to courses
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Новий курс</h1>
+      <h1 className="mt-2 text-2xl font-semibold">New course</h1>
       {options ? (
         <div className="mt-6">
           <CourseForm course={EMPTY_COURSE} categories={options.categories} instructors={options.instructors} />
         </div>
       ) : (
         <p role="alert" className={cx(alertClassName("warning"), "mt-4")}>
-          Не вдалося завантажити категорії та викладачів. Спробуйте оновити сторінку пізніше.
+          We could not load categories and instructors. Please refresh the page later.
         </p>
       )}
     </main>

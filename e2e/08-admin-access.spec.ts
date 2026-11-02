@@ -20,6 +20,6 @@ test.describe("студент", () => {
       await expect(page).toHaveURL(/\/dashboard\?denied=1$/);
     }
     // getByRole("alert") неоднозначний: Next додає власний route announcer з role=alert.
-    await expect(page.locator("main [role=alert]")).toContainText("Доступ заборонено");
+    await expect(page.locator("main [role=alert]")).toContainText("Access denied");
   });
 });

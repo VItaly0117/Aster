@@ -9,7 +9,7 @@ import { alertClassName, cx } from "@/lib/ui-variants";
 // "Мої курси", "Завершені курси", "Отримані сертифікати". Профіль — /dashboard/profile.
 export const dynamic = "force-dynamic";
 
-const dateFormatter = new Intl.DateTimeFormat("uk-UA", { dateStyle: "long" });
+const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
 
 export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
   const user = await requireUser();
@@ -26,32 +26,32 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
     <main className="mx-auto w-full max-w-4xl px-4 py-12">
       {accessDenied && (
         <p role="alert" className={cx(alertClassName("danger"), "mb-6")}>
-          Доступ заборонено: ця сторінка доступна лише адміністраторам.
+          Access denied: this page is available to administrators only.
         </p>
       )}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Особистий кабінет</h1>
+        <h1 className="text-2xl font-semibold">Dashboard</h1>
         <Link className="text-sm text-brand underline" href="/dashboard/profile">
-          Профіль і налаштування
+          Profile and settings
         </Link>
       </div>
       <p className="mt-2 text-sm text-muted">
-        Вітаємо, {user.firstName} {user.lastName}!
+        Welcome back, {user.firstName} {user.lastName}!
       </p>
       <StreakBadge userId={user.id} />
       {!loaded && (
         <p role="alert" className={cx(alertClassName("warning"), "mt-4")}>
-          Не вдалося завантажити дані. Спробуйте оновити сторінку пізніше.
+          We could not load your data. Please refresh the page later.
         </p>
       )}
 
       <section className="mt-10">
-        <h2 className="text-xl font-semibold">Мої курси</h2>
+        <h2 className="text-xl font-semibold">My courses</h2>
         {activeCourses.length === 0 ? (
           <p className="mt-3 text-sm text-muted">
-            Ви ще не записані на жоден курс.{" "}
+            You are not enrolled in any course yet.{" "}
             <Link className="text-brand underline" href="/catalog">
-              Перейти до каталогу
+              Browse the catalog
             </Link>
           </p>
         ) : (
@@ -64,9 +64,9 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       </section>
 
       <section className="mt-10">
-        <h2 className="text-xl font-semibold">Завершені курси</h2>
+        <h2 className="text-xl font-semibold">Completed courses</h2>
         {completedCourses.length === 0 ? (
-          <p className="mt-3 text-sm text-muted">Завершених курсів поки немає.</p>
+          <p className="mt-3 text-sm text-muted">You have not completed any courses yet.</p>
         ) : (
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
             {completedCourses.map((course) => (
@@ -81,9 +81,9 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       </section>
 
       <section className="mt-10">
-        <h2 className="text-xl font-semibold">Отримані сертифікати</h2>
+        <h2 className="text-xl font-semibold">Certificates earned</h2>
         {certificates.length === 0 ? (
-          <p className="mt-3 text-sm text-muted">Сертифікатів поки немає.</p>
+          <p className="mt-3 text-sm text-muted">You have no certificates yet.</p>
         ) : (
           <ul className="mt-4 divide-y divide-line rounded-control border border-line">
             {certificates.map((certificate) => (
@@ -95,7 +95,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
                   className="ml-auto text-brand underline"
                   href={`/certificates/${encodeURIComponent(certificate.certificateNumber)}`}
                 >
-                  Переглянути
+                  View
                 </Link>
               </li>
             ))}
@@ -132,15 +132,15 @@ function CourseCard({
           <Link href={`/courses/${course.courseId}`}>{course.title}</Link>
         </h3>
         {course.instructorName && <p className="text-muted">{course.instructorName}</p>}
-        <p className="text-muted">Початок навчання: {dateFormatter.format(course.enrolledAt)}</p>
+        <p className="text-muted">Started: {dateFormatter.format(course.enrolledAt)}</p>
         <div>
           <div className="flex justify-between">
-            <span>Прогрес</span>
+            <span>Progress</span>
             <span>{progress.percent}%</span>
           </div>
           <div
             role="progressbar"
-            aria-label={`Прогрес курсу «${course.title}»`}
+            aria-label={`Progress in “${course.title}”`}
             aria-valuenow={progress.percent}
             aria-valuemin={0}
             aria-valuemax={100}
@@ -150,14 +150,14 @@ function CourseCard({
           </div>
         </div>
         <p className="text-muted">
-          Завершено модулів: {progress.completedModules} з {progress.totalModules}
+          Modules completed: {progress.completedModules} of {progress.totalModules}
         </p>
         {course.status === "COMPLETED" && (
           <p className="text-success">
-            Курс завершено.{" "}
+            Course completed.{" "}
             {certificateNumber && (
               <Link className="underline" href={`/certificates/${encodeURIComponent(certificateNumber)}`}>
-                Сертифікат
+                Certificate
               </Link>
             )}
           </p>
@@ -166,7 +166,7 @@ function CourseCard({
           className="mt-auto inline-block rounded-control bg-brand px-3 py-2 text-center font-medium text-white"
           href={continueHref}
         >
-          {course.status === "COMPLETED" || !progress.nextLessonId ? "Переглянути курс" : "Продовжити навчання"}
+          {course.status === "COMPLETED" || !progress.nextLessonId ? "View course" : "Continue learning"}
         </Link>
       </div>
     </li>

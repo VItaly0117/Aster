@@ -22,7 +22,7 @@ async function loadCourse(courseId: string) {
     });
     return { type: "ok" as const, course };
   } catch (error) {
-    console.error("[admin/courses/delete] Не вдалося завантажити курс:", error);
+    console.error("[admin/courses/delete] Failed to load the course:", error);
     return { type: "error" as const };
   }
 }
@@ -34,7 +34,7 @@ export default async function DeleteCoursePage({ params }: PageProps<"/admin/cou
     return (
       <main>
         <p role="alert" className={alertClassName("warning")}>
-          Не вдалося завантажити курс. Спробуйте оновити сторінку пізніше.
+          We could not load the course. Please refresh the page later.
         </p>
       </main>
     );
@@ -48,22 +48,22 @@ export default async function DeleteCoursePage({ params }: PageProps<"/admin/cou
   return (
     <main className="max-w-2xl">
       <Link href={`/admin/courses/${course.id}/edit`} className="text-sm text-brand underline">
-        ← До редагування
+        ← Back to editing
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Видалити курс «{course.title}»?</h1>
+      <h1 className="mt-2 text-2xl font-semibold">Delete course “{course.title}”?</h1>
 
       {rule.ok ? (
         <div className="mt-4 space-y-4">
           <p className="text-sm">
-            На курс ніхто не записаний. Разом із курсом буде безповоротно видалено всі його модулі (
-            {course._count.modules}), уроки, матеріали, тести й практичні завдання.
+            Nobody is enrolled in this course. Deleting it permanently removes all of its modules (
+            {course._count.modules}), lessons, materials, tests and assignments.
           </p>
           <DeleteCourseForm courseId={course.id} />
         </div>
       ) : (
         <div className="mt-4 space-y-4">
           <p role="alert" className={alertClassName("danger")}>
-            Видалити не можна. {rule.message}
+            Deletion is not allowed. {rule.message}
           </p>
           {rule.suggestUnpublish && <PublishToggle courseId={course.id} isPublished={course.isPublished} />}
         </div>

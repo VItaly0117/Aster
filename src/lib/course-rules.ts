@@ -6,10 +6,10 @@ export type RuleResult = { ok: true } | { ok: false; message: string };
 /** A course can be published only when at least one module has at least one lesson. */
 export function canPublishCourse(modules: { lessonCount: number }[]): RuleResult {
   if (modules.length === 0) {
-    return { ok: false, message: "Не можна опублікувати курс без жодного модуля. Додайте модуль і урок." };
+    return { ok: false, message: "You cannot publish a course without any modules. Add a module and a lesson." };
   }
   if (!modules.some((module) => module.lessonCount > 0)) {
-    return { ok: false, message: "Не можна опублікувати курс без жодного уроку. Додайте урок хоча б в один модуль." };
+    return { ok: false, message: "You cannot publish a course without any lessons. Add a lesson to at least one module." };
   }
   return { ok: true };
 }
@@ -27,11 +27,11 @@ export function canDeleteCourse(input: {
       ok: false,
       suggestUnpublish: input.isPublished,
       message:
-        `На курс записано студентів: ${input.enrollmentCount}. Видалення стерло б їхній прогрес, ` +
-        "записи та сертифікати. " +
+        `Students enrolled in this course: ${input.enrollmentCount}. Deleting it would erase their progress, ` +
+        "enrollments and certificates. " +
         (input.isPublished
-          ? "Щоб приховати курс від нових студентів, зніміть його з публікації."
-          : "Курс уже знято з публікації — нові студенти його не бачать."),
+          ? "To hide the course from new students, unpublish it."
+          : "The course is already unpublished, so new students cannot see it."),
     };
   }
   return { ok: true };
@@ -43,10 +43,10 @@ export function canDeleteCourse(input: {
  */
 export function canDeleteReference(kind: "category" | "instructor", courseCount: number): RuleResult {
   if (courseCount > 0) {
-    const subject = kind === "category" ? "У категорії" : "У викладача";
+    const subject = kind === "category" ? "The category" : "The instructor";
     return {
       ok: false,
-      message: `${subject} є курси (${courseCount}). Спочатку перенесіть їх в іншу ${kind === "category" ? "категорію" : "картку викладача"} або видаліть.`,
+      message: `${subject} still has courses (${courseCount}). Move them to another ${kind} or delete them first.`,
     };
   }
   return { ok: true };

@@ -11,13 +11,13 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       <aside className="md:w-52 md:shrink-0">
         {/* Мобільний: меню згорнуте в <details> (працює без JS). Десктоп: завжди відкрите. */}
         <details className="group rounded-control border border-line md:hidden">
-          <summary className="cursor-pointer select-none px-3 py-2 text-sm font-medium">Меню адмін-панелі</summary>
-          <nav aria-label="Адмін-панель (мобільне меню)" className="px-2 pb-2">
+          <summary className="cursor-pointer select-none px-3 py-2 text-sm font-medium">Admin panel menu</summary>
+          <nav aria-label="Admin panel (mobile menu)" className="px-2 pb-2">
             <AdminNav />
           </nav>
         </details>
-        <nav aria-label="Адмін-панель" className="hidden md:block">
-          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-muted">Адмін-панель</p>
+        <nav aria-label="Admin panel" className="hidden md:block">
+          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-muted">Admin panel</p>
           <AdminNav />
         </nav>
       </aside>

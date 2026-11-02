@@ -32,11 +32,11 @@ export type AdminUserRuleResult =
   | { ok: false; code: AdminUserRuleCode; message: string };
 
 const MESSAGES: Record<AdminUserRuleCode, string> = {
-  not_found: "Користувача не знайдено — можливо, його вже видалено.",
-  cannot_block_self: "Не можна заблокувати власний обліковий запис.",
-  cannot_demote_self: "Не можна зняти роль адміністратора із самого себе.",
+  not_found: "User not found. They may have been deleted already.",
+  cannot_block_self: "You cannot block your own account.",
+  cannot_demote_self: "You cannot remove the administrator role from yourself.",
   last_admin:
-    "Це останній активний адміністратор. Спочатку призначте іншого адміністратора, інакше адмін-панель стане недоступною.",
+    "This is the last active administrator. Make another user an administrator first, otherwise the admin panel becomes unavailable.",
 };
 
 function reject(code: AdminUserRuleCode): AdminUserRuleResult {

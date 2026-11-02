@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/auth-guards";
 // Зміна ролі та блокування — у списку /admin/users.
 export const dynamic = "force-dynamic";
 
-const dateFormatter = new Intl.DateTimeFormat("uk-UA", { dateStyle: "medium" });
+const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" });
 
 export default async function AdminUserProfilePage({ params }: PageProps<"/admin/users/[userId]">) {
   await requireAdmin();
@@ -22,7 +22,7 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
   return (
     <main className="space-y-8">
       <Link className="text-sm text-brand underline" href={`/admin/users?q=${encodeURIComponent(user.email)}`}>
-        ← До списку користувачів
+        ← Back to users
       </Link>
       <section className="flex flex-wrap items-center gap-4">
         {user.avatarUrl && (
@@ -33,20 +33,19 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
           <h1 className="text-2xl font-semibold">{user.firstName} {user.lastName}</h1>
           <p className="text-muted-strong">{user.email}</p>
           <p className="text-sm text-muted">
-            {user.role === "ADMIN" ? "Адміністратор" : "Студент"} · {user.isBlocked ? "Заблокований" : "Активний"} ·
-            зареєстровано {dateFormatter.format(user.createdAt)}
+            {user.role === "ADMIN" ? "Administrator" : "Student"} · {user.isBlocked ? "Blocked" : "Active"} · registered {dateFormatter.format(user.createdAt)}
           </p>
         </div>
       </section>
 
       <dl className="grid gap-3 text-sm sm:grid-cols-3 lg:grid-cols-6">
         {[
-          ["Курсів", learning.enrolled],
-          ["Завершено", learning.completed],
-          ["У процесі", learning.inProgress],
-          ["Спроб тестів", user._count.testAttempts],
-          ["Відповідей на завдання", user._count.assignmentAnswers],
-          ["Відгуків", user._count.reviews],
+          ["Courses", learning.enrolled],
+          ["Completed", learning.completed],
+          ["In progress", learning.inProgress],
+          ["Test attempts", user._count.testAttempts],
+          ["Assignment answers", user._count.assignmentAnswers],
+          ["Reviews", user._count.reviews],
         ].map(([label, value]) => (
           <div key={label} className="rounded-control border border-line p-3">
             <dt className="text-muted">{label}</dt>
@@ -56,17 +55,16 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
       </dl>
 
       <section>
-        <h2 className="text-lg font-semibold">Курси</h2>
+        <h2 className="text-lg font-semibold">Courses</h2>
         {user.enrollments.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">Користувач ще не записаний на курси.</p>
+          <p className="mt-2 text-sm text-muted">This user is not enrolled in any courses yet.</p>
         ) : (
           <ul className="mt-2 divide-y divide-line-soft text-sm">
             {user.enrollments.map((enrollment) => (
               <li key={enrollment.course.id} className="flex flex-wrap justify-between gap-2 py-2">
                 <Link className="text-brand underline" href={`/courses/${enrollment.course.id}`}>{enrollment.course.title}</Link>
                 <span className="text-muted-strong">
-                  {enrollment.status === "COMPLETED" ? "Завершено" : "Навчається"} · {percentByCourse.get(enrollment.course.id) ?? 0}% ·
-                  з {dateFormatter.format(enrollment.enrolledAt)}{enrollment.paymentStatus === "DEMO_PAID" ? " · демо-оплата" : ""}
+                  {enrollment.status === "COMPLETED" ? "Completed" : "Learning"} · {percentByCourse.get(enrollment.course.id) ?? 0}% · of {dateFormatter.format(enrollment.enrolledAt)}{enrollment.paymentStatus === "DEMO_PAID" ? " · demo payment" : ""}
                 </span>
               </li>
             ))}
@@ -75,9 +73,9 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold">Сертифікати</h2>
+        <h2 className="text-lg font-semibold">Certificates</h2>
         {user.certificates.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">Сертифікатів немає.</p>
+          <p className="mt-2 text-sm text-muted">No certificates.</p>
         ) : (
           <ul className="mt-2 space-y-1 text-sm">
             {user.certificates.map((certificate) => (

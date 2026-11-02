@@ -1,4 +1,4 @@
-export const metadata = { title: "Реєстрація", description: "Створіть обліковий запис для навчання." };
+export const metadata = { title: "Sign Up", description: "Create an account to start learning." };
 import Link from "next/link";
 import { RegisterForm } from "./register-form";
 
@@ -6,12 +6,12 @@ import { RegisterForm } from "./register-form";
 export default function RegisterPage() {
   return (
     <main className="mx-auto w-full max-w-sm px-4 py-12">
-      <h1 className="text-2xl font-semibold">Реєстрація</h1>
+      <h1 className="text-2xl font-semibold">Sign Up</h1>
       <RegisterForm />
       <p className="mt-6 text-sm">
-        Уже маєте акаунт?{" "}
+        Already have an account?{" "}
         <Link className="text-brand underline" href="/login">
-          Увійти
+          Log In
         </Link>
       </p>
     </main>

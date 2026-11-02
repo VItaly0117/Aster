@@ -14,7 +14,7 @@ export async function saveInstructorAction(_previous: AdminFormState, formData: 
   const values = formValues(formData, ["fullName", "bio", "photoUrl"]);
   const validation = validateInstructorForm(values);
   if (!validation.success) {
-    return { status: "error", message: "Перевірте поля форми.", fieldErrors: validation.fieldErrors, values };
+    return { status: "error", message: "Check the form fields.", fieldErrors: validation.fieldErrors, values };
   }
   try {
     const result = await saveInstructor(instructorId, validation.data);
@@ -27,14 +27,14 @@ export async function saveInstructorAction(_previous: AdminFormState, formData: 
   }
   revalidatePath("/admin", "layout");
   revalidatePath("/", "layout");
-  return { status: "success", message: instructorId ? "Дані викладача збережено." : "Викладача додано." };
+  return { status: "success", message: instructorId ? "Instructor details saved." : "Instructor added." };
 }
 
 export async function deleteInstructorAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const instructorId = formString(formData, "instructorId");
   if (!instructorId) {
-    return { status: "error", message: "Некоректний запит." };
+    return { status: "error", message: "Invalid request." };
   }
   try {
     const result = await deleteInstructor(instructorId);
@@ -46,5 +46,5 @@ export async function deleteInstructorAction(_previous: AdminFormState, formData
     return SERVER_ERROR_STATE;
   }
   revalidatePath("/admin", "layout");
-  return { status: "success", message: "Викладача видалено." };
+  return { status: "success", message: "Instructor deleted." };
 }

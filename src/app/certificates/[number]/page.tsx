@@ -9,9 +9,9 @@ import { PrintButton } from "./print-button";
 // Доступна без входу: за номером будь-хто (напр. роботодавець) може перевірити сертифікат.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Перевірка сертифіката" };
+export const metadata: Metadata = { title: "Certificate verification" };
 
-const dateFormatter = new Intl.DateTimeFormat("uk-UA", { dateStyle: "long" });
+const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
 
 type CertificateView = {
   certificateNumber: string;
@@ -35,7 +35,7 @@ async function loadCertificate(certificateNumber: string): Promise<LoadResult> {
     });
     return certificate ? { type: "ok", certificate } : { type: "not_found" };
   } catch (error) {
-    console.error("[certificate] Не вдалося завантажити сертифікат:", error);
+    console.error("[certificate] Failed to load the certificate:", error);
     return { type: "error" };
   }
 }
@@ -55,9 +55,9 @@ export default async function CertificatePage({ params }: PageProps<"/certificat
   if (result.type === "error") {
     return (
       <main className="mx-auto w-full max-w-2xl px-4 py-12">
-        <h1 className="text-2xl font-semibold">Перевірка сертифіката</h1>
+        <h1 className="text-2xl font-semibold">Certificate verification</h1>
         <p className="mt-2 text-sm text-muted">
-          Не вдалося перевірити сертифікат. Спробуйте оновити сторінку пізніше.
+          We could not verify the certificate. Please refresh the page later.
         </p>
       </main>
     );
@@ -72,18 +72,18 @@ export default async function CertificatePage({ params }: PageProps<"/certificat
       <style>{"@media print { body > header { display: none; } }"}</style>
       <section className="rounded-control border-4 border-double border-neutral-400 px-8 py-12 text-center print:border-neutral-800">
         <p className="text-sm uppercase tracking-widest text-muted">{SITE_NAME}</p>
-        <h1 className="mt-4 text-3xl font-semibold">Сертифікат</h1>
+        <h1 className="mt-4 text-3xl font-semibold">Certificate</h1>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed">
-          Сертифікат підтверджує, що <strong>{fullName}</strong> успішно завершив курс{" "}
-          <strong>«{certificate.course.title}»</strong>
+          This certificate confirms that <strong>{fullName}</strong> has successfully completed the course{" "}
+          <strong>“{certificate.course.title}”</strong>
         </p>
         <dl className="mt-10 flex flex-wrap justify-center gap-x-12 gap-y-4 text-sm">
           <div>
-            <dt className="text-muted">Номер сертифіката</dt>
+            <dt className="text-muted">Certificate number</dt>
             <dd className="mt-1 font-mono">{certificate.certificateNumber}</dd>
           </div>
           <div>
-            <dt className="text-muted">Дата видачі</dt>
+            <dt className="text-muted">Date of issue</dt>
             <dd className="mt-1">{dateFormatter.format(certificate.issuedAt)}</dd>
           </div>
         </dl>

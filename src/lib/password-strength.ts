@@ -19,20 +19,20 @@ const COMMON_PASSWORDS = new Set([
 ]);
 
 const LABELS = [
-  "Дуже слабкий",
-  "Слабкий",
-  "Задовільний",
-  "Добрий",
-  "Надійний",
+  "Very weak",
+  "Weak",
+  "Fair",
+  "Good",
+  "Strong",
 ];
 
 const SUGGESTIONS = {
-  SHORT: "Використайте щонайменше 8 символів",
-  NO_MIXED_CASE: "Додайте великі та малі літери",
-  NO_DIGIT: "Додайте цифру",
-  NO_SYMBOL: "Додайте спеціальний символ",
-  COMMON: "Цей пароль занадто поширений",
-  USER_INPUT: "Не використовуйте ім'я чи email у паролі",
+  SHORT: "Use at least 8 characters",
+  NO_MIXED_CASE: "Add uppercase and lowercase letters",
+  NO_DIGIT: "Add a number",
+  NO_SYMBOL: "Add a special character",
+  COMMON: "This password is too common",
+  USER_INPUT: "Do not use your name or email in the password",
 } as const;
 
 /**

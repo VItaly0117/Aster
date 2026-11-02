@@ -1,12 +1,12 @@
 import { prisma } from "@/lib/prisma";
-import { formatCountUk } from "@/lib/plural";
+import { formatCount } from "@/lib/plural";
 import { calculateLearningStreak } from "@/lib/streak";
 import { getUtcOffsetMinutes } from "@/lib/timezone";
 
 // Серія навчальних днів поспіль (мотивація на дашборді). Активність = завершений урок або
 // складений тест; «день» рахується за київським часом. Блок другорядний: при збої БД не показуємо.
 
-const DAY_FORMS: [string, string, string] = ["день", "дні", "днів"];
+const DAY_FORMS: [string, string] = ["day", "days"];
 const HISTORY_DAYS = 400;
 
 export async function StreakBadge({ userId }: { userId: string }) {
@@ -24,7 +24,7 @@ export async function StreakBadge({ userId }: { userId: string }) {
       getUtcOffsetMinutes("Europe/Kyiv", now),
     );
   } catch (error) {
-    console.error("[dashboard] Не вдалося порахувати серію днів:", error);
+    console.error("[dashboard] Failed to calculate the learning streak:", error);
     return null;
   }
 
@@ -32,13 +32,13 @@ export async function StreakBadge({ userId }: { userId: string }) {
     <p className="mt-4 rounded-control border border-orange-200 bg-orange-50 px-3 py-2 text-sm text-orange-900" data-testid="streak">
       {streak.current > 0 ? (
         <>
-          <strong>Серія навчання: {formatCountUk(streak.current, DAY_FORMS)} поспіль.</strong>{" "}
-          {streak.activeToday ? "Сьогодні вже зараховано." : "Пройдіть урок сьогодні, щоб не перервати серію."}
+          <strong>Learning streak: {formatCount(streak.current, DAY_FORMS)} in a row.</strong>{" "}
+          {streak.activeToday ? "Today is already counted." : "Complete a lesson today to keep your streak going."}
         </>
       ) : (
-        <>Почніть серію навчання — завершіть урок сьогодні.</>
+        <>Start a learning streak: complete a lesson today.</>
       )}
-      {streak.longest > streak.current && <> Найкраща серія: {formatCountUk(streak.longest, DAY_FORMS)}.</>}
+      {streak.longest > streak.current && <> Best streak: {formatCount(streak.longest, DAY_FORMS)}.</>}
     </p>
   );
 }

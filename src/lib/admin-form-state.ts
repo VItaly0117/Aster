@@ -15,7 +15,7 @@ export const INITIAL_ADMIN_FORM_STATE: AdminFormState = { status: "idle" };
 
 export const SERVER_ERROR_STATE: AdminFormState = {
   status: "error",
-  message: "Не вдалося зберегти зміни. Спробуйте пізніше.",
+  message: "We could not save your changes. Please try again later.",
 };
 
 /** Read a string field from FormData ("" when missing or a File). */

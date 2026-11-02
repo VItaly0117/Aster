@@ -12,29 +12,29 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 // Не індексується (noindex, закрито в robots.ts, немає в sitemap). Значення токенів — src/app/globals.css (@theme).
 export const metadata: Metadata = {
   title: "UI-kit",
-  description: "Дизайн-токени та компоненти інтерфейсу.",
+  description: "Design tokens and interface components.",
   robots: { index: false, follow: false },
 };
 
 // Класи записані літералами, щоб Tailwind їх знайшов під час збірки.
 const SWATCHES: { token: string; className: string; note: string }[] = [
-  { token: "brand", className: "bg-brand", note: "основний акцент, кнопки, посилання" },
-  { token: "brand-strong", className: "bg-brand-strong", note: "hover і наголос" },
-  { token: "brand-soft", className: "bg-brand-soft border border-line", note: "світлий акцентний фон" },
-  { token: "muted", className: "bg-muted", note: "приглушений текст" },
-  { token: "muted-strong", className: "bg-muted-strong", note: "допоміжний текст" },
-  { token: "surface-muted", className: "bg-surface-muted border border-line", note: "тло панелей, hover" },
-  { token: "line", className: "bg-line", note: "межі карток і таблиць" },
-  { token: "line-strong", className: "bg-line-strong", note: "межі полів і кнопок" },
-  { token: "danger", className: "bg-danger", note: "помилка (текст)" },
-  { token: "danger-soft", className: "bg-danger-soft border border-line", note: "помилка (фон)" },
-  { token: "success", className: "bg-success", note: "успіх (текст)" },
-  { token: "success-soft", className: "bg-success-soft border border-line", note: "успіх (фон)" },
-  { token: "warning", className: "bg-warning", note: "попередження (текст)" },
-  { token: "warning-soft", className: "bg-warning-soft border border-line", note: "попередження (фон)" },
-  { token: "star", className: "bg-star", note: "зірки рейтингу (декоративні, поруч число)" },
-  { token: "night", className: "bg-night", note: "темна поверхня: футер" },
-  { token: "night-muted", className: "bg-night-muted border border-line", note: "текст на темній поверхні" },
+  { token: "brand", className: "bg-brand", note: "main accent, buttons, links" },
+  { token: "brand-strong", className: "bg-brand-strong", note: "hover and emphasis" },
+  { token: "brand-soft", className: "bg-brand-soft border border-line", note: "light accent background" },
+  { token: "muted", className: "bg-muted", note: "muted text" },
+  { token: "muted-strong", className: "bg-muted-strong", note: "secondary text" },
+  { token: "surface-muted", className: "bg-surface-muted border border-line", note: "panel background, hover" },
+  { token: "line", className: "bg-line", note: "card and table borders" },
+  { token: "line-strong", className: "bg-line-strong", note: "field and button borders" },
+  { token: "danger", className: "bg-danger", note: "error (text)" },
+  { token: "danger-soft", className: "bg-danger-soft border border-line", note: "error (background)" },
+  { token: "success", className: "bg-success", note: "success (text)" },
+  { token: "success-soft", className: "bg-success-soft border border-line", note: "success (background)" },
+  { token: "warning", className: "bg-warning", note: "warning (text)" },
+  { token: "warning-soft", className: "bg-warning-soft border border-line", note: "warning (background)" },
+  { token: "star", className: "bg-star", note: "rating stars (decorative, the number is shown next to them)" },
+  { token: "night", className: "bg-night", note: "dark surface: footer" },
+  { token: "night-muted", className: "bg-night-muted border border-line", note: "text on a dark surface" },
 ];
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
@@ -54,11 +54,10 @@ export default function UiKitPage() {
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <h1 className="text-3xl font-bold tracking-tight">UI-kit</h1>
       <p className="mt-2 max-w-2xl text-muted-strong">
-        Усі кольори й радіуси задані токенами в <code>src/app/globals.css</code> (блок <code>@theme</code>). Щоб застосувати
-        новий дизайн, змінюйте значення токенів; компоненти нижче оновляться разом із усім застосунком.
+        All colors and radii are defined as tokens in <code>src/app/globals.css</code> (the <code>@theme</code>block). To apply a new design, change the token values; the components below update together with the whole app.
       </p>
 
-      <Section title="Кольори" hint="Клас у форматі bg-<токен>, text-<токен>, border-<токен>.">
+      <Section title="Colors" hint="Class format: bg-<token>, text-<token>, border-<token>.">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SWATCHES.map((swatch) => (
             <li key={swatch.token} className="flex items-center gap-3">
@@ -72,7 +71,7 @@ export default function UiKitPage() {
         </ul>
       </Section>
 
-      <Section title="Радіуси" hint="rounded-control (поля), rounded-card (картки), rounded-panel (великі зображення й панелі), rounded-full (кнопки, бейджі, чипи). Тіні: shadow-card, shadow-float.">
+      <Section title="Radii" hint="rounded-control (fields), rounded-card (cards), rounded-panel (large images and panels), rounded-full (buttons, badges, chips). Shadows: shadow-card, shadow-float.">
         <div className="flex gap-4">
           <div className="flex h-16 w-32 items-center justify-center rounded-control border border-line-strong text-sm">control</div>
           <div className="flex h-16 w-32 items-center justify-center rounded-card border border-line-strong bg-white text-sm shadow-card">card</div>
@@ -81,20 +80,20 @@ export default function UiKitPage() {
         </div>
       </Section>
 
-      <Section title="Типографіка">
-        <p className="text-3xl font-bold tracking-tight">Заголовок першого рівня</p>
-        <p className="mt-2 text-xl font-semibold">Заголовок розділу</p>
-        <p className="mt-2">Основний текст сторінки. Довгі рядки переносяться, колір береться з --foreground.</p>
-        <p className="mt-2 text-sm text-muted-strong">Допоміжний текст (muted-strong).</p>
-        <p className="mt-1 text-sm text-muted">Приглушений підпис (muted).</p>
+      <Section title="Typography">
+        <p className="text-3xl font-bold tracking-tight">Heading level one</p>
+        <p className="mt-2 text-xl font-semibold">Section heading</p>
+        <p className="mt-2">Main page text. Long lines wrap, and the color comes from --foreground.</p>
+        <p className="mt-2 text-sm text-muted-strong">Secondary text (muted-strong).</p>
+        <p className="mt-1 text-sm text-muted">Muted caption (muted).</p>
         <p className="mt-2">
           <a className="text-brand underline hover:text-brand-strong" href="#">
-            Посилання
+            Link
           </a>
         </p>
       </Section>
 
-      <Section title="Кнопки" hint="Button і ButtonLink: variant (primary, secondary, danger, ghost), size (lg, md, sm), fullWidth. Кнопки мають повне скруглення.">
+      <Section title="Buttons" hint="Button and ButtonLink: variant (primary, secondary, danger, ghost), size (lg, md, sm), fullWidth. Buttons are fully rounded.">
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary">Primary</Button>
           <Button variant="secondary">Secondary</Button>
@@ -111,68 +110,68 @@ export default function UiKitPage() {
             Small secondary
           </Button>
           <ButtonLink href="/catalog" variant="secondary">
-            Кнопка-посилання
+            Link button
           </ButtonLink>
         </div>
         <div className="mt-3 max-w-sm">
-          <Button fullWidth>На всю ширину</Button>
+          <Button fullWidth>Full width</Button>
         </div>
       </Section>
 
-      <Section title="Повідомлення" hint="Alert: tone = info, success, warning, danger. Помилка озвучується одразу (role=alert).">
+      <Section title="Alerts" hint="Alert: tone = info, success, warning, danger. Errors are announced immediately (role=alert).">
         <div className="space-y-3">
-          <Alert tone="info">Інформаційне повідомлення.</Alert>
-          <Alert tone="success">Зміни збережено.</Alert>
-          <Alert tone="warning">Увага: дію не можна скасувати.</Alert>
-          <Alert tone="danger">Не вдалося виконати дію. Спробуйте ще раз.</Alert>
+          <Alert tone="info">Informational message.</Alert>
+          <Alert tone="success">Changes saved.</Alert>
+          <Alert tone="warning">Warning: this action cannot be undone.</Alert>
+          <Alert tone="danger">We could not complete the action. Please try again.</Alert>
         </div>
       </Section>
 
-      <Section title="Бейджі">
+      <Section title="Badges">
         <div className="flex flex-wrap gap-2">
-          <Badge>Нейтральний</Badge>
-          <Badge tone="brand">Новий</Badge>
-          <Badge tone="success">Безкоштовно</Badge>
-          <Badge tone="warning">Чернетка</Badge>
-          <Badge tone="danger">Заблокований</Badge>
+          <Badge>Neutral</Badge>
+          <Badge tone="brand">New</Badge>
+          <Badge tone="success">Free</Badge>
+          <Badge tone="warning">Draft</Badge>
+          <Badge tone="danger">Blocked</Badge>
         </div>
       </Section>
 
-      <Section title="Картка">
+      <Section title="Card">
         <div className="grid gap-4 sm:grid-cols-2">
           <Card>
-            <CardTitle>Python для початківців</CardTitle>
-            <p className="mt-2 text-sm text-muted-strong">Основи мови з нуля. Приклад вмісту картки.</p>
+            <CardTitle>Python for Beginners</CardTitle>
+            <p className="mt-2 text-sm text-muted-strong">Language basics from scratch. Example card content.</p>
             <div className="mt-3 flex gap-2">
-              <Badge tone="success">Безкоштовно</Badge>
-              <Badge>Початковий</Badge>
+              <Badge tone="success">Free</Badge>
+              <Badge>Beginner</Badge>
             </div>
           </Card>
           <Card>
-            <CardTitle>Прогрес</CardTitle>
+            <CardTitle>Progress</CardTitle>
             <div className="mt-3 space-y-2">
-              <ProgressBar value={65} label="Прогрес курсу" />
-              <p className="text-sm text-muted-strong">65 % пройдено</p>
+              <ProgressBar value={65} label="Course progress" />
+              <p className="text-sm text-muted-strong">65% completed</p>
             </div>
           </Card>
         </div>
       </Section>
 
-      <Section title="Поле форми" hint="FormField: підпис, повідомлення про помилку, aria-invalid.">
+      <Section title="Form field" hint="FormField: label, error message, aria-invalid.">
         <div className="grid max-w-md gap-4">
           <FormField label="Email" name="demo-email" type="email" placeholder="name@example.com" />
-          <FormField label="Пароль" name="demo-password" type="password" error="Пароль має містити щонайменше 8 символів" />
+          <FormField label="Password" name="demo-password" type="password" error="The password must be at least 8 characters long" />
         </div>
       </Section>
 
-      <Section title="Порожній стан">
-        <EmptyState title="Курсів не знайдено" action={<ButtonLink href="/catalog">До каталогу</ButtonLink>}>
-          Змініть фільтри або скиньте пошук.
+      <Section title="Empty state">
+        <EmptyState title="No courses found" action={<ButtonLink href="/catalog">Back to the catalog</ButtonLink>}>
+          Change the filters or reset your search.
         </EmptyState>
       </Section>
 
-      <Section title="Пагінація" hint="Сталі 7 елементів, aria-current на поточній сторінці. Посилання будує викликач.">
-        <Pagination page={5} totalPages={20} buildHref={(page) => `#page-${page}`} label="Приклад пагінації" />
+      <Section title="Pagination" hint="Always 7 items, with aria-current on the current page. The caller builds the links.">
+        <Pagination page={5} totalPages={20} buildHref={(page) => `#page-${page}`} label="Pagination example" />
       </Section>
     </main>
   );

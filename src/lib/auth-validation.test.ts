@@ -54,7 +54,7 @@ describe("validateRegistrationInput", () => {
     const result = validateRegistrationInput({ ...validInput, password: "Short1!" });
     expect(result).toEqual({
       success: false,
-      fieldErrors: { password: "Пароль має містити щонайменше 8 символів" },
+      fieldErrors: { password: "The password must be at least 8 characters long" },
     });
   });
 
@@ -66,23 +66,23 @@ describe("validateRegistrationInput", () => {
     const result = validateRegistrationInput({ ...validInput, password: "a".repeat(73) });
     expect(result.success).toBe(false);
     expect(!result.success && result.fieldErrors.password).toBe(
-      "Пароль має містити не більше 72 символів",
+      "The password can be at most 72 characters long",
     );
   });
 
   it("rejects a malformed email", () => {
     const result = validateRegistrationInput({ ...validInput, email: "not-an-email" });
-    expect(result).toEqual({ success: false, fieldErrors: { email: "Некоректний формат email" } });
+    expect(result).toEqual({ success: false, fieldErrors: { email: "Invalid email format" } });
   });
 
   it("rejects an empty or whitespace-only first name", () => {
     const result = validateRegistrationInput({ ...validInput, firstName: "   " });
-    expect(result).toEqual({ success: false, fieldErrors: { firstName: "Вкажіть ім'я" } });
+    expect(result).toEqual({ success: false, fieldErrors: { firstName: "Enter your first name" } });
   });
 
   it("rejects an empty last name", () => {
     const result = validateRegistrationInput({ ...validInput, lastName: "" });
-    expect(result).toEqual({ success: false, fieldErrors: { lastName: "Вкажіть прізвище" } });
+    expect(result).toEqual({ success: false, fieldErrors: { lastName: "Enter your last name" } });
   });
 
   it("reports errors for every invalid field at once", () => {
@@ -114,7 +114,7 @@ describe("registerFormSchema", () => {
 
   it("rejects mismatched password confirmation on the confirmPassword field", () => {
     const result = validateInput(registerFormSchema, { ...validInput, confirmPassword: "Other123!" });
-    expect(result).toEqual({ success: false, fieldErrors: { confirmPassword: "Паролі не збігаються" } });
+    expect(result).toEqual({ success: false, fieldErrors: { confirmPassword: "Passwords do not match" } });
   });
 });
 
@@ -130,7 +130,7 @@ describe("loginSchema", () => {
 
   it("rejects an empty password", () => {
     const result = validateInput(loginSchema, { email: "a@b.co", password: "" });
-    expect(result).toEqual({ success: false, fieldErrors: { password: "Вкажіть пароль" } });
+    expect(result).toEqual({ success: false, fieldErrors: { password: "Enter your password" } });
   });
 });
 
@@ -141,7 +141,7 @@ describe("resetPasswordFormSchema", () => {
       password: "NewSecret1",
       confirmPassword: "NewSecret1",
     });
-    expect(result).toEqual({ success: false, fieldErrors: { token: "Відсутній токен" } });
+    expect(result).toEqual({ success: false, fieldErrors: { token: "The token is missing" } });
   });
 
   it("applies the same password rules as registration", () => {
@@ -151,28 +151,28 @@ describe("resetPasswordFormSchema", () => {
       confirmPassword: "short",
     });
     expect(!result.success && result.fieldErrors.password).toBe(
-      "Пароль має містити щонайменше 8 символів",
+      "The password must be at least 8 characters long",
     );
   });
 });
 
 describe("loginErrorMessage", () => {
   it("explains that a blocked account is blocked", () => {
-    expect(loginErrorMessage("CredentialsSignin", LOGIN_ERROR_CODES.accountBlocked)).toMatch(/заблоковано/);
+    expect(loginErrorMessage("CredentialsSignin", LOGIN_ERROR_CODES.accountBlocked)).toMatch(/blocked/);
   });
 
   it("tells the user to wait after too many login attempts", () => {
-    expect(loginErrorMessage("CredentialsSignin", LOGIN_ERROR_CODES.tooManyAttempts)).toMatch(/Забагато спроб/);
+    expect(loginErrorMessage("CredentialsSignin", LOGIN_ERROR_CODES.tooManyAttempts)).toMatch(/Too many/);
   });
 
   it("returns a generic message that does not reveal which field was wrong", () => {
     expect(loginErrorMessage("CredentialsSignin", LOGIN_ERROR_CODES.invalidCredentials)).toBe(
-      "Невірний email або пароль",
+      "Incorrect email or password",
     );
-    expect(loginErrorMessage(undefined, undefined)).toBe("Невірний email або пароль");
+    expect(loginErrorMessage(undefined, undefined)).toBe("Incorrect email or password");
   });
 
   it("does not blame the password when the server failed (e.g. database is down)", () => {
-    expect(loginErrorMessage("Configuration", undefined)).toMatch(/помилку сервера/);
+    expect(loginErrorMessage("Configuration", undefined)).toMatch(/server error/);
   });
 });

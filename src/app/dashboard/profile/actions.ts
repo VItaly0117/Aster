@@ -15,7 +15,7 @@ import { limiters } from "@/lib/rate-limiters";
 const BCRYPT_COST = 10; // як у prisma/seed.ts і /api/register
 const SERVER_ERROR: ProfileFormState = {
   status: "error",
-  message: "Не вдалося зберегти зміни. Спробуйте пізніше.",
+  message: "We could not save your changes. Please try again later.",
 };
 
 export async function updateProfile(
@@ -25,7 +25,7 @@ export async function updateProfile(
   const user = await requireUser();
   const rateLimit = limiters.updateProfile.check(user.id);
   if (!rateLimit.allowed) {
-    return { status: "error", message: `Забагато спроб. Повторіть через ${rateLimit.retryAfterSeconds} с.` };
+    return { status: "error", message: `Too many attempts. Try again in ${rateLimit.retryAfterSeconds} s.` };
   }
   const validation = validateInput(profileSchema, {
     firstName: formData.get("firstName"),
@@ -52,7 +52,7 @@ export async function updateProfile(
     console.error("[profile] unstable_update:", error);
   }
   revalidatePath("/", "layout");
-  return { status: "success", message: "Дані збережено." };
+  return { status: "success", message: "Details saved." };
 }
 
 export async function changePassword(
@@ -62,7 +62,7 @@ export async function changePassword(
   const user = await requireUser();
   const rateLimit = limiters.changePassword.check(user.id);
   if (!rateLimit.allowed) {
-    return { status: "error", message: `Забагато спроб. Повторіть через ${rateLimit.retryAfterSeconds} с.` };
+    return { status: "error", message: `Too many attempts. Try again in ${rateLimit.retryAfterSeconds} s.` };
   }
   const validation = validateInput(changePasswordSchema, {
     currentPassword: formData.get("currentPassword"),
@@ -79,7 +79,7 @@ export async function changePassword(
       select: { passwordHash: true },
     });
     if (!stored || !(await bcrypt.compare(validation.data.currentPassword, stored.passwordHash))) {
-      return { status: "error", fieldErrors: { currentPassword: "Невірний поточний пароль" } };
+      return { status: "error", fieldErrors: { currentPassword: "The current password is incorrect" } };
     }
 
     await prisma.user.update({
@@ -95,5 +95,5 @@ export async function changePassword(
     console.error("[profile] changePassword:", error);
     return SERVER_ERROR;
   }
-  return { status: "success", message: "Пароль змінено." };
+  return { status: "success", message: "Password changed." };
 }

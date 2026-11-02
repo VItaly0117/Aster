@@ -1,4 +1,4 @@
-export const metadata = { title: "Відновлення пароля", description: "Відновіть доступ до облікового запису." };
+export const metadata = { title: "Reset your password", description: "Regain access to your account." };
 import Link from "next/link";
 import { ForgotPasswordForm } from "./forgot-password-form";
 
@@ -7,15 +7,14 @@ import { ForgotPasswordForm } from "./forgot-password-form";
 export default function ForgotPasswordPage() {
   return (
     <main className="mx-auto w-full max-w-sm px-4 py-12">
-      <h1 className="text-2xl font-semibold">Відновлення пароля</h1>
+      <h1 className="text-2xl font-semibold">Reset your password</h1>
       <p className="mt-2 text-sm text-muted">
-        Вкажіть email, з яким ви реєструвалися. У навчальній версії посилання для скидання
-        пароля з&apos;явиться просто тут, а не в листі.
+        Enter the email you registered with. In this demo version the password reset link appears right here instead of in an email.
       </p>
       <ForgotPasswordForm />
       <p className="mt-6 text-sm">
         <Link className="text-brand underline" href="/login">
-          Повернутися до входу
+          Back to log in
         </Link>
       </p>
     </main>

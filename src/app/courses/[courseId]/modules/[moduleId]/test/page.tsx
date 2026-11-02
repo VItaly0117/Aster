@@ -58,7 +58,7 @@ export default async function ModuleTestPage({
     return (
       <main className="mx-auto w-full max-w-3xl px-4 py-12">
         <p role="alert" className={alertClassName("warning")}>
-          Дані тимчасово недоступні. Спробуйте пізніше.
+          The data is temporarily unavailable. Please try again later.
         </p>
       </main>
     );
@@ -78,12 +78,12 @@ export default async function ModuleTestPage({
       <h1 className="text-2xl font-semibold">{test.title}</h1>
       {lastAttempt && (
         <p className="mt-2 text-sm text-muted-strong">
-          Останній результат: {lastAttempt.correctCount}/
+          Latest result: {lastAttempt.correctCount}/
           {lastAttempt.correctCount + lastAttempt.wrongCount} — {lastAttempt.percent}%
         </p>
       )}
       {test.questions.length === 0 ? (
-        <p className="mt-6 text-sm text-muted">У цьому тесті ще немає питань.</p>
+        <p className="mt-6 text-sm text-muted">This test has no questions yet.</p>
       ) : (
         <QuizForm testId={test.id} questions={toClientQuiz(test.questions)} />
       )}

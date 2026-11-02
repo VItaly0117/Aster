@@ -31,25 +31,25 @@ export function parseLearningOutcomes(value: unknown): string[] {
 
 const courseSchema = z
   .object({
-    title: requiredText("назву курсу", 3, 200),
-    shortDescription: requiredText("короткий опис", 10, 300),
-    fullDescription: requiredText("повний опис", 20, 10_000),
+    title: requiredText("the course title", 3, 200),
+    shortDescription: requiredText("the short description", 10, 300),
+    fullDescription: requiredText("the full description", 20, 10_000),
     categoryId: optionalId,
     instructorId: optionalId,
-    level: z.enum(COURSE_LEVELS, { error: "Оберіть рівень зі списку" }),
-    durationHours: integerField("Тривалість", 0, 10_000),
-    price: integerField("Ціна", 0, MAX_PRICE),
+    level: z.enum(COURSE_LEVELS, { error: "Choose a level from the list" }),
+    durationHours: integerField("Duration", 0, 10_000),
+    price: integerField("Price", 0, MAX_PRICE),
     discountPrice: z
       .unknown()
       .transform((value): unknown => (typeof value === "string" && value.trim() !== "" ? value : null))
-      .pipe(z.union([z.null(), integerField("Ціна зі знижкою", 0, MAX_PRICE)])),
+      .pipe(z.union([z.null(), integerField("Discount price", 0, MAX_PRICE)])),
     learningOutcomes: z
       .unknown()
       .transform(parseLearningOutcomes)
       .pipe(
         z
-          .array(z.string().max(MAX_OUTCOME_LENGTH, { error: `Кожен результат — до ${MAX_OUTCOME_LENGTH} символів` }))
-          .max(MAX_OUTCOMES, { error: `Не більше ${MAX_OUTCOMES} результатів навчання` }),
+          .array(z.string().max(MAX_OUTCOME_LENGTH, { error: `Each outcome can be up to ${MAX_OUTCOME_LENGTH} characters` }))
+          .max(MAX_OUTCOMES, { error: `At most ${MAX_OUTCOMES} learning outcomes` }),
       ),
     imageUrl: optionalHttpUrl(),
   })
@@ -58,12 +58,12 @@ const courseSchema = z
       return;
     }
     if (data.price === 0) {
-      context.addIssue({ code: "custom", path: ["discountPrice"], message: "Безкоштовний курс не може мати знижку" });
+      context.addIssue({ code: "custom", path: ["discountPrice"], message: "A free course cannot have a discount" });
     } else if (data.discountPrice >= data.price) {
       context.addIssue({
         code: "custom",
         path: ["discountPrice"],
-        message: "Ціна зі знижкою має бути меншою за звичайну ціну",
+        message: "The discount price must be lower than the regular price",
       });
     }
   })

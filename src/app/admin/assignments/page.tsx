@@ -8,7 +8,7 @@ import { SubmissionStatusBadge } from "./status-badge";
 // GET-параметрах; позначка «Перевірено» — на сторінці відповіді (Server Action).
 export const dynamic = "force-dynamic";
 
-const dateFormatter = new Intl.DateTimeFormat("uk-UA", { dateStyle: "medium", timeStyle: "short" });
+const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
 const inputClassName = "rounded-control border border-line-strong px-3 py-2 text-sm";
 
 export default async function AdminAssignmentsPage({ searchParams }: PageProps<"/admin/assignments">) {
@@ -19,51 +19,51 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
 
   return (
     <main>
-      <h1 className="text-2xl font-semibold">Практичні завдання</h1>
+      <h1 className="text-2xl font-semibold">Assignments</h1>
 
       <form action="/admin/assignments" method="get" className="mt-4 flex flex-wrap items-end gap-3">
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-muted-strong">Курс</span>
+          <span className="mb-1 text-muted-strong">Course</span>
           <select name="course" defaultValue={filters.courseId ?? ""} className={inputClassName}>
-            <option value="">Усі курси</option>
+            <option value="">All courses</option>
             {courses.map((course) => (
               <option key={course.id} value={course.id}>{course.title}</option>
             ))}
           </select>
         </label>
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-muted-strong">Статус</span>
+          <span className="mb-1 text-muted-strong">Status</span>
           <select name="status" defaultValue={filters.status ?? ""} className={inputClassName}>
-            <option value="">Усі</option>
+            <option value="">All</option>
             <option value="SUBMITTED">{SUBMISSION_STATUS_LABELS.SUBMITTED}</option>
             <option value="REVIEWED">{SUBMISSION_STATUS_LABELS.REVIEWED}</option>
           </select>
         </label>
         <button type="submit" className="rounded-control bg-brand px-4 py-2 text-sm font-medium text-white">
-          Застосувати
+          Apply
         </button>
         {hasFilters && (
           <Link href="/admin/assignments" className="py-2 text-sm text-brand underline">
-            Скинути фільтри
+            Reset filters
           </Link>
         )}
       </form>
 
       {!loaded ? (
-        <p role="alert" className="mt-6 text-sm text-danger">Не вдалося завантажити відповіді. Спробуйте оновити сторінку.</p>
+        <p role="alert" className="mt-6 text-sm text-danger">We could not load the answers. Please refresh the page.</p>
       ) : submissions.length === 0 ? (
-        <p className="mt-6 text-sm text-muted">{hasFilters ? "За цими фільтрами відповідей немає." : "Студенти ще не надсилали відповідей."}</p>
+        <p className="mt-6 text-sm text-muted">{hasFilters ? "No answers match these filters." : "Students have not submitted any answers yet."}</p>
       ) : (
         <div className="mt-6 overflow-x-auto">
-          <p className="mb-2 text-sm text-muted">Знайдено: {window.totalItems}</p>
+          <p className="mb-2 text-sm text-muted">Found: {window.totalItems}</p>
           <table className="w-full min-w-[40rem] text-left text-sm">
             <thead className="border-b border-line text-muted">
               <tr>
-                <th className="py-2 pr-3 font-medium">Студент</th>
-                <th className="py-2 pr-3 font-medium">Курс і урок</th>
-                <th className="py-2 pr-3 font-medium">Надіслано</th>
-                <th className="py-2 pr-3 font-medium">Статус</th>
-                <th className="py-2 font-medium">Дії</th>
+                <th className="py-2 pr-3 font-medium">Student</th>
+                <th className="py-2 pr-3 font-medium">Course and lesson</th>
+                <th className="py-2 pr-3 font-medium">Submitted</th>
+                <th className="py-2 pr-3 font-medium">Status</th>
+                <th className="py-2 font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -81,7 +81,7 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
                   <td className="py-2 pr-3"><SubmissionStatusBadge status={submission.status} /></td>
                   <td className="py-2">
                     <Link className="text-brand underline" href={`/admin/assignments/${submission.id}`}>
-                      Переглянути
+                      View
                     </Link>
                   </td>
                 </tr>
@@ -92,10 +92,10 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
       )}
 
       {window.totalPages > 1 && (
-        <nav aria-label="Сторінки відповідей" className="mt-6 flex items-center gap-4 text-sm">
-          {window.hasPrev && <Link className="text-brand underline" href={buildSubmissionListHref(filters, window.page - 1)}>← Попередня</Link>}
-          <span>Сторінка {window.page} з {window.totalPages}</span>
-          {window.hasNext && <Link className="text-brand underline" href={buildSubmissionListHref(filters, window.page + 1)}>Наступна →</Link>}
+        <nav aria-label="Answer pages" className="mt-6 flex items-center gap-4 text-sm">
+          {window.hasPrev && <Link className="text-brand underline" href={buildSubmissionListHref(filters, window.page - 1)}>← Previous</Link>}
+          <span>Page {window.page} of {window.totalPages}</span>
+          {window.hasNext && <Link className="text-brand underline" href={buildSubmissionListHref(filters, window.page + 1)}>Next →</Link>}
         </nav>
       )}
     </main>

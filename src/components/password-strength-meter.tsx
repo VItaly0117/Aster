@@ -16,7 +16,7 @@ export function PasswordStrengthMeter({ password, userInputs = [] }: { password:
         <div className={`h-1.5 rounded-control ${BAR_COLORS[view.score]}`} style={{ width: `${view.percent}%` }} />
       </div>
       <p className="mt-1 text-muted-strong">
-        Надійність: <strong>{view.label}</strong>
+        Strength: <strong>{view.label}</strong>
         {view.hint && <span>. {view.hint}</span>}
       </p>
     </div>

@@ -163,7 +163,7 @@ export async function loadLessonPageData(
       },
     };
   } catch (error) {
-    console.error("[lesson] Не вдалося завантажити урок:", error);
+    console.error("[lesson] Failed to load the lesson:", error);
     return { type: "error" };
   }
 }

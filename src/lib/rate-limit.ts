@@ -23,13 +23,13 @@ export function createRateLimiter(options: RateLimitOptions): RateLimiter {
   const maxKeys = options.maxKeys ?? DEFAULT_MAX_KEYS;
 
   if (!Number.isInteger(limit) || limit <= 0) {
-    throw new Error("Параметр 'limit' має бути додатним цілим числом.");
+    throw new Error("The 'limit' option must be a positive integer.");
   }
   if (!Number.isFinite(windowMs) || windowMs <= 0) {
-    throw new Error("Параметр 'windowMs' має бути додатним числом.");
+    throw new Error("The 'windowMs' option must be a positive number.");
   }
   if (!Number.isInteger(maxKeys) || maxKeys <= 0) {
-    throw new Error("Параметр 'maxKeys' має бути додатним цілим числом.");
+    throw new Error("The 'maxKeys' option must be a positive integer.");
   }
 
   const store = new Map<string, number[]>();

@@ -29,7 +29,7 @@ export function AddModuleForm({ courseId }: { courseId: string }) {
       <input type="hidden" name="courseId" value={courseId} />
       <div className="flex flex-wrap items-end gap-2">
         <label className="flex flex-col text-sm">
-          <span className="mb-1 font-medium">Новий модуль</span>
+          <span className="mb-1 font-medium">New module</span>
           <input
             name="title"
             maxLength={200}
@@ -38,7 +38,7 @@ export function AddModuleForm({ courseId }: { courseId: string }) {
           />
         </label>
         <button type="submit" disabled={isPending} className={primaryButtonClassName}>
-          Додати модуль
+          Add module
         </button>
       </div>
       <FormMessage state={state} />
@@ -55,13 +55,13 @@ export function RenameModuleForm({ courseId, moduleId, title }: { courseId: stri
       <div className="flex flex-wrap items-center gap-2">
         <input
           name="title"
-          aria-label="Назва модуля"
+          aria-label="Module title"
           maxLength={200}
           defaultValue={state.status === "error" ? (state.values?.title ?? title) : title}
           className={`${inlineInputClassName} w-72 max-w-full font-medium`}
         />
         <button type="submit" disabled={isPending} className={secondaryButtonClassName}>
-          Перейменувати
+          Rename
         </button>
       </div>
       {state.status === "error" && <span role="alert" className="text-xs text-danger">{state.message}</span>}
@@ -70,15 +70,15 @@ export function RenameModuleForm({ courseId, moduleId, title }: { courseId: stri
 }
 
 const CONTENT_TYPE_OPTIONS = [
-  { value: "TEXT", label: "Текст" },
-  { value: "VIDEO", label: "Відео (YouTube)" },
-  { value: "PRESENTATION", label: "Презентація (https-посилання)" },
+  { value: "TEXT", label: "Text" },
+  { value: "VIDEO", label: "Video (YouTube)" },
+  { value: "PRESENTATION", label: "Presentation (https link)" },
 ];
 
 const CONTENT_HINTS: Record<string, string> = {
-  TEXT: "Текст уроку; абзаци розділяйте порожнім рядком.",
-  VIDEO: "Посилання youtube.com/watch?v=… або youtu.be/…",
-  PRESENTATION: "Посилання на презентацію (Google Slides, PDF тощо), лише https://",
+  TEXT: "Lesson text. Separate paragraphs with a blank line.",
+  VIDEO: "Link: youtube.com/watch?v=… or youtu.be/…",
+  PRESENTATION: "Presentation link (Google Slides, PDF, etc.), https:// only",
 };
 
 export function LessonForm({
@@ -105,9 +105,9 @@ export function LessonForm({
       {moduleId && <input type="hidden" name="moduleId" value={moduleId} />}
       {lesson && <input type="hidden" name="lessonId" value={lesson.id} />}
       <FormMessage state={state} />
-      <TextInput label="Назва уроку" name="title" maxLength={200} defaultValue={submitted?.title ?? lesson?.title ?? ""} error={errors.title} />
+      <TextInput label="Lesson title" name="title" maxLength={200} defaultValue={submitted?.title ?? lesson?.title ?? ""} error={errors.title} />
       <Select
-        label="Тип уроку"
+        label="Lesson type"
         name="contentType"
         key={`${state.status}-${initialType}`}
         defaultValue={initialType}
@@ -117,7 +117,7 @@ export function LessonForm({
       />
       {contentType === "TEXT" ? (
         <TextArea
-          label="Текст уроку"
+          label="Lesson text"
           name="content"
           rows={12}
           defaultValue={submitted?.content ?? lesson?.content ?? ""}
@@ -126,7 +126,7 @@ export function LessonForm({
         />
       ) : (
         <TextInput
-          label={contentType === "VIDEO" ? "Посилання на відео" : "Посилання на презентацію"}
+          label={contentType === "VIDEO" ? "Video link" : "Presentation link"}
           name="content"
           type="url"
           placeholder="https://..."
@@ -136,7 +136,7 @@ export function LessonForm({
         />
       )}
       <button type="submit" disabled={isPending} className={primaryButtonClassName}>
-        {isPending ? "Збереження..." : lesson ? "Зберегти урок" : "Створити урок"}
+        {isPending ? "Saving..." : lesson ? "Save lesson" : "Create lesson"}
       </button>
     </form>
   );
@@ -152,12 +152,12 @@ export function AddMaterialForm({ courseId, lessonId }: { courseId: string; less
       <input type="hidden" name="lessonId" value={lessonId} />
       <FormMessage state={state} />
       <div className="grid gap-3 sm:grid-cols-[2fr_3fr_1fr]">
-        <TextInput label="Назва" name="title" id="material-title" defaultValue={submitted?.title ?? ""} error={errors.title} />
-        <TextInput label="Посилання" name="fileUrl" id="material-url" type="url" placeholder="https://..." defaultValue={submitted?.fileUrl ?? ""} error={errors.fileUrl} />
-        <TextInput label="Тип (PDF…)" name="fileType" id="material-type" defaultValue={submitted?.fileType ?? ""} error={errors.fileType} />
+        <TextInput label="Title" name="title" id="material-title" defaultValue={submitted?.title ?? ""} error={errors.title} />
+        <TextInput label="Link" name="fileUrl" id="material-url" type="url" placeholder="https://..." defaultValue={submitted?.fileUrl ?? ""} error={errors.fileUrl} />
+        <TextInput label="Type (PDF…)" name="fileType" id="material-type" defaultValue={submitted?.fileType ?? ""} error={errors.fileType} />
       </div>
       <button type="submit" disabled={isPending} className={secondaryButtonClassName}>
-        Додати матеріал
+        Add material
       </button>
     </form>
   );
@@ -182,7 +182,7 @@ export function ConfirmDeleteForm({
       <input type="hidden" name={kind === "module" ? "moduleId" : "lessonId"} value={id} />
       <FormMessage state={state} />
       <button type="submit" disabled={isPending} className={dangerButtonClassName}>
-        {isPending ? "Видалення..." : kind === "module" ? "Так, видалити модуль" : "Так, видалити урок"}
+        {isPending ? "Deleting..." : kind === "module" ? "Yes, delete the module" : "Yes, delete the lesson"}
       </button>
     </form>
   );

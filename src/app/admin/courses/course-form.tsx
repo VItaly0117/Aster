@@ -35,9 +35,9 @@ export const EMPTY_COURSE: CourseFormValues = {
 };
 
 const LEVEL_OPTIONS = [
-  { value: "BEGINNER", label: "Початковий" },
-  { value: "INTERMEDIATE", label: "Середній" },
-  { value: "ADVANCED", label: "Просунутий" },
+  { value: "BEGINNER", label: "Beginner" },
+  { value: "INTERMEDIATE", label: "Intermediate" },
+  { value: "ADVANCED", label: "Advanced" },
 ];
 
 export function CourseForm({
@@ -59,47 +59,47 @@ export function CourseForm({
     <form action={formAction} noValidate className="space-y-4">
       {course.id && <input type="hidden" name="courseId" value={course.id} />}
       <FormMessage state={state} />
-      <TextInput label="Назва" name="title" defaultValue={value("title", course.title)} maxLength={200} error={errors.title} />
-      <TextArea label="Короткий опис" name="shortDescription" rows={2} defaultValue={value("shortDescription", course.shortDescription)} maxLength={300} error={errors.shortDescription} hint="10–300 символів, показується в каталозі" />
-      <TextArea label="Повний опис" name="fullDescription" rows={6} defaultValue={value("fullDescription", course.fullDescription)} error={errors.fullDescription} />
+      <TextInput label="Title" name="title" defaultValue={value("title", course.title)} maxLength={200} error={errors.title} />
+      <TextArea label="Short description" name="shortDescription" rows={2} defaultValue={value("shortDescription", course.shortDescription)} maxLength={300} error={errors.shortDescription} hint="10–300 characters, shown in the catalog" />
+      <TextArea label="Full description" name="fullDescription" rows={6} defaultValue={value("fullDescription", course.fullDescription)} error={errors.fullDescription} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Select
-          label="Категорія"
+          label="Category"
           name="categoryId"
           defaultValue={value("categoryId", course.categoryId ?? "")}
           error={errors.categoryId}
-          options={[{ value: "", label: "— без категорії —" }, ...categories.map((c) => ({ value: c.id, label: c.name }))]}
+          options={[{ value: "", label: "— no category —" }, ...categories.map((c) => ({ value: c.id, label: c.name }))]}
         />
         <Select
-          label="Викладач"
+          label="Instructor"
           name="instructorId"
           defaultValue={value("instructorId", course.instructorId ?? "")}
           error={errors.instructorId}
-          options={[{ value: "", label: "— без викладача —" }, ...instructors.map((i) => ({ value: i.id, label: i.fullName }))]}
+          options={[{ value: "", label: "— no instructor —" }, ...instructors.map((i) => ({ value: i.id, label: i.fullName }))]}
         />
-        <Select label="Рівень" name="level" defaultValue={value("level", course.level)} error={errors.level} options={LEVEL_OPTIONS} />
-        <TextInput label="Тривалість, год" name="durationHours" inputMode="numeric" defaultValue={value("durationHours", String(course.durationHours))} error={errors.durationHours} />
-        <TextInput label="Ціна, грн" name="price" inputMode="numeric" defaultValue={value("price", String(course.price))} error={errors.price} hint="0 — безкоштовний курс" />
+        <Select label="Level" name="level" defaultValue={value("level", course.level)} error={errors.level} options={LEVEL_OPTIONS} />
+        <TextInput label="Duration, hours" name="durationHours" inputMode="numeric" defaultValue={value("durationHours", String(course.durationHours))} error={errors.durationHours} />
+        <TextInput label="Price, UAH" name="price" inputMode="numeric" defaultValue={value("price", String(course.price))} error={errors.price} hint="0 = free course" />
         <TextInput
-          label="Ціна зі знижкою, грн"
+          label="Discount price, UAH"
           name="discountPrice"
           inputMode="numeric"
           defaultValue={value("discountPrice", course.discountPrice === null ? "" : String(course.discountPrice))}
           error={errors.discountPrice}
-          hint="Порожньо — без знижки"
+          hint="Leave empty for no discount"
         />
       </div>
       <TextArea
-        label="Чого навчиться студент"
+        label="What you will learn"
         name="learningOutcomes"
         rows={4}
         defaultValue={value("learningOutcomes", course.learningOutcomes.join("\n"))}
         error={errors.learningOutcomes}
-        hint="Кожен результат з нового рядка, до 20"
+        hint="One outcome per line, up to 20"
       />
-      <TextInput label="Обкладинка (URL)" name="imageUrl" type="url" placeholder="https://..." defaultValue={value("imageUrl", course.imageUrl ?? "")} error={errors.imageUrl} />
+      <TextInput label="Cover image (URL)" name="imageUrl" type="url" placeholder="https://..." defaultValue={value("imageUrl", course.imageUrl ?? "")} error={errors.imageUrl} />
       <button type="submit" disabled={isPending} className={primaryButtonClassName}>
-        {isPending ? "Збереження..." : course.id ? "Зберегти" : "Створити курс"}
+        {isPending ? "Saving..." : course.id ? "Save" : "Create course"}
       </button>
     </form>
   );

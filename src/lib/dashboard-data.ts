@@ -100,7 +100,7 @@ export async function loadDashboardData(userId: string): Promise<DashboardData> 
       })),
     };
   } catch (error) {
-    console.error("[dashboard] Не вдалося завантажити дані кабінету:", error);
+    console.error("[dashboard] Failed to load dashboard data:", error);
     return { loaded: false, courses: [], certificates: [] };
   }
 }

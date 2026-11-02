@@ -11,7 +11,7 @@ import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 
 const BCRYPT_COST = 10; // як у prisma/seed.ts
 const INVALID_TOKEN_MESSAGE =
-  "Посилання недійсне або прострочене. Запросіть скидання пароля ще раз.";
+  "This link is invalid or has expired. Request a new password reset.";
 
 export async function POST(request: Request) {
   const limit = limiters.resetConfirm.check(getClientIp(request.headers));
@@ -23,13 +23,13 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Некоректний JSON" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
   const validation = validateInput(resetPasswordSchema, body);
   if (!validation.success) {
     return NextResponse.json(
-      { error: "Перевірте правильність заповнення полів", fieldErrors: validation.fieldErrors },
+      { error: "Please check the fields and try again", fieldErrors: validation.fieldErrors },
       { status: 400 },
     );
   }
@@ -58,5 +58,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: INVALID_TOKEN_MESSAGE }, { status: 400 });
   }
 
-  return NextResponse.json({ message: "Пароль змінено. Тепер можна увійти з новим паролем." });
+  return NextResponse.json({ message: "Password changed. You can now log in with your new password." });
 }

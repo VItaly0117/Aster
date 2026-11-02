@@ -30,19 +30,19 @@ export function UserRowActions({
       <div className="flex flex-wrap gap-1">
         {role === "STUDENT" ? (
           <button type="submit" name="intent" value="role:ADMIN" disabled={isPending} className={buttonClassName}>
-            Зробити адміном
+            Make administrator
           </button>
         ) : (
           // Кнопки для себе приховуємо лише для зручності — заборону перевіряє сервер.
           !isSelf && (
             <button type="submit" name="intent" value="role:STUDENT" disabled={isPending} className={buttonClassName}>
-              Зробити студентом
+              Make student
             </button>
           )
         )}
         {isBlocked ? (
           <button type="submit" name="intent" value="unblock" disabled={isPending} className={buttonClassName}>
-            Розблокувати
+            Unblock
           </button>
         ) : (
           !isSelf && (
@@ -53,7 +53,7 @@ export function UserRowActions({
               disabled={isPending}
               className={dangerButtonClassName}
             >
-              Заблокувати
+              Block
             </button>
           )
         )}

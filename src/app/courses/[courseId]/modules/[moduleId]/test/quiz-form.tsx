@@ -52,16 +52,16 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
         const message =
           data && typeof data === "object" && "error" in data && typeof data.error === "string"
             ? data.error
-            : "Не вдалося надіслати відповіді";
+            : "We could not submit your answers";
         setError(message);
         notify(message, "error");
         return;
       }
       setResult(data as SubmitResult);
-      notify("Відповіді збережено. Результат тесту готовий.");
+      notify("Answers saved. Your test result is ready.");
     } catch {
-      notify("Не вдалося надіслати відповіді.", "error");
-      setError("Не вдалося надіслати відповіді. Перевірте з'єднання.");
+      notify("We could not submit your answers.", "error");
+      setError("We could not submit your answers. Check your connection.");
     } finally {
       setSubmitting(false);
     }
@@ -76,11 +76,11 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
   if (result) {
     return (
       <section aria-live="polite" className="mt-6 space-y-4">
-        <h2 className="text-xl font-semibold">Результат: {result.resultLabel}</h2>
+        <h2 className="text-xl font-semibold">Result: {result.resultLabel}</h2>
         <ul className="text-sm">
-          <li>Правильних відповідей: {result.correctCount}</li>
-          <li>Неправильних відповідей: {result.wrongCount}</li>
-          <li>Відсоток правильних: {result.percent}%</li>
+          <li>Correct answers: {result.correctCount}</li>
+          <li>Incorrect answers: {result.wrongCount}</li>
+          <li>Percent correct: {result.percent}%</li>
         </ul>
         <ol className="list-decimal space-y-1 pl-5 text-sm">
           {questions.map((question) => {
@@ -89,14 +89,14 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
               <li key={question.id}>
                 {question.text}{" "}
                 <span className={item?.isCorrect ? "text-success" : "text-danger"}>
-                  {item?.isCorrect ? "— вірно" : "— невірно"}
+                  {item?.isCorrect ? "- correct" : "- incorrect"}
                 </span>
               </li>
             );
           })}
         </ol>
         <button type="button" onClick={retry} className="rounded-control border px-4 py-2 text-sm">
-          Спробувати ще раз
+          Try again
         </button>
       </section>
     );
@@ -110,7 +110,7 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
             {index + 1}. {question.text}
           </legend>
           {question.allowMultiple && (
-            <p className="text-xs text-muted">Можна обрати кілька відповідей</p>
+            <p className="text-xs text-muted">You can select more than one answer</p>
           )}
           {question.answers.map((answer) => {
             const checked = (answers[question.id] ?? []).includes(answer.id);
@@ -138,7 +138,7 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
         disabled={submitting}
         className="rounded-control bg-brand px-4 py-2 text-sm text-white disabled:opacity-50"
       >
-        {submitting ? "Надсилаємо…" : "Завершити тест"}
+        {submitting ? "Submitting…" : "Finish test"}
       </button>
     </form>
   );

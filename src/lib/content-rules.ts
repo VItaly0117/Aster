@@ -18,27 +18,27 @@ export function canDeleteContent(
   kind: "module" | "lesson",
   input: ContentDeleteInput,
 ): { ok: true } | { ok: false; message: string } {
-  const subject = kind === "module" ? "модуль" : "урок";
+  const subject = kind === "module" ? "module" : "lesson";
   const history: string[] = [];
   if (input.completionCount > 0) {
-    history.push(`завершень уроків студентами: ${input.completionCount}`);
+    history.push(`lesson completions by students: ${input.completionCount}`);
   }
   if (input.attemptCount > 0) {
-    history.push(`спроб тесту: ${input.attemptCount}`);
+    history.push(`test attempts: ${input.attemptCount}`);
   }
   if (input.submissionCount > 0) {
-    history.push(`відповідей на практичні завдання: ${input.submissionCount}`);
+    history.push(`assignment answers: ${input.submissionCount}`);
   }
   if (history.length > 0) {
     return {
       ok: false,
-      message: `Не можна видалити ${subject}: є дані студентів (${history.join("; ")}). Видалення стерло б їхній прогрес. Відредагуйте вміст замість видалення.`,
+      message: `You cannot delete this ${subject}: it has student data (${history.join("; ")}). Deleting it would erase their progress. Edit the content instead of deleting it.`,
     };
   }
   if (input.courseIsPublished && input.remainingLessonCount === 0) {
     return {
       ok: false,
-      message: `Це останній урок опублікованого курсу. Спочатку зніміть курс з публікації, потім видаляйте ${subject}.`,
+      message: `This is the last lesson of a published course. Unpublish the course first, then delete the ${subject}.`,
     };
   }
   return { ok: true };

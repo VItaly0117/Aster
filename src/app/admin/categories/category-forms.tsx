@@ -13,7 +13,7 @@ export function NewCategoryForm() {
     <form action={formAction} className="space-y-2">
       <div className="flex flex-wrap items-end gap-2">
         <label className="flex flex-col text-sm">
-          <span className="mb-1 font-medium">Нова категорія</span>
+          <span className="mb-1 font-medium">New category</span>
           <input
             name="name"
             required
@@ -23,7 +23,7 @@ export function NewCategoryForm() {
           />
         </label>
         <button type="submit" disabled={isPending} className={primaryButtonClassName}>
-          Додати
+          Add
         </button>
       </div>
       <FormMessage state={state} />
@@ -39,15 +39,15 @@ export function CategoryRow({ id, name }: { id: string; name: string }) {
       <div className="flex flex-wrap items-center gap-2">
         <form action={saveAction} className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="categoryId" value={id} />
-          <input name="name" defaultValue={saveState.status === "error" ? (saveState.values?.name ?? name) : name} aria-label="Назва категорії" maxLength={100} className={`${inputClassName} w-56 max-w-full`} />
+          <input name="name" defaultValue={saveState.status === "error" ? (saveState.values?.name ?? name) : name} aria-label="Category name" maxLength={100} className={`${inputClassName} w-56 max-w-full`} />
           <button type="submit" disabled={isSaving} className={secondaryButtonClassName}>
-            Перейменувати
+            Rename
           </button>
         </form>
         <form action={deleteAction}>
           <input type="hidden" name="categoryId" value={id} />
           <button type="submit" disabled={isDeleting} className={dangerButtonClassName}>
-            Видалити
+            Delete
           </button>
         </form>
       </div>

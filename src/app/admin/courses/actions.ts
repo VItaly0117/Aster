@@ -44,14 +44,14 @@ export async function saveCourse(_previous: AdminFormState, formData: FormData):
   const values = formValues(formData, COURSE_FIELDS);
   const validation = validateCourseForm(values);
   if (!validation.success) {
-    return { status: "error", message: "Перевірте поля форми.", fieldErrors: validation.fieldErrors, values };
+    return { status: "error", message: "Check the form fields.", fieldErrors: validation.fieldErrors, values };
   }
 
   let savedId: string;
   try {
     const result = courseId ? await updateCourse(courseId, validation.data) : await createCourse(validation.data);
     if (!result.ok) {
-      return { status: "error", message: result.message ?? "Перевірте поля форми.", fieldErrors: result.fieldErrors, values };
+      return { status: "error", message: result.message ?? "Check the form fields.", fieldErrors: result.fieldErrors, values };
     }
     savedId = result.courseId;
   } catch (error) {
@@ -64,7 +64,7 @@ export async function saveCourse(_previous: AdminFormState, formData: FormData):
     // redirect() кидає виняток — тому поза try/catch.
     redirect(`/admin/courses/${savedId}/edit?created=1`);
   }
-  return { status: "success", message: "Зміни збережено." };
+  return { status: "success", message: "Changes saved." };
 }
 
 export async function toggleCoursePublished(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
@@ -72,7 +72,7 @@ export async function toggleCoursePublished(_previous: AdminFormState, formData:
   const courseId = formString(formData, "courseId");
   const publish = formString(formData, "publish") === "1";
   if (!courseId) {
-    return { status: "error", message: "Некоректний запит." };
+    return { status: "error", message: "Invalid request." };
   }
   try {
     const result = await setCoursePublished(courseId, publish);
@@ -84,14 +84,14 @@ export async function toggleCoursePublished(_previous: AdminFormState, formData:
     return SERVER_ERROR_STATE;
   }
   revalidateCoursePages(courseId);
-  return { status: "success", message: publish ? "Курс опубліковано." : "Курс знято з публікації." };
+  return { status: "success", message: publish ? "Course published." : "Course unpublished." };
 }
 
 export async function deleteCourse(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const courseId = formString(formData, "courseId");
   if (!courseId) {
-    return { status: "error", message: "Некоректний запит." };
+    return { status: "error", message: "Invalid request." };
   }
   try {
     const result = await deleteCourseIfAllowed(courseId);

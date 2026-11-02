@@ -1,17 +1,16 @@
-const FREE_PRICE_LABEL = "Безкоштовно";
-const CURRENCY_SUFFIX = " грн";
-const DURATION_SUFFIX = " год";
+const FREE_PRICE_LABEL = "Free";
+const CURRENCY_SUFFIX = " UAH";
 
 const LEVEL_LABELS = {
-  BEGINNER: "Початковий",
-  INTERMEDIATE: "Середній",
-  ADVANCED: "Просунутий",
+  BEGINNER: "Beginner",
+  INTERMEDIATE: "Intermediate",
+  ADVANCED: "Advanced",
 } as const;
 
 export type CourseLevel = keyof typeof LEVEL_LABELS;
 
 function groupThousands(value: number): string {
-  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
 /** Formats a course price in UAH or returns free label for zero. */
@@ -35,7 +34,7 @@ export function formatDuration(hours: number): string {
   }
 
   const roundedHours = Math.round(hours);
-  return `${roundedHours}${DURATION_SUFFIX}`;
+  return `${roundedHours} ${roundedHours === 1 ? "hour" : "hours"}`;
 }
 
 /** Formats a course difficulty level into a localized label. */
@@ -45,5 +44,5 @@ export function formatLevel(level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED"): st
 
 /** Тип курсу для картки курсу: безкоштовний чи платний (ТЗ, розділ 8). */
 export function formatCourseType(price: number): string {
-  return price > 0 ? "Платний" : "Безкоштовний";
+  return price > 0 ? "Paid" : "Free";
 }

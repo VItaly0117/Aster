@@ -56,7 +56,7 @@ export function RegisterForm() {
       if (!response.ok) {
         const body = (await response.json().catch(() => ({}))) as RegisterErrorResponse;
         setFieldErrors(body.fieldErrors ?? {});
-        setFormError(body.error ?? "Не вдалося зареєструватися. Спробуйте ще раз.");
+        setFormError(body.error ?? "We could not create your account. Please try again.");
         setIsSubmitting(false);
         return;
       }
@@ -74,7 +74,7 @@ export function RegisterForm() {
       router.push(DEFAULT_AUTHENTICATED_PATH);
       router.refresh();
     } catch {
-      setFormError("Помилка мережі. Спробуйте ще раз.");
+      setFormError("Network error. Please try again.");
       setIsSubmitting(false);
     }
   }
@@ -82,11 +82,11 @@ export function RegisterForm() {
   return (
     <form onSubmit={handleSubmit} onChange={handleChange} noValidate className="mt-6 space-y-4">
       <FormError message={formError} />
-      <FormField label="Ім'я" name="firstName" autoComplete="given-name" error={fieldErrors.firstName} />
-      <FormField label="Прізвище" name="lastName" autoComplete="family-name" error={fieldErrors.lastName} />
+      <FormField label="First name" name="firstName" autoComplete="given-name" error={fieldErrors.firstName} />
+      <FormField label="Last name" name="lastName" autoComplete="family-name" error={fieldErrors.lastName} />
       <FormField label="Email" name="email" type="email" autoComplete="email" error={fieldErrors.email} />
       <FormField
-        label="Пароль"
+        label="Password"
         name="password"
         type="password"
         autoComplete="new-password"
@@ -94,14 +94,14 @@ export function RegisterForm() {
       />
       <PasswordStrengthMeter password={meterInput.password} userInputs={meterInput.userInputs} />
       <FormField
-        label="Підтвердіть пароль"
+        label="Confirm password"
         name="confirmPassword"
         type="password"
         autoComplete="new-password"
         error={fieldErrors.confirmPassword}
       />
       <button type="submit" disabled={isSubmitting} className={submitButtonClassName}>
-        {isSubmitting ? "Реєстрація..." : "Зареєструватися"}
+        {isSubmitting ? "Signing up..." : "Sign Up"}
       </button>
     </form>
   );

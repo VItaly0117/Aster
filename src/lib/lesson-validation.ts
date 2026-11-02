@@ -15,10 +15,10 @@ const TEXT_MAX = 50_000;
 export function validateModuleTitle(value: unknown): { ok: true; title: string } | { ok: false; message: string } {
   const title = typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
   if (title === "") {
-    return { ok: false, message: "Вкажіть назву модуля" };
+    return { ok: false, message: "Enter a module title" };
   }
   if (title.length > TITLE_MAX) {
-    return { ok: false, message: `Назва — до ${TITLE_MAX} символів` };
+    return { ok: false, message: `The title can be up to ${TITLE_MAX} characters` };
   }
   return { ok: true, title };
 }
@@ -33,24 +33,24 @@ function isHttpsUrl(value: string): boolean {
 
 const lessonSchema = z
   .object({
-    title: requiredText("назву уроку", 1, TITLE_MAX).transform((value) => value.replace(/\s+/g, " ")),
-    contentType: z.enum(LESSON_CONTENT_TYPES, { error: "Оберіть тип уроку зі списку" }),
+    title: requiredText("the lesson title", 1, TITLE_MAX).transform((value) => value.replace(/\s+/g, " ")),
+    contentType: z.enum(LESSON_CONTENT_TYPES, { error: "Choose a lesson type from the list" }),
     content: z.unknown().transform((value) => (typeof value === "string" ? value.trim() : "")),
   })
   .superRefine((data, context) => {
     const issue = (message: string) => context.addIssue({ code: "custom", path: ["content"], message });
     if (data.contentType === "TEXT") {
       if (data.content === "") {
-        issue("Текст уроку не може бути порожнім");
+        issue("The lesson text cannot be empty");
       } else if (data.content.length > TEXT_MAX) {
-        issue(`Текст уроку — до ${TEXT_MAX} символів`);
+        issue(`The lesson text can be up to ${TEXT_MAX} characters`);
       }
     } else if (data.contentType === "VIDEO") {
       if (getYouTubeEmbedUrl(data.content) === null) {
-        issue("Вкажіть посилання на відео YouTube (youtube.com/watch?v=… або youtu.be/…)");
+        issue("Enter a YouTube video link (youtube.com/watch?v=… or youtu.be/…)");
       }
     } else if (!isHttpsUrl(data.content)) {
-      issue("Вкажіть посилання на презентацію, що починається з https://");
+      issue("Enter a presentation link that starts with https://");
     }
   });
 
@@ -61,12 +61,12 @@ export function validateLessonForm(input: Record<string, unknown>): ValidationRe
 }
 
 const materialSchema = z.object({
-  title: requiredText("назву матеріалу", 1, TITLE_MAX),
-  fileUrl: optionalHttpUrl().pipe(z.string({ error: "Вкажіть посилання на матеріал (http:// або https://)" })),
+  title: requiredText("the material title", 1, TITLE_MAX),
+  fileUrl: optionalHttpUrl().pipe(z.string({ error: "Enter a link to the material (http:// or https://)" })),
   fileType: z
     .unknown()
     .transform((value) => (typeof value === "string" ? value.trim().toUpperCase() : ""))
-    .pipe(z.string().max(20, { error: "Тип — до 20 символів" }))
+    .pipe(z.string().max(20, { error: "The type can be up to 20 characters" }))
     .transform((value) => (value === "" ? null : value)),
 });
 

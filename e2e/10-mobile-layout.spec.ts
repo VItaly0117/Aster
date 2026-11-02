@@ -12,7 +12,7 @@ async function expectNoHorizontalScroll(page: Page, path: string) {
     scrollWidth: document.documentElement.scrollWidth,
     clientWidth: document.documentElement.clientWidth,
   }));
-  expect(scrollWidth, `${path}: ширина документа ${scrollWidth}px > ${clientWidth}px`).toBeLessThanOrEqual(clientWidth);
+  expect(scrollWidth, `${path}: document width ${scrollWidth}px > ${clientWidth}px`).toBeLessThanOrEqual(clientWidth);
 }
 
 test("головна, каталог, курс і урок без горизонтальної прокрутки", async ({ page }) => {

@@ -1,4 +1,4 @@
-export const metadata = { title: "Новий пароль", description: "Встановіть новий пароль облікового запису." };
+export const metadata = { title: "New password", description: "Set a new password for your account." };
 import Link from "next/link";
 import { ResetPasswordForm } from "./reset-password-form";
 
@@ -10,14 +10,14 @@ export default async function ResetPasswordPage({ searchParams }: PageProps<"/re
 
   return (
     <main className="mx-auto w-full max-w-sm px-4 py-12">
-      <h1 className="text-2xl font-semibold">Новий пароль</h1>
+      <h1 className="text-2xl font-semibold">New password</h1>
       {tokenValue ? (
         <ResetPasswordForm token={tokenValue} />
       ) : (
         <p className="mt-4 text-sm text-danger">
-          Посилання неповне: відсутній токен.{" "}
+          This link is incomplete: the token is missing.{" "}
           <Link className="text-brand underline" href="/forgot-password">
-            Запросіть нове посилання
+            Request a new link
           </Link>
           .
         </p>

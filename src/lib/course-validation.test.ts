@@ -4,7 +4,7 @@ import { validateCourseForm, parseLearningOutcomes } from "./course-validation";
 // Тести — специфікація форми курсу в адмінці (Епік 14, частина 1).
 
 const valid = {
-  title: "Python для початківців",
+  title: "Python for Beginners",
   shortDescription: "Перші кроки в програмуванні на Python.",
   fullDescription: "Курс для тих, хто ніколи не програмував. Змінні, умови, цикли, функції.",
   categoryId: "cat-1",
@@ -22,7 +22,7 @@ describe("validateCourseForm", () => {
     expect(validateCourseForm(valid)).toEqual({
       success: true,
       data: {
-        title: "Python для початківців",
+        title: "Python for Beginners",
         shortDescription: "Перші кроки в програмуванні на Python.",
         fullDescription: "Курс для тих, хто ніколи не програмував. Змінні, умови, цикли, функції.",
         categoryId: "cat-1",
@@ -80,7 +80,7 @@ describe("validateCourseForm", () => {
     for (const discountPrice of ["1200", "1500"]) {
       expect(validateCourseForm({ ...valid, price: "1200", discountPrice })).toEqual({
         success: false,
-        fieldErrors: { discountPrice: "Ціна зі знижкою має бути меншою за звичайну ціну" },
+        fieldErrors: { discountPrice: "The discount price must be lower than the regular price" },
       });
     }
   });

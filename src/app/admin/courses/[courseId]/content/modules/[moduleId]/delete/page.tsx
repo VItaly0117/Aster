@@ -14,13 +14,13 @@ export default async function DeleteModulePage({ params }: PageProps<"/admin/cou
     const moduleRow = await loadModuleInCourse(courseId, moduleId);
     data = { moduleRow, impact: await loadDeleteImpact(courseId, { moduleId }) };
   } catch (error) {
-    console.error("[admin/content] Не вдалося завантажити модуль:", error);
+    console.error("[admin/content] Failed to load the module:", error);
   }
   if (!data) {
     return (
       <main>
         <p role="alert" className={alertClassName("warning")}>
-          Не вдалося завантажити модуль. Спробуйте оновити сторінку пізніше.
+          We could not load the module. Please refresh the page later.
         </p>
       </main>
     );
@@ -31,15 +31,15 @@ export default async function DeleteModulePage({ params }: PageProps<"/admin/cou
   return (
     <main className="max-w-2xl">
       <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand underline">
-        ← До структури курсу
+        ← Back to course structure
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Видалити модуль «{data.moduleRow.title}»?</h1>
+      <h1 className="mt-2 text-2xl font-semibold">Delete module “{data.moduleRow.title}”?</h1>
       <DeleteImpact
         kind="module"
         courseId={courseId}
         id={moduleId}
         impact={data.impact}
-        cascadeNote="Разом із модулем буде видалено всі його уроки, матеріали, практичні завдання та тест."
+        cascadeNote="Deleting the module also deletes all of its lessons, materials, assignments and its test."
       />
     </main>
   );

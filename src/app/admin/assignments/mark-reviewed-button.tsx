@@ -17,7 +17,7 @@ export function MarkReviewedButton({ submissionId, reviewed }: { submissionId: s
           disabled={isPending}
           className="rounded-control bg-brand px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
-          {isPending ? "Збереження..." : "Позначити перевіреним"}
+          {isPending ? "Saving..." : "Mark as reviewed"}
         </button>
       )}
       {state.message && (

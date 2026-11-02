@@ -10,7 +10,7 @@ import { alertClassName, cx } from "@/lib/ui-variants";
 // «вгору/вниз», додавання/перейменування, посилання на редагування й видалення.
 export const dynamic = "force-dynamic";
 
-const TYPE_LABELS = { TEXT: "Текст", VIDEO: "Відео", PRESENTATION: "Презентація" } as const;
+const TYPE_LABELS = { TEXT: "Text", VIDEO: "Video", PRESENTATION: "Presentation" } as const;
 const moveButtonClassName =
   "rounded-control border border-line-strong px-2 py-0.5 text-xs hover:bg-surface-muted disabled:opacity-40";
 
@@ -18,7 +18,7 @@ async function load(courseId: string): Promise<{ type: "ok"; course: CourseConte
   try {
     return { type: "ok", course: await loadCourseContent(courseId) };
   } catch (error) {
-    console.error("[admin/content] Не вдалося завантажити структуру курсу:", error);
+    console.error("[admin/content] Failed to load the course structure:", error);
     return { type: "error" };
   }
 }
@@ -31,7 +31,7 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
     return (
       <main>
         <p role="alert" className={alertClassName("warning")}>
-          Не вдалося завантажити структуру курсу. Спробуйте оновити сторінку пізніше.
+          We could not load the course structure. Please refresh the page later.
         </p>
       </main>
     );
@@ -45,19 +45,19 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
   return (
     <main className="max-w-4xl">
       <Link href={`/admin/courses/${course.id}/edit`} className="text-sm text-brand underline">
-        ← До курсу
+        ← Back to course
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Структура: {course.title}</h1>
-      <p className="mt-1 text-sm text-muted">{course.isPublished ? "Опубліковано" : "Чернетка"}</p>
+      <h1 className="mt-2 text-2xl font-semibold">Structure: {course.title}</h1>
+      <p className="mt-1 text-sm text-muted">{course.isPublished ? "Published" : "Draft"}</p>
 
       {deleted && (
         <p role="status" className={cx(alertClassName("success"), "mt-4")}>
-          {deleted === "module" ? "Модуль видалено." : deleted === "test" ? "Тест видалено." : "Урок видалено."}
+          {deleted === "module" ? "Module deleted." : deleted === "test" ? "Test deleted." : "Lesson deleted."}
         </p>
       )}
 
       {course.modules.length === 0 ? (
-        <p className="mt-6 text-sm text-muted">Модулів ще немає — додайте перший.</p>
+        <p className="mt-6 text-sm text-muted">There are no modules yet. Add the first one.</p>
       ) : (
         <ol className="mt-6 space-y-4">
           {course.modules.map((module, moduleIndex) => (
@@ -69,27 +69,27 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
                 </div>
                 <div className="flex flex-wrap items-start gap-1">
                   {moduleIndex > 0 && (
-                    <ActionButton action={moveModuleAction} fields={{ courseId: course.id, moduleId: module.id, direction: "up" }} label="↑" ariaLabel={`Модуль «${module.title}» вгору`} className={moveButtonClassName} />
+                    <ActionButton action={moveModuleAction} fields={{ courseId: course.id, moduleId: module.id, direction: "up" }} label="↑" ariaLabel={`Move module “${module.title}” up`} className={moveButtonClassName} />
                   )}
                   {moduleIndex < course.modules.length - 1 && (
-                    <ActionButton action={moveModuleAction} fields={{ courseId: course.id, moduleId: module.id, direction: "down" }} label="↓" ariaLabel={`Модуль «${module.title}» вниз`} className={moveButtonClassName} />
+                    <ActionButton action={moveModuleAction} fields={{ courseId: course.id, moduleId: module.id, direction: "down" }} label="↓" ariaLabel={`Move module “${module.title}” down`} className={moveButtonClassName} />
                   )}
                   <Link href={`${base}/modules/${module.id}/delete`} className="px-2 text-xs text-danger underline">
-                    Видалити модуль
+                    Delete module
                   </Link>
                 </div>
               </div>
 
               <p className="mt-2 text-xs text-muted">
-                {module.test ? `✓ Є тест (${module.test._count.questions} пит.)` : "Тесту немає"}
+                {module.test ? `✓ Has a test (${module.test._count.questions} questions)` : "No test"}
                 {" · "}
                 <Link href={`${base}/modules/${module.id}/test`} className="text-brand underline">
-                  {module.test ? "Редагувати тест" : "Створити тест"}
+                  {module.test ? "Edit test" : "Create test"}
                 </Link>
               </p>
 
               {module.lessons.length === 0 ? (
-                <p className="mt-3 text-sm text-muted">Уроків ще немає.</p>
+                <p className="mt-3 text-sm text-muted">There are no lessons yet.</p>
               ) : (
                 <ol className="mt-3 divide-y divide-line-soft border-t border-line-soft">
                   {module.lessons.map((lesson, lessonIndex) => (
@@ -103,23 +103,23 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
                         </Link>{" "}
                         <span className="text-xs text-muted">
                           · {TYPE_LABELS[lesson.contentType]}
-                          {lesson._count.materials > 0 && ` · матеріалів: ${lesson._count.materials}`}
-                          {lesson._count.assignments > 0 && " · ✓ є завдання"}
-                          {lesson._count.lessonCompletions > 0 && ` · пройшли: ${lesson._count.lessonCompletions}`}
+                          {lesson._count.materials > 0 && ` · Materials: ${lesson._count.materials}`}
+                          {lesson._count.assignments > 0 && " · ✓ has an assignment"}
+                          {lesson._count.lessonCompletions > 0 && ` · Completed by: ${lesson._count.lessonCompletions}`}
                         </span>
                       </span>
                       <span className="flex flex-wrap items-center gap-1">
                         {lessonIndex > 0 && (
-                          <ActionButton action={moveLessonAction} fields={{ courseId: course.id, lessonId: lesson.id, direction: "up" }} label="↑" ariaLabel={`Урок «${lesson.title}» вгору`} className={moveButtonClassName} />
+                          <ActionButton action={moveLessonAction} fields={{ courseId: course.id, lessonId: lesson.id, direction: "up" }} label="↑" ariaLabel={`Move lesson “${lesson.title}” up`} className={moveButtonClassName} />
                         )}
                         {lessonIndex < module.lessons.length - 1 && (
-                          <ActionButton action={moveLessonAction} fields={{ courseId: course.id, lessonId: lesson.id, direction: "down" }} label="↓" ariaLabel={`Урок «${lesson.title}» вниз`} className={moveButtonClassName} />
+                          <ActionButton action={moveLessonAction} fields={{ courseId: course.id, lessonId: lesson.id, direction: "down" }} label="↓" ariaLabel={`Move lesson “${lesson.title}” down`} className={moveButtonClassName} />
                         )}
                         <Link href={`${base}/lessons/${lesson.id}`} className="px-2 text-xs text-brand underline">
-                          Редагувати
+                          Edit
                         </Link>
                         <Link href={`${base}/lessons/${lesson.id}/delete`} className="px-2 text-xs text-danger underline">
-                          Видалити
+                          Delete
                         </Link>
                       </span>
                     </li>
@@ -127,7 +127,7 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
                 </ol>
               )}
               <Link href={`${base}/lessons/new?moduleId=${module.id}`} className="mt-3 inline-block text-sm text-brand underline">
-                + Додати урок
+                + Add lesson
               </Link>
             </li>
           ))}

@@ -6,8 +6,8 @@ import { alertClassName, cx } from "@/lib/ui-variants";
 // записами, останні реєстрації. Доступ — admin/layout.tsx (requireAdmin).
 export const dynamic = "force-dynamic";
 
-const dateFormatter = new Intl.DateTimeFormat("uk-UA", { dateStyle: "medium", timeStyle: "short" });
-const numberFormatter = new Intl.NumberFormat("uk-UA");
+const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
+const numberFormatter = new Intl.NumberFormat("en-GB");
 
 export default async function AdminDashboardPage() {
   const stats = await loadAdminDashboardStats();
@@ -15,30 +15,30 @@ export default async function AdminDashboardPage() {
   if (!stats) {
     return (
       <main>
-        <h1 className="text-2xl font-semibold">Дашборд</h1>
+        <h1 className="text-2xl font-semibold">Overview</h1>
         <p role="alert" className={cx(alertClassName("warning"), "mt-4")}>
-          Не вдалося завантажити статистику. Спробуйте оновити сторінку пізніше.
+          We could not load the statistics. Please refresh the page later.
         </p>
       </main>
     );
   }
 
   const cards = [
-    { label: "Користувачів", value: stats.users, href: "/admin/users" },
-    { label: "Студентів", value: stats.students, href: "/admin/users?role=STUDENT" },
-    { label: "Опубліковано курсів", value: stats.publishedCourses, href: "/admin/courses" },
-    { label: "Чернеток курсів", value: stats.draftCourses, href: "/admin/courses" },
-    { label: "Записів на курси", value: stats.enrollments },
-    { label: "Завершених курсів", value: stats.completedEnrollments },
-    { label: "Виданих сертифікатів", value: stats.certificates },
+    { label: "Users", value: stats.users, href: "/admin/users" },
+    { label: "Students", value: stats.students, href: "/admin/users?role=STUDENT" },
+    { label: "Published courses", value: stats.publishedCourses, href: "/admin/courses" },
+    { label: "Draft courses", value: stats.draftCourses, href: "/admin/courses" },
+    { label: "Course enrollments", value: stats.enrollments },
+    { label: "Completed courses", value: stats.completedEnrollments },
+    { label: "Certificates issued", value: stats.certificates },
   ];
 
   return (
     <main>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Дашборд</h1>
+        <h1 className="text-2xl font-semibold">Overview</h1>
         <a className="text-sm text-brand underline" href="/api/admin/certificates/export" download>
-          Експорт сертифікатів (CSV)
+          Export certificates (CSV)
         </a>
       </div>
 
@@ -61,16 +61,16 @@ export default async function AdminDashboardPage() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
         <section>
-          <h2 className="text-lg font-semibold">Топ-{TOP_COURSES_LIMIT} курсів за записами</h2>
+          <h2 className="text-lg font-semibold">Top {TOP_COURSES_LIMIT} courses by enrollments</h2>
           {stats.topCourses.length === 0 ? (
-            <p className="mt-3 text-sm text-muted">Записів на курси ще немає.</p>
+            <p className="mt-3 text-sm text-muted">There are no course enrollments yet.</p>
           ) : (
             <table className="mt-3 w-full text-left text-sm">
               <thead className="border-b border-line text-muted">
                 <tr>
                   <th className="py-2 pr-2 font-medium">#</th>
-                  <th className="py-2 pr-2 font-medium">Курс</th>
-                  <th className="py-2 text-right font-medium">Записів</th>
+                  <th className="py-2 pr-2 font-medium">Course</th>
+                  <th className="py-2 text-right font-medium">Enrollments</th>
                 </tr>
               </thead>
               <tbody>
@@ -91,9 +91,9 @@ export default async function AdminDashboardPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold">Останні реєстрації</h2>
+          <h2 className="text-lg font-semibold">Recent sign-ups</h2>
           {stats.recentUsers.length === 0 ? (
-            <p className="mt-3 text-sm text-muted">Користувачів ще немає.</p>
+            <p className="mt-3 text-sm text-muted">There are no users yet.</p>
           ) : (
             <ul className="mt-3 divide-y divide-line-soft text-sm">
               {stats.recentUsers.map((user) => (
@@ -104,7 +104,7 @@ export default async function AdminDashboardPage() {
                     </span>{" "}
                     <span className="text-muted">{user.email}</span>
                     {user.role === "ADMIN" && (
-                      <span className="ml-2 rounded-control bg-neutral-900 px-1.5 py-0.5 text-xs text-white">адмін</span>
+                      <span className="ml-2 rounded-control bg-neutral-900 px-1.5 py-0.5 text-xs text-white">admin</span>
                     )}
                   </span>
                   <time className="text-muted" dateTime={user.createdAt.toISOString()}>

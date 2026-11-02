@@ -13,7 +13,7 @@ async function loadPageData(courseId: string) {
     const [course, options] = await Promise.all([loadCourseForEdit(courseId), loadCourseFormOptions()]);
     return { type: "ok" as const, course, options };
   } catch (error) {
-    console.error("[admin/courses/edit] Не вдалося завантажити курс:", error);
+    console.error("[admin/courses/edit] Failed to load the course:", error);
     return { type: "error" as const };
   }
 }
@@ -27,7 +27,7 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
     return (
       <main>
         <p role="alert" className={alertClassName("warning")}>
-          Не вдалося завантажити курс. Спробуйте оновити сторінку пізніше.
+          We could not load the course. Please refresh the page later.
         </p>
       </main>
     );
@@ -40,23 +40,23 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
   return (
     <main className="max-w-3xl">
       <Link href="/admin/courses" className="text-sm text-brand underline">
-        ← До курсів
+        ← Back to courses
       </Link>
       <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold">{course.title}</h1>
           <p className="mt-1 text-sm text-muted">
-            {course.isPublished ? "Опубліковано" : "Чернетка"} · модулів: {course._count.modules} · записів:{" "}
+            {course.isPublished ? "Published" : "Draft"} · Modules: {course._count.modules} · Enrollments:{" "}
             {course._count.enrollments}
             {" · "}
             <Link href={`/admin/courses/${course.id}/content`} className="text-brand underline">
-              Структура курсу (модулі й уроки)
+              Course structure (modules and lessons)
             </Link>
             {course.isPublished && (
               <>
                 {" · "}
                 <Link href={`/courses/${course.id}`} className="text-brand underline">
-                  Сторінка курсу
+                  Course page
                 </Link>
               </>
             )}
@@ -67,7 +67,7 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
 
       {created === "1" && (
         <p role="status" className={cx(alertClassName("success"), "mt-4")}>
-          Курс створено як чернетку. Додайте модулі та уроки, потім опублікуйте.
+          The course was created as a draft. Add modules and lessons, then publish it.
         </p>
       )}
 
@@ -80,9 +80,9 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
       </div>
 
       <section className="mt-10 border-t border-line pt-6">
-        <h2 className="text-lg font-semibold text-danger">Небезпечна зона</h2>
+        <h2 className="text-lg font-semibold text-danger">Danger zone</h2>
         <Link href={`/admin/courses/${course.id}/delete`} className="mt-2 inline-block text-sm text-danger underline">
-          Видалити курс…
+          Delete course…
         </Link>
       </section>
     </main>

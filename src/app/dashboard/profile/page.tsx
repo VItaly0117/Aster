@@ -28,7 +28,7 @@ export default async function ProfilePage() {
       profile = stored;
     }
   } catch (error) {
-    console.error("[profile] Не вдалося завантажити профіль:", error);
+    console.error("[profile] Failed to load the profile:", error);
     loaded = false;
   }
 
@@ -36,13 +36,13 @@ export default async function ProfilePage() {
     <main className="mx-auto w-full max-w-xl px-4 py-12">
       <p className="text-sm">
         <Link className="text-brand underline" href="/dashboard">
-          ← До кабінету
+          ← Back to dashboard
         </Link>
       </p>
-      <h1 className="mt-4 text-2xl font-semibold">Профіль</h1>
+      <h1 className="mt-4 text-2xl font-semibold">Profile</h1>
       {!loaded && (
         <p role="alert" className={cx(alertClassName("warning"), "mt-4")}>
-          Не вдалося завантажити дані профілю. Показано дані з поточної сесії.
+          We could not load your profile. Showing the details from your current session.
         </p>
       )}
 
@@ -68,12 +68,12 @@ export default async function ProfilePage() {
       </div>
 
       <section className="mt-10">
-        <h2 className="text-xl font-semibold">Особисті дані</h2>
+        <h2 className="text-xl font-semibold">Personal details</h2>
         <ProfileForm firstName={profile.firstName} lastName={profile.lastName} avatarUrl={profile.avatarUrl} />
       </section>
 
       <section className="mt-10">
-        <h2 className="text-xl font-semibold">Зміна пароля</h2>
+        <h2 className="text-xl font-semibold">Change password</h2>
         <ChangePasswordForm />
       </section>
     </main>

@@ -9,14 +9,14 @@ test("демо-оплата платного курсу відкриває до�
   const course = await createCourse({ price: 499 });
 
   await page.goto(`/courses/${course.id}`);
-  await page.getByRole("link", { name: /демо-оплата/ }).click();
+  await page.getByRole("link", { name: /demo payment/ }).click();
   await expect(page).toHaveURL(new RegExp(`/courses/${course.id}/payment`));
-  await page.getByRole("button", { name: "Оплатити (демо)" }).click();
-  await expect(page.getByRole("heading", { name: "Навчальний платіж успішний" })).toBeVisible();
+  await page.getByRole("button", { name: "Pay (demo)" }).click();
+  await expect(page.getByRole("heading", { name: "Demo payment successful" })).toBeVisible();
 
   const enrollment = await db.enrollment.findFirstOrThrow({ where: { courseId: course.id, userId: await demoStudentId() } });
   expect(enrollment.paymentStatus).toBe("DEMO_PAID");
 
   await page.goto(`/courses/${course.id}/lessons/${course.lessonIds[0]}`);
-  await expect(page.getByRole("button", { name: "Завершити урок" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Complete lesson" })).toBeVisible();
 });

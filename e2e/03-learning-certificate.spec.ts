@@ -9,7 +9,7 @@ test("студент проходить безкоштовний курс і о�
   const course = await createCourse({ lessons: 2 });
 
   await page.goto(`/courses/${course.id}`);
-  await page.getByRole("button", { name: "Записатися на курс" }).click();
+  await page.getByRole("button", { name: "Enroll in course" }).click();
   await expect.poll(async () => db.enrollment.count({ where: { courseId: course.id, userId: await demoStudentId() } })).toBe(1);
 
   // Тест модуля: правильні відповіді на обидва питання.
@@ -17,14 +17,14 @@ test("студент проходить безкоштовний курс і о�
   for (const answer of course.correctAnswers) {
     await page.locator("main label").filter({ hasText: new RegExp(`^\\s*${answer}\\s*$`) }).click();
   }
-  await page.getByRole("button", { name: "Завершити тест" }).click();
-  await expect(page.getByRole("heading", { name: /Результат: 2\/2 — 100%/ })).toBeVisible();
+  await page.getByRole("button", { name: "Finish test" }).click();
+  await expect(page.getByRole("heading", { name: /Result: 2\/2 — 100%/ })).toBeVisible();
 
   // Уроки по черзі: «Завершити урок» веде на наступний, після останнього — у кабінет.
   await page.goto(`/courses/${course.id}/lessons/${course.lessonIds[0]}`);
-  await page.getByRole("button", { name: "Завершити урок" }).click();
+  await page.getByRole("button", { name: "Complete lesson" }).click();
   await expect(page).toHaveURL(new RegExp(`/lessons/${course.lessonIds[1]}`));
-  await page.getByRole("button", { name: "Завершити урок" }).click();
+  await page.getByRole("button", { name: "Complete lesson" }).click();
   await expect(page).toHaveURL(/\/dashboard/);
 
   const certificate = await db.certificate.findFirstOrThrow({
@@ -37,7 +37,7 @@ test("студент проходить безкоштовний курс і о�
   const guest = await browser.newContext();
   const guestPage = await guest.newPage();
   await guestPage.goto(`/certificates/${certificate.certificateNumber}`);
-  await expect(guestPage.locator("main")).toContainText("Сертифікат підтверджує");
+  await expect(guestPage.locator("main")).toContainText("This certificate confirms that");
   await expect(guestPage.locator("main")).toContainText(course.title);
   await expect(guestPage.locator("main")).toContainText(certificate.certificateNumber);
   await guest.close();

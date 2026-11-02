@@ -25,7 +25,7 @@ describe("canDeleteContent", () => {
   it("refuses to leave a published course without lessons", () => {
     expect(canDeleteContent("module", { ...empty, courseIsPublished: true, remainingLessonCount: 0 })).toMatchObject({
       ok: false,
-      message: expect.stringContaining("публікації"),
+      message: expect.stringContaining("Unpublish"),
     });
   });
 

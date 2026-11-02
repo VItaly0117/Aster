@@ -9,16 +9,16 @@ import { CATEGORY_NAMES, seedBlogPosts, seedCourses, seedInstructors } from "./s
 
 const TZ_CATEGORIES = [
   "IT",
-  "Програмування",
-  "Штучний інтелект",
+  "Programming",
+  "Artificial Intelligence",
   "Data Science",
-  "Бізнес",
-  "Менеджмент",
-  "Маркетинг",
-  "Англійська мова",
-  "Особистий розвиток",
-  "Освіта",
-  "Професійний розвиток",
+  "Business",
+  "Management",
+  "Marketing",
+  "English Language",
+  "Personal Development",
+  "Education",
+  "Professional Development",
 ];
 
 const allModules = seedCourses.flatMap((course) => course.modules);

@@ -7,7 +7,7 @@ export function PrintButton() {
       onClick={() => window.print()}
       className="rounded-control bg-brand px-4 py-2 font-medium text-white print:hidden"
     >
-      Друкувати
+      Print
     </button>
   );
 }

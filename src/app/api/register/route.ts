@@ -10,7 +10,7 @@ import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 // 201 — створено, 400 — помилки валідації (fieldErrors), 409 — email уже зайнятий.
 
 const BCRYPT_COST = 10; // як у prisma/seed.ts
-const EMAIL_TAKEN_MESSAGE = "Користувач з таким email уже існує";
+const EMAIL_TAKEN_MESSAGE = "A user with this email already exists";
 
 export async function POST(request: Request) {
   const limit = limiters.register.check(getClientIp(request.headers));
@@ -22,13 +22,13 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Некоректний JSON" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
   const validation = validateRegistrationInput(body);
   if (!validation.success) {
     return NextResponse.json(
-      { error: "Перевірте правильність заповнення полів", fieldErrors: validation.fieldErrors },
+      { error: "Please check the fields and try again", fieldErrors: validation.fieldErrors },
       { status: 400 },
     );
   }

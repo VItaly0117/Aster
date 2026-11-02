@@ -14,13 +14,13 @@ export function normalizeCategoryName(name: string): string {
 export function validateCategoryName(value: unknown): { ok: true; name: string } | { ok: false; message: string } {
   const name = typeof value === "string" ? normalizeCategoryName(value) : "";
   if (name === "") {
-    return { ok: false, message: "Вкажіть назву категорії" };
+    return { ok: false, message: "Enter a category name" };
   }
   if (name.length > NAME_MAX_LENGTH) {
-    return { ok: false, message: `Назва — до ${NAME_MAX_LENGTH} символів` };
+    return { ok: false, message: `The name can be up to ${NAME_MAX_LENGTH} characters` };
   }
   if (slugify(name) === "") {
-    return { ok: false, message: "Назва має містити літери або цифри" };
+    return { ok: false, message: "The name must contain letters or numbers" };
   }
   return { ok: true, name };
 }

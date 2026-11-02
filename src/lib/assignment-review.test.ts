@@ -21,18 +21,18 @@ describe("checkSubmissionTransition", () => {
   it("does not move a reviewed answer back to submitted", () => {
     expect(checkSubmissionTransition("REVIEWED", "SUBMITTED")).toEqual({
       ok: false,
-      message: "Перевірену відповідь не можна повернути в статус «Надіслано».",
+      message: "A reviewed answer cannot be moved back to “Submitted”.",
     });
   });
 
   it("reports a missing submission", () => {
-    expect(checkSubmissionTransition(null, "REVIEWED")).toEqual({ ok: false, message: "Відповідь не знайдено." });
+    expect(checkSubmissionTransition(null, "REVIEWED")).toEqual({ ok: false, message: "Answer not found." });
   });
 });
 
 describe("SUBMISSION_STATUS_LABELS", () => {
   it("uses the labels students see on the lesson page", () => {
-    expect(SUBMISSION_STATUS_LABELS).toEqual({ SUBMITTED: "Надіслано", REVIEWED: "Перевірено" });
+    expect(SUBMISSION_STATUS_LABELS).toEqual({ SUBMITTED: "Submitted", REVIEWED: "Reviewed" });
   });
 });
 

@@ -15,7 +15,7 @@ import { CompleteLessonButton } from "./complete-lesson-button";
 // практичне завдання (Епік 10).
 export const dynamic = "force-dynamic";
 
-const dateFormatter = new Intl.DateTimeFormat("uk-UA", { dateStyle: "long", timeStyle: "short" });
+const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "short" });
 
 // URL з контенту/матеріалів вводить адміністратор; усе, що не http(s) чи відносний шлях
 // (напр. javascript:), не робимо посиланням.
@@ -38,12 +38,12 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
   if (result.type === "error") {
     return (
       <main className="mx-auto w-full max-w-3xl px-4 py-12">
-        <h1 className="text-2xl font-semibold">Урок тимчасово недоступний</h1>
+        <h1 className="text-2xl font-semibold">This lesson is temporarily unavailable</h1>
         <p className="mt-2 text-sm text-muted">
-          Не вдалося завантажити урок. Спробуйте оновити сторінку пізніше.
+          We could not load the lesson. Please refresh the page later.
         </p>
         <Link className="mt-4 inline-block text-brand underline" href="/dashboard">
-          До особистого кабінету
+          Back to dashboard
         </Link>
       </main>
     );
@@ -69,10 +69,10 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
         {data.enrollmentStatus === "COMPLETED" && (
           <p role="status" className="mt-4 rounded-control bg-success-soft px-3 py-2 text-sm text-green-800">
-            Курс завершено.{" "}
+            Course completed.{" "}
             {data.certificateNumber && (
               <Link className="underline" href={`/certificates/${data.certificateNumber}`}>
-                Переглянути сертифікат
+                View certificate
               </Link>
             )}
           </p>
@@ -80,12 +80,12 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
         <div className="mt-4">
           <div className="flex justify-between text-sm">
-            <span>Прогрес курсу</span>
+            <span>Course progress</span>
             <span>{progressPercent}%</span>
           </div>
           <div
             role="progressbar"
-            aria-label="Прогрес проходження курсу"
+            aria-label="Course completion progress"
             aria-valuenow={progressPercent}
             aria-valuemin={0}
             aria-valuemax={100}
@@ -101,7 +101,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
         {data.lesson.materials.length > 0 && (
           <section className="mt-8">
-            <h2 className="text-lg font-semibold">Додаткові матеріали</h2>
+            <h2 className="text-lg font-semibold">Additional materials</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
               {data.lesson.materials.map((material) => {
                 const href = safeHref(material.fileUrl);
@@ -124,21 +124,21 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
         {data.assignments.map((assignment) => (
           <section key={assignment.id} className="mt-8 rounded-control border border-line p-4">
-            <h2 className="text-lg font-semibold">Практичне завдання</h2>
+            <h2 className="text-lg font-semibold">Assignment</h2>
             <p className="mt-2 whitespace-pre-line text-sm">{assignment.taskText}</p>
             {assignment.lastSubmission && (
               <p className="mt-3 text-sm text-muted-strong">
-                Статус:{" "}
+                Status:{" "}
                 <strong className={assignment.lastSubmission.status === "REVIEWED" ? "text-success" : "text-amber-800"}>
                   {SUBMISSION_STATUS_LABELS[assignment.lastSubmission.status]}
                 </strong>{" "}
-                (остання відповідь {dateFormatter.format(assignment.lastSubmission.submittedAt)})
+                (last answer {dateFormatter.format(assignment.lastSubmission.submittedAt)})
               </p>
             )}
             {isEnrolled ? (
               <AssignmentForm assignmentId={assignment.id} />
             ) : (
-              <p className="mt-3 text-sm text-muted">Надсилати відповіді можуть лише записані на курс.</p>
+              <p className="mt-3 text-sm text-muted">Only students enrolled in the course can submit answers.</p>
             )}
           </section>
         ))}
@@ -146,7 +146,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
         <div className="mt-10 flex flex-wrap items-start justify-between gap-4 border-t border-line pt-6">
           {prevLessonId ? (
             <Link className="text-brand underline" href={lessonHref(prevLessonId)}>
-              ← Попередній урок
+              ← Previous lesson
             </Link>
           ) : (
             <span />
@@ -154,11 +154,11 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
           {isEnrolled ? (
             <CompleteLessonButton courseId={courseId} lessonId={lessonId} isCompleted={completed.has(lessonId)} />
           ) : (
-            <p className="text-sm text-muted">Перегляд адміністратора: прогрес не зберігається.</p>
+            <p className="text-sm text-muted">Administrator preview: progress is not saved.</p>
           )}
           {nextLessonId ? (
             <Link className="text-brand underline" href={lessonHref(nextLessonId)}>
-              Наступний урок →
+              Next lesson →
             </Link>
           ) : (
             <span />
@@ -166,8 +166,8 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
         </div>
       </article>
 
-      <aside aria-label="Зміст курсу" className="text-sm">
-        <h2 className="font-semibold">Зміст курсу</h2>
+      <aside aria-label="Course contents" className="text-sm">
+        <h2 className="font-semibold">Course contents</h2>
         <ol className="mt-2 space-y-3">
           {data.outline.map((module) => (
             <li key={module.id}>
@@ -191,7 +191,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
                   className="mt-1 inline-block text-brand underline"
                   href={`/courses/${courseId}/modules/${module.id}/test`}
                 >
-                  Пройти тест модуля
+                  Take the module test
                 </Link>
               )}
             </li>
@@ -216,11 +216,11 @@ function LessonContent({ lesson }: { lesson: LessonPageData["lesson"] }) {
         />
       );
     }
-    return <ExternalLink url={lesson.content} label="Відкрити відео" />;
+    return <ExternalLink url={lesson.content} label="Open video" />;
   }
 
   if (lesson.contentType === "PRESENTATION") {
-    return <ExternalLink url={lesson.content} label="Відкрити презентацію" />;
+    return <ExternalLink url={lesson.content} label="Open presentation" />;
   }
 
   const paragraphs = lesson.content.split(/\n\s*\n/).filter((paragraph) => paragraph.trim() !== "");
@@ -238,7 +238,7 @@ function LessonContent({ lesson }: { lesson: LessonPageData["lesson"] }) {
 function ExternalLink({ url, label }: { url: string; label: string }) {
   const href = safeHref(url);
   if (!href) {
-    return <p className="text-sm text-muted">Матеріал недоступний: некоректне посилання.</p>;
+    return <p className="text-sm text-muted">This material is unavailable: the link is invalid.</p>;
   }
   return (
     <a className="text-brand underline" href={href} target="_blank" rel="noopener noreferrer">

@@ -5,8 +5,8 @@ import { useState, type FormEvent } from "react";
 import { MAX_SUBMISSION_LENGTH, validateSubmission } from "@/lib/assignments";
 
 const VALIDATION_MESSAGES = {
-  empty: "Відповідь не може бути порожньою",
-  too_long: `Відповідь має містити не більше ${MAX_SUBMISSION_LENGTH} символів`,
+  empty: "The answer cannot be empty",
+  too_long: `The answer can be at most ${MAX_SUBMISSION_LENGTH} characters`,
 } as const;
 
 export function AssignmentForm({ assignmentId }: { assignmentId: string }) {
@@ -34,14 +34,14 @@ export function AssignmentForm({ assignmentId }: { assignmentId: string }) {
       });
       if (!response.ok) {
         const body = (await response.json().catch(() => ({}))) as { error?: string };
-        setError(body.error ?? "Не вдалося надіслати відповідь. Спробуйте ще раз.");
+        setError(body.error ?? "We could not submit your answer. Please try again.");
         return;
       }
       form.reset();
       setSuccess(true);
       router.refresh();
     } catch {
-      setError("Помилка мережі. Спробуйте ще раз.");
+      setError("Network error. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -50,7 +50,7 @@ export function AssignmentForm({ assignmentId }: { assignmentId: string }) {
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-3 space-y-2">
       <label className="block">
-        <span className="text-sm font-medium">Ваша відповідь</span>
+        <span className="text-sm font-medium">Your answer</span>
         <textarea
           name="answerText"
           rows={6}
@@ -65,7 +65,7 @@ export function AssignmentForm({ assignmentId }: { assignmentId: string }) {
       )}
       {success && (
         <p role="status" className="text-sm text-success">
-          Відповідь надіслано.
+          Answer submitted.
         </p>
       )}
       <button
@@ -73,7 +73,7 @@ export function AssignmentForm({ assignmentId }: { assignmentId: string }) {
         disabled={isSubmitting}
         className="rounded-control bg-brand px-4 py-2 font-medium text-white disabled:opacity-60"
       >
-        {isSubmitting ? "Надсилання..." : "Надіслати"}
+        {isSubmitting ? "Submitting..." : "Submit"}
       </button>
     </form>
   );
