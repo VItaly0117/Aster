@@ -12,6 +12,26 @@ components:
       in: cookie
       name: authjs.session-token
   schemas:
+    Health:
+      type: object
+      required:
+        - status
+        - checks
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+            - degraded
+        checks:
+          type: object
+          properties:
+            database:
+              type: string
+              enum:
+                - up
+                - down
+
     Error:
       type: object
       required:
@@ -323,6 +343,35 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: Сервіс тимчасово недоступний. Спробуйте пізніше.
+  /api/health:
+    get:
+      summary: Service health check
+      description: >-
+        Public liveness probe for deployment checks and monitoring. Pings the database with a
+        2-second timeout. Never exposes error details. Responses are not cached.
+      tags:
+        - System
+      responses:
+        "200":
+          description: Service is up and the database answers
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+              example:
+                status: ok
+                checks:
+                  database: up
+        "503":
+          description: The database did not answer in time or the query failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+              example:
+                status: degraded
+                checks:
+                  database: down
   /api/lessons/{lessonId}/complete:
     post:
       summary: Complete a lesson

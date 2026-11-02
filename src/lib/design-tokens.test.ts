@@ -60,10 +60,13 @@ describe("дизайн-токени", () => {
     const names = [
       "brand", "brand-strong", "brand-soft", "muted", "muted-strong", "surface-muted",
       "line-soft", "line", "line-strong", "danger", "danger-soft", "danger-line",
-      "success", "success-soft", "warning", "warning-soft",
+      "success", "success-soft", "warning", "warning-soft", "star", "night", "night-muted",
     ];
     for (const name of names) expect(css, `--color-${name}`).toMatch(new RegExp(`--color-${name}:`));
     expect(css).toMatch(/--radius-control:/);
     expect(css).toMatch(/--radius-card:/);
+    expect(css).toMatch(/--radius-panel:/);
+    expect(css).toMatch(/--shadow-card:/);
+    expect(css).toMatch(/--shadow-float:/);
   });
 });

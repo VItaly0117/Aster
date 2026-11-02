@@ -32,6 +32,9 @@ const SWATCHES: { token: string; className: string; note: string }[] = [
   { token: "success-soft", className: "bg-success-soft border border-line", note: "успіх (фон)" },
   { token: "warning", className: "bg-warning", note: "попередження (текст)" },
   { token: "warning-soft", className: "bg-warning-soft border border-line", note: "попередження (фон)" },
+  { token: "star", className: "bg-star", note: "зірки рейтингу (декоративні, поруч число)" },
+  { token: "night", className: "bg-night", note: "темна поверхня: футер" },
+  { token: "night-muted", className: "bg-night-muted border border-line", note: "текст на темній поверхні" },
 ];
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
@@ -69,10 +72,12 @@ export default function UiKitPage() {
         </ul>
       </Section>
 
-      <Section title="Радіуси" hint="rounded-control (поля, кнопки) і rounded-card (картки, панелі).">
+      <Section title="Радіуси" hint="rounded-control (поля), rounded-card (картки), rounded-panel (великі зображення й панелі), rounded-full (кнопки, бейджі, чипи). Тіні: shadow-card, shadow-float.">
         <div className="flex gap-4">
           <div className="flex h-16 w-32 items-center justify-center rounded-control border border-line-strong text-sm">control</div>
-          <div className="flex h-16 w-32 items-center justify-center rounded-card border border-line-strong text-sm">card</div>
+          <div className="flex h-16 w-32 items-center justify-center rounded-card border border-line-strong bg-white text-sm shadow-card">card</div>
+          <div className="flex h-16 w-32 items-center justify-center rounded-panel border border-line-strong bg-white text-sm shadow-float">panel</div>
+          <div className="flex h-16 w-32 items-center justify-center rounded-full border border-line-strong text-sm">full</div>
         </div>
       </Section>
 
@@ -89,7 +94,7 @@ export default function UiKitPage() {
         </p>
       </Section>
 
-      <Section title="Кнопки" hint="Button і ButtonLink: variant (primary, secondary, danger, ghost), size (md, sm), fullWidth.">
+      <Section title="Кнопки" hint="Button і ButtonLink: variant (primary, secondary, danger, ghost), size (lg, md, sm), fullWidth. Кнопки мають повне скруглення.">
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary">Primary</Button>
           <Button variant="secondary">Secondary</Button>
@@ -100,6 +105,7 @@ export default function UiKitPage() {
           </Button>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-3">
+          <Button size="lg">Large primary</Button>
           <Button size="sm">Small primary</Button>
           <Button size="sm" variant="secondary">
             Small secondary

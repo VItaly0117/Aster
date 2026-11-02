@@ -36,7 +36,7 @@ function exportedMethods(file: string): string[] {
 
 // Маршрут Auth.js ([...nextauth]) описуємо вручну: у нього немає власних експортів методів.
 const routeFiles = listRouteFiles(API_DIR).filter((file) => !file.includes("[...nextauth]"));
-const publicPaths = new Set(["/api/register", "/api/password-reset/request", "/api/password-reset/confirm"]);
+const publicPaths = new Set(["/api/register", "/api/password-reset/request", "/api/password-reset/confirm", "/api/health"]);
 const isAuthJsPath = (p: string) => p.startsWith("/api/auth/");
 
 function operations(): { pathName: string; method: string; op: Json }[] {

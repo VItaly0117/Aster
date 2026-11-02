@@ -26,8 +26,8 @@ describe("buttonClassName", () => {
     const c = classes(buttonClassName());
     expect(c).toContain("bg-brand");
     expect(c).toContain("text-white");
-    expect(c).toContain("rounded-control");
-    expect(c).toContain("px-4");
+    expect(c).toContain("rounded-full");
+    expect(c).toContain("px-4.5");
   });
 
   it("primary має hover на brand-strong; secondary — межа line-strong; danger — токени danger", () => {
@@ -42,12 +42,16 @@ describe("buttonClassName", () => {
     expect(danger).toContain("hover:bg-danger-soft");
   });
 
-  it("sm компактніший за md", () => {
+  it("sm компактніший за md, а lg просторіший (головна кнопка макета)", () => {
     const sm = classes(buttonClassName({ size: "sm" }));
-    expect(sm).toContain("px-2");
-    expect(sm).toContain("py-1");
+    expect(sm).toContain("px-3");
+    expect(sm).toContain("py-1.5");
     expect(sm).toContain("text-xs");
-    expect(sm).not.toContain("px-4");
+    expect(sm).not.toContain("px-4.5");
+    const lg = classes(buttonClassName({ size: "lg" }));
+    expect(lg).toContain("px-6");
+    expect(lg).toContain("py-3.5");
+    expect(lg).not.toContain("px-4.5");
   });
 
   it("fullWidth додає w-full", () => {
@@ -65,7 +69,7 @@ describe("buttonClassName", () => {
 
   it("немає конфліктів: максимум один фон, один колір межі й один колір тексту без префікса", () => {
     for (const variant of variants) {
-      for (const size of ["sm", "md"] as const) {
+      for (const size of ["sm", "md", "lg"] as const) {
         const c = classes(buttonClassName({ variant, size, fullWidth: true }));
         const plain = c.filter((x) => !x.includes(":"));
         expect(plain.filter((x) => /^bg-/.test(x)).length).toBeLessThanOrEqual(1);
