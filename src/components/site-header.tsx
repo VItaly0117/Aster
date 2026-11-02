@@ -1,49 +1,75 @@
 import Link from "next/link";
+import { Search } from "lucide-react";
+import { AsterLogo } from "./aster-logo";
 import { MobileNavigation } from "./mobile-navigation";
 import { requireUser } from "@/lib/auth-guards";
 import { auth, signOut } from "@/auth";
+import { buttonClassName } from "@/lib/ui-variants";
 
-// Мінімальна шапка (Епік 1: вхід/вихід). Повноцінний дизайн — Епіки 16/18.
+// Шапка за макетом «Aster · Home»: логотип, три посилання по центру, дії акаунта справа.
+// Макет має «Our story», але такої сторінки немає: замість неї ведемо в блог.
+const NAV_LINKS = [
+  { href: "/catalog", label: "Explore courses" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/blog", label: "Blog" },
+];
+
 export async function SiteHeader() {
   const session = await auth();
   const user = session?.user;
 
   return (
-    <header className="relative border-b border-line bg-white text-slate-950">
-      <nav className="mx-auto flex max-w-7xl items-center gap-x-4 gap-y-2 px-4 py-3 text-sm">
-        <Link href="/" className="font-semibold">
-          Prometheus-клон
-        </Link>
+    <header className="relative border-b border-line bg-white">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex min-h-[88px] max-w-[1440px] items-center gap-x-8 px-4 py-3 text-sm sm:px-8 lg:px-[72px]"
+      >
+        <AsterLogo />
         <MobileNavigation>
-        <Link href="/catalog">Каталог</Link>
-        <Link href="/categories">Категорії</Link>
-        <Link href="/blog">Блог</Link>
-        <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2">
-          {user ? (
-            <>
-              <Link href="/dashboard">
-                {user.firstName} {user.lastName}
+          <div className="flex flex-col gap-4 md:flex-1 md:flex-row md:items-center md:justify-center md:gap-8">
+            {NAV_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className="font-semibold text-foreground hover:text-brand">
+                {link.label}
               </Link>
-              {user.role === "ADMIN" && <Link href="/admin">Адмін-панель</Link>}
-              <form
-                action={async () => {
-                  "use server";
-                  await requireUser();
-                  await signOut({ redirectTo: "/" });
-                }}
-              >
-                <button type="submit" className="text-brand underline">
-                  Вийти
-                </button>
-              </form>
-            </>
-          ) : (
-            <>
-              <Link href="/login">Увійти</Link>
-              <Link href="/register">Реєстрація</Link>
-            </>
-          )}
-        </div>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/catalog" aria-label="Search courses" className="text-foreground hover:text-brand">
+              <Search className="size-5" />
+            </Link>
+            {user ? (
+              <>
+                <Link href="/dashboard" className="font-semibold text-foreground hover:text-brand">
+                  {user.firstName} {user.lastName}
+                </Link>
+                {user.role === "ADMIN" && (
+                  <Link href="/admin" className="font-semibold text-foreground hover:text-brand">
+                    Admin
+                  </Link>
+                )}
+                <form
+                  action={async () => {
+                    "use server";
+                    await requireUser();
+                    await signOut({ redirectTo: "/" });
+                  }}
+                >
+                  <button type="submit" className={buttonClassName({ variant: "secondary" })}>
+                    Log out
+                  </button>
+                </form>
+              </>
+            ) : (
+              <>
+                <Link href="/login" className={buttonClassName({ variant: "secondary" })}>
+                  Log In
+                </Link>
+                <Link href="/register" className={buttonClassName()}>
+                  Sign Up
+                </Link>
+              </>
+            )}
+          </div>
         </MobileNavigation>
       </nav>
     </header>

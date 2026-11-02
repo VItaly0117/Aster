@@ -1,3 +1,5 @@
+import { SITE_NAME } from "./site-config";
+
 export interface SitemapEntry {
   url: string;
   changeFrequency: "daily" | "weekly" | "monthly";
@@ -89,7 +91,7 @@ export function courseJsonLd(course: CourseData, baseUrl: string): Record<string
     url: `${cleanBase}/courses/${encodeURIComponent(course.id)}`,
     provider: {
       "@type": "Organization",
-      name: "Prometheus-клон",
+      name: SITE_NAME,
     },
     offers: {
       "@type": "Offer",

@@ -3,6 +3,7 @@ import { Geist_Mono, Inter, Lora } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ToastProvider } from "@/components/toast-provider";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site-config";
 import "./globals.css";
 
 // Шрифти макета: Inter для тексту й інтерфейсу, Lora для заголовків (клас font-serif).
@@ -25,8 +26,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Prometheus-клон — онлайн-навчання", template: "%s | Prometheus-клон" },
-  description: "Курси українською, навчальні матеріали та професійний розвиток у власному темпі.",
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

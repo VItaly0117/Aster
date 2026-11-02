@@ -1,0 +1,78 @@
+import Image from "next/image";
+import Link from "next/link";
+import { effectivePrice } from "@/lib/catalog";
+import { ImagePlaceholder } from "./image-placeholder";
+import type { HomeCourse } from "@/lib/home-data";
+
+function formatMoney(amount: number): string {
+  return `${amount.toLocaleString("en-US")} UAH`;
+}
+
+function formatHours(hours: number): string {
+  return `${hours} ${hours === 1 ? "hour" : "hours"}`;
+}
+
+// Картка курсу з макета «Aster · Home». Увесь блок клікабельний через розтягнуте посилання на заголовку,
+// тож для скрінрідера це одне посилання з назвою курсу.
+export function CourseTile({ course }: { course: HomeCourse }) {
+  const cover = course.imageUrl?.trim() || null;
+  const actualPrice = effectivePrice(course);
+  const isFree = actualPrice === 0;
+  const hasRating = course.ratingCount > 0;
+
+  return (
+    <article className="relative flex min-w-0 flex-col gap-3.5 rounded-card bg-white p-3 shadow-card transition-shadow focus-within:shadow-float hover:shadow-float">
+      <div className="relative h-[185px] overflow-hidden rounded-[12px] bg-brand-soft">
+        {cover ? (
+          <Image
+            src={cover}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="object-cover"
+            unoptimized={/^https?:/.test(cover)}
+          />
+        ) : (
+          <ImagePlaceholder />
+        )}
+        {hasRating && (
+          <span className="absolute right-3 top-3 flex items-center gap-[5px] rounded-full bg-white px-2.5 py-1.5 text-xs">
+            <span aria-hidden="true" className="text-star">★</span>
+            <span className="font-semibold text-foreground">
+              {(course.ratingAvg / 2).toFixed(1)}
+              <span className="sr-only"> out of 5</span>
+            </span>
+          </span>
+        )}
+      </div>
+      <div className="flex flex-col gap-[9px] px-2 pb-2">
+        {course.categoryName && (
+          <span className="w-fit rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-semibold leading-none text-brand">
+            {course.categoryName}
+          </span>
+        )}
+        <h3 className="min-h-14 font-serif text-[23px] leading-[1.2] text-foreground">
+          <Link href={`/courses/${course.id}`} className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-brand">
+            {course.title}
+          </Link>
+        </h3>
+        {course.instructorName && <p className="text-[13px] text-muted">{course.instructorName}</p>}
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs text-muted">{formatHours(course.durationHours)}</p>
+          <p className={`text-lg font-semibold ${isFree ? "text-success" : "text-brand"}`}>
+            {isFree ? (
+              "Free"
+            ) : (
+              <>
+                {actualPrice < course.price && (
+                  <s className="mr-2 text-sm font-normal text-muted">{formatMoney(course.price)}</s>
+                )}
+                {formatMoney(actualPrice)}
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
