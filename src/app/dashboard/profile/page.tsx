@@ -2,7 +2,9 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 import { ChangePasswordForm, ProfileForm } from "./profile-forms";
-import { alertClassName, cx } from "@/lib/ui-variants";
+import { Alert } from "@/components/ui/alert";
+import { PageHeading, PageShell, Panel } from "@/components/ui/page";
+import { buttonClassName } from "@/lib/ui-variants";
 
 // Профіль і налаштування — Епік 2: перегляд/редагування даних, зміна пароля.
 // Email змінити не можна (він є логіном).
@@ -33,49 +35,52 @@ export default async function ProfilePage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-xl px-4 py-12">
-      <p className="text-sm">
-        <Link className="text-brand underline" href="/dashboard">
-          ← Back to dashboard
-        </Link>
-      </p>
-      <h1 className="mt-4 text-2xl font-semibold">Profile</h1>
+    <PageShell width="reading">
+      <PageHeading
+        eyebrow="Settings"
+        title="Profile"
+        actions={
+          <Link className={buttonClassName({ variant: "secondary" })} href="/dashboard">
+            ← Back to dashboard
+          </Link>
+        }
+      />
       {!loaded && (
-        <p role="alert" className={cx(alertClassName("warning"), "mt-4")}>
+        <Alert tone="warning" className="mb-6">
           We could not load your profile. Showing the details from your current session.
-        </p>
+        </Alert>
       )}
 
-      <div className="mt-6 flex items-center gap-4">
+      <Panel as="div" className="mb-8 flex items-center gap-5 p-6">
         {profile.avatarUrl ? (
           // Довільний зовнішній URL, який вказав користувач, — next/image потребував би переліку доменів.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={profile.avatarUrl} alt="" className="h-16 w-16 rounded-full object-cover" />
+          <img src={profile.avatarUrl} alt="" className="size-16 rounded-full object-cover" />
         ) : (
           <div
             aria-hidden
-            className="flex h-16 w-16 items-center justify-center rounded-full bg-neutral-200 text-xl font-semibold"
+            className="flex size-16 items-center justify-center rounded-full bg-brand-soft font-serif text-2xl text-brand"
           >
             {profile.firstName.charAt(0).toUpperCase()}
           </div>
         )}
-        <div className="text-sm">
-          <p className="font-medium">
+        <div>
+          <p className="font-serif text-2xl leading-tight text-foreground">
             {profile.firstName} {profile.lastName}
           </p>
-          <p className="text-muted">{profile.email}</p>
+          <p className="text-sm text-muted">{profile.email}</p>
         </div>
-      </div>
+      </Panel>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Personal details</h2>
+      <Panel className="mb-8 p-6 lg:p-8">
+        <h2 className="font-serif text-2xl text-foreground">Personal details</h2>
         <ProfileForm firstName={profile.firstName} lastName={profile.lastName} avatarUrl={profile.avatarUrl} />
-      </section>
+      </Panel>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Change password</h2>
+      <Panel className="p-6 lg:p-8">
+        <h2 className="font-serif text-2xl text-foreground">Change password</h2>
         <ChangePasswordForm />
-      </section>
-    </main>
+      </Panel>
+    </PageShell>
   );
 }

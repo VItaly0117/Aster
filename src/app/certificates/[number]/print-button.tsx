@@ -1,12 +1,10 @@
 "use client";
 
+import { buttonClassName } from "@/lib/ui-variants";
+
 export function PrintButton() {
   return (
-    <button
-      type="button"
-      onClick={() => window.print()}
-      className="rounded-control bg-brand px-4 py-2 font-medium text-white print:hidden"
-    >
+    <button type="button" onClick={() => window.print()} className={`${buttonClassName({ size: "lg" })} print:hidden`}>
       Print
     </button>
   );

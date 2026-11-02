@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useToast } from "@/components/toast-provider";
+import { buttonClassName } from "@/lib/ui-variants";
 
 type CompleteResponse = {
   progressPercent?: number;
@@ -58,12 +59,12 @@ export function CompleteLessonButton({
         type="button"
         onClick={handleClick}
         disabled={isSubmitting}
-        className="rounded-control bg-green-700 px-4 py-2 font-medium text-white disabled:opacity-60"
+        className={buttonClassName({ size: "lg" })}
       >
         {isSubmitting ? "Saving..." : isCompleted ? "Lesson completed - continue" : "Complete lesson"}
       </button>
       {error && (
-        <p role="alert" className="mt-2 text-sm text-danger">
+        <p role="alert" className="mt-2 text-xs text-danger">
           {error}
         </p>
       )}
