@@ -130,12 +130,12 @@ export default async function Home() {
     <main className="flex flex-col">
       {/* Hero */}
       <section className={`${CONTAINER} flex flex-col gap-10 pb-9 pt-10 lg:pt-[60px]`}>
-        <div className="flex flex-col items-center gap-10 lg:flex-row lg:gap-16">
+        <div className="flex flex-col items-center gap-10 xl:flex-row xl:gap-16">
           <div className="flex min-w-0 flex-1 flex-col items-start gap-6">
             <span className="rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-semibold uppercase leading-none text-brand">
               For the lifelong learner in you
             </span>
-            <h1 className="font-serif text-[44px] leading-[1.08] text-foreground sm:text-6xl lg:text-[66px]">
+            <h1 className="font-serif text-[44px] leading-[1.08] text-foreground sm:text-6xl xl:text-[66px]">
               Curiosity opens a world of possibility.
             </h1>
             <p className="max-w-[560px] text-lg leading-normal text-muted">
@@ -168,7 +168,7 @@ export default async function Home() {
             )}
           </div>
 
-          <div className="relative hidden h-[440px] w-[562px] shrink-0 lg:block" aria-hidden="true">
+          <div className="relative hidden h-[440px] w-[562px] shrink-0 xl:block" aria-hidden="true">
             <div className="absolute -left-2.5 -top-5 h-[470px] w-[600px] rounded-full bg-brand-soft" />
             <div className="absolute left-10 top-0 h-[418px] w-[482px] overflow-hidden rounded-b-panel rounded-t-[180px]">
               <ImagePlaceholder label="Photo coming soon" tone="muted" />
