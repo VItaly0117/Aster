@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     courseIds = courses.map((course) => course.id);
   } catch (error) {
     // Якщо БД недоступна — віддаємо хоча б статичні сторінки.
-    console.error("[sitemap] Не вдалося завантажити курси:", error);
+    console.error("[sitemap] Failed to load courses:", error);
   }
 
   return buildSitemapEntries({

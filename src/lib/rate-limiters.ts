@@ -59,7 +59,7 @@ limiters.changePassword ??= createRateLimiter(userMutationPolicies.changePasswor
 
 export function tooManyRequestsResponse(retryAfterSeconds: number): NextResponse {
   return NextResponse.json(
-    { error: "Забагато запитів. Спробуйте пізніше." },
+    { error: "Too many requests. Please try again later." },
     { status: 429, headers: { "Retry-After": String(retryAfterSeconds) } },
   );
 }

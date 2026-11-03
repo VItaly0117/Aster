@@ -23,40 +23,40 @@ export interface CourseFixture {
 /** Published course: 1 module, `lessons` TEXT lessons and a 2-question single-choice test. */
 export async function createCourse(options: { price?: number; lessons?: number; published?: boolean } = {}): Promise<CourseFixture> {
   const suffix = uniqueSuffix();
-  const title = `E2E курс ${suffix}`;
+  const title = `E2E course ${suffix}`;
   const lessonCount = options.lessons ?? 2;
   const course = await db.course.create({
     data: {
       title,
-      shortDescription: `Короткий опис курсу ${suffix}.`,
-      fullDescription: `Повний опис курсу для E2E-тесту ${suffix}. Уроки, тест і сертифікат.`,
+      shortDescription: `Short description of the course ${suffix}.`,
+      fullDescription: `Full description of the E2E test course ${suffix}. Lessons, a test and a certificate.`,
       price: options.price ?? 0,
       durationHours: 3,
       isPublished: options.published ?? true,
-      learningOutcomes: ["Пройти E2E-сценарій"],
+      learningOutcomes: ["Complete the E2E scenario"],
       modules: {
         create: {
-          title: "Модуль 1",
+          title: "Module 1",
           orderIndex: 0,
           lessons: {
             create: Array.from({ length: lessonCount }, (_, index) => ({
-              title: `Урок ${index + 1}`,
+              title: `Lesson ${index + 1}`,
               orderIndex: index,
               contentType: "TEXT" as const,
-              content: `Текст уроку ${index + 1} для курсу ${suffix}.`,
+              content: `Text of lesson ${index + 1} for the course ${suffix}.`,
             })),
           },
           test: {
             create: {
-              title: "Тест модуля 1",
+              title: "Module 1 test",
               questions: {
                 create: [
                   {
-                    text: "Скільки буде 2 + 2?",
+                    text: "What is 2 + 2?",
                     answers: { create: [{ text: "4", isCorrect: true }, { text: "5" }, { text: "22" }] },
                   },
                   {
-                    text: "Яка команда показує файли в Linux?",
+                    text: "Which command lists files in Linux?",
                     answers: { create: [{ text: "ls", isCorrect: true }, { text: "cd" }] },
                   },
                 ],
@@ -84,8 +84,8 @@ export async function createStudent(): Promise<{ id: string; email: string; firs
     data: {
       email: `e2e-${suffix}@example.com`,
       passwordHash: await bcrypt.hash(E2E_PASSWORD, 10),
-      firstName: "Тест",
-      lastName: `Студент${suffix}`,
+      firstName: "Test",
+      lastName: `Student${suffix}`,
     },
   });
   return { id: user.id, email: user.email, firstName: user.firstName };

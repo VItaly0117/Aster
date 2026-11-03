@@ -2,34 +2,29 @@ import { describe, expect, it } from "vitest";
 import { dedupeCategoryNames, sortCategoryNames } from "./categories";
 
 // Тести — специфікація для Епіка 3 "Категорії" (docs/07-task-backlog.md).
-// Сортування — за українським алфавітом, а не за кодовою точкою Unicode
-// (інакше "ґ" і "і" опиняються не там, де очікує носій мови).
+// Назви категорій англійською: сортування за алфавітом без урахування регістру, числа за зростанням.
 
 describe("sortCategoryNames", () => {
-  it("sorts distinct first letters in Ukrainian alphabetical order", () => {
-    const input = ["Юрист", "Академія", "Ґанок", "Європа", "Інститут", "Їжа", "Бізнес"];
-    expect(sortCategoryNames(input)).toEqual([
-      "Академія",
-      "Бізнес",
-      "Ґанок",
-      "Європа",
-      "Інститут",
-      "Їжа",
-      "Юрист",
-    ]);
+  it("sorts names alphabetically", () => {
+    const input = ["Marketing", "Business", "AI & Data", "English", "Programming"];
+    expect(sortCategoryNames(input)).toEqual(["AI & Data", "Business", "English", "Marketing", "Programming"]);
   });
 
   it("compares the second letter when first letters match", () => {
-    const input = ["острів", "Океан", "Озеро"];
-    expect(sortCategoryNames(input)).toEqual(["Озеро", "Океан", "острів"]);
+    const input = ["Operations", "Ocean", "Office"];
+    expect(sortCategoryNames(input)).toEqual(["Ocean", "Office", "Operations"]);
   });
 
   it("is case-insensitive when comparing", () => {
-    expect(sortCategoryNames(["бізнес", "Академія"])).toEqual(["Академія", "бізнес"]);
+    expect(sortCategoryNames(["business", "Academy"])).toEqual(["Academy", "business"]);
+  });
+
+  it("puts numbers in natural order", () => {
+    expect(sortCategoryNames(["Level 10", "Level 2"])).toEqual(["Level 2", "Level 10"]);
   });
 
   it("does not mutate the input array", () => {
-    const input = ["Бізнес", "Академія"];
+    const input = ["Business", "Academy"];
     const copy = [...input];
     sortCategoryNames(input);
     expect(input).toEqual(copy);
@@ -42,8 +37,8 @@ describe("sortCategoryNames", () => {
 
 describe("dedupeCategoryNames", () => {
   it("removes case-insensitive duplicates, keeping the first occurrence trimmed", () => {
-    const input = ["  IT", "Бізнес", "it", "Бізнес", "IT ", "Data Science"];
-    expect(dedupeCategoryNames(input)).toEqual(["IT", "Бізнес", "Data Science"]);
+    const input = ["  IT", "Business", "it", "Business", "IT ", "Data Science"];
+    expect(dedupeCategoryNames(input)).toEqual(["IT", "Business", "Data Science"]);
   });
 
   it("returns an empty array for empty input", () => {
@@ -51,10 +46,6 @@ describe("dedupeCategoryNames", () => {
   });
 
   it("keeps all entries when none repeat", () => {
-    expect(dedupeCategoryNames(["Бізнес", "IT", "Освіта"])).toEqual([
-      "Бізнес",
-      "IT",
-      "Освіта",
-    ]);
+    expect(dedupeCategoryNames(["Business", "IT", "Education"])).toEqual(["Business", "IT", "Education"]);
   });
 });

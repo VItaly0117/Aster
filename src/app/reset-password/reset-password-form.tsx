@@ -40,13 +40,13 @@ export function ResetPasswordForm({ token }: { token: string }) {
       if (!response.ok) {
         const body = (await response.json().catch(() => ({}))) as ResetConfirmResponse;
         setFieldErrors(body.fieldErrors ?? {});
-        setFormError(body.error ?? "Не вдалося змінити пароль. Спробуйте ще раз.");
+        setFormError(body.error ?? "We could not change your password. Please try again.");
         setIsSubmitting(false);
         return;
       }
       router.push("/login?reset=1");
     } catch {
-      setFormError("Помилка мережі. Спробуйте ще раз.");
+      setFormError("Network error. Please try again.");
       setIsSubmitting(false);
     }
   }
@@ -55,7 +55,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
     <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
       <FormError message={formError} />
       <FormField
-        label="Новий пароль"
+        label="New password"
         name="password"
         type="password"
         autoComplete="new-password"
@@ -64,14 +64,14 @@ export function ResetPasswordForm({ token }: { token: string }) {
       />
       <PasswordStrengthMeter password={password} />
       <FormField
-        label="Підтвердіть пароль"
+        label="Confirm password"
         name="confirmPassword"
         type="password"
         autoComplete="new-password"
         error={fieldErrors.confirmPassword}
       />
       <button type="submit" disabled={isSubmitting} className={submitButtonClassName}>
-        {isSubmitting ? "Збереження..." : "Змінити пароль"}
+        {isSubmitting ? "Saving..." : "Change password"}
       </button>
     </form>
   );

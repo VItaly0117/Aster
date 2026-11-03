@@ -22,7 +22,7 @@ import { validateLessonForm, validateMaterialForm, validateModuleTitle } from "@
 // Server Actions структури курсу (Епік 14, частина 2). Кожна дія: requireAdmin() → валідація
 // → шар даних, який шукає модуль/урок/матеріал лише всередині courseId (захист від IDOR).
 
-const BAD_REQUEST: AdminFormState = { status: "error", message: "Некоректний запит." };
+const BAD_REQUEST: AdminFormState = { status: "error", message: "Invalid request." };
 
 function contentPath(courseId: string) {
   return `/admin/courses/${courseId}/content`;
@@ -60,7 +60,7 @@ export async function addModuleAction(_previous: AdminFormState, formData: FormD
   if (!title.ok) {
     return { status: "error", message: title.message, values: { title: formString(formData, "title") } };
   }
-  return run(courseId, () => createModule(courseId, title.title), `Модуль «${title.title}» додано.`);
+  return run(courseId, () => createModule(courseId, title.title), `Module “${title.title}” added.`);
 }
 
 export async function renameModuleAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
@@ -74,7 +74,7 @@ export async function renameModuleAction(_previous: AdminFormState, formData: Fo
   if (!title.ok) {
     return { status: "error", message: title.message, values: { title: formString(formData, "title") } };
   }
-  return run(courseId, () => renameModule(courseId, moduleId, title.title), "Назву модуля збережено.");
+  return run(courseId, () => renameModule(courseId, moduleId, title.title), "Module title saved.");
 }
 
 export async function moveModuleAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
@@ -85,7 +85,7 @@ export async function moveModuleAction(_previous: AdminFormState, formData: Form
   if (!courseId || !moduleId || !isMoveDirection(direction)) {
     return BAD_REQUEST;
   }
-  return run(courseId, () => moveModule(courseId, moduleId, direction), "Порядок змінено.");
+  return run(courseId, () => moveModule(courseId, moduleId, direction), "Order updated.");
 }
 
 export async function deleteModuleAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
@@ -95,7 +95,7 @@ export async function deleteModuleAction(_previous: AdminFormState, formData: Fo
   if (!courseId || !moduleId) {
     return BAD_REQUEST;
   }
-  const state = await run(courseId, () => deleteModule(courseId, moduleId), "Модуль видалено.");
+  const state = await run(courseId, () => deleteModule(courseId, moduleId), "Module deleted.");
   if (state.status === "success") {
     redirect(`${contentPath(courseId)}?deleted=module`);
   }
@@ -115,7 +115,7 @@ export async function saveLessonAction(_previous: AdminFormState, formData: Form
   const values = formValues(formData, ["title", "contentType", "content"]);
   const validation = validateLessonForm(values);
   if (!validation.success) {
-    return { status: "error", message: "Перевірте поля форми.", fieldErrors: validation.fieldErrors, values };
+    return { status: "error", message: "Check the form fields.", fieldErrors: validation.fieldErrors, values };
   }
 
   let savedId: string;
@@ -135,7 +135,7 @@ export async function saveLessonAction(_previous: AdminFormState, formData: Form
   if (!lessonId) {
     redirect(`${contentPath(courseId)}/lessons/${savedId}?created=1`);
   }
-  return { status: "success", message: "Урок збережено." };
+  return { status: "success", message: "Lesson saved." };
 }
 
 export async function moveLessonAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
@@ -146,7 +146,7 @@ export async function moveLessonAction(_previous: AdminFormState, formData: Form
   if (!courseId || !lessonId || !isMoveDirection(direction)) {
     return BAD_REQUEST;
   }
-  return run(courseId, () => moveLesson(courseId, lessonId, direction), "Порядок змінено.");
+  return run(courseId, () => moveLesson(courseId, lessonId, direction), "Order updated.");
 }
 
 export async function deleteLessonAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
@@ -156,7 +156,7 @@ export async function deleteLessonAction(_previous: AdminFormState, formData: Fo
   if (!courseId || !lessonId) {
     return BAD_REQUEST;
   }
-  const state = await run(courseId, () => deleteLesson(courseId, lessonId), "Урок видалено.");
+  const state = await run(courseId, () => deleteLesson(courseId, lessonId), "Lesson deleted.");
   if (state.status === "success") {
     redirect(`${contentPath(courseId)}?deleted=lesson`);
   }
@@ -175,9 +175,9 @@ export async function addMaterialAction(_previous: AdminFormState, formData: For
   const values = formValues(formData, ["title", "fileUrl", "fileType"]);
   const validation = validateMaterialForm(values);
   if (!validation.success) {
-    return { status: "error", message: "Перевірте поля матеріалу.", fieldErrors: validation.fieldErrors, values };
+    return { status: "error", message: "Check the material fields.", fieldErrors: validation.fieldErrors, values };
   }
-  return run(courseId, () => addMaterial(courseId, lessonId, validation.data), "Матеріал додано.");
+  return run(courseId, () => addMaterial(courseId, lessonId, validation.data), "Material added.");
 }
 
 export async function deleteMaterialAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
@@ -188,5 +188,5 @@ export async function deleteMaterialAction(_previous: AdminFormState, formData: 
   if (!courseId || !lessonId || !materialId) {
     return BAD_REQUEST;
   }
-  return run(courseId, () => deleteMaterial(courseId, lessonId, materialId), "Матеріал видалено.");
+  return run(courseId, () => deleteMaterial(courseId, lessonId, materialId), "Material deleted.");
 }

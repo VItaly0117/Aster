@@ -10,8 +10,8 @@ import { alertClassName } from "@/lib/ui-variants";
 function FormSuccess({ state }: { state: ProfileFormState }) {
   const notify = useToast();
   useEffect(() => {
-    if (state.status === "success") notify(state.message ?? "Зміни збережено.");
-    if (state.status === "error") notify(state.message ?? "Перевірте дані форми.", "error");
+    if (state.status === "success") notify(state.message ?? "Changes saved.");
+    if (state.status === "error") notify(state.message ?? "Please check the form details.", "error");
   }, [state, notify]);
   if (state.status !== "success" || !state.message) {
     return null;
@@ -39,10 +39,10 @@ export function ProfileForm({
     <form action={formAction} noValidate className="mt-4 space-y-4">
       <FormSuccess state={state} />
       <FormError message={state.status === "error" ? (state.message ?? null) : null} />
-      <FormField label="Ім'я" name="firstName" defaultValue={firstName} autoComplete="given-name" error={errors.firstName} />
-      <FormField label="Прізвище" name="lastName" defaultValue={lastName} autoComplete="family-name" error={errors.lastName} />
+      <FormField label="First name" name="firstName" defaultValue={firstName} autoComplete="given-name" error={errors.firstName} />
+      <FormField label="Last name" name="lastName" defaultValue={lastName} autoComplete="family-name" error={errors.lastName} />
       <FormField
-        label="Посилання на аватар (необов'язково)"
+        label="Avatar link (optional)"
         name="avatarUrl"
         type="url"
         placeholder="https://..."
@@ -50,7 +50,7 @@ export function ProfileForm({
         error={errors.avatarUrl}
       />
       <button type="submit" disabled={isPending} className={submitButtonClassName}>
-        {isPending ? "Збереження..." : "Зберегти"}
+        {isPending ? "Saving..." : "Save"}
       </button>
     </form>
   );
@@ -65,28 +65,28 @@ export function ChangePasswordForm() {
       <FormSuccess state={state} />
       <FormError message={state.status === "error" ? (state.message ?? null) : null} />
       <FormField
-        label="Поточний пароль"
+        label="Current password"
         name="currentPassword"
         type="password"
         autoComplete="current-password"
         error={errors.currentPassword}
       />
       <FormField
-        label="Новий пароль"
+        label="New password"
         name="newPassword"
         type="password"
         autoComplete="new-password"
         error={errors.newPassword}
       />
       <FormField
-        label="Підтвердіть новий пароль"
+        label="Confirm new password"
         name="confirmPassword"
         type="password"
         autoComplete="new-password"
         error={errors.confirmPassword}
       />
       <button type="submit" disabled={isPending} className={submitButtonClassName}>
-        {isPending ? "Збереження..." : "Змінити пароль"}
+        {isPending ? "Saving..." : "Change password"}
       </button>
     </form>
   );

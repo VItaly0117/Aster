@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useToast } from "@/components/toast-provider";
 import type { ClientQuizQuestion } from "@/lib/quiz";
-import { alertClassName } from "@/lib/ui-variants";
+import { alertClassName, buttonClassName } from "@/lib/ui-variants";
 
 // Форма проходження тесту — Епік 9. Правильних відповідей у браузері немає взагалі:
 // питання приходять через toClientQuiz(), а оцінку рахує сервер (/api/tests/[id]/submit).
@@ -52,16 +52,16 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
         const message =
           data && typeof data === "object" && "error" in data && typeof data.error === "string"
             ? data.error
-            : "Не вдалося надіслати відповіді";
+            : "We could not submit your answers";
         setError(message);
         notify(message, "error");
         return;
       }
       setResult(data as SubmitResult);
-      notify("Відповіді збережено. Результат тесту готовий.");
+      notify("Answers saved. Your test result is ready.");
     } catch {
-      notify("Не вдалося надіслати відповіді.", "error");
-      setError("Не вдалося надіслати відповіді. Перевірте з'єднання.");
+      notify("We could not submit your answers.", "error");
+      setError("We could not submit your answers. Check your connection.");
     } finally {
       setSubmitting(false);
     }
@@ -75,48 +75,49 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
 
   if (result) {
     return (
-      <section aria-live="polite" className="mt-6 space-y-4">
-        <h2 className="text-xl font-semibold">Результат: {result.resultLabel}</h2>
-        <ul className="text-sm">
-          <li>Правильних відповідей: {result.correctCount}</li>
-          <li>Неправильних відповідей: {result.wrongCount}</li>
-          <li>Відсоток правильних: {result.percent}%</li>
+      <section aria-live="polite" className="mt-6 space-y-5 rounded-card bg-white p-6 shadow-card">
+        <h2 className="font-serif text-3xl text-foreground">Result: {result.resultLabel}</h2>
+        <ul className="grid gap-1 text-sm text-muted-strong">
+          <li>Correct answers: {result.correctCount}</li>
+          <li>Incorrect answers: {result.wrongCount}</li>
+          <li>Percent correct: {result.percent}%</li>
         </ul>
-        <ol className="list-decimal space-y-1 pl-5 text-sm">
+        <ol className="list-decimal space-y-2 pl-5 text-sm text-foreground">
           {questions.map((question) => {
             const item = result.perQuestion.find((entry) => entry.questionId === question.id);
             return (
               <li key={question.id}>
                 {question.text}{" "}
-                <span className={item?.isCorrect ? "text-success" : "text-danger"}>
-                  {item?.isCorrect ? "— вірно" : "— невірно"}
+                <span className={item?.isCorrect ? "font-semibold text-success" : "font-semibold text-danger"}>
+                  {item?.isCorrect ? "- correct" : "- incorrect"}
                 </span>
               </li>
             );
           })}
         </ol>
-        <button type="button" onClick={retry} className="rounded-control border px-4 py-2 text-sm">
-          Спробувати ще раз
+        <button type="button" onClick={retry} className={buttonClassName({ variant: "secondary" })}>
+          Try again
         </button>
       </section>
     );
   }
 
   return (
-    <form onSubmit={submit} className="mt-6 space-y-6">
+    <form onSubmit={submit} className="mt-6 space-y-5">
       {questions.map((question, index) => (
-        <fieldset key={question.id} className="space-y-2">
-          <legend className="font-medium">
+        <fieldset key={question.id} className="space-y-2.5 rounded-card bg-white p-6 shadow-card">
+          <legend className="float-left mb-1 w-full font-serif text-xl leading-[1.3] text-foreground">
             {index + 1}. {question.text}
           </legend>
           {question.allowMultiple && (
-            <p className="text-xs text-muted">Можна обрати кілька відповідей</p>
+            <p className="clear-both text-xs text-muted">You can select more than one answer</p>
           )}
           {question.answers.map((answer) => {
             const checked = (answers[question.id] ?? []).includes(answer.id);
             return (
-              <label key={answer.id} className="flex items-center gap-2 text-sm">
+              <label key={answer.id} className="clear-both flex cursor-pointer items-center gap-3 rounded-control border border-line px-4 py-3 text-sm text-foreground hover:border-brand has-[:checked]:border-brand has-[:checked]:bg-brand-soft">
                 <input
+                  className="size-4 accent-brand"
                   type={question.allowMultiple ? "checkbox" : "radio"}
                   name={question.id}
                   checked={checked}
@@ -136,9 +137,9 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
       <button
         type="submit"
         disabled={submitting}
-        className="rounded-control bg-brand px-4 py-2 text-sm text-white disabled:opacity-50"
+        className={buttonClassName({ size: "lg" })}
       >
-        {submitting ? "Надсилаємо…" : "Завершити тест"}
+        {submitting ? "Submitting…" : "Finish test"}
       </button>
     </form>
   );

@@ -24,17 +24,17 @@ export function normalizeEmail(email: string): string {
 // Нормалізуємо ДО перевірки формату, щоб "  User@Mail.com " пройшов валідацію
 // і одразу потрапив у БД у канонічному вигляді.
 const emailSchema = z
-  .string({ error: "Вкажіть email" })
+  .string({ error: "Enter your email" })
   .transform(normalizeEmail)
-  .pipe(z.email({ error: "Некоректний формат email" }));
+  .pipe(z.email({ error: "Invalid email format" }));
 
 const passwordSchema = z
-  .string({ error: "Вкажіть пароль" })
+  .string({ error: "Enter your password" })
   .min(PASSWORD_MIN_LENGTH, {
-    error: `Пароль має містити щонайменше ${PASSWORD_MIN_LENGTH} символів`,
+    error: `The password must be at least ${PASSWORD_MIN_LENGTH} characters long`,
   })
   .max(PASSWORD_MAX_LENGTH, {
-    error: `Пароль має містити не більше ${PASSWORD_MAX_LENGTH} символів`,
+    error: `The password can be at most ${PASSWORD_MAX_LENGTH} characters long`,
   });
 
 function nameSchema(emptyMessage: string) {
@@ -42,12 +42,12 @@ function nameSchema(emptyMessage: string) {
     .string({ error: emptyMessage })
     .trim()
     .min(1, { error: emptyMessage })
-    .max(NAME_MAX_LENGTH, { error: `Не більше ${NAME_MAX_LENGTH} символів` });
+    .max(NAME_MAX_LENGTH, { error: `At most ${NAME_MAX_LENGTH} characters` });
 }
 
 export const registerSchema = z.object({
-  firstName: nameSchema("Вкажіть ім'я"),
-  lastName: nameSchema("Вкажіть прізвище"),
+  firstName: nameSchema("Enter your first name"),
+  lastName: nameSchema("Enter your last name"),
   email: emailSchema,
   password: passwordSchema,
 });
@@ -56,9 +56,9 @@ export type RegisterInput = z.infer<typeof registerSchema>;
 
 // Схема форми реєстрації: те саме + підтвердження пароля (на API не передається).
 export const registerFormSchema = registerSchema
-  .extend({ confirmPassword: z.string({ error: "Підтвердіть пароль" }) })
+  .extend({ confirmPassword: z.string({ error: "Confirm password" }) })
   .refine((data) => data.password === data.confirmPassword, {
-    error: "Паролі не збігаються",
+    error: "Passwords do not match",
     path: ["confirmPassword"],
   });
 
@@ -66,7 +66,7 @@ export const loginSchema = z.object({
   email: emailSchema,
   // На вході не перевіряємо мінімальну довжину — інакше повідомлення підказувало б
   // про правила пароля замість загального "невірний email або пароль".
-  password: z.string({ error: "Вкажіть пароль" }).min(1, { error: "Вкажіть пароль" }),
+  password: z.string({ error: "Enter your password" }).min(1, { error: "Enter your password" }),
 });
 
 export const forgotPasswordSchema = z.object({
@@ -74,14 +74,14 @@ export const forgotPasswordSchema = z.object({
 });
 
 export const resetPasswordSchema = z.object({
-  token: z.string({ error: "Відсутній токен" }).min(1, { error: "Відсутній токен" }),
+  token: z.string({ error: "The token is missing" }).min(1, { error: "The token is missing" }),
   password: passwordSchema,
 });
 
 export const resetPasswordFormSchema = resetPasswordSchema
-  .extend({ confirmPassword: z.string({ error: "Підтвердіть пароль" }) })
+  .extend({ confirmPassword: z.string({ error: "Confirm password" }) })
   .refine((data) => data.password === data.confirmPassword, {
-    error: "Паролі не збігаються",
+    error: "Passwords do not match",
     path: ["confirmPassword"],
   });
 
@@ -120,13 +120,13 @@ export function validateRegistrationInput(input: unknown): ValidationResult<Regi
  */
 export function loginErrorMessage(error: string | undefined, code: string | undefined): string {
   if (error !== undefined && error !== "CredentialsSignin") {
-    return "Не вдалося увійти через помилку сервера. Спробуйте пізніше.";
+    return "We could not log you in because of a server error. Please try again later.";
   }
   if (code === LOGIN_ERROR_CODES.accountBlocked) {
-    return "Ваш акаунт заблоковано. Зверніться до адміністратора.";
+    return "Your account is blocked. Contact an administrator.";
   }
   if (code === LOGIN_ERROR_CODES.tooManyAttempts) {
-    return "Забагато спроб входу. Спробуйте пізніше.";
+    return "Too many log-in attempts. Please try again later.";
   }
-  return "Невірний email або пароль";
+  return "Incorrect email or password";
 }

@@ -43,7 +43,7 @@ describe("validateQuestion", () => {
   });
 
   it("requires the question text", () => {
-    expect(validateQuestion({ ...single, text: "  " })).toMatchObject({ ok: false, errors: [expect.stringContaining("текст питання")] });
+    expect(validateQuestion({ ...single, text: "  " })).toMatchObject({ ok: false, errors: [expect.stringContaining("question text")] });
   });
 
   it("requires between 2 and 6 answers", () => {
@@ -61,13 +61,13 @@ describe("validateQuestion", () => {
 
   it("requires distinct answer texts (case-insensitive, trimmed)", () => {
     const duplicate = { ...single, answers: [...single.answers, { text: " фіксує ЗМІНИ в історії ", isCorrect: false }] };
-    expect(validateQuestion(duplicate)).toMatchObject({ ok: false, errors: [expect.stringContaining("однакові")] });
+    expect(validateQuestion(duplicate)).toMatchObject({ ok: false, errors: [expect.stringContaining("identical")] });
   });
 
   it("requires exactly one correct answer for single choice", () => {
     expect(validateQuestion({ ...single, answers: single.answers.map((a) => ({ ...a, isCorrect: false })) })).toMatchObject({
       ok: false,
-      errors: [expect.stringContaining("рівно одну")],
+      errors: [expect.stringContaining("exactly one")],
     });
     expect(validateQuestion({ ...single, answers: single.answers.map((a) => ({ ...a, isCorrect: true })) })).toMatchObject({
       ok: false,
@@ -76,9 +76,9 @@ describe("validateQuestion", () => {
 
   it("requires at least two correct and one wrong answer for multiple choice", () => {
     const oneCorrect = { ...multiple, answers: multiple.answers.map((a, i) => ({ ...a, isCorrect: i === 0 })) };
-    expect(validateQuestion(oneCorrect)).toMatchObject({ ok: false, errors: [expect.stringContaining("щонайменше дві")] });
+    expect(validateQuestion(oneCorrect)).toMatchObject({ ok: false, errors: [expect.stringContaining("at least two")] });
     const allCorrect = { ...multiple, answers: multiple.answers.map((a) => ({ ...a, isCorrect: true })) };
-    expect(validateQuestion(allCorrect)).toMatchObject({ ok: false, errors: [expect.stringContaining("неправильн")] });
+    expect(validateQuestion(allCorrect)).toMatchObject({ ok: false, errors: [expect.stringContaining("incorrect")] });
   });
 
   it("reports several problems at once", () => {
@@ -165,7 +165,7 @@ describe("validateTestTitle", () => {
 
 describe("canDeleteQuestion / canDeleteTest", () => {
   it("keeps at least one question in a test", () => {
-    expect(canDeleteQuestion(1)).toMatchObject({ ok: false, message: expect.stringContaining("хоча б одне") });
+    expect(canDeleteQuestion(1)).toMatchObject({ ok: false, message: expect.stringContaining("at least one question") });
     expect(canDeleteQuestion(2)).toEqual({ ok: true });
   });
 

@@ -60,7 +60,7 @@ export async function loadAdminDashboardStats(): Promise<AdminDashboardStats | n
       recentUsers,
     };
   } catch (error) {
-    console.error("[admin] Не вдалося завантажити статистику:", error);
+    console.error("[admin] Failed to load statistics:", error);
     return null;
   }
 }

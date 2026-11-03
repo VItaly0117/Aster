@@ -14,8 +14,8 @@ const avatarUrlSchema = z
   .transform((value) => (value === "" ? null : value))
   .pipe(
     z
-      .url({ protocol: /^https?$/, error: "Вкажіть посилання, що починається з http:// або https://" })
-      .max(AVATAR_URL_MAX_LENGTH, { error: "Посилання задовге" })
+      .url({ protocol: /^https?$/, error: "Enter a link that starts with http:// or https://" })
+      .max(AVATAR_URL_MAX_LENGTH, { error: "The link is too long" })
       .nullable(),
   );
 
@@ -30,17 +30,17 @@ export type ProfileInput = z.infer<typeof profileSchema>;
 export const changePasswordSchema = z
   .object({
     currentPassword: z
-      .string({ error: "Вкажіть поточний пароль" })
-      .min(1, { error: "Вкажіть поточний пароль" }),
+      .string({ error: "Enter your current password" })
+      .min(1, { error: "Enter your current password" }),
     newPassword: registerSchema.shape.password,
-    confirmPassword: z.string({ error: "Підтвердіть пароль" }),
+    confirmPassword: z.string({ error: "Confirm password" }),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
-    error: "Паролі не збігаються",
+    error: "Passwords do not match",
     path: ["confirmPassword"],
   })
   .refine((data) => data.newPassword !== data.currentPassword, {
-    error: "Новий пароль має відрізнятися від поточного",
+    error: "The new password must be different from the current one",
     path: ["newPassword"],
   });
 

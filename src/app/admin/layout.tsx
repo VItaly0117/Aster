@@ -7,17 +7,17 @@ import { requireAdmin } from "@/lib/auth-guards";
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   await requireAdmin();
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 md:flex-row">
-      <aside className="md:w-52 md:shrink-0">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-6 px-4 py-8 sm:px-8 lg:flex-row lg:gap-10 lg:px-8 lg:py-10">
+      <aside className="lg:w-52 lg:shrink-0">
         {/* Мобільний: меню згорнуте в <details> (працює без JS). Десктоп: завжди відкрите. */}
-        <details className="group rounded-control border border-line md:hidden">
-          <summary className="cursor-pointer select-none px-3 py-2 text-sm font-medium">Меню адмін-панелі</summary>
-          <nav aria-label="Адмін-панель (мобільне меню)" className="px-2 pb-2">
+        <details className="group rounded-card bg-white shadow-card lg:hidden">
+          <summary className="cursor-pointer select-none px-4 py-3 text-sm font-semibold">Admin panel menu</summary>
+          <nav aria-label="Admin panel (mobile menu)" className="px-2 pb-2">
             <AdminNav />
           </nav>
         </details>
-        <nav aria-label="Адмін-панель" className="hidden md:block">
-          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-muted">Адмін-панель</p>
+        <nav aria-label="Admin panel" className="hidden rounded-card bg-white p-3 shadow-card lg:sticky lg:top-6 lg:block">
+          <p className="px-3 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wide text-brand">Admin panel</p>
           <AdminNav />
         </nav>
       </aside>

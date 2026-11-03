@@ -1,11 +1,19 @@
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ImagePlaceholder } from "@/components/image-placeholder";
+import { Badge } from "@/components/ui/badge";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeading, PageShell, Panel } from "@/components/ui/page";
+import { Pagination } from "@/components/ui/pagination";
 import { prisma } from "@/lib/prisma";
 import { makeExcerpt } from "@/lib/blog";
 import { blogSlug } from "@/lib/blog-public";
 import { buildBlogWhere, normalizeListingPage } from "@/lib/blog-query";
+import { FIELD_CONTROL_CLASS, FIELD_LABEL_CLASS } from "@/lib/field-styles";
+import { buttonClassName } from "@/lib/ui-variants";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Блог", description: "Статті про навчання та професійний розвиток." };
+export const metadata = { title: "Blog", description: "Articles about learning and professional growth." };
 export default async function BlogPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
   const query = typeof params.search === "string" ? params.search : "";
@@ -42,22 +50,66 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
     }
     catch { return null; }
   })();
-  if (!data) return <main className="p-8"><h1>Блог тимчасово недоступний</h1><p>Спробуйте пізніше.</p></main>;
-  const { posts, categories, page, totalItems, totalPages } = data;
-  const result = { items: posts, page, totalItems, totalPages, hasPrev: page > 1, hasNext: page < totalPages };
+  if (!data) {
+    return (
+      <PageShell width="wide">
+        <PageHeading eyebrow="Blog" title="Blog" />
+        <EmptyState title="The blog is temporarily unavailable">Please try again later.</EmptyState>
+      </PageShell>
+    );
+  }
+  const { posts, categories, page, totalPages } = data;
   const href = (page: number) => `/blog?${new URLSearchParams({ search: query, category, page: String(page) })}`;
-  return <main className="mx-auto max-w-5xl px-4 py-10">
-    <h1 className="text-3xl font-semibold">Блог</h1>
-    <form action="/blog" method="get" className="my-6 flex flex-wrap items-end gap-4">
-      <label className="grid gap-1">Пошук<input name="search" type="search" defaultValue={query} className="rounded-control border p-2" /></label>
-      <label className="grid gap-1">Категорія<select name="category" defaultValue={category} className="rounded-control border p-2"><option value="">Усі категорії</option>{categories.map(name => <option key={name}>{name}</option>)}</select></label>
-      <button className="rounded-control bg-brand-strong px-4 py-2 text-white">Застосувати</button><Link href="/blog" className="underline">Скинути</Link>
-    </form>
-    {result.items.length === 0 ? <p>Статей не знайдено.</p> : <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{result.items.map(post => <article key={post.id} className="min-w-0 rounded-control border p-4">
-      <p>{post.category}</p><h2 className="text-xl font-semibold"><Link className="underline" href={`/blog/${blogSlug(post)}`}>{post.title}</Link></h2>
-      <time dateTime={(post.publishedAt ?? post.createdAt).toISOString()}>{(post.publishedAt ?? post.createdAt).toLocaleDateString("uk-UA")}</time>
-      <p className="mt-3 break-words">{makeExcerpt(post.body, 180)}</p>
-    </article>)}</div>}
-    {result.totalPages > 1 && <nav aria-label="Сторінки блогу" className="mt-6 flex gap-4">{result.hasPrev && <Link className="underline" href={href(result.page - 1)}>Попередня</Link>}<span>{result.page} / {result.totalPages}</span>{result.hasNext && <Link className="underline" href={href(result.page + 1)}>Наступна</Link>}</nav>}
-  </main>;
+  return (
+    <PageShell width="wide">
+      <Breadcrumbs items={[{ label: "Blog" }]} />
+      <PageHeading eyebrow="Blog" title="Stories and guides" description="Articles about learning and professional growth." />
+      <Panel as="div" className="mb-8 p-5 shadow-float">
+        <form action="/blog" method="get" aria-label="Filter articles" className="flex flex-wrap items-end gap-4">
+          <label className="grid min-w-[220px] flex-1 gap-1.5">
+            <span className={FIELD_LABEL_CLASS}>Search</span>
+            <input name="search" type="search" defaultValue={query} className={FIELD_CONTROL_CLASS} />
+          </label>
+          <label className="grid min-w-[200px] gap-1.5">
+            <span className={FIELD_LABEL_CLASS}>Category</span>
+            <select name="category" defaultValue={category} className={FIELD_CONTROL_CLASS}>
+              <option value="">All categories</option>
+              {categories.map(name => <option key={name}>{name}</option>)}
+            </select>
+          </label>
+          <button className={buttonClassName()} type="submit">Apply</button>
+          <Link href="/blog" className={buttonClassName({ variant: "secondary" })}>Reset</Link>
+        </form>
+      </Panel>
+      {posts.length === 0 ? (
+        <EmptyState title="No articles found">Try a different search or category.</EmptyState>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map(post => (
+            <article key={post.id} className="relative flex min-w-0 flex-col gap-3.5 rounded-card bg-white p-3 shadow-card transition-shadow focus-within:shadow-float hover:shadow-float">
+              <div className="h-[160px] overflow-hidden rounded-[12px]">
+                <ImagePlaceholder />
+              </div>
+              <div className="flex flex-col gap-[9px] px-2 pb-2">
+                {post.category && <Badge tone="brand" className="w-fit px-3 py-1.5 text-[11px] font-semibold">{post.category}</Badge>}
+                <h2 className="font-serif text-[23px] leading-[1.2] text-foreground">
+                  <Link
+                    className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-brand"
+                    href={`/blog/${blogSlug(post)}`}
+                  >
+                    {post.title}
+                  </Link>
+                </h2>
+                <time className="text-xs text-muted" dateTime={(post.publishedAt ?? post.createdAt).toISOString()}>
+                  {(post.publishedAt ?? post.createdAt).toLocaleDateString("en-GB", { dateStyle: "long" })}
+                </time>
+                <p className="break-words text-sm leading-normal text-muted">{makeExcerpt(post.body, 180)}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+      <Pagination buildHref={href} label="Blog pages" page={page} totalPages={totalPages} className="mt-10 justify-center" />
+    </PageShell>
+  );
 }

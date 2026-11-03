@@ -3,10 +3,12 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { MAX_SUBMISSION_LENGTH, validateSubmission } from "@/lib/assignments";
+import { FIELD_CONTROL_CLASS, FIELD_LABEL_CLASS } from "@/lib/field-styles";
+import { buttonClassName } from "@/lib/ui-variants";
 
 const VALIDATION_MESSAGES = {
-  empty: "Відповідь не може бути порожньою",
-  too_long: `Відповідь має містити не більше ${MAX_SUBMISSION_LENGTH} символів`,
+  empty: "The answer cannot be empty",
+  too_long: `The answer can be at most ${MAX_SUBMISSION_LENGTH} characters`,
 } as const;
 
 export function AssignmentForm({ assignmentId }: { assignmentId: string }) {
@@ -34,28 +36,28 @@ export function AssignmentForm({ assignmentId }: { assignmentId: string }) {
       });
       if (!response.ok) {
         const body = (await response.json().catch(() => ({}))) as { error?: string };
-        setError(body.error ?? "Не вдалося надіслати відповідь. Спробуйте ще раз.");
+        setError(body.error ?? "We could not submit your answer. Please try again.");
         return;
       }
       form.reset();
       setSuccess(true);
       router.refresh();
     } catch {
-      setError("Помилка мережі. Спробуйте ще раз.");
+      setError("Network error. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-3 space-y-2">
+    <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-3">
       <label className="block">
-        <span className="text-sm font-medium">Ваша відповідь</span>
+        <span className={FIELD_LABEL_CLASS}>Your answer</span>
         <textarea
           name="answerText"
           rows={6}
           maxLength={MAX_SUBMISSION_LENGTH}
-          className="mt-1 block w-full rounded-control border border-line-strong px-3 py-2 font-mono text-sm"
+          className={`mt-1.5 font-mono ${FIELD_CONTROL_CLASS}`}
         />
       </label>
       {error && (
@@ -65,15 +67,15 @@ export function AssignmentForm({ assignmentId }: { assignmentId: string }) {
       )}
       {success && (
         <p role="status" className="text-sm text-success">
-          Відповідь надіслано.
+          Answer submitted.
         </p>
       )}
       <button
         type="submit"
         disabled={isSubmitting}
-        className="rounded-control bg-brand px-4 py-2 font-medium text-white disabled:opacity-60"
+        className={buttonClassName()}
       >
-        {isSubmitting ? "Надсилання..." : "Надіслати"}
+        {isSubmitting ? "Submitting..." : "Submit"}
       </button>
     </form>
   );

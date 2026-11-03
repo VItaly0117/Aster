@@ -19,7 +19,7 @@ describe("profileSchema", () => {
   it("rejects empty names with the same messages as registration", () => {
     expect(validateInput(profileSchema, { ...valid, firstName: "  ", lastName: "" })).toEqual({
       success: false,
-      fieldErrors: { firstName: "Вкажіть ім'я", lastName: "Вкажіть прізвище" },
+      fieldErrors: { firstName: "Enter your first name", lastName: "Enter your last name" },
     });
   });
 
@@ -59,19 +59,19 @@ describe("changePasswordSchema", () => {
   it("requires the current password", () => {
     expect(validateInput(changePasswordSchema, { ...valid, currentPassword: "" })).toEqual({
       success: false,
-      fieldErrors: { currentPassword: "Вкажіть поточний пароль" },
+      fieldErrors: { currentPassword: "Enter your current password" },
     });
   });
 
   it("applies the registration password rules to the new password", () => {
     const result = validateInput(changePasswordSchema, { ...valid, newPassword: "short", confirmPassword: "short" });
-    expect(!result.success && result.fieldErrors.newPassword).toBe("Пароль має містити щонайменше 8 символів");
+    expect(!result.success && result.fieldErrors.newPassword).toBe("The password must be at least 8 characters long");
   });
 
   it("rejects a mismatched confirmation", () => {
     expect(validateInput(changePasswordSchema, { ...valid, confirmPassword: "Other123!" })).toEqual({
       success: false,
-      fieldErrors: { confirmPassword: "Паролі не збігаються" },
+      fieldErrors: { confirmPassword: "Passwords do not match" },
     });
   });
 
@@ -79,7 +79,7 @@ describe("changePasswordSchema", () => {
     const same = { currentPassword: "Secret123", newPassword: "Secret123", confirmPassword: "Secret123" };
     expect(validateInput(changePasswordSchema, same)).toEqual({
       success: false,
-      fieldErrors: { newPassword: "Новий пароль має відрізнятися від поточного" },
+      fieldErrors: { newPassword: "The new password must be different from the current one" },
     });
   });
 });

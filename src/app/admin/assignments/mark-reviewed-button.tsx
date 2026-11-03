@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { INITIAL_ADMIN_FORM_STATE } from "@/lib/admin-form-state";
 import { markReviewedAction } from "./actions";
+import { ADMIN_BUTTON } from "@/lib/admin-styles";
 
 // Компонент лишається змонтованим і після перевірки (reviewed=true), щоб повідомлення
 // про успіх не зникло разом із кнопкою після revalidatePath.
@@ -15,9 +16,9 @@ export function MarkReviewedButton({ submissionId, reviewed }: { submissionId: s
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-control bg-brand px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className={ADMIN_BUTTON}
         >
-          {isPending ? "Збереження..." : "Позначити перевіреним"}
+          {isPending ? "Saving..." : "Mark as reviewed"}
         </button>
       )}
       {state.message && (

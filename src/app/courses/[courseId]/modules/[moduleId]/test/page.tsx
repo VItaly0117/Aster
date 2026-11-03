@@ -4,8 +4,10 @@ import { requireUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 import { toClientQuiz } from "@/lib/quiz";
 import { canAccessCourse, loadTest, type LoadedTest } from "@/lib/test-data";
+import { Alert } from "@/components/ui/alert";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeading, PageShell } from "@/components/ui/page";
 import { QuizForm } from "./quiz-form";
-import { alertClassName } from "@/lib/ui-variants";
 
 export const dynamic = "force-dynamic";
 
@@ -56,11 +58,9 @@ export default async function ModuleTestPage({
   const data = await loadPageData(user, moduleId);
   if (data.status === "unavailable") {
     return (
-      <main className="mx-auto w-full max-w-3xl px-4 py-12">
-        <p role="alert" className={alertClassName("warning")}>
-          Дані тимчасово недоступні. Спробуйте пізніше.
-        </p>
-      </main>
+      <PageShell width="reading">
+        <EmptyState title="The data is temporarily unavailable">Please try again later.</EmptyState>
+      </PageShell>
     );
   }
 
@@ -73,20 +73,20 @@ export default async function ModuleTestPage({
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-12">
+    <PageShell width="reading">
       <Breadcrumbs items={[{ label: test.courseTitle, href: `/courses/${test.courseId}` }, { label: test.moduleTitle }, { label: test.title }]} />
-      <h1 className="text-2xl font-semibold">{test.title}</h1>
+      <PageHeading eyebrow="Module test" title={test.title} />
       {lastAttempt && (
-        <p className="mt-2 text-sm text-muted-strong">
-          Останній результат: {lastAttempt.correctCount}/
+        <Alert tone="info">
+          Latest result: {lastAttempt.correctCount}/
           {lastAttempt.correctCount + lastAttempt.wrongCount} — {lastAttempt.percent}%
-        </p>
+        </Alert>
       )}
       {test.questions.length === 0 ? (
-        <p className="mt-6 text-sm text-muted">У цьому тесті ще немає питань.</p>
+        <EmptyState title="This test has no questions yet." />
       ) : (
         <QuizForm testId={test.id} questions={toClientQuiz(test.questions)} />
       )}
-    </main>
+    </PageShell>
   );
 }

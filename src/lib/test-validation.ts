@@ -36,33 +36,33 @@ export function validateQuestion(input: QuestionInput): QuestionValidation {
     .filter((answer) => answer.text !== "");
 
   if (text === "") {
-    errors.push("Вкажіть текст питання.");
+    errors.push("Enter the question text.");
   } else if (text.length > QUESTION_MAX) {
-    errors.push(`Текст питання — до ${QUESTION_MAX} символів.`);
+    errors.push(`The question text can be up to ${QUESTION_MAX} characters.`);
   }
 
   if (answers.length < MIN_ANSWERS || answers.length > MAX_ANSWERS) {
-    errors.push(`Потрібно від ${MIN_ANSWERS} до ${MAX_ANSWERS} варіантів відповіді (зараз ${answers.length}).`);
+    errors.push(`A question needs ${MIN_ANSWERS} to ${MAX_ANSWERS} answer options (currently ${answers.length}).`);
   }
   if (answers.some((answer) => answer.text.length > ANSWER_MAX)) {
-    errors.push(`Кожен варіант — до ${ANSWER_MAX} символів.`);
+    errors.push(`Each option can be up to ${ANSWER_MAX} characters.`);
   }
   const keys = answers.map((answer) => answer.text.toLowerCase());
   if (new Set(keys).size !== keys.length) {
-    errors.push("Є однакові варіанти відповіді — тексти мають відрізнятися.");
+    errors.push("Some answer options are identical. Each option must be different.");
   }
 
   const correctCount = answers.filter((answer) => answer.isCorrect).length;
   if (!input.allowMultiple) {
     if (correctCount !== 1) {
-      errors.push("Питання з однією відповіддю має мати рівно одну правильну відповідь.");
+      errors.push("A single-answer question must have exactly one correct answer.");
     }
   } else {
     if (correctCount < 2) {
-      errors.push("Питання з кількома відповідями має мати щонайменше дві правильні відповіді.");
+      errors.push("A multiple-answer question must have at least two correct answers.");
     }
     if (correctCount === answers.length && answers.length > 0) {
-      errors.push("Питання з кількома відповідями має мати хоча б одну неправильну відповідь.");
+      errors.push("A multiple-answer question must have at least one incorrect answer.");
     }
   }
 
@@ -106,10 +106,10 @@ export function parseQuestionForm(entries: Iterable<[string, unknown]>): Questio
 export function validateTestTitle(value: unknown): { ok: true; title: string } | { ok: false; message: string } {
   const title = typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
   if (title === "") {
-    return { ok: false, message: "Вкажіть назву тесту." };
+    return { ok: false, message: "Enter a test title." };
   }
   if (title.length > TITLE_MAX) {
-    return { ok: false, message: `Назва тесту — до ${TITLE_MAX} символів.` };
+    return { ok: false, message: `The test title can be up to ${TITLE_MAX} characters.` };
   }
   return { ok: true, title };
 }
@@ -117,7 +117,7 @@ export function validateTestTitle(value: unknown): { ok: true; title: string } |
 /** A saved test must keep at least one question. */
 export function canDeleteQuestion(questionCount: number): { ok: true } | { ok: false; message: string } {
   return questionCount <= 1
-    ? { ok: false, message: "У тесті має лишитися хоча б одне питання. Щоб прибрати тест повністю, видаліть тест." }
+    ? { ok: false, message: "A test must keep at least one question. To remove the test entirely, delete the test." }
     : { ok: true };
 }
 
@@ -126,7 +126,7 @@ export function canDeleteTest(attemptCount: number): { ok: true } | { ok: false;
   return attemptCount > 0
     ? {
         ok: false,
-        message: `Тест уже проходили (спроб: ${attemptCount}). Видалення стерло б результати студентів — відредагуйте питання замість видалення.`,
+        message: `This test has already been taken (attempts: ${attemptCount}). Deleting it would erase student results. Edit the questions instead of deleting.`,
       }
     : { ok: true };
 }
@@ -134,10 +134,10 @@ export function canDeleteTest(attemptCount: number): { ok: true } | { ok: false;
 export function validateAssignmentText(value: unknown): { ok: true; taskText: string } | { ok: false; message: string } {
   const taskText = typeof value === "string" ? value.trim() : "";
   if (taskText.length < ASSIGNMENT_MIN) {
-    return { ok: false, message: `Опишіть завдання (щонайменше ${ASSIGNMENT_MIN} символів).` };
+    return { ok: false, message: `Describe the assignment (at least ${ASSIGNMENT_MIN} characters).` };
   }
   if (taskText.length > ASSIGNMENT_MAX) {
-    return { ok: false, message: `Текст завдання — до ${ASSIGNMENT_MAX} символів.` };
+    return { ok: false, message: `The assignment text can be up to ${ASSIGNMENT_MAX} characters.` };
   }
   return { ok: true, taskText };
 }
@@ -147,7 +147,7 @@ export function canDeleteAssignment(submissionCount: number): { ok: true } | { o
   return submissionCount > 0
     ? {
         ok: false,
-        message: `На завдання вже відповіли студенти (відповідей: ${submissionCount}). Видалення стерло б їхні відповіді — відредагуйте текст завдання.`,
+        message: `Students have already answered this assignment (answers: ${submissionCount}). Deleting it would erase their answers. Edit the assignment text instead.`,
       }
     : { ok: true };
 }

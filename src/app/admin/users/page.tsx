@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { buildUserExportHref } from "@/lib/admin-export";
-import { ADMIN_USERS_PAGE_SIZE, loadAdminUsers } from "@/lib/admin-users-data";
+import { loadAdminUsers } from "@/lib/admin-users-data";
 import { requireAdmin } from "@/lib/auth-guards";
 import { buildUserListHref, parseUserListParams } from "@/lib/users";
 import { UserRowActions } from "./user-row-actions";
 import { alertClassName, cx } from "@/lib/ui-variants";
+import { ADMIN_BUTTON, ADMIN_INPUT } from "@/lib/admin-styles";
+import { Pagination } from "@/components/ui/pagination";
 
 // Адмін-панель: користувачі — Епік 13 (docs/07-task-backlog.md). Пошук, фільтри та сторінка
 // — у GET-параметрах (посилання можна скопіювати), зміни — Server Action updateAdminUser.
 export const dynamic = "force-dynamic";
 
-const dateFormatter = new Intl.DateTimeFormat("uk-UA", { dateStyle: "medium" });
+const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" });
 
-const inputClassName = "rounded-control border border-line-strong px-3 py-2 text-sm";
+const inputClassName = ADMIN_INPUT;
 
 export default async function AdminUsersPage({ searchParams }: PageProps<"/admin/users">) {
   // Layout уже перевірив доступ; тут потрібен id поточного адміна (cache() — без зайвого запиту).
@@ -23,93 +25,93 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
 
   return (
     <main>
-      <h1 className="text-2xl font-semibold">Користувачі</h1>
+      <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Users</h1>
 
       <form method="get" action="/admin/users" className="mt-4 flex flex-wrap items-end gap-2" role="search">
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-muted-strong">Пошук (ім&apos;я або email)</span>
+          <span className="mb-1 text-muted-strong">Search (name or email)</span>
           <input type="search" name="q" defaultValue={filters.search ?? ""} className={`${inputClassName} w-64 max-w-full`} />
         </label>
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-muted-strong">Роль</span>
+          <span className="mb-1 text-muted-strong">Role</span>
           <select name="role" defaultValue={filters.role ?? ""} className={inputClassName}>
-            <option value="">Усі</option>
-            <option value="STUDENT">Студенти</option>
-            <option value="ADMIN">Адміністратори</option>
+            <option value="">All</option>
+            <option value="STUDENT">Students</option>
+            <option value="ADMIN">Administrators</option>
           </select>
         </label>
         <label className="flex flex-col text-sm">
-          <span className="mb-1 text-muted-strong">Статус</span>
+          <span className="mb-1 text-muted-strong">Status</span>
           <select
             name="status"
             defaultValue={filters.blocked === undefined ? "" : filters.blocked ? "blocked" : "active"}
             className={inputClassName}
           >
-            <option value="">Усі</option>
-            <option value="active">Активні</option>
-            <option value="blocked">Заблоковані</option>
+            <option value="">All</option>
+            <option value="active">Active</option>
+            <option value="blocked">Blocked</option>
           </select>
         </label>
-        <button type="submit" className="rounded-control bg-brand px-4 py-2 text-sm font-medium text-white">
-          Знайти
+        <button type="submit" className={ADMIN_BUTTON}>
+          Search
         </button>
         {hasFilters && (
-          <Link href="/admin/users" className="px-2 py-2 text-sm text-brand underline">
-            Скинути
+          <Link href="/admin/users" className="px-2 py-2 text-sm text-brand font-semibold hover:text-brand-strong">
+            Reset
           </Link>
         )}
       </form>
 
       {!loaded && (
         <p role="alert" className={cx(alertClassName("warning"), "mt-4")}>
-          Не вдалося завантажити користувачів. Спробуйте оновити сторінку пізніше.
+          We could not load the users. Please refresh the page later.
         </p>
       )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
-        <p className="text-muted">Знайдено: {window.totalItems}</p>
+        <p className="text-muted">Found: {window.totalItems}</p>
         {/* Звичайне посилання, не Link: файл із route handler, без клієнтської навігації й prefetch. */}
-        <a className="text-brand underline" href={buildUserExportHref(filters)} download>
-          Експорт у CSV{hasFilters ? " (з фільтрами)" : ""}
+        <a className="text-brand font-semibold hover:text-brand-strong" href={buildUserExportHref(filters)} download>
+          Export to CSV{hasFilters ? " (with filters)" : ""}
         </a>
       </div>
 
       {users.length === 0 ? (
-        loaded && <p className="mt-3 text-sm text-muted">Нікого не знайдено.</p>
+        loaded && <p className="mt-3 text-sm text-muted">No one found.</p>
       ) : (
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[40rem] text-left text-sm">
-            <thead className="border-b border-line text-muted">
+        <div className="mt-3 overflow-x-auto rounded-card bg-white shadow-card">
+          <table className="w-full min-w-[40rem] text-left text-sm [&_td:first-child]:min-w-[14rem] [&_td:not(:first-child)]:whitespace-nowrap [&_th]:whitespace-nowrap">
+            <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted">
               <tr>
-                <th className="py-2 pr-3 font-medium">Користувач</th>
-                <th className="py-2 pr-3 font-medium">Роль</th>
-                <th className="py-2 pr-3 font-medium">Статус</th>
-                <th className="py-2 pr-3 font-medium">Зареєстровано</th>
-                <th className="py-2 font-medium">Дії</th>
+                <th className="px-3 py-3 font-semibold">User</th>
+                <th className="px-3 py-3 font-semibold">Role</th>
+                <th className="px-3 py-3 font-semibold">Status</th>
+                <th className="px-3 py-3 font-semibold">Registered</th>
+                <th className="px-3 py-3 font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody>
               {users.map((user) => (
-                <tr key={user.id} className="border-b border-line-soft align-top">
-                  <td className="py-2 pr-3">
+                <tr key={user.id} className="border-b border-line-soft align-top last:border-0">
+                  <td className="px-3 py-3">
                     <p className="font-medium">
-                      <Link className="text-brand underline" href={`/admin/users/${user.id}`}>
+                      <Link className="text-brand font-semibold hover:text-brand-strong" href={`/admin/users/${user.id}`}>
                         {user.firstName} {user.lastName}
                       </Link>
-                      {user.id === admin.id && <span className="ml-1 text-xs text-muted">(ви)</span>}
+                      {user.id === admin.id && <span className="ml-1 text-xs text-muted">(you)</span>}
                     </p>
                     <p className="text-muted">{user.email}</p>
                   </td>
-                  <td className="py-2 pr-3">{user.role === "ADMIN" ? "Адміністратор" : "Студент"}</td>
-                  <td className="py-2 pr-3">
+                  <td className="px-3 py-3">{user.role === "ADMIN" ? "Administrator" : "Student"}</td>
+                  <td className="px-3 py-3">
                     {user.isBlocked ? (
-                      <span className="rounded-control bg-danger-soft px-1.5 py-0.5 text-danger">Заблокований</span>
+                      <span className="rounded-full bg-danger-soft px-2.5 py-0.5 text-xs font-semibold text-danger">Blocked</span>
                     ) : (
-                      <span className="text-success">Активний</span>
+                      <span className="text-success">Active</span>
                     )}
                   </td>
-                  <td className="py-2 pr-3 text-muted">{dateFormatter.format(user.createdAt)}</td>
-                  <td className="py-2">
+                  <td className="px-3 py-3 text-muted">{dateFormatter.format(user.createdAt)}</td>
+                  <td className="px-3 py-3">
                     <UserRowActions
                       userId={user.id}
                       role={user.role}
@@ -124,27 +126,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
         </div>
       )}
 
-      {window.totalPages > 1 && (
-        <nav aria-label="Сторінки" className="mt-4 flex items-center gap-4 text-sm">
-          {window.hasPrev ? (
-            <Link className="text-brand underline" href={buildUserListHref(filters, window.page - 1)}>
-              ← Попередня
-            </Link>
-          ) : (
-            <span className="text-muted">← Попередня</span>
-          )}
-          <span>
-            Сторінка {window.page} з {window.totalPages} (по {ADMIN_USERS_PAGE_SIZE})
-          </span>
-          {window.hasNext ? (
-            <Link className="text-brand underline" href={buildUserListHref(filters, window.page + 1)}>
-              Наступна →
-            </Link>
-          ) : (
-            <span className="text-muted">Наступна →</span>
-          )}
-        </nav>
-      )}
+      <Pagination buildHref={(p) => buildUserListHref(filters, p)} label="Pages" page={window.page} totalPages={window.totalPages} className="mt-6" />
     </main>
   );
 }

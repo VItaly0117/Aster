@@ -12,7 +12,7 @@ import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 export async function POST(request: Request, { params }: { params: Promise<{ testId: string }> }) {
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Потрібно увійти в акаунт" }, { status: 401 });
+    return NextResponse.json({ error: "You need to log in to your account" }, { status: 401 });
   }
   const rateLimit = limiters.submitTest.check(user.id);
   if (!rateLimit.allowed) {
@@ -23,11 +23,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ tes
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Некоректний JSON" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
   const submitted = parseSubmissionBody(body);
   if (!submitted) {
-    return NextResponse.json({ error: "Некоректний формат відповідей" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid answer format" }, { status: 400 });
   }
 
   const { testId } = await params;
@@ -35,10 +35,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ tes
   try {
     const test = await loadTest({ id: testId });
     if (!test || (!test.isCoursePublished && user.role !== "ADMIN")) {
-      return NextResponse.json({ error: "Тест не знайдено" }, { status: 404 });
+      return NextResponse.json({ error: "Test not found" }, { status: 404 });
     }
     if (!(await canAccessCourse(user, test.courseId))) {
-      return NextResponse.json({ error: "Спершу запишіться на курс" }, { status: 403 });
+      return NextResponse.json({ error: "Enroll in the course first" }, { status: 403 });
     }
 
     // Оцінка рахується тільки на сервері; id, яких немає в питанні, ігноруються.
@@ -65,6 +65,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ tes
       perQuestion: grade.perQuestion,
     });
   } catch {
-    return NextResponse.json({ error: "База даних тимчасово недоступна" }, { status: 503 });
+    return NextResponse.json({ error: "The database is temporarily unavailable" }, { status: 503 });
   }
 }

@@ -6,10 +6,10 @@ test("гість: каталог, пошук-фільтр, сторінка ку
   const course = await createCourse();
 
   await page.goto("/catalog");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Каталог");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Course catalog");
 
   await page.locator("input[name=search]").fill(course.title);
-  await page.getByRole("button", { name: "Застосувати" }).click();
+  await page.getByRole("button", { name: "Apply" }).click();
   await expect(page).toHaveURL(/search=/);
   const card = page.getByRole("link", { name: course.title });
   await expect(card).toHaveCount(1);
@@ -17,5 +17,5 @@ test("гість: каталог, пошук-фільтр, сторінка ку
   await card.click();
   await expect(page).toHaveURL(new RegExp(`/courses/${course.id}$`));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(course.title);
-  await expect(page.getByRole("button", { name: "Записатися на курс" }).or(page.getByRole("link", { name: /Записатися/ }))).toBeVisible();
+  await expect(page.getByRole("button", { name: "Enroll in course" }).or(page.getByRole("link", { name: /Enroll/ }))).toBeVisible();
 });

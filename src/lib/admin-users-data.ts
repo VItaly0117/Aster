@@ -31,7 +31,7 @@ export async function loadAdminUsers(filters: UserFilters, page: number): Promis
     });
     return { loaded: true, users, window };
   } catch (error) {
-    console.error("[admin/users] Не вдалося завантажити користувачів:", error);
+    console.error("[admin/users] Failed to load users:", error);
     return { loaded: false, users: [], window: resolvePageWindow(0, 1, ADMIN_USERS_PAGE_SIZE) };
   }
 }

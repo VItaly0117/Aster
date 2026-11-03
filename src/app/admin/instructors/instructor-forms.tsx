@@ -19,12 +19,12 @@ export function InstructorForm({
       {instructor && <input type="hidden" name="instructorId" value={instructor.id} />}
       <FormMessage state={state} />
       <div className="grid gap-3 sm:grid-cols-2">
-        <TextInput label="Ім'я та прізвище" name="fullName" id={`${prefix}fullName`} defaultValue={submitted?.fullName ?? instructor?.fullName ?? ""} maxLength={150} error={errors.fullName} />
-        <TextInput label="Фото (URL)" name="photoUrl" id={`${prefix}photoUrl`} type="url" placeholder="https://..." defaultValue={submitted?.photoUrl ?? instructor?.photoUrl ?? ""} error={errors.photoUrl} />
+        <TextInput label="Full name" name="fullName" id={`${prefix}fullName`} defaultValue={submitted?.fullName ?? instructor?.fullName ?? ""} maxLength={150} error={errors.fullName} />
+        <TextInput label="Photo (URL)" name="photoUrl" id={`${prefix}photoUrl`} type="url" placeholder="https://..." defaultValue={submitted?.photoUrl ?? instructor?.photoUrl ?? ""} error={errors.photoUrl} />
       </div>
-      <TextArea label="Біографія" name="bio" id={`${prefix}bio`} rows={2} defaultValue={submitted?.bio ?? instructor?.bio ?? ""} maxLength={2000} error={errors.bio} />
+      <TextArea label="Biography" name="bio" id={`${prefix}bio`} rows={2} defaultValue={submitted?.bio ?? instructor?.bio ?? ""} maxLength={2000} error={errors.bio} />
       <button type="submit" disabled={isPending} className={primaryButtonClassName}>
-        {instructor ? "Зберегти" : "Додати викладача"}
+        {instructor ? "Save" : "Add instructor"}
       </button>
     </form>
   );
@@ -36,7 +36,7 @@ export function DeleteInstructorButton({ instructorId }: { instructorId: string 
     <form action={formAction} className="space-y-1">
       <input type="hidden" name="instructorId" value={instructorId} />
       <button type="submit" disabled={isPending} className={dangerButtonClassName}>
-        Видалити
+        Delete
       </button>
       <FormMessage state={state} />
     </form>

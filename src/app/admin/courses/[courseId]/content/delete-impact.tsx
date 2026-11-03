@@ -27,7 +27,7 @@ export function DeleteImpact({
   }
   return (
     <div className="mt-4 space-y-4">
-      <p className="text-sm">Студенти ще не проходили цей вміст. {cascadeNote} Дію не можна скасувати.</p>
+      <p className="text-sm">Students have not gone through this content yet. {cascadeNote} This action cannot be undone.</p>
       <ConfirmDeleteForm kind={kind} courseId={courseId} id={id} />
     </div>
   );

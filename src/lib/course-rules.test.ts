@@ -9,13 +9,13 @@ describe("canPublishCourse", () => {
   });
 
   it("rejects a course without modules", () => {
-    expect(canPublishCourse([])).toMatchObject({ ok: false, message: expect.stringContaining("модул") });
+    expect(canPublishCourse([])).toMatchObject({ ok: false, message: expect.stringContaining("modules") });
   });
 
   it("rejects a course whose modules have no lessons", () => {
     expect(canPublishCourse([{ lessonCount: 0 }, { lessonCount: 0 }])).toMatchObject({
       ok: false,
-      message: expect.stringContaining("урок"),
+      message: expect.stringContaining("lesson"),
     });
   });
 });

@@ -11,28 +11,28 @@ export default async function AdminCategoriesPage() {
   try {
     categories = await loadCategoriesWithCounts();
   } catch (error) {
-    console.error("[admin/categories] Не вдалося завантажити категорії:", error);
+    console.error("[admin/categories] Failed to load categories:", error);
   }
 
   return (
     <main className="max-w-3xl">
-      <h1 className="text-2xl font-semibold">Категорії</h1>
+      <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Categories</h1>
       <div className="mt-4">
         <NewCategoryForm />
       </div>
       {categories === null ? (
         <p role="alert" className={cx(alertClassName("warning"), "mt-4")}>
-          Не вдалося завантажити категорії. Спробуйте оновити сторінку пізніше.
+          We could not load the categories. Please refresh the page later.
         </p>
       ) : categories.length === 0 ? (
-        <p className="mt-6 text-sm text-muted">Категорій ще немає.</p>
+        <p className="mt-6 text-sm text-muted">There are no categories yet.</p>
       ) : (
         <ul className="mt-6 divide-y divide-line-soft">
           {categories.map((category) => (
             <li key={category.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-start sm:justify-between">
               <CategoryRow id={category.id} name={category.name} />
               <p className="text-sm text-muted">
-                <code>{category.slug}</code> · курсів: {category._count.courses}
+                <code>{category.slug}</code> · Courses: {category._count.courses}
               </p>
             </li>
           ))}

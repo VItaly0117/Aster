@@ -10,7 +10,7 @@ export async function markReviewedAction(_previous: AdminFormState, formData: Fo
   await requireAdmin();
   const submissionId = formData.get("submissionId");
   if (typeof submissionId !== "string" || submissionId === "") {
-    return { status: "error", message: "Некоректний запит." };
+    return { status: "error", message: "Invalid request." };
   }
   try {
     const result = await markSubmissionReviewed(submissionId);
@@ -18,9 +18,9 @@ export async function markReviewedAction(_previous: AdminFormState, formData: Fo
       return { status: "error", message: result.message };
     }
     revalidatePath("/admin/assignments", "layout");
-    return { status: "success", message: result.changed ? "Відповідь позначено перевіреною." : "Відповідь уже перевірена." };
+    return { status: "success", message: result.changed ? "Answer marked as reviewed." : "This answer has already been reviewed." };
   } catch (error) {
     console.error("[admin/assignments] markReviewedAction:", error);
-    return { status: "error", message: "Не вдалося зберегти зміни. Спробуйте пізніше." };
+    return { status: "error", message: "We could not save your changes. Please try again later." };
   }
 }

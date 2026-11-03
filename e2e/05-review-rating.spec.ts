@@ -11,14 +11,14 @@ test("відгук записаного студента оновлює рейт
 
   await page.goto(`/courses/${course.id}`);
   await page.locator("select[name=rating]").selectOption("4");
-  await page.locator("textarea[name=text]").fill("Корисний курс, усе зрозуміло.");
-  await page.getByRole("button", { name: "Залишити відгук" }).click();
+  await page.locator("textarea[name=text]").fill("Useful course, everything is clear.");
+  await page.getByRole("button", { name: "Leave a review" }).click();
 
   // Рейтинг у БД — шкала 1..10 (оцінка ×2), на сторінці — "x.x / 5".
   await expect.poll(async () => (await db.course.findUniqueOrThrow({ where: { id: course.id } })).ratingCount).toBe(1);
   const updated = await db.course.findUniqueOrThrow({ where: { id: course.id } });
   expect(updated.ratingAvg).toBe(8);
   await page.reload();
-  await expect(page.locator("main")).toContainText("4.0 / 5 (1 відгук)");
-  await expect(page.locator("main")).toContainText("Корисний курс, усе зрозуміло.");
+  await expect(page.locator("main")).toContainText("4.0 / 5 (1 review)");
+  await expect(page.locator("main")).toContainText("Useful course, everything is clear.");
 });

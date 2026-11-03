@@ -8,7 +8,7 @@ import { normalizeUserText } from "@/lib/text-normalize";
 
 async function checkAdmin(id: string) {
   const admin = await prisma.user.findUnique({ where: { id }, select: { role: true, isBlocked: true } });
-  if (!admin || admin.role !== "ADMIN" || admin.isBlocked) throw new Error("Доступ заборонено");
+  if (!admin || admin.role !== "ADMIN" || admin.isBlocked) throw new Error("Access denied");
 }
 
 export async function savePost(form: FormData) {

@@ -1,25 +1,31 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CourseTile, toTileCourse } from "@/components/course-tile";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeading, PageShell, Panel } from "@/components/ui/page";
+import { Pagination } from "@/components/ui/pagination";
 import { loadCatalogData } from "@/lib/catalog-data";
 import { parseCatalogParams } from "@/lib/catalog-query";
 import { sortCategoryNames } from "@/lib/categories";
-import { CourseCard } from "@/components/course-card";
+import { FIELD_CONTROL_CLASS, FIELD_LABEL_CLASS } from "@/lib/field-styles";
+import { buttonClassName, cx } from "@/lib/ui-variants";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Каталог курсів", description: "Пошук, фільтри та добірки онлайн-курсів українською." };
+export const metadata = { title: "Course catalog", description: "Search, filters and curated lists of online courses." };
 
 const PAGE_SIZE = 12;
 
 type CatalogSearchParams = Record<string, string | string[] | undefined>;
 
+// Швидкі фільтри: чипи-«пілюлі» як на головній. isActive показує, який із них зараз обрано.
 const quickLinks = [
-  { label: "Усі", href: "/catalog" },
-  { label: "Безкоштовні", href: "/catalog?type=free" },
-  { label: "Платні", href: "/catalog?type=paid" },
-  { label: "Нові", href: "/catalog?sort=newest" },
-  { label: "Популярні", href: "/catalog?sort=popular" },
-  { label: "Зі знижкою", href: "/catalog?discount=1" },
+  { label: "All", href: "/catalog", isActive: (p: CatalogSearchParams) => Object.keys(p).filter((k) => p[k] !== undefined && p[k] !== "").length === 0 },
+  { label: "Free", href: "/catalog?type=free", isActive: (p: CatalogSearchParams) => p.type === "free" },
+  { label: "Paid", href: "/catalog?type=paid", isActive: (p: CatalogSearchParams) => p.type === "paid" },
+  { label: "New", href: "/catalog?sort=newest", isActive: (p: CatalogSearchParams) => p.sort === "newest" },
+  { label: "Popular", href: "/catalog?sort=popular", isActive: (p: CatalogSearchParams) => p.sort === "popular" },
+  { label: "On sale", href: "/catalog?discount=1", isActive: (p: CatalogSearchParams) => p.discount === "1" },
 ];
 
 function firstParam(value: string | string[] | undefined): string | undefined {
@@ -58,12 +64,19 @@ function pageHref(params: CatalogSearchParams, page: number): string {
 
 function DataUnavailable() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
-      <h1 className="text-3xl font-semibold">Каталог курсів</h1>
-      <p className="mt-4 text-muted-strong">
-        Каталог тимчасово недоступний. Спробуйте відкрити сторінку пізніше.
-      </p>
-    </main>
+    <PageShell width="wide">
+      <PageHeading eyebrow="Catalog" title="Course catalog" />
+      <EmptyState title="The catalog is temporarily unavailable">Please try again later.</EmptyState>
+    </PageShell>
+  );
+}
+
+function Field({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
+  return (
+    <label className={cx("flex flex-col gap-1.5", className)}>
+      <span className={FIELD_LABEL_CLASS}>{label}</span>
+      {children}
+    </label>
   );
 }
 
@@ -92,174 +105,153 @@ export default async function CatalogPage({
   const categories = sortCategoryNames(catalogData.categories);
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <Breadcrumbs items={filters.category ? [{ label: "Категорії", href: "/categories" }, { label: filters.category }] : [{ label: "Каталог" }]} />
-      <h1 className="text-3xl font-semibold">Каталог курсів</h1>
-
-      <Link className="mt-4 inline-block underline" href="/categories">Усі категорії</Link>
-      {filters.category ? <p className="mt-4">Категорія: {filters.category}</p> : null}
-
-      <nav aria-label="Швидкі фільтри" className="mt-6 flex flex-wrap gap-3">
-        {quickLinks.map((link) => (
-          <Link
-            className="rounded-md border border-line-strong px-3 py-2 text-sm underline"
-            href={link.href}
-            key={link.href}
-          >
-            {link.label}
+    <PageShell width="wide">
+      <Breadcrumbs items={filters.category ? [{ label: "Categories", href: "/categories" }, { label: filters.category }] : [{ label: "Catalog" }]} />
+      <PageHeading
+        eyebrow={filters.category ? "Category" : "Catalog"}
+        title={filters.category ?? "Course catalog"}
+        description="Browse free and paid courses by topic, level and duration, then start learning at your own pace."
+        actions={
+          <Link className={buttonClassName({ variant: "secondary" })} href="/categories">
+            All categories
           </Link>
-        ))}
+        }
+      />
+
+      <nav aria-label="Quick filters" className="mb-6 flex flex-wrap gap-2.5">
+        {quickLinks.map((link) => {
+          const active = link.isActive(rawParams);
+          return (
+            <Link
+              aria-current={active ? "true" : undefined}
+              className={cx(
+                "rounded-full border px-[18px] py-[9px] text-[13px] font-semibold leading-normal",
+                active
+                  ? "border-brand bg-brand text-white"
+                  : "border-line bg-white text-foreground hover:border-brand hover:text-brand",
+              )}
+              href={link.href}
+              key={link.href}
+            >
+              {link.label}
+            </Link>
+          );
+        })}
       </nav>
 
-      <form action="/catalog" className="mt-8 rounded-card border border-line p-4" method="get">
-        {filters.discounted && <input type="hidden" name="discount" value="1" />}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="flex flex-col gap-2 sm:col-span-2">
-            <span className="text-sm font-medium">Пошук</span>
-            <input
-              className="rounded-md border border-line-strong px-3 py-2"
-              defaultValue={filters.search ?? ""}
-              name="search"
-              placeholder="Назва, викладач або категорія"
-              type="search"
-            />
-          </label>
+      <Panel as="div" className="p-5 shadow-float lg:p-6">
+        <form action="/catalog" method="get" aria-label="Filter courses">
+          {filters.discounted && <input type="hidden" name="discount" value="1" />}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Field label="Search" className="sm:col-span-2">
+              <input
+                className={FIELD_CONTROL_CLASS}
+                defaultValue={filters.search ?? ""}
+                name="search"
+                placeholder="Title, instructor or category"
+                type="search"
+              />
+            </Field>
 
-          <label className="flex flex-col gap-2">
-            <span className="text-sm font-medium">Категорія</span>
-            <select
-              className="rounded-md border border-line-strong px-3 py-2"
-              defaultValue={filters.category ?? ""}
-              name="category"
-            >
-              <option value="">Усі категорії</option>
-              {categories.map((category) => (
-                <option key={category} value={category}>
-                  {category}
-                </option>
-              ))}
-            </select>
-          </label>
+            <Field label="Category">
+              <select className={FIELD_CONTROL_CLASS} defaultValue={filters.category ?? ""} name="category">
+                <option value="">All categories</option>
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+            </Field>
 
-          <label className="flex flex-col gap-2">
-            <span className="text-sm font-medium">Тип курсу</span>
-            <select
-              className="rounded-md border border-line-strong px-3 py-2"
-              defaultValue={filters.type ?? ""}
-              name="type"
-            >
-              <option value="">Усі типи</option>
-              <option value="free">Безкоштовні</option>
-              <option value="paid">Платні</option>
-            </select>
-          </label>
+            <Field label="Course type">
+              <select className={FIELD_CONTROL_CLASS} defaultValue={filters.type ?? ""} name="type">
+                <option value="">All types</option>
+                <option value="free">Free</option>
+                <option value="paid">Paid</option>
+              </select>
+            </Field>
 
-          <label className="flex flex-col gap-2">
-            <span className="text-sm font-medium">Рівень</span>
-            <select
-              className="rounded-md border border-line-strong px-3 py-2"
-              defaultValue={filters.level ?? ""}
-              name="level"
-            >
-              <option value="">Усі рівні</option>
-              <option value="BEGINNER">Початковий</option>
-              <option value="INTERMEDIATE">Середній</option>
-              <option value="ADVANCED">Просунутий</option>
-            </select>
-          </label>
+            <Field label="Level">
+              <select className={FIELD_CONTROL_CLASS} defaultValue={filters.level ?? ""} name="level">
+                <option value="">All levels</option>
+                <option value="BEGINNER">Beginner</option>
+                <option value="INTERMEDIATE">Intermediate</option>
+                <option value="ADVANCED">Advanced</option>
+              </select>
+            </Field>
 
-          <label className="flex flex-col gap-2">
-            <span className="text-sm font-medium">Тривалість</span>
-            <select
-              className="rounded-md border border-line-strong px-3 py-2"
-              defaultValue={filters.durationBucket ?? ""}
-              name="duration"
-            >
-              <option value="">Будь-яка</option>
-              <option value="under5">До 5 годин</option>
-              <option value="5to20">5-20 годин</option>
-              <option value="over20">Понад 20 годин</option>
-            </select>
-          </label>
+            <Field label="Duration">
+              <select className={FIELD_CONTROL_CLASS} defaultValue={filters.durationBucket ?? ""} name="duration">
+                <option value="">Any</option>
+                <option value="under5">Under 5 hours</option>
+                <option value="5to20">5-20 hours</option>
+                <option value="over20">Over 20 hours</option>
+              </select>
+            </Field>
 
-          <label className="flex flex-col gap-2">
-            <span className="text-sm font-medium">Рейтинг</span>
-            <select
-              className="rounded-md border border-line-strong px-3 py-2"
-              defaultValue={filters.ratingBucket ?? ""}
-              name="rating"
-            >
-              <option value="">Будь-який</option>
-              <option value="9to10">4,5–5</option>
-              <option value="8to9">4–4,5</option>
-              <option value="7to8">3,5–4</option>
-            </select>
-          </label>
+            <Field label="Rating">
+              <select className={FIELD_CONTROL_CLASS} defaultValue={filters.ratingBucket ?? ""} name="rating">
+                <option value="">Any</option>
+                <option value="9to10">4.5–5</option>
+                <option value="8to9">4–4.5</option>
+                <option value="7to8">3.5–4</option>
+              </select>
+            </Field>
 
-          <label className="flex flex-col gap-2">
-            <span className="text-sm font-medium">Сортування</span>
-            <select
-              className="rounded-md border border-line-strong px-3 py-2"
-              defaultValue={sort}
-              name="sort"
-            >
-              <option value="popular">За популярністю</option>
-              <option value="rating">За рейтингом</option>
-              <option value="name">За назвою</option>
-              <option value="newest">Спочатку нові</option>
-              <option value="price-asc">Ціна: від нижчої</option>
-              <option value="price-desc">Ціна: від вищої</option>
-            </select>
-          </label>
-        </div>
+            <Field label="Sort by">
+              <select className={FIELD_CONTROL_CLASS} defaultValue={sort} name="sort">
+                <option value="popular">Most popular</option>
+                <option value="rating">Highest rated</option>
+                <option value="name">Title (A-Z)</option>
+                <option value="newest">Newest first</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+              </select>
+            </Field>
+          </div>
 
-        <div className="mt-4 flex flex-wrap gap-3">
-          <button className="rounded-md bg-brand-strong px-4 py-2 text-white" type="submit">
-            Застосувати
-          </button>
-          <Link className="rounded-md border border-line-strong px-4 py-2 underline" href="/catalog">
-            Скинути
-          </Link>
-        </div>
-      </form>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <button className={buttonClassName()} type="submit">
+              Apply
+            </button>
+            <Link className={buttonClassName({ variant: "secondary" })} href="/catalog">
+              Reset
+            </Link>
+          </div>
+        </form>
+      </Panel>
 
-      <div className="mt-8 flex items-center justify-between gap-4">
-        <p className="text-sm text-muted-strong">Знайдено курсів: {coursesPage.totalItems}</p>
-      </div>
+      <p className="mb-5 mt-8 text-sm text-muted" aria-live="polite">
+        Courses found: <strong className="font-semibold text-foreground">{coursesPage.totalItems}</strong>
+      </p>
 
       {coursesPage.courses.length === 0 ? (
-        <p className="mt-8 rounded-card border border-line p-8 text-center">
-          Курсів не знайдено
-        </p>
+        <EmptyState
+          title="No courses found"
+          action={
+            <Link className={buttonClassName()} href="/catalog">
+              Reset filters
+            </Link>
+          }
+        >
+          Change the filters or reset your search.
+        </EmptyState>
       ) : (
-        <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {coursesPage.courses.map((course) => (
-            <CourseCard course={course} key={course.id} />
+            <CourseTile course={toTileCourse(course)} headingLevel="h2" key={course.id} />
           ))}
         </div>
       )}
 
-      {coursesPage.totalPages > 1 ? (
-        <nav aria-label="Сторінки каталогу" className="mt-8 flex items-center justify-center gap-4">
-          {coursesPage.hasPrev ? (
-            <Link className="underline" href={pageHref(rawParams, coursesPage.page - 1)}>
-              Попередня
-            </Link>
-          ) : (
-            <span className="text-muted">Попередня</span>
-          )}
-          <span>
-            Сторінка {coursesPage.page} з {coursesPage.totalPages}
-          </span>
-          {coursesPage.hasNext ? (
-            <Link className="underline" href={pageHref(rawParams, coursesPage.page + 1)}>
-              Наступна
-            </Link>
-          ) : (
-            <span className="text-muted">Наступна</span>
-          )}
-        </nav>
-      ) : null}
-    </main>
+      <Pagination
+        buildHref={(page) => pageHref(rawParams, page)}
+        label="Catalog pages"
+        page={coursesPage.page}
+        totalPages={coursesPage.totalPages}
+        className="mt-10 justify-center"
+      />
+    </PageShell>
   );
 }

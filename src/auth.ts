@@ -25,7 +25,7 @@ export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
     Credentials({
       credentials: {
         email: { label: "Email", type: "email" },
-        password: { label: "Пароль", type: "password" },
+        password: { label: "Password", type: "password" },
       },
       async authorize(credentials, request) {
         const parsed = loginSchema.safeParse(credentials);

@@ -20,7 +20,7 @@ import { parseQuestionForm, validateAssignmentText, validateQuestion, validateTe
 // Server Actions редактора тестів і практичних завдань (Епік 14, частина 3). Кожна дія
 // сама викликає requireAdmin(); id шукаються лише всередині courseId (шар даних).
 
-const BAD_REQUEST: AdminFormState = { status: "error", message: "Некоректний запит." };
+const BAD_REQUEST: AdminFormState = { status: "error", message: "Invalid request." };
 
 function revalidateCourse(courseId: string) {
   revalidatePath("/admin", "layout");
@@ -74,7 +74,7 @@ export async function createTestAction(_previous: AdminFormState, formData: Form
   if (!title.ok || !validation.ok) {
     return { status: "error", message: errors.join(" "), values };
   }
-  return run(courseId, () => createTestWithQuestion(courseId, moduleId, title.title, validation.question), "Тест створено.", values);
+  return run(courseId, () => createTestWithQuestion(courseId, moduleId, title.title, validation.question), "Test created.", values);
 }
 
 export async function renameTestAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
@@ -88,7 +88,7 @@ export async function renameTestAction(_previous: AdminFormState, formData: Form
   if (!title.ok) {
     return { status: "error", message: title.message, values: { title: formString(formData, "title") } };
   }
-  return run(courseId, () => renameTest(courseId, testId, title.title), "Назву тесту збережено.");
+  return run(courseId, () => renameTest(courseId, testId, title.title), "Test title saved.");
 }
 
 export async function saveQuestionAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
@@ -107,7 +107,7 @@ export async function saveQuestionAction(_previous: AdminFormState, formData: Fo
   return run(
     courseId,
     () => saveQuestion(courseId, testId, questionId, validation.question),
-    questionId ? "Питання збережено." : "Питання додано.",
+    questionId ? "Question saved." : "Question added.",
     values,
   );
 }
@@ -120,7 +120,7 @@ export async function deleteQuestionAction(_previous: AdminFormState, formData: 
   if (!courseId || !testId || !questionId) {
     return BAD_REQUEST;
   }
-  return run(courseId, () => deleteQuestion(courseId, testId, questionId), "Питання видалено.");
+  return run(courseId, () => deleteQuestion(courseId, testId, questionId), "Question deleted.");
 }
 
 export async function deleteTestAction(_previous: AdminFormState, formData: FormData): Promise<AdminFormState> {
@@ -130,7 +130,7 @@ export async function deleteTestAction(_previous: AdminFormState, formData: Form
   if (!courseId || !testId) {
     return BAD_REQUEST;
   }
-  const state = await run(courseId, () => deleteTest(courseId, testId), "Тест видалено.");
+  const state = await run(courseId, () => deleteTest(courseId, testId), "Test deleted.");
   if (state.status === "success") {
     redirect(`/admin/courses/${courseId}/content?deleted=test`);
   }
@@ -155,7 +155,7 @@ export async function saveAssignmentAction(_previous: AdminFormState, formData: 
   return run(
     courseId,
     () => (assignmentId ? updateAssignment(courseId, assignmentId, task.taskText) : addAssignment(courseId, lessonId, task.taskText)),
-    assignmentId ? "Завдання збережено." : "Завдання додано.",
+    assignmentId ? "Assignment saved." : "Assignment added.",
     values,
   );
 }
@@ -167,5 +167,5 @@ export async function deleteAssignmentAction(_previous: AdminFormState, formData
   if (!courseId || !assignmentId) {
     return BAD_REQUEST;
   }
-  return run(courseId, () => deleteAssignment(courseId, assignmentId), "Завдання видалено.");
+  return run(courseId, () => deleteAssignment(courseId, assignmentId), "Assignment deleted.");
 }

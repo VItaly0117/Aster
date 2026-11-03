@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useToast } from "@/components/toast-provider";
+import { buttonClassName } from "@/lib/ui-variants";
 
 type CompleteResponse = {
   progressPercent?: number;
@@ -32,12 +33,12 @@ export function CompleteLessonButton({
       const response = await fetch(`/api/lessons/${encodeURIComponent(lessonId)}/complete`, { method: "POST" });
       const body = (await response.json().catch(() => ({}))) as CompleteResponse;
       if (!response.ok) {
-        notify("Не вдалося зберегти прогрес.", "error");
-        setError(body.error ?? "Не вдалося зберегти прогрес. Спробуйте ще раз.");
+        notify("We could not save your progress.", "error");
+        setError(body.error ?? "We could not save your progress. Please try again.");
         setIsSubmitting(false);
         return;
       }
-      notify("Урок завершено. Прогрес збережено.");
+      notify("Lesson completed. Progress saved.");
       if (body.courseCompleted) {
         router.push("/dashboard");
       } else if (body.nextLessonId && body.nextLessonId !== lessonId) {
@@ -46,8 +47,8 @@ export function CompleteLessonButton({
       // refresh() оновлює прогрес-бар і позначки пройдених уроків у серверних компонентах.
       router.refresh();
     } catch {
-      setError("Помилка мережі. Спробуйте ще раз.");
-      notify("Помилка мережі. Спробуйте ще раз.", "error");
+      setError("Network error. Please try again.");
+      notify("Network error. Please try again.", "error");
       setIsSubmitting(false);
     }
   }
@@ -58,12 +59,12 @@ export function CompleteLessonButton({
         type="button"
         onClick={handleClick}
         disabled={isSubmitting}
-        className="rounded-control bg-green-700 px-4 py-2 font-medium text-white disabled:opacity-60"
+        className={buttonClassName({ size: "lg" })}
       >
-        {isSubmitting ? "Збереження..." : isCompleted ? "Урок пройдено — далі" : "Завершити урок"}
+        {isSubmitting ? "Saving..." : isCompleted ? "Lesson completed - continue" : "Complete lesson"}
       </button>
       {error && (
-        <p role="alert" className="mt-2 text-sm text-danger">
+        <p role="alert" className="mt-2 text-xs text-danger">
           {error}
         </p>
       )}

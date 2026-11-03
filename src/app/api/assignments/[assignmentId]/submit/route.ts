@@ -9,14 +9,14 @@ import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 // Без автоперевірки (ТЗ не вимагає): відповідь зберігається зі статусом SUBMITTED.
 
 const VALIDATION_MESSAGES = {
-  empty: "Відповідь не може бути порожньою",
-  too_long: `Відповідь має містити не більше ${MAX_SUBMISSION_LENGTH} символів`,
+  empty: "The answer cannot be empty",
+  too_long: `The answer can be at most ${MAX_SUBMISSION_LENGTH} characters`,
 } as const;
 
 export async function POST(request: Request, { params }: RouteContext<"/api/assignments/[assignmentId]/submit">) {
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Потрібно увійти" }, { status: 401 });
+    return NextResponse.json({ error: "You need to log in" }, { status: 401 });
   }
   const rateLimit = limiters.submitAssignment.check(user.id);
   if (!rateLimit.allowed) {
@@ -28,7 +28,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/assi
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Некоректний JSON" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
   const answerText =
     typeof body === "object" && body !== null && "answerText" in body && typeof body.answerText === "string"
@@ -46,7 +46,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/assi
     });
     const course = assignment?.lesson.module.course;
     if (!course || !course.isPublished) {
-      return NextResponse.json({ error: "Завдання не знайдено" }, { status: 404 });
+      return NextResponse.json({ error: "Assignment not found" }, { status: 404 });
     }
 
     const enrollment = await prisma.enrollment.findUnique({
@@ -54,7 +54,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/assi
       select: { id: true },
     });
     if (!enrollment) {
-      return NextResponse.json({ error: "Спочатку запишіться на курс" }, { status: 403 });
+      return NextResponse.json({ error: "Enroll in the course first" }, { status: 403 });
     }
 
     const submission = await prisma.assignmentSubmission.create({
@@ -64,6 +64,6 @@ export async function POST(request: Request, { params }: RouteContext<"/api/assi
     return NextResponse.json({ submission }, { status: 201 });
   } catch (error) {
     console.error("[assignment] submit:", error);
-    return NextResponse.json({ error: "Не вдалося надіслати відповідь. Спробуйте пізніше." }, { status: 500 });
+    return NextResponse.json({ error: "We could not submit your answer. Please try again later." }, { status: 500 });
   }
 }

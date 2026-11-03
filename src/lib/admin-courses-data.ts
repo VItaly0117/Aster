@@ -66,7 +66,7 @@ export async function loadAdminCourses(
       })),
     };
   } catch (error) {
-    console.error("[admin/courses] Не вдалося завантажити курси:", error);
+    console.error("[admin/courses] Failed to load courses:", error);
     return { loaded: false, courses: [], window: resolvePageWindow(0, 1, ADMIN_COURSES_PAGE_SIZE) };
   }
 }
@@ -115,10 +115,10 @@ async function checkReferences(
   ]);
   const errors: Record<string, string> = {};
   if (data.categoryId && !category) {
-    errors.categoryId = "Такої категорії немає — оновіть сторінку";
+    errors.categoryId = "This category does not exist. Refresh the page.";
   }
   if (data.instructorId && !instructor) {
-    errors.instructorId = "Такого викладача немає — оновіть сторінку";
+    errors.instructorId = "This instructor does not exist. Refresh the page.";
   }
   return Object.keys(errors).length > 0 ? errors : null;
 }
@@ -143,7 +143,7 @@ export async function updateCourse(courseId: string, data: CourseFormData): Prom
   return prisma.$transaction(async (tx) => {
     const exists = await tx.course.findUnique({ where: { id: courseId }, select: { id: true } });
     if (!exists) {
-      return { ok: false, message: "Курс не знайдено — можливо, його вже видалено." };
+      return { ok: false, message: "Course not found. It may have been deleted already." };
     }
     const fieldErrors = await checkReferences(tx, data);
     if (fieldErrors) {
@@ -161,7 +161,7 @@ export async function setCoursePublished(courseId: string, publish: boolean): Pr
       select: { id: true, modules: { select: { _count: { select: { lessons: true } } } } },
     });
     if (!course) {
-      return { ok: false, message: "Курс не знайдено — можливо, його вже видалено." };
+      return { ok: false, message: "Course not found. It may have been deleted already." };
     }
     if (publish) {
       const rule = canPublishCourse(course.modules.map((module) => ({ lessonCount: module._count.lessons })));
@@ -188,7 +188,7 @@ export async function deleteCourseIfAllowed(courseId: string): Promise<CourseDel
       SELECT id, "isPublished" FROM "courses" WHERE id = ${courseId} FOR UPDATE`;
     const course = locked[0];
     if (!course) {
-      return { ok: false, message: "Курс не знайдено — можливо, його вже видалено.", suggestUnpublish: false, notFound: true };
+      return { ok: false, message: "Course not found. It may have been deleted already.", suggestUnpublish: false, notFound: true };
     }
     const enrollmentCount = await tx.enrollment.count({ where: { courseId } });
     const rule = canDeleteCourse({ enrollmentCount, isPublished: course.isPublished });
@@ -214,10 +214,10 @@ export async function saveCategory(categoryId: string | null, name: string): Pro
     return await prisma.$transaction(async (tx) => {
       const existing = await tx.category.findMany({ select: { id: true, name: true, slug: true } });
       if (categoryId && !existing.some((category) => category.id === categoryId)) {
-        return { ok: false, message: "Категорію не знайдено — можливо, її вже видалено." };
+        return { ok: false, message: "Category not found. It may have been deleted already." };
       }
       if (isDuplicateCategoryName(name, existing, categoryId ?? undefined)) {
-        return { ok: false, message: `Категорія «${name}» уже існує.` };
+        return { ok: false, message: `Category “${name}” already exists.` };
       }
       if (categoryId) {
         // Slug не змінюємо при перейменуванні: посилання каталогу на категорію лишаються робочими.
@@ -231,7 +231,7 @@ export async function saveCategory(categoryId: string | null, name: string): Pro
   } catch (error) {
     // Паралельне створення з тим самим slug — унікальний індекс спрацював.
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      return { ok: false, message: "Таку категорію щойно створили — оновіть сторінку." };
+      return { ok: false, message: "This category was just created. Refresh the page." };
     }
     throw error;
   }
@@ -251,7 +251,7 @@ async function deleteReference(kind: "category" | "instructor", id: string): Pro
       kind === "category"
         ? await tx.category.deleteMany({ where: { id } })
         : await tx.instructor.deleteMany({ where: { id } });
-    return count > 0 ? { ok: true } : { ok: false, message: "Запис не знайдено — можливо, його вже видалено." };
+    return count > 0 ? { ok: true } : { ok: false, message: "Item not found. It may have been deleted already." };
   });
 }
 
@@ -274,7 +274,7 @@ export async function saveInstructor(instructorId: string | null, data: Instruct
     return { ok: true };
   }
   const { count } = await prisma.instructor.updateMany({ where: { id: instructorId }, data });
-  return count > 0 ? { ok: true } : { ok: false, message: "Викладача не знайдено — можливо, його вже видалено." };
+  return count > 0 ? { ok: true } : { ok: false, message: "Instructor not found. It may have been deleted already." };
 }
 
 export function deleteInstructor(instructorId: string): Promise<RuleResult> {

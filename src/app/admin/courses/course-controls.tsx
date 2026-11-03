@@ -12,7 +12,7 @@ export function PublishToggle({ courseId, isPublished, compact = false }: { cour
       <input type="hidden" name="courseId" value={courseId} />
       <input type="hidden" name="publish" value={isPublished ? "0" : "1"} />
       <button type="submit" disabled={isPending} className={secondaryButtonClassName}>
-        {isPublished ? "Зняти з публікації" : "Опублікувати"}
+        {isPublished ? "Unpublish" : "Publish"}
       </button>
       {compact ? (
         state.status === "error" && <p role="alert" className="max-w-56 text-xs text-danger">{state.message}</p>
@@ -30,7 +30,7 @@ export function DeleteCourseForm({ courseId }: { courseId: string }) {
       <input type="hidden" name="courseId" value={courseId} />
       <FormMessage state={state} />
       <button type="submit" disabled={isPending} className={dangerButtonClassName}>
-        {isPending ? "Видалення..." : "Так, видалити курс назавжди"}
+        {isPending ? "Deleting..." : "Yes, delete the course permanently"}
       </button>
     </form>
   );

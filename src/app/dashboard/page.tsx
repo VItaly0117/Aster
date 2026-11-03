@@ -1,15 +1,21 @@
 import Link from "next/link";
+import { Award, BookOpen, GraduationCap } from "lucide-react";
+import { ImagePlaceholder } from "@/components/image-placeholder";
+import { Alert } from "@/components/ui/alert";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeading, PageShell, Panel } from "@/components/ui/page";
+import { ProgressBar } from "@/components/ui/progress-bar";
 import { ACCESS_DENIED_PARAM } from "@/lib/access-control";
 import { requireUser } from "@/lib/auth-guards";
 import { loadDashboardData, type DashboardCourse } from "@/lib/dashboard-data";
+import { buttonClassName } from "@/lib/ui-variants";
 import { StreakBadge } from "./streak-badge";
-import { alertClassName, cx } from "@/lib/ui-variants";
 
 // Особистий кабінет студента — Епік 2 (docs/07-task-backlog.md):
 // "Мої курси", "Завершені курси", "Отримані сертифікати". Профіль — /dashboard/profile.
 export const dynamic = "force-dynamic";
 
-const dateFormatter = new Intl.DateTimeFormat("uk-UA", { dateStyle: "long" });
+const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
 
 export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
   const user = await requireUser();
@@ -21,41 +27,64 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   const certificateByCourseId = new Map(
     certificates.map((certificate) => [certificate.courseId, certificate.certificateNumber]),
   );
+  const stats = [
+    { label: "Courses in progress", value: activeCourses.length, icon: BookOpen },
+    { label: "Courses completed", value: completedCourses.length, icon: GraduationCap },
+    { label: "Certificates earned", value: certificates.length, icon: Award },
+  ];
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 py-12">
+    <PageShell width="wide">
       {accessDenied && (
-        <p role="alert" className={cx(alertClassName("danger"), "mb-6")}>
-          Доступ заборонено: ця сторінка доступна лише адміністраторам.
-        </p>
+        <Alert tone="danger" className="mb-6">
+          Access denied: this page is available to administrators only.
+        </Alert>
       )}
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Особистий кабінет</h1>
-        <Link className="text-sm text-brand underline" href="/dashboard/profile">
-          Профіль і налаштування
-        </Link>
-      </div>
-      <p className="mt-2 text-sm text-muted">
-        Вітаємо, {user.firstName} {user.lastName}!
-      </p>
+      <PageHeading
+        eyebrow="Dashboard"
+        title="Dashboard"
+        description={`Welcome back, ${user.firstName} ${user.lastName}!`}
+        actions={
+          <Link className={buttonClassName({ variant: "secondary" })} href="/dashboard/profile">
+            Profile and settings
+          </Link>
+        }
+      />
       <StreakBadge userId={user.id} />
       {!loaded && (
-        <p role="alert" className={cx(alertClassName("warning"), "mt-4")}>
-          Не вдалося завантажити дані. Спробуйте оновити сторінку пізніше.
-        </p>
+        <Alert tone="warning" className="mt-4">
+          We could not load your data. Please refresh the page later.
+        </Alert>
       )}
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Мої курси</h2>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+        {stats.map(({ label, value, icon: Icon }) => (
+          <li key={label} className="flex items-center gap-4 rounded-card bg-white p-5 shadow-card">
+            <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-[14px] bg-brand-soft text-brand">
+              <Icon className="size-5" />
+            </span>
+            <div>
+              <p className="font-serif text-3xl leading-none text-foreground">{value}</p>
+              <p className="mt-1 text-xs text-muted">{label}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <section className="mt-12" aria-labelledby="my-courses-heading">
+        <h2 id="my-courses-heading" className="font-serif text-3xl text-foreground">My courses</h2>
         {activeCourses.length === 0 ? (
-          <p className="mt-3 text-sm text-muted">
-            Ви ще не записані на жоден курс.{" "}
-            <Link className="text-brand underline" href="/catalog">
-              Перейти до каталогу
-            </Link>
-          </p>
+          <EmptyState
+            className="mt-5"
+            title="You are not enrolled in any course yet."
+            action={
+              <Link className={buttonClassName()} href="/catalog">
+                Browse the catalog
+              </Link>
+            }
+          />
         ) : (
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+          <ul className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {activeCourses.map((course) => (
               <CourseCard key={course.enrollmentId} course={course} />
             ))}
@@ -63,12 +92,12 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         )}
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Завершені курси</h2>
+      <section className="mt-12" aria-labelledby="completed-heading">
+        <h2 id="completed-heading" className="font-serif text-3xl text-foreground">Completed courses</h2>
         {completedCourses.length === 0 ? (
-          <p className="mt-3 text-sm text-muted">Завершених курсів поки немає.</p>
+          <EmptyState className="mt-5" title="You have not completed any courses yet." />
         ) : (
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+          <ul className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {completedCourses.map((course) => (
               <CourseCard
                 key={course.enrollmentId}
@@ -80,29 +109,31 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         )}
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Отримані сертифікати</h2>
+      <section className="mt-12" aria-labelledby="certificates-heading">
+        <h2 id="certificates-heading" className="font-serif text-3xl text-foreground">Certificates earned</h2>
         {certificates.length === 0 ? (
-          <p className="mt-3 text-sm text-muted">Сертифікатів поки немає.</p>
+          <EmptyState className="mt-5" title="You have no certificates yet." />
         ) : (
-          <ul className="mt-4 divide-y divide-line rounded-control border border-line">
-            {certificates.map((certificate) => (
-              <li key={certificate.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-sm">
-                <span className="font-medium">{certificate.courseTitle}</span>
-                <span className="text-muted">№ {certificate.certificateNumber}</span>
-                <span className="text-muted">{dateFormatter.format(certificate.issuedAt)}</span>
-                <Link
-                  className="ml-auto text-brand underline"
-                  href={`/certificates/${encodeURIComponent(certificate.certificateNumber)}`}
-                >
-                  Переглянути
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Panel as="div" className="mt-5 p-0">
+            <ul className="divide-y divide-line-soft">
+              {certificates.map((certificate) => (
+                <li key={certificate.id} className="flex flex-wrap items-center gap-x-5 gap-y-1 px-6 py-4 text-sm">
+                  <span className="font-semibold text-foreground">{certificate.courseTitle}</span>
+                  <span className="text-muted">№ {certificate.certificateNumber}</span>
+                  <span className="text-muted">{dateFormatter.format(certificate.issuedAt)}</span>
+                  <Link
+                    className="ml-auto font-semibold text-brand hover:text-brand-strong"
+                    href={`/certificates/${encodeURIComponent(certificate.certificateNumber)}`}
+                  >
+                    View
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Panel>
         )}
       </section>
-    </main>
+    </PageShell>
   );
 }
 
@@ -119,54 +150,46 @@ function CourseCard({
     : `/courses/${course.courseId}`;
 
   return (
-    <li className="flex flex-col overflow-hidden rounded-control border border-line">
-      {course.imageUrl ? (
-        // Довільні зовнішні URL з адмінки: next/image вимагав би переліку доменів у next.config.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={course.imageUrl} alt="" className="aspect-video w-full object-cover" />
-      ) : (
-        <div className="aspect-video w-full bg-surface-muted" aria-hidden />
-      )}
-      <div className="flex flex-1 flex-col gap-2 p-4 text-sm">
-        <h3 className="text-base font-semibold">
-          <Link href={`/courses/${course.courseId}`}>{course.title}</Link>
+    <li className="flex flex-col gap-3.5 rounded-card bg-white p-3 shadow-card">
+      <div className="relative h-[140px] overflow-hidden rounded-[12px]">
+        {course.imageUrl ? (
+          // Довільні зовнішні URL з адмінки: next/image вимагав би переліку доменів у next.config.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={course.imageUrl} alt="" className="size-full object-cover" />
+        ) : (
+          <ImagePlaceholder />
+        )}
+      </div>
+      <div className="flex flex-1 flex-col gap-3 px-2 pb-2 text-sm">
+        <h3 className="font-serif text-[22px] leading-[1.2] text-foreground">
+          <Link className="hover:text-brand" href={`/courses/${course.courseId}`}>
+            {course.title}
+          </Link>
         </h3>
-        {course.instructorName && <p className="text-muted">{course.instructorName}</p>}
-        <p className="text-muted">Початок навчання: {dateFormatter.format(course.enrolledAt)}</p>
+        {course.instructorName && <p className="text-[13px] text-muted">{course.instructorName}</p>}
+        <p className="text-xs text-muted">Started: {dateFormatter.format(course.enrolledAt)}</p>
         <div>
-          <div className="flex justify-between">
-            <span>Прогрес</span>
-            <span>{progress.percent}%</span>
+          <div className="mb-1.5 flex justify-between text-xs text-muted">
+            <span>Progress</span>
+            <span className="font-semibold text-foreground">{progress.percent}%</span>
           </div>
-          <div
-            role="progressbar"
-            aria-label={`Прогрес курсу «${course.title}»`}
-            aria-valuenow={progress.percent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            className="mt-1 h-2 rounded-control bg-neutral-200"
-          >
-            <div className="h-2 rounded-control bg-brand" style={{ width: `${progress.percent}%` }} />
-          </div>
+          <ProgressBar label={`Progress in “${course.title}”`} value={progress.percent} />
         </div>
-        <p className="text-muted">
-          Завершено модулів: {progress.completedModules} з {progress.totalModules}
+        <p className="text-xs text-muted">
+          Modules completed: {progress.completedModules} of {progress.totalModules}
         </p>
         {course.status === "COMPLETED" && (
-          <p className="text-success">
-            Курс завершено.{" "}
+          <p className="text-xs font-semibold text-success">
+            Course completed.{" "}
             {certificateNumber && (
               <Link className="underline" href={`/certificates/${encodeURIComponent(certificateNumber)}`}>
-                Сертифікат
+                Certificate
               </Link>
             )}
           </p>
         )}
-        <Link
-          className="mt-auto inline-block rounded-control bg-brand px-3 py-2 text-center font-medium text-white"
-          href={continueHref}
-        >
-          {course.status === "COMPLETED" || !progress.nextLessonId ? "Переглянути курс" : "Продовжити навчання"}
+        <Link className={`${buttonClassName({ fullWidth: true })} mt-auto`} href={continueHref}>
+          {course.status === "COMPLETED" || !progress.nextLessonId ? "View course" : "Continue learning"}
         </Link>
       </div>
     </li>

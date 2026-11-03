@@ -2,7 +2,7 @@
 
 import { passwordMeterView } from "@/lib/password-strength";
 
-const BAR_COLORS = ["bg-red-600", "bg-orange-500", "bg-yellow-500", "bg-lime-600", "bg-green-600"] as const;
+const BAR_COLORS = ["bg-danger", "bg-star", "bg-star", "bg-success", "bg-success"] as const;
 
 /** Індикатор надійності пароля під полем. Лише підказка: правила пароля перевіряє сервер. */
 export function PasswordStrengthMeter({ password, userInputs = [] }: { password: string; userInputs?: string[] }) {
@@ -12,11 +12,11 @@ export function PasswordStrengthMeter({ password, userInputs = [] }: { password:
   }
   return (
     <div className="-mt-2 text-sm" aria-live="polite">
-      <div className="h-1.5 rounded-control bg-neutral-200" aria-hidden>
-        <div className={`h-1.5 rounded-control ${BAR_COLORS[view.score]}`} style={{ width: `${view.percent}%` }} />
+      <div className="h-1.5 rounded-full bg-surface-muted" aria-hidden>
+        <div className={`h-1.5 rounded-full ${BAR_COLORS[view.score]}`} style={{ width: `${view.percent}%` }} />
       </div>
       <p className="mt-1 text-muted-strong">
-        Надійність: <strong>{view.label}</strong>
+        Strength: <strong>{view.label}</strong>
         {view.hint && <span>. {view.hint}</span>}
       </p>
     </div>

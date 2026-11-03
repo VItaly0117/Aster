@@ -1,19 +1,20 @@
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 import type { AdminFormState } from "@/lib/admin-form-state";
+import { FIELD_CONTROL_CLASS, FIELD_ERROR_CLASS, FIELD_HINT_CLASS, FIELD_LABEL_CLASS } from "@/lib/field-styles";
+import { buttonClassName } from "@/lib/ui-variants";
 
 // Поля форм адмінки (Епіки 3, 13–14). Лише розмітка; валідує сервер.
 
-const controlClassName =
-  "mt-1 block w-full rounded-control border border-line-strong px-3 py-2 text-sm aria-invalid:border-red-500";
+const controlClassName = `mt-1.5 ${FIELD_CONTROL_CLASS}`;
 
 function FieldShell({ label, fieldId, error, hint, children }: { label: string; fieldId: string; error?: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block" htmlFor={fieldId}>
-      <span className="text-sm font-medium">{label}</span>
+      <span className={FIELD_LABEL_CLASS}>{label}</span>
       {children}
-      {hint && !error && <span className="mt-1 block text-xs text-muted">{hint}</span>}
+      {hint && !error && <span className={`mt-1.5 block ${FIELD_HINT_CLASS}`}>{hint}</span>}
       {error && (
-        <span id={`${fieldId}-error`} className="mt-1 block text-sm text-red-600">
+        <span id={`${fieldId}-error`} className={`mt-1.5 block ${FIELD_ERROR_CLASS}`}>
           {error}
         </span>
       )}
@@ -73,16 +74,13 @@ export function FormMessage({ state }: { state: AdminFormState }) {
   return (
     <p
       role={isError ? "alert" : "status"}
-      className={`rounded-control px-3 py-2 text-sm ${isError ? "bg-danger-soft text-danger" : "bg-success-soft text-success"}`}
+      className={`rounded-control px-4 py-2.5 text-sm ${isError ? "bg-danger-soft text-danger" : "bg-success-soft text-success"}`}
     >
       {state.message}
     </p>
   );
 }
 
-export const primaryButtonClassName =
-  "rounded-control bg-brand px-4 py-2 text-sm font-medium text-white disabled:opacity-60";
-export const secondaryButtonClassName =
-  "rounded-control border border-line-strong px-3 py-1.5 text-sm hover:bg-surface-muted disabled:opacity-60";
-export const dangerButtonClassName =
-  "rounded-control border border-danger-line px-3 py-1.5 text-sm text-danger hover:bg-danger-soft disabled:opacity-60";
+export const primaryButtonClassName = buttonClassName();
+export const secondaryButtonClassName = buttonClassName({ variant: "secondary", size: "sm" });
+export const dangerButtonClassName = buttonClassName({ variant: "danger", size: "sm" });

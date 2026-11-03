@@ -15,11 +15,11 @@ export default async function NewLessonPage({ params, searchParams }: PageProps<
   try {
     moduleRow = moduleIdValue ? await loadModuleInCourse(courseId, moduleIdValue) : null;
   } catch (error) {
-    console.error("[admin/content] Не вдалося завантажити модуль:", error);
+    console.error("[admin/content] Failed to load the module:", error);
     return (
       <main>
         <p role="alert" className={alertClassName("warning")}>
-          Не вдалося завантажити модуль. Спробуйте оновити сторінку пізніше.
+          We could not load the module. Please refresh the page later.
         </p>
       </main>
     );
@@ -30,10 +30,10 @@ export default async function NewLessonPage({ params, searchParams }: PageProps<
 
   return (
     <main className="max-w-3xl">
-      <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand underline">
-        ← До структури курсу
+      <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand font-semibold hover:text-brand-strong">
+        ← Back to course structure
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Новий урок</h1>
+      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">New lesson</h1>
       <p className="mt-1 text-sm text-muted">
         {moduleRow.course.title} → {moduleRow.title}
       </p>

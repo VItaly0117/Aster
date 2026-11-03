@@ -5,8 +5,9 @@ import { FormMessage, primaryButtonClassName, secondaryButtonClassName, TextArea
 import { INITIAL_ADMIN_FORM_STATE } from "@/lib/admin-form-state";
 import { MAX_ANSWERS } from "@/lib/test-validation";
 import { createTestAction, renameTestAction, saveAssignmentAction, saveQuestionAction } from "./test-actions";
+import { ADMIN_INPUT } from "@/lib/admin-styles";
 
-const inputClassName = "rounded-control border border-line-strong px-3 py-1.5 text-sm";
+const inputClassName = ADMIN_INPUT;
 
 interface QuestionValue {
   text: string;
@@ -48,21 +49,21 @@ function QuestionFields({ initial, idPrefix }: { initial: QuestionValue; idPrefi
   // контрольовані поля розійшлися б із DOM.
   return (
     <div ref={containerRef} className="space-y-3">
-      <TextArea label="Питання" name="text" id={`${idPrefix}-text`} rows={2} defaultValue={initial.text} maxLength={1000} />
+      <TextArea label="Question" name="text" id={`${idPrefix}-text`} rows={2} defaultValue={initial.text} maxLength={1000} />
       <fieldset className="flex flex-wrap gap-4 text-sm">
-        <legend className="sr-only">Тип питання</legend>
+        <legend className="sr-only">Question type</legend>
         <label className="flex items-center gap-1">
           <input type="radio" name="type" value="single" defaultChecked={!initial.allowMultiple} onChange={() => setMultiple(false)} />
-          Одна правильна відповідь
+          One correct answer
         </label>
         <label className="flex items-center gap-1">
           <input type="radio" name="type" value="multiple" defaultChecked={initial.allowMultiple} onChange={() => setMultiple(true)} />
-          Кілька правильних відповідей
+          Several correct answers
         </label>
       </fieldset>
       <div className="space-y-2">
         <p className="text-sm text-muted-strong">
-          Варіанти (2–{MAX_ANSWERS}; порожні рядки ігноруються). Позначте {multiple ? "правильні" : "правильний"}:
+          Options (2–{MAX_ANSWERS}; empty lines are ignored). Mark {multiple ? "correct ones" : "the correct one"}:
         </p>
         {rows.map((row, index) => (
           <div key={`${index}-${multiple}`} className="flex items-center gap-2">
@@ -71,14 +72,14 @@ function QuestionFields({ initial, idPrefix }: { initial: QuestionValue; idPrefi
               name="correct"
               value={index}
               defaultChecked={row.isCorrect}
-              aria-label={`Варіант ${index + 1} правильний`}
+              aria-label={`Option ${index + 1} is correct`}
             />
             <input
               name={`answer.${index}`}
               defaultValue={row.text}
               maxLength={300}
-              aria-label={`Варіант ${index + 1}`}
-              placeholder={`Варіант ${index + 1}`}
+              aria-label={`Option ${index + 1}`}
+              placeholder={`Option ${index + 1}`}
               className={`${inputClassName} flex-1`}
             />
           </div>
@@ -97,13 +98,13 @@ export function CreateTestForm({ courseId, moduleId }: { courseId: string; modul
       <input type="hidden" name="moduleId" value={moduleId} />
       <FormMessage state={state} />
       <label className="block text-sm">
-        <span className="font-medium">Назва тесту</span>
+        <span className="font-medium">Test title</span>
         <input name="title" defaultValue={submitted?.title ?? ""} maxLength={200} className={`${inputClassName} mt-1 block w-full`} />
       </label>
-      <p className="text-sm font-medium">Перше питання</p>
+      <p className="text-sm font-medium">First question</p>
       <QuestionFields key={JSON.stringify(submitted ?? {})} initial={fromValues(submitted) ?? EMPTY_QUESTION} idPrefix="new-test" />
       <button type="submit" disabled={isPending} className={primaryButtonClassName}>
-        Створити тест
+        Create test
       </button>
     </form>
   );
@@ -118,13 +119,13 @@ export function TestTitleForm({ courseId, testId, title }: { courseId: string; t
       <div className="flex flex-wrap items-center gap-2">
         <input
           name="title"
-          aria-label="Назва тесту"
+          aria-label="Test title"
           defaultValue={state.status === "error" ? (state.values?.title ?? title) : title}
           maxLength={200}
           className={`${inputClassName} w-80 max-w-full font-medium`}
         />
         <button type="submit" disabled={isPending} className={secondaryButtonClassName}>
-          Перейменувати
+          Rename
         </button>
       </div>
       <FormMessage state={state} />
@@ -156,7 +157,7 @@ export function QuestionForm({
         idPrefix={question ? `q-${question.id}` : "new-question"}
       />
       <button type="submit" disabled={isPending} className={question ? secondaryButtonClassName : primaryButtonClassName}>
-        {question ? "Зберегти питання" : "Додати питання"}
+        {question ? "Save question" : "Add question"}
       </button>
     </form>
   );
@@ -180,7 +181,7 @@ export function AssignmentForm({
       {assignment && <input type="hidden" name="assignmentId" value={assignment.id} />}
       <FormMessage state={state} />
       <TextArea
-        label={assignment ? "Текст завдання" : "Нове практичне завдання"}
+        label={assignment ? "Assignment text" : "New assignment"}
         name="taskText"
         id={assignment ? `assignment-${assignment.id}` : "assignment-new"}
         rows={4}
@@ -189,7 +190,7 @@ export function AssignmentForm({
         error={state.fieldErrors?.taskText}
       />
       <button type="submit" disabled={isPending} className={assignment ? secondaryButtonClassName : primaryButtonClassName}>
-        {assignment ? "Зберегти завдання" : "Додати завдання"}
+        {assignment ? "Save assignment" : "Add assignment"}
       </button>
     </form>
   );

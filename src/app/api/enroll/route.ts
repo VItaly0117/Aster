@@ -6,11 +6,11 @@ import { prisma } from "@/lib/prisma";
 import { canEnroll, type EnrollmentFailureReason } from "@/lib/enrollment";
 import { limiters, tooManyRequestsResponse } from "@/lib/rate-limiters";
 
-const ERROR_UNAUTHORIZED = "Неавторизовано";
-const ERROR_INVALID_JSON = "Некоректний JSON";
-const ERROR_INVALID_DATA = "Некоректні дані";
-const ERROR_COURSE_NOT_FOUND = "Курс не знайдено";
-const ERROR_SERVER = "Сервіс тимчасово недоступний. Спробуйте пізніше.";
+const ERROR_UNAUTHORIZED = "Unauthorized";
+const ERROR_INVALID_JSON = "Invalid JSON";
+const ERROR_INVALID_DATA = "Invalid data";
+const ERROR_COURSE_NOT_FOUND = "Course not found";
+const ERROR_SERVER = "The service is temporarily unavailable. Please try again later.";
 
 const enrollSchema = z.object({
   courseId: z.string().trim().min(1),
@@ -23,11 +23,11 @@ const enrollSchema = z.object({
 function createDenialResponse(reason: EnrollmentFailureReason) {
   switch (reason) {
     case "not_published":
-      return NextResponse.json({ error: "Курс не опубліковано", reason }, { status: 404 });
+      return NextResponse.json({ error: "The course is not published", reason }, { status: 404 });
     case "blocked":
-      return NextResponse.json({ error: "Користувач заблокований", reason }, { status: 409 });
+      return NextResponse.json({ error: "This user is blocked", reason }, { status: 409 });
     case "payment_required":
-      return NextResponse.json({ error: "Потрібна оплата", reason }, { status: 402 });
+      return NextResponse.json({ error: "Payment required", reason }, { status: 402 });
     default:
       return NextResponse.json({ error: ERROR_INVALID_DATA, reason }, { status: 400 });
   }

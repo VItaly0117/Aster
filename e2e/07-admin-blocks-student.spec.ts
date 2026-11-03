@@ -15,8 +15,8 @@ test("заблокований студент вилітає на /session-ended
   const admin = await adminContext.newPage();
   await admin.goto(`/admin/users?q=${encodeURIComponent(victim.email)}`);
   const row = admin.locator("tbody tr").filter({ hasText: victim.email });
-  await row.getByRole("button", { name: "Заблокувати" }).click();
-  await expect(row.locator("[role=status]")).toContainText("заблоковано");
+  await row.getByRole("button", { name: "Block" }).click();
+  await expect(row.locator("[role=status]")).toContainText("is blocked");
 
   // Наступний запит зі старою JWT-cookie: гард звіряє блокування з БД → /session-ended → /login.
   const redirects: string[] = [];

@@ -1,4 +1,6 @@
 import { notFound, redirect } from "next/navigation";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageShell } from "@/components/ui/page";
 import { prisma } from "@/lib/prisma";
 import { categoryCatalogHref } from "@/lib/category-links";
 
@@ -8,7 +10,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   let category;
   try { category = await prisma.category.findUnique({ where: { slug }, select: { name: true } }); }
-  catch { return <main className="p-8"><h1>Категорія тимчасово недоступна</h1><p>Спробуйте пізніше.</p></main>; }
+  catch {
+    return (
+      <PageShell width="reading">
+        <EmptyState title="This category is temporarily unavailable">Please try again later.</EmptyState>
+      </PageShell>
+    );
+  }
   if (!category) notFound();
   redirect(categoryCatalogHref(category.name));
 }

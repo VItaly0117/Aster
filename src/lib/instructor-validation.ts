@@ -6,11 +6,11 @@ import { optionalHttpUrl, requiredText } from "./form-fields";
 // Валідація картки викладача в адмінці (Епік 14).
 
 const instructorSchema = z.object({
-  fullName: requiredText("ім'я викладача", 2, 150).transform((value) => value.replace(/\s+/g, " ")),
+  fullName: requiredText("the instructor name", 2, 150).transform((value) => value.replace(/\s+/g, " ")),
   bio: z
     .unknown()
     .transform((value) => (typeof value === "string" ? value.trim() : ""))
-    .pipe(z.string().max(2000, { error: "Біографія — до 2000 символів" }))
+    .pipe(z.string().max(2000, { error: "The biography can be up to 2,000 characters" }))
     .transform((value) => (value === "" ? null : value)),
   photoUrl: optionalHttpUrl(),
 });

@@ -29,21 +29,21 @@ export function resolveSeedCredentials(env: SeedEnv): SeedCredentials {
 
   if (isLocal) {
     if (rawAdmin && rawAdmin.length < MIN_LOCAL_LENGTH) {
-      return { ok: false, error: "admin_password_weak", message: "Пароль адміністратора має містити щонайменше 8 символів" };
+      return { ok: false, error: "admin_password_weak", message: "The administrator password must be at least 8 characters long" };
     }
   } else {
     // Запобігає випадковому створенню загальнодоступного адміна у відкритій мережі
     if (!rawAdmin) {
-      return { ok: false, error: "admin_password_required", message: "Для не локальної бази даних обов'язково встановіть SEED_ADMIN_PASSWORD" };
+      return { ok: false, error: "admin_password_required", message: "For a non-local database you must set SEED_ADMIN_PASSWORD" };
     }
     if (rawAdmin.length < MIN_REMOTE_LENGTH || rawAdmin === DEFAULT_ADMIN) {
-      return { ok: false, error: "admin_password_weak", message: "Для віддаленої бази пароль адміна має бути від 12 символів і не стандартний" };
+      return { ok: false, error: "admin_password_weak", message: "For a remote database the admin password must be at least 12 characters and not the default one" };
     }
   }
 
   // Обмеження на власний пароль студента зменшує вірогідність компрометації навіть для публічного акаунта
   if (rawStudent && rawStudent.length < MIN_STUDENT_LENGTH) {
-    return { ok: false, error: "admin_password_weak", message: "Пароль студента надто короткий (мінімум 8 символів)" };
+    return { ok: false, error: "admin_password_weak", message: "The student password is too short (minimum 8 characters)" };
   }
 
   const adminIsDefault = isLocal && !rawAdmin;

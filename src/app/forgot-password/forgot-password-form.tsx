@@ -39,12 +39,12 @@ export function ForgotPasswordForm() {
       const body = (await response.json().catch(() => ({}))) as ResetRequestResponse;
       if (!response.ok) {
         setFieldErrors(body.fieldErrors ?? {});
-        setFormError(body.error ?? "Не вдалося створити посилання. Спробуйте ще раз.");
+        setFormError(body.error ?? "We could not create the link. Please try again.");
         return;
       }
       setResult({ message: body.message ?? "", resetUrl: body.resetUrl ?? null });
     } catch {
-      setFormError("Помилка мережі. Спробуйте ще раз.");
+      setFormError("Network error. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -56,17 +56,17 @@ export function ForgotPasswordForm() {
         <FormError message={formError} />
         <FormField label="Email" name="email" type="email" autoComplete="email" error={fieldErrors.email} />
         <button type="submit" disabled={isSubmitting} className={submitButtonClassName}>
-          {isSubmitting ? "Зачекайте..." : "Отримати посилання"}
+          {isSubmitting ? "Please wait..." : "Get reset link"}
         </button>
       </form>
       {result && (
-        <div className="mt-6 rounded-control bg-surface-muted px-3 py-3 text-sm">
+        <div className="mt-6 rounded-control bg-brand-soft px-4 py-3 text-sm text-foreground">
           <p>{result.message}</p>
           {/* Навчальна версія: посилання показується на екрані замість листа на пошту. */}
           {result.resetUrl && (
             <p className="mt-2 break-all">
-              Посилання (замість листа на пошту):{" "}
-              <a className="text-brand underline" href={result.resetUrl}>
+              Link (shown here instead of an email):{" "}
+              <a className="font-semibold text-brand underline" href={result.resetUrl}>
                 {result.resetUrl}
               </a>
             </p>

@@ -26,7 +26,7 @@ const resolvedCredentials = resolveSeedCredentials({
   SEED_STUDENT_PASSWORD: process.env.SEED_STUDENT_PASSWORD,
 });
 if (!resolvedCredentials.ok) {
-  console.error(`Сид зупинено: ${resolvedCredentials.message}`);
+  console.error(`Seed stopped: ${resolvedCredentials.message}`);
   process.exit(1);
 }
 const credentials = resolvedCredentials; // const після звуження типу: так ok:true видно й усередині функцій нижче
@@ -35,10 +35,10 @@ const STUDENT = { email: "student@prometheus-clone.local", password: credentials
 
 // Додаткові студенти для таблиці користувачів в адмінці й для відгуків. Останній заблокований.
 const EXTRA_STUDENTS = [
-  { email: "olena.koval@prometheus-clone.local", firstName: "Олена", lastName: "Коваль", isBlocked: false },
-  { email: "andrii.melnyk@prometheus-clone.local", firstName: "Андрій", lastName: "Мельник", isBlocked: false },
-  { email: "iryna.bondar@prometheus-clone.local", firstName: "Ірина", lastName: "Бондар", isBlocked: false },
-  { email: "petro.ivanenko@prometheus-clone.local", firstName: "Петро", lastName: "Іваненко", isBlocked: true },
+  { email: "olena.koval@prometheus-clone.local", firstName: "Olena", lastName: "Koval", isBlocked: false },
+  { email: "andrii.melnyk@prometheus-clone.local", firstName: "Andrii", lastName: "Melnyk", isBlocked: false },
+  { email: "iryna.bondar@prometheus-clone.local", firstName: "Iryna", lastName: "Bondar", isBlocked: false },
+  { email: "petro.ivanenko@prometheus-clone.local", firstName: "Petro", lastName: "Ivanenko", isBlocked: true },
 ];
 
 // Оцінки (за шкалою 1–10) від трьох перших додаткових студентів для перших курсів каталогу.
@@ -53,9 +53,9 @@ const REVIEW_RATINGS: number[][] = [
   [10, 10, 9],
 ];
 const REVIEW_TEXTS = [
-  "Дуже зрозуміло пояснено, багато практики.",
-  "Хороший курс, після нього впевнено взявся за реальний проєкт.",
-  "Структуровано й без води. Тести допомагають закріпити матеріал.",
+  "Explained very clearly, with plenty of practice.",
+  "A great course. Afterwards I confidently started a real project.",
+  "Well structured and to the point. The tests help to reinforce the material.",
 ];
 
 // Імітація популярності для сортування «Популярні» (це кешований лічильник, реальні
@@ -183,8 +183,8 @@ async function seedUsers() {
   const student = await upsertUser({
     email: STUDENT.email,
     passwordHash: studentHash,
-    firstName: "Тест",
-    lastName: "Студентов",
+    firstName: "Test",
+    lastName: "Student",
     role: Role.STUDENT,
   });
   const extras = [];
@@ -296,13 +296,13 @@ async function main() {
   const users = await prisma.user.count();
   const reviews = await prisma.review.count();
   const posts = await prisma.blogPost.count();
-  console.log("Seed завершено:");
-  console.log(`  курсів: ${courses}, користувачів: ${users}, відгуків: ${reviews}, постів блогу: ${posts}`);
+  console.log("Seed finished:");
+  console.log(`  courses: ${courses}, users: ${users}, reviews: ${reviews}, blog posts: ${posts}`);
   // Свій пароль адміна у вивід не друкуємо: лог може потрапити в історію терміналу чи CI.
-  console.log(`  admin:   ${ADMIN.email} / ${credentials.adminIsDefault ? ADMIN.password : "(пароль із SEED_ADMIN_PASSWORD)"}`);
-  console.log(`  student: ${STUDENT.email} / ${STUDENT.password === "Student123!" ? STUDENT.password : "(пароль із SEED_STUDENT_PASSWORD)"}`);
-  console.log(`           курс "Python" завершено + сертифікат, курс "Вступ до ШІ" пройдено наполовину`);
-  console.log(`  заблокований демо-користувач: petro.ivanenko@prometheus-clone.local`);
+  console.log(`  admin:   ${ADMIN.email} / ${credentials.adminIsDefault ? ADMIN.password : "(password from SEED_ADMIN_PASSWORD)"}`);
+  console.log(`  student: ${STUDENT.email} / ${STUDENT.password === "Student123!" ? STUDENT.password : "(password from SEED_STUDENT_PASSWORD)"}`);
+  console.log(`           course "Python for Beginners" completed + certificate, course "Introduction to Artificial Intelligence" half done`);
+  console.log(`  blocked demo user: petro.ivanenko@prometheus-clone.local`);
 }
 
 main()

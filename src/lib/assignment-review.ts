@@ -6,8 +6,8 @@ export type SubmissionStatus = "SUBMITTED" | "REVIEWED";
 type SearchParamValue = string | string[] | undefined;
 
 export const SUBMISSION_STATUS_LABELS: Record<SubmissionStatus, string> = {
-  SUBMITTED: "Надіслано",
-  REVIEWED: "Перевірено",
+  SUBMITTED: "Submitted",
+  REVIEWED: "Reviewed",
 };
 
 export type SubmissionTransitionResult = { ok: true; changed: boolean } | { ok: false; message: string };
@@ -21,7 +21,7 @@ export function checkSubmissionTransition(
   target: SubmissionStatus,
 ): SubmissionTransitionResult {
   if (current === null) {
-    return { ok: false, message: "Відповідь не знайдено." };
+    return { ok: false, message: "Answer not found." };
   }
   if (current === target) {
     return { ok: true, changed: false };
@@ -29,7 +29,7 @@ export function checkSubmissionTransition(
   if (current === "SUBMITTED" && target === "REVIEWED") {
     return { ok: true, changed: true };
   }
-  return { ok: false, message: "Перевірену відповідь не можна повернути в статус «Надіслано»." };
+  return { ok: false, message: "A reviewed answer cannot be moved back to “Submitted”." };
 }
 
 export interface SubmissionFilters {

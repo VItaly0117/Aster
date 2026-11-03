@@ -42,7 +42,7 @@ async function loadSimilar(current: SimilarBase, userId: string | undefined) {
     });
   } catch (error) {
     // Блок другорядний: якщо БД не відповіла, сторінка курсу все одно показується.
-    console.error("[similar-courses] Не вдалося завантажити схожі курси:", error);
+    console.error("[similar-courses] Failed to load similar courses:", error);
     return [];
   }
 }
@@ -53,19 +53,28 @@ export async function SimilarCourses({ current, userId }: { current: SimilarBase
     return null;
   }
   return (
-    <section className="mt-12" aria-labelledby="similar-courses-heading">
-      <h2 id="similar-courses-heading" className="text-2xl font-semibold">
-        Схожі курси
+    <section className="mt-16" aria-labelledby="similar-courses-heading">
+      <h2 id="similar-courses-heading" className="font-serif text-3xl text-foreground">
+        Similar courses
       </h2>
-      <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+      <ul className="mt-6 grid gap-6 sm:grid-cols-3">
         {similar.map((course) => (
-          <li key={course.id} className="rounded-card border border-line p-4">
-            <Link className="font-medium text-brand-strong underline" href={`/courses/${course.id}`}>
-              {course.title}
-            </Link>
-            <p className="mt-2 line-clamp-3 text-sm text-muted-strong">{course.shortDescription}</p>
-            <p className="mt-3 text-sm text-muted">
-              {formatLevel(course.level)} · {formatPrice(course.price)}
+          <li
+            key={course.id}
+            className="relative flex flex-col gap-3 rounded-card bg-white p-6 shadow-card transition-shadow focus-within:shadow-float hover:shadow-float"
+          >
+            <h3 className="font-serif text-xl leading-[1.2] text-foreground">
+              <Link
+                className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-brand"
+                href={`/courses/${course.id}`}
+              >
+                {course.title}
+              </Link>
+            </h3>
+            <p className="line-clamp-3 text-sm leading-normal text-muted">{course.shortDescription}</p>
+            <p className="mt-auto flex items-center justify-between text-sm">
+              <span className="text-muted">{formatLevel(course.level)}</span>
+              <span className="font-semibold text-brand">{formatPrice(course.price)}</span>
             </p>
           </li>
         ))}

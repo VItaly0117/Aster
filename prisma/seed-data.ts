@@ -60,84 +60,84 @@ export interface SeedBlogPost {
 
 export const CATEGORY_NAMES: string[] = [
   "IT",
-  "Програмування",
-  "Штучний інтелект",
+  "Programming",
+  "Artificial Intelligence",
   "Data Science",
-  "Бізнес",
-  "Менеджмент",
-  "Маркетинг",
-  "Англійська мова",
-  "Особистий розвиток",
-  "Освіта",
-  "Професійний розвиток"
+  "Business",
+  "Management",
+  "Marketing",
+  "English Language",
+  "Personal Development",
+  "Education",
+  "Professional Development"
 ];
 
 export const seedInstructors: SeedInstructor[] = [
   {
     id: "demo-instructor",
-    fullName: "Олена Коваленко",
-    bio: "Експертка з програмування та штучного інтелекту. Має понад 10 років досвіду розробки програмного забезпечення та викладання для студентів різного рівня."
+    fullName: "Olena Kovalenko",
+    bio: "Expert in programming and artificial intelligence. Has over 10 years of experience in software development and teaching students of various levels."
   },
   {
     id: "instructor-ivan",
-    fullName: "Іван Петренко",
-    bio: "Senior JavaScript розробник та технічний лід. Спеціалізується на сучасних веб-технологіях, мобільній розробці та архітектурі масштабованих систем."
+    fullName: "Ivan Petrenko",
+    bio: "Senior JavaScript developer and tech lead. Specializes in modern web technologies, mobile development, and scalable system architecture."
   },
   {
     id: "instructor-maria",
-    fullName: "Марія Сидорчук",
-    bio: "Data Scientist з глибоким розумінням машинного навчання. Працювала над аналітичними проєктами у великих міжнародних компаніях та дослідницьких центрах."
+    fullName: "Maria Sydorchuk",
+    bio: "Data Scientist with a deep understanding of machine learning. Worked on analytics projects in large international companies and research centers."
   },
   {
     id: "instructor-dmytro",
-    fullName: "Дмитро Ткаченко",
-    bio: "Сертифікований проектний менеджер та бізнес-консультант. Допомагає ІТ-компаніям будувати ефективні процеси розробки та розвивати команди."
+    fullName: "Dmytro Tkachenko",
+    bio: "Certified project manager and business consultant. Helps IT companies build effective development processes and grow teams."
   }
 ];
 
 export const seedCourses: SeedCourse[] = [
   {
     id: "demo-course-python",
-    title: "Python для початківців",
-    shortDescription: "Опануйте основи програмування мовою Python з нуля до перших програм.",
-    fullDescription: "Цей курс розрахований на тих, хто ніколи не програмував, але хоче почати. Ви вивчите базовий синтаксис Python, типи даних, умовні конструкції та цикли. Після завершення ви зможете писати прості скрипти для автоматизації рутинних задач. Практичні завдання допоможуть закріпити матеріал на реальних прикладах.",
-    categoryName: "Програмування",
+    title: "Python for Beginners",
+    shortDescription: "Master the basics of Python programming from scratch to your first programs.",
+    fullDescription: "This course is designed for those who have never programmed before but want to start. You will learn basic Python syntax, data types, conditional statements, and loops. Upon completion, you will be able to write simple scripts to automate routine tasks. Practical assignments will help reinforce the material with real-world examples.",
+    categoryName: "Programming",
     instructorId: "demo-instructor",
     level: "BEGINNER",
     durationHours: 12,
     price: 0,
     isPublished: true,
     learningOutcomes: [
-      "Розуміння основних концепцій програмування",
-      "Вміння працювати з базовими типами даних",
-      "Створення власних функцій та модулів",
-      "Робота з файлами та обробка винятків"
+      "Understanding fundamental programming concepts",
+      "Ability to work with basic data types",
+      "Creating your own functions and modules",
+      "Working with files and handling exceptions"
     ],
     modules: [
       {
-        title: "Модуль 1. Вступ до мови Python",
+        title: "Module 1. Introduction to Python",
         lessons: [
           {
-            title: "Урок 1. Що таке Python і навіщо він потрібен",
+            title: "Lesson 1. What is Python and why do we need it",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
           },
           {
-            title: "Урок 2. Встановлення інтерпретатора",
+            title: "Lesson 2. Installing the interpreter",
             contentType: "TEXT",
-            content: "Для початку роботи нам потрібно встановити інтерпретатор Python на ваш комп'ютер. Ви можете завантажити його з офіційного сайту python.org. Під час встановлення не забудьте поставити галочку біля 'Add Python to PATH', це дуже важливо для роботи з командного рядка на багатьох операційних системах."
+            content: "To get started, we need to install the Python interpreter on your computer. You can download it from the official python.org website. During installation, make sure to check the box next to 'Add Python to PATH'—this is very important for working from the command line on many operating systems."
           },
           {
-            title: "Урок 3. Написання першої програми",
+            title: "Lesson 3. Writing your first program",
             contentType: "PRESENTATION",
             content: "https://slides.example.com/python-hello-world"
           }
         ],
         test: {
-          title: "Тест 1. Основи Python",
+          title: "Test 1. Python Basics",
           questions: [
             {
-              text: "Яка функція використовується для виведення тексту на екран у Python?",
+              text: "Which function is used to output text to the screen in Python?",
               allowMultiple: false,
               answers: [
                 { text: "print()", isCorrect: true },
@@ -146,7 +146,7 @@ export const seedCourses: SeedCourse[] = [
               ]
             },
             {
-              text: "Які з наведених варіантів є правильними назвами змінних?",
+              text: "Which of the following are valid variable names?",
               allowMultiple: true,
               answers: [
                 { text: "my_variable", isCorrect: true },
@@ -155,7 +155,7 @@ export const seedCourses: SeedCourse[] = [
               ]
             },
             {
-              text: "Який символ використовується для коментарів у Python?",
+              text: "Which symbol is used for comments in Python?",
               allowMultiple: false,
               answers: [
                 { text: "#", isCorrect: true },
@@ -167,22 +167,22 @@ export const seedCourses: SeedCourse[] = [
         }
       },
       {
-        title: "Модуль 2. Управління потоком виконання",
+        title: "Module 2. Control Flow",
         lessons: [
           {
-            title: "Урок 4. Умовні оператори if-else",
+            title: "Lesson 4. Conditional statements if-else",
             contentType: "TEXT",
-            content: "Умовні конструкції дозволяють програмі приймати рішення залежно від обставин. В Python використовується ключове слово if, за яким слідує умова. Важливо пам'ятати про відступи, оскільки саме вони визначають блоки коду в Python."
+            content: "Conditional statements allow a program to make decisions depending on circumstances. Python uses the keyword if followed by a condition. It is important to remember indentation, as it defines blocks of code in Python."
           },
           {
-            title: "Урок 5. Цикли while та for",
+            title: "Lesson 5. While and for loops",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=kqtD5dpn9C8"
           },
           {
-            title: "Урок 6. Практичне застосування циклів",
+            title: "Lesson 6. Practical application of loops",
             contentType: "TEXT",
-            content: "Давайте розв'яжемо декілька типових задач з використанням циклів. Наприклад, спробуємо знайти суму всіх парних чисел у списку. Для цього нам знадобиться цикл for та умовний оператор if для перевірки на парність кожного елемента."
+            content: "Let's solve a few common problems using loops. For example, let's try to find the sum of all even numbers in a list. To do this, we will need a for loop and an if statement to check each element for evenness."
           }
         ]
       }
@@ -190,9 +190,9 @@ export const seedCourses: SeedCourse[] = [
   },
   {
     id: "course-js-advanced",
-    title: "JavaScript для просунутих",
-    shortDescription: "Поглиблене вивчення JavaScript, замикань, асинхронності та патернів.",
-    fullDescription: "Цей курс створений для тих, хто вже знає основи JavaScript і прагне стати Senior розробником. Ви вивчите тонкощі роботи event loop, замикання, прототипне успадкування та сучасні API. Ми розберемо складні концепції на реальних прикладах з production. Також курс охоплює оптимізацію продуктивності та роботу з пам'яттю.",
+    title: "Advanced JavaScript",
+    shortDescription: "In-depth study of JavaScript, closures, asynchronous programming, and patterns.",
+    fullDescription: "This course is designed for those who already know the basics of JavaScript and strive to become a Senior developer. You will learn the intricacies of the Event Loop, closures, prototypal inheritance, and modern APIs. We will break down complex concepts using real-world production examples. The course also covers performance optimization and memory management.",
     categoryName: "IT",
     instructorId: "instructor-ivan",
     level: "ADVANCED",
@@ -201,36 +201,36 @@ export const seedCourses: SeedCourse[] = [
     discountPrice: 1200,
     isPublished: true,
     learningOutcomes: [
-      "Впевнене використання асинхронного програмування",
-      "Розуміння роботи Event Loop та V8",
-      "Застосування патернів проєктування в JS",
-      "Оптимізація швидкодії веб-додатків"
+      "Confident use of asynchronous programming",
+      "Understanding the inner workings of the Event Loop and V8",
+      "Applying design patterns in JS",
+      "Optimizing web application performance"
     ],
     modules: [
       {
-        title: "Модуль 1. Під капотом JavaScript",
+        title: "Module 1. Under the Hood of JavaScript",
         lessons: [
           {
-            title: "Урок 1. Як працює рушій V8",
+            title: "Lesson 1. How the V8 engine works",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=8aGhZQkoFbQ"
           },
           {
-            title: "Урок 2. Робота з пам'яттю та Garbage Collector",
+            title: "Lesson 2. Memory management and Garbage Collector",
             contentType: "TEXT",
-            content: "У цьому уроці ми розглянемо, як JavaScript управляє пам'яттю. Ви дізнаєтесь про алгоритми складання сміття (Garbage Collection) та як уникати витоків пам'яті (memory leaks). Зокрема, ми обговоримо проблему циклічних посилань та інструменти профілювання пам'яті в Chrome DevTools."
+            content: "In this lesson, we will look at how JavaScript manages memory. You will learn about Garbage Collection algorithms and how to avoid memory leaks. In particular, we will discuss circular references and memory profiling tools in Chrome DevTools."
           },
           {
-            title: "Урок 3. Замикання (Closures) на практиці",
+            title: "Lesson 3. Closures in practice",
             contentType: "TEXT",
-            content: "Замикання — це одна з найважливіших концепцій JavaScript. Вона дозволяє функції запам'ятовувати лексичне оточення, в якому вона була створена. Ми напишемо кілька корисних утиліт, таких як debounce та throttle, використовуючи замикання для збереження внутрішнього стану."
+            content: "Closures are one of the most important concepts in JavaScript. They allow a function to remember the lexical environment in which it was created. We will write several useful utilities, such as debounce and throttle, using closures to maintain internal state."
           }
         ],
         test: {
-          title: "Тест 1. Глибокий JS",
+          title: "Test 1. Deep JS",
           questions: [
             {
-              text: "Які структури даних використовуються для черги мікротасок?",
+              text: "Which data structures are used for the microtask queue?",
               allowMultiple: false,
               answers: [
                 { text: "Microtask Queue", isCorrect: true },
@@ -239,7 +239,7 @@ export const seedCourses: SeedCourse[] = [
               ]
             },
             {
-              text: "Які з наведених методів повертають Promise?",
+              text: "Which of the following methods return a Promise?",
               allowMultiple: true,
               answers: [
                 { text: "fetch()", isCorrect: true },
@@ -248,7 +248,7 @@ export const seedCourses: SeedCourse[] = [
               ]
             },
             {
-              text: "Як уникнути мутації об'єкта?",
+              text: "How can you prevent object mutation?",
               allowMultiple: false,
               answers: [
                 { text: "Object.freeze()", isCorrect: true },
@@ -260,20 +260,20 @@ export const seedCourses: SeedCourse[] = [
         }
       },
       {
-        title: "Модуль 2. Асинхронний JavaScript",
+        title: "Module 2. Asynchronous JavaScript",
         lessons: [
           {
-            title: "Урок 4. Event Loop у браузері та Node.js",
+            title: "Lesson 4. Event Loop in the browser and Node.js",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=cCOL7MC4Pl0"
           },
           {
-            title: "Урок 5. Promises та async/await",
+            title: "Lesson 5. Promises and async/await",
             contentType: "TEXT",
-            content: "Синтаксис async/await значно спрощує написання асинхронного коду, роблячи його схожим на синхронний. Однак важливо розуміти, що під капотом це все ще проміси. Ми розберемо часті помилки при обробці помилок у блоках try/catch та як правильно паралелити запити за допомогою Promise.all()."
+            content: "The async/await syntax significantly simplifies writing asynchronous code, making it look synchronous. However, it is important to understand that under the hood, these are still promises. We will explore common mistakes when handling errors in try/catch blocks and how to properly parallelize requests using Promise.all()."
           },
           {
-            title: "Урок 6. Web Workers",
+            title: "Lesson 6. Web Workers",
             contentType: "PRESENTATION",
             content: "https://slides.example.com/js-web-workers"
           }
@@ -283,90 +283,90 @@ export const seedCourses: SeedCourse[] = [
   },
   {
     id: "course-ai-intro",
-    title: "Вступ до Штучного інтелекту",
-    shortDescription: "Базові концепції AI та машинного навчання без складних математичних формул.",
-    fullDescription: "Цей курс розроблено для всіх, хто цікавиться штучним інтелектом і хоче зрозуміти, як працюють сучасні технології. Ми розглянемо основи нейронних мереж, обробку природної мови та комп'ютерний зір. Курс не вимагає глибоких знань з математики чи програмування. Ви навчитесь відрізняти реальні можливості ШІ від поширених міфів.",
-    categoryName: "Штучний інтелект",
+    title: "Introduction to Artificial Intelligence",
+    shortDescription: "Basic concepts of AI and machine learning without complex mathematical formulas.",
+    fullDescription: "This course is designed for anyone interested in artificial intelligence who wants to understand how modern technologies work. We will cover the fundamentals of neural networks, natural language processing, and computer vision. The course does not require deep knowledge of mathematics or programming. You will learn to distinguish real AI capabilities from common myths.",
+    categoryName: "Artificial Intelligence",
     instructorId: "instructor-maria",
     level: "BEGINNER",
     durationHours: 8,
     price: 0,
     isPublished: true,
     learningOutcomes: [
-      "Розуміння базових принципів роботи ШІ",
-      "Знайомство з основними галузями застосування AI",
-      "Вміння використовувати готові AI-інструменти",
-      "Оцінка етичних аспектів штучного інтелекту"
+      "Understanding basic principles of AI operation",
+      "Familiarity with key application areas of AI",
+      "Ability to use ready-made AI tools",
+      "Evaluating ethical aspects of artificial intelligence"
     ],
     modules: [
       {
-        title: "Модуль 1. Що таке AI",
+        title: "Module 1. What is AI",
         lessons: [
           {
-            title: "Урок 1. Історія та еволюція ШІ",
+            title: "Lesson 1. History and evolution of AI",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=ad79nYk2kEg"
           },
           {
-            title: "Урок 2. Машинне навчання vs Класичне програмування",
+            title: "Lesson 2. Machine Learning vs Classical Programming",
             contentType: "TEXT",
-            content: "У класичному програмуванні ми пишемо правила (код), які обробляють дані для отримання результату. У машинному навчанні ми надаємо алгоритму дані та очікувані результати, а він сам виводить правила. Це дозволяє вирішувати задачі, які важко або неможливо запрограмувати вручну, наприклад, розпізнавання котів на фото."
+            content: "In classical programming, we write rules (code) that process data to produce an output. In machine learning, we feed data and expected results into an algorithm, and it infers the rules on its own. This makes it possible to solve problems that are difficult or impossible to program manually, such as recognizing cats in photos."
           },
           {
-            title: "Урок 3. Типи машинного навчання",
+            title: "Lesson 3. Types of machine learning",
             contentType: "TEXT",
-            content: "Існує три основні типи машинного навчання: навчання з учителем, навчання без учителя та навчання з підкріпленням. Кожен з них застосовується для вирішення певного класу задач. Наприклад, навчання з учителем ідеально підходить для класифікації зображень або прогнозування цін на нерухомість."
+            content: "There are three main types of machine learning: supervised learning, unsupervised learning, and reinforcement learning. Each is applied to solve a specific class of problems. For example, supervised learning is ideal for image classification or real estate price prediction."
           }
         ],
         test: {
-          title: "Тест 1. Основи AI",
+          title: "Test 1. AI Basics",
           questions: [
             {
-              text: "Який підхід передбачає наявність розмічених даних для навчання моделі?",
+              text: "Which approach requires labeled data to train a model?",
               allowMultiple: false,
               answers: [
-                { text: "Навчання з учителем", isCorrect: true },
-                { text: "Навчання без учителя", isCorrect: false },
-                { text: "Навчання з підкріпленням", isCorrect: false }
+                { text: "Supervised learning", isCorrect: true },
+                { text: "Unsupervised learning", isCorrect: false },
+                { text: "Reinforcement learning", isCorrect: false }
               ]
             },
             {
-              text: "Які з перелічених технологій належать до сфери Штучного Інтелекту?",
+              text: "Which of the following technologies belong to the field of Artificial Intelligence?",
               allowMultiple: true,
               answers: [
-                { text: "Комп'ютерний зір", isCorrect: true },
-                { text: "Обробка природної мови", isCorrect: true },
-                { text: "HTML-верстка", isCorrect: false },
-                { text: "Керування реляційними базами", isCorrect: false }
+                { text: "Computer vision", isCorrect: true },
+                { text: "Natural language processing", isCorrect: true },
+                { text: "HTML layout", isCorrect: false },
+                { text: "Relational database management", isCorrect: false }
               ]
             },
             {
-              text: "Чи може ШІ повністю замінити людину у творчих професіях на даному етапі?",
+              text: "Can AI completely replace humans in creative professions at this stage?",
               allowMultiple: false,
               answers: [
-                { text: "Ні, він є лише потужним інструментом, що допомагає", isCorrect: true },
-                { text: "Так, вже повністю замінив", isCorrect: false },
-                { text: "Творчість взагалі не піддається алгоритмізації", isCorrect: false }
+                { text: "No, it is merely a powerful tool that assists", isCorrect: true },
+                { text: "Yes, it has already replaced them completely", isCorrect: false },
+                { text: "Creativity cannot be algorithmized at all", isCorrect: false }
               ]
             }
           ]
         }
       },
       {
-        title: "Модуль 2. Нейронні мережі",
+        title: "Module 2. Neural Networks",
         lessons: [
           {
-            title: "Урок 4. Як працює штучний нейрон",
+            title: "Lesson 4. How an artificial neuron works",
             contentType: "TEXT",
-            content: "Штучний нейрон — це базова одиниця нейронної мережі, натхненна біологічними нейронами людини. Він отримує вхідні сигнали, множить їх на вагові коефіцієнти, додає зсув (bias) та пропускає через функцію активації. Цей простий математичний механізм у сукупності дозволяє розв'язувати надзвичайно складні задачі."
+            content: "An artificial neuron is the basic unit of a neural network, inspired by biological human neurons. It receives input signals, multiplies them by weights, adds a bias, and passes the result through an activation function. In aggregate, this simple mathematical mechanism makes it possible to solve remarkably complex tasks."
           },
           {
-            title: "Урок 5. Глибоке навчання (Deep Learning)",
+            title: "Lesson 5. Deep Learning",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=aircAruvnKk"
           },
           {
-            title: "Урок 6. Сучасні генеративні моделі",
+            title: "Lesson 6. Modern generative models",
             contentType: "PRESENTATION",
             content: "https://slides.example.com/generative-ai"
           }
@@ -376,9 +376,9 @@ export const seedCourses: SeedCourse[] = [
   },
   {
     id: "course-ds-pandas",
-    title: "Аналіз даних з Pandas",
-    shortDescription: "Практичний курс з обробки та аналізу даних за допомогою бібліотеки Pandas.",
-    fullDescription: "Цей курс розкриває всі можливості бібліотеки Pandas для роботи з табличними даними на Python. Ви навчитесь завантажувати дані з різних джерел, очищати їх від пропусків та аномалій, об'єднувати таблиці та групувати інформацію для аналітики. Курс включає багато практичних завдань на реальних датасетах, що допоможе вам сформувати перше портфоліо.",
+    title: "Data Analysis with Pandas",
+    shortDescription: "A practical course on data processing and analysis using the Pandas library.",
+    fullDescription: "This course unlocks the full power of the Pandas library for working with tabular data in Python. You will learn to load data from various sources, clean it of missing values and anomalies, merge tables, and group information for analytics. The course includes many practical assignments on real datasets to help you build your first portfolio.",
     categoryName: "Data Science",
     instructorId: "instructor-maria",
     level: "INTERMEDIATE",
@@ -386,36 +386,36 @@ export const seedCourses: SeedCourse[] = [
     price: 2000,
     isPublished: true,
     learningOutcomes: [
-      "Володіння структурами даних Series та DataFrame",
-      "Очищення та підготовка даних до аналізу",
-      "Агрегація та групування даних за допомогою groupby",
-      "Злиття та об'єднання кількох датасетів в один"
+      "Mastery of Series and DataFrame data structures",
+      "Cleaning and preparing data for analysis",
+      "Aggregating and grouping data using groupby",
+      "Merging and joining multiple datasets into one"
     ],
     modules: [
       {
-        title: "Модуль 1. Основи роботи з Pandas",
+        title: "Module 1. Getting Started with Pandas",
         lessons: [
           {
-            title: "Урок 1. Структури даних Series та DataFrame",
+            title: "Lesson 1. Series and DataFrame data structures",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=dcqPhpY7tWk"
           },
           {
-            title: "Урок 2. Читання та запис даних з різних джерел",
+            title: "Lesson 2. Reading and writing data from various sources",
             contentType: "TEXT",
-            content: "Pandas підтримує величезну кількість форматів даних: CSV, Excel, JSON, SQL, Parquet та багато інших. Найчастіше використовується функція read_csv() для завантаження даних у DataFrame. Ми детально розглянемо різні параметри цієї функції для правильного розпізнавання дат, розділювачів, індексів та кодувань файлів."
+            content: "Pandas supports a vast number of data formats: CSV, Excel, JSON, SQL, Parquet, and many others. Most often, the read_csv() function is used to load data into a DataFrame. We will examine the various parameters of this function in detail for proper recognition of dates, delimiters, indexes, and file encodings."
           },
           {
-            title: "Урок 3. Базова індексація та вибірка",
+            title: "Lesson 3. Basic indexing and selection",
             contentType: "TEXT",
-            content: "Для вибору потрібних рядків та стовпців у Pandas використовуються методи .loc[] та .iloc[]. Важливо чітко розуміти різницю між ними: loc здійснює пошук за мітками (іменами індексів та стовпців), тоді як iloc використовує виключно цілочисельні позиції, як у звичайних масивах чи списках."
+            content: "To select specific rows and columns in Pandas, the .loc[] and .iloc[] methods are used. It is essential to clearly understand the difference between them: loc searches by labels (index and column names), while iloc uses strictly integer positions, just like standard arrays or lists."
           }
         ],
         test: {
-          title: "Тест 1. Вибірка та читання даних",
+          title: "Test 1. Data Selection and Reading",
           questions: [
             {
-              text: "Який метод у Pandas використовується для вибірки рядків за числовим індексом (позицією)?",
+              text: "Which method in Pandas is used to select rows by numeric index (position)?",
               allowMultiple: false,
               answers: [
                 { text: ".iloc[]", isCorrect: true },
@@ -424,7 +424,7 @@ export const seedCourses: SeedCourse[] = [
               ]
             },
             {
-              text: "Які формати файлів може безпосередньо читати Pandas?",
+              text: "Which file formats can Pandas read directly?",
               allowMultiple: true,
               answers: [
                 { text: "CSV", isCorrect: true },
@@ -434,32 +434,32 @@ export const seedCourses: SeedCourse[] = [
               ]
             },
             {
-              text: "Що собою являє структура DataFrame у Pandas?",
+              text: "What is the DataFrame structure in Pandas?",
               allowMultiple: false,
               answers: [
-                { text: "Двовимірна таблична структура даних з мітками осей", isCorrect: true },
-                { text: "Одновимірний масив з індексами", isCorrect: false },
-                { text: "Спеціальна функція агрегації", isCorrect: false }
+                { text: "A two-dimensional tabular data structure with labeled axes", isCorrect: true },
+                { text: "A one-dimensional array with indexes", isCorrect: false },
+                { text: "A special aggregation function", isCorrect: false }
               ]
             }
           ]
         }
       },
       {
-        title: "Модуль 2. Очищення та трансформація даних",
+        title: "Module 2. Data Cleaning and Transformation",
         lessons: [
           {
-            title: "Урок 4. Робота з пропущеними значеннями",
+            title: "Lesson 4. Working with missing values",
             contentType: "TEXT",
-            content: "У реальних даних дуже часто трапляються пропуски (відображаються як NaN або None). Pandas пропонує кілька стратегій обробки таких ситуацій: повне видалення рядків з пропусками (dropna) або ж заповнення їх певними значеннями (fillna), наприклад, середнім арифметичним або медіаною. Вибір стратегії завжди залежить від специфіки конкретної задачі."
+            content: "Missing values often occur in real-world data (displayed as NaN or None). Pandas provides several strategies for handling these situations: removing rows with missing values entirely (dropna) or filling them with specific values (fillna), such as the mean or median. The choice of strategy always depends on the specifics of the given task."
           },
           {
-            title: "Урок 5. Об'єднання різних DataFrames",
+            title: "Lesson 5. Merging different DataFrames",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=h4hOPGo4UVU"
           },
           {
-            title: "Урок 6. Групування даних (метод groupby)",
+            title: "Lesson 6. Grouping data (groupby method)",
             contentType: "PRESENTATION",
             content: "https://slides.example.com/pandas-groupby"
           }
@@ -469,10 +469,10 @@ export const seedCourses: SeedCourse[] = [
   },
   {
     id: "course-business-strategy",
-    title: "Стратегія бізнесу в кризовий час",
-    shortDescription: "Як адаптувати бізнес-модель до різких змін та знаходити нові можливості під час кризи.",
-    fullDescription: "Цей курс призначений для власників середнього та малого бізнесу, а також топ-менеджерів компаній. Ми проаналізуємо реальні кейси організацій, які успішно подолали економічні кризи. Ви навчитесь проводити гнучке сценарне планування, оптимізувати витрати без втрати якості продукту та мотивувати команду у найскладніші часи. Курс містить готові шаблони для фінансового аудиту вашого бізнесу.",
-    categoryName: "Бізнес",
+    title: "Business Strategy in Times of Crisis",
+    shortDescription: "How to adapt your business model to rapid changes and find new opportunities during a crisis.",
+    fullDescription: "This course is designed for small and medium-sized business owners, as well as company executives. We will analyze real-world case studies of organizations that successfully navigated economic crises. You will learn how to conduct flexible scenario planning, optimize costs without compromising product quality, and motivate your team during the most challenging times. The course includes ready-to-use templates for financial auditing of your business.",
+    categoryName: "Business",
     instructorId: "instructor-dmytro",
     level: "ADVANCED",
     durationHours: 20,
@@ -480,80 +480,80 @@ export const seedCourses: SeedCourse[] = [
     discountPrice: 2800,
     isPublished: true,
     learningOutcomes: [
-      "Розробка дієвої антикризової стратегії",
-      "Безпечна оптимізація операційних витрат компанії",
-      "Сценарне бізнес-планування на випадок форс-мажорів",
-      "Антикризове управління ризиками та фінансами"
+      "Developing an actionable anti-crisis strategy",
+      "Safely optimizing company operating expenses",
+      "Scenario business planning for contingency situations",
+      "Crisis management of risks and finances"
     ],
     modules: [
       {
-        title: "Модуль 1. Аналіз кризової ситуації",
+        title: "Module 1. Crisis Situation Analysis",
         lessons: [
           {
-            title: "Урок 1. Аудит поточного стану компанії",
+            title: "Lesson 1. Auditing the current state of the company",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=xV30kQf88V4"
           },
           {
-            title: "Урок 2. SWOT-аналіз в умовах невизначеності",
+            title: "Lesson 2. SWOT analysis under uncertainty",
             contentType: "TEXT",
-            content: "SWOT-аналіз залишається дієвим інструментом, але в умовах жорсткої кризи акценти кардинально зміщуються. Слабкі сторони (Weaknesses) стають критичними вразливостями для виживання, а зовнішні загрози (Threats) можуть матеріалізуватись надзвичайно швидко. Ми розберемо, як адаптувати цей інструмент для швидкого ухвалення рішень керівництвом."
+            content: "SWOT analysis remains an effective tool, but in severe crisis conditions, the emphasis shifts dramatically. Weaknesses become critical vulnerabilities for survival, and external Threats can materialize exceptionally fast. We will examine how to adapt this tool for rapid decision-making by management."
           },
           {
-            title: "Урок 3. Оцінка фінансової стійкості бізнесу",
+            title: "Lesson 3. Assessing business financial resilience",
             contentType: "TEXT",
-            content: "Головне правило виживання бізнесу під час кризи — 'Cash is King' (Готівка — це король). Важливо постійно відслідковувати щоденний Cash Flow, жорстко контролювати дебіторську заборгованість клієнтів та мати фінансову подушку безпеки мінімум на кілька місяців. Ми навчимося розраховувати точку беззбитковості для оптимістичного та песимістичного сценаріїв."
+            content: "The cardinal rule for business survival during a crisis is 'Cash is King'. It is essential to constantly monitor daily Cash Flow, maintain tight control over accounts receivable, and hold a financial safety cushion for at least several months. We will learn how to calculate the break-even point for optimistic and pessimistic scenarios."
           }
         ],
         test: {
-          title: "Тест 1. Стратегічний та фінансовий аналіз",
+          title: "Test 1. Strategic and Financial Analysis",
           questions: [
             {
-              text: "Що є найважливішим показником для виживання компанії під час гострої кризи?",
+              text: "What is the most critical metric for a company's survival during an acute crisis?",
               allowMultiple: false,
               answers: [
-                { text: "Позитивний грошовий потік (Cash Flow)", isCorrect: true },
-                { text: "Плановий прибуток за наступний рік", isCorrect: false },
-                { text: "Кількість підписників бренду у соціальних мережах", isCorrect: false }
+                { text: "Positive Cash Flow", isCorrect: true },
+                { text: "Projected profit for the next year", isCorrect: false },
+                { text: "Number of brand followers on social media", isCorrect: false }
               ]
             },
             {
-              text: "Які складові є обов'язковими елементами класичного SWOT-аналізу?",
+              text: "Which components are mandatory elements of a classic SWOT analysis?",
               allowMultiple: true,
               answers: [
-                { text: "Strengths (Сильні сторони)", isCorrect: true },
-                { text: "Opportunities (Можливості)", isCorrect: true },
-                { text: "Weaknesses (Слабкі сторони)", isCorrect: true },
-                { text: "Taxes (Податки)", isCorrect: false }
+                { text: "Strengths", isCorrect: true },
+                { text: "Opportunities", isCorrect: true },
+                { text: "Weaknesses", isCorrect: true },
+                { text: "Taxes", isCorrect: false }
               ]
             },
             {
-              text: "Яка основна мета розробки сценарного планування компанії?",
+              text: "What is the primary objective of developing scenario planning for a company?",
               allowMultiple: false,
               answers: [
-                { text: "Підготовка готових планів дій до різних варіантів розвитку подій", isCorrect: true },
-                { text: "Максимально точне прогнозування єдиного варіанту майбутнього", isCorrect: false },
-                { text: "Складання графіку відпусток співробітників на рік", isCorrect: false }
+                { text: "Preparing actionable plans for different scenarios", isCorrect: true },
+                { text: "Forecasting a single future scenario as accurately as possible", isCorrect: false },
+                { text: "Drafting the annual employee vacation schedule", isCorrect: false }
               ]
             }
           ]
         }
       },
       {
-        title: "Модуль 2. Рішучі дії та трансформація",
+        title: "Module 2. Decisive Action and Transformation",
         lessons: [
           {
-            title: "Урок 4. Зміна бізнес-моделі (Pivot)",
+            title: "Lesson 4. Business model pivot",
             contentType: "TEXT",
-            content: "Якщо старі канали збуту перестали працювати через кризу, компанія повинна швидко знайти нові джерела доходу. Це може означати перехід в онлайн-торгівлю, різку зміну цільової аудиторії продукту або створення зовсім нових послуг з існуючих ресурсів (процес, що називається pivot). Готовність до кардинальних змін часто визначає, чи виживе компанія взагалі."
+            content: "If old sales channels stop working due to a crisis, a company must quickly find new sources of revenue. This could mean transitioning to online sales, shifting target audiences dramatically, or creating entirely new services from existing resources (a process known as a pivot). Readiness for drastic change often determines whether a company survives at all."
           },
           {
-            title: "Урок 5. Ефективна оптимізація витрат",
+            title: "Lesson 5. Effective cost optimization",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=J9HjQ1rV_0Q"
           },
           {
-            title: "Урок 6. Робота з демотивованою командою",
+            title: "Lesson 6. Working with a demotivated team",
             contentType: "PRESENTATION",
             content: "https://slides.example.com/team-management-crisis"
           }
@@ -563,59 +563,59 @@ export const seedCourses: SeedCourse[] = [
   },
   {
     id: "course-marketing-basics",
-    title: "Основи цифрового маркетингу",
-    shortDescription: "Навчіться залучати клієнтів через інтернет за допомогою сучасних каналів просування.",
-    fullDescription: "Цей курс охоплює всі ключові інструменти сучасного цифрового маркетингу: пошукову оптимізацію (SEO), контекстну рекламу, маркетинг у соціальних мережах (SMM) та email-маркетинг. Ви навчитесь самостійно створювати ефективні рекламні кампанії, аналізувати їх результати в аналітиці та правильно оптимізувати рекламні бюджети. Практичні завдання дозволять вам запустити першу рекламу ще під час проходження навчання на платформі.",
-    categoryName: "Маркетинг",
+    title: "Fundamentals of Digital Marketing",
+    shortDescription: "Learn how to attract customers online using modern promotional channels.",
+    fullDescription: "This course covers all key tools of modern digital marketing: search engine optimization (SEO), pay-per-click advertising, social media marketing (SMM), and email marketing. You will learn to independently create effective ad campaigns, analyze their performance in analytics tools, and properly optimize advertising budgets. Practical assignments will allow you to launch your first ads while taking the course on the platform.",
+    categoryName: "Marketing",
     instructorId: "demo-instructor",
     level: "BEGINNER",
     durationHours: 25,
     price: 1000,
     isPublished: false,
     learningOutcomes: [
-      "Розуміння кожного етапу воронки продажів",
-      "Самостійне налаштування таргетованої реклами",
-      "Основи базової SEO-оптимізації текстів",
-      "Аналіз ключових метрик ефективності (ROI, CPA)"
+      "Understanding every stage of the sales funnel",
+      "Setting up targeted advertising independently",
+      "Basics of SEO copywriting and optimization",
+      "Analyzing key performance metrics (ROI, CPA)"
     ],
     modules: [
       {
-        title: "Модуль 1. Вступ до Digital Маркетингу",
+        title: "Module 1. Introduction to Digital Marketing",
         lessons: [
           {
-            title: "Урок 1. Огляд основних каналів залучення",
+            title: "Lesson 1. Overview of key acquisition channels",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=nU6UeU3G_iI"
           },
           {
-            title: "Урок 2. Побудова портрету цільової аудиторії",
+            title: "Lesson 2. Creating a target audience profile",
             contentType: "TEXT",
-            content: "Перш ніж витрачати бодай копійку на рекламу, ви повинні дуже чітко розуміти, хто є вашим клієнтом. Створення детального портрету цільової аудиторії (так званого аватару клієнта) допомагає створювати релевантні рекламні повідомлення та безпомилково обирати правильні канали комунікації. Ми використаємо методику Jobs To Be Done для глибокого аналізу потреб користувачів."
+            content: "Before spending a single cent on advertising, you must clearly understand who your customer is. Creating a detailed profile of your target audience (the customer avatar) helps you craft relevant ad messages and accurately choose the right communication channels. We will use the Jobs To Be Done framework to deeply analyze user needs."
           },
           {
-            title: "Урок 3. Як працює воронка продажів",
+            title: "Lesson 3. How the sales funnel works",
             contentType: "TEXT",
-            content: "Воронка продажів схематично показує весь шлях клієнта від найпершого знайомства з вашим брендом до здійснення успішної покупки. На кожному етапі воронки (Awareness, Interest, Decision, Action) працюють зовсім різні інструменти цифрового маркетингу. Ми навчимося вимірювати конверсію між цими етапами та шукати вузькі місця, де клієнти 'відпадають'."
+            content: "A sales funnel schematically illustrates the entire customer journey from the very first encounter with your brand to making a successful purchase. At each stage of the funnel (Awareness, Interest, Decision, Action), entirely different digital marketing tools come into play. We will learn how to measure conversion rates between these stages and identify bottlenecks where customers drop off."
           }
         ]
       },
       {
-        title: "Модуль 2. SMM та Таргетинг",
+        title: "Module 2. SMM and Targeting",
         lessons: [
           {
-            title: "Урок 4. Правильне оформлення профілів",
+            title: "Lesson 4. Proper profile setup and optimization",
             contentType: "TEXT",
-            content: "Ваші офіційні сторінки в соціальних мережах — це сучасна вітрина вашого бізнесу. Вони повинні миттєво викликати довіру користувача та чітко пояснювати, чим саме ви займаєтесь і яку проблему вирішуєте. Ми детально розберемо приклади вдалого та відверто невдалого оформлення профілів у Instagram, Facebook та LinkedIn."
+            content: "Your official social media pages are the modern storefront of your business. They must instantly build user trust and clearly explain what you do and what problem you solve. We will analyze examples of successful and frankly poor profile designs on Instagram, Facebook, and LinkedIn in detail."
           },
           {
-            title: "Урок 5. Налаштування рекламного кабінету Meta",
+            title: "Lesson 5. Setting up Meta Ads Manager",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=3R4Q7V48-Xk"
           },
           {
-            title: "Урок 6. Аналіз результатів після запуску кампанії",
+            title: "Lesson 6. Analyzing results after campaign launch",
             contentType: "TEXT",
-            content: "Після натискання кнопки запуску реклами робота маркетолога насправді тільки починається. Потрібно постійно та уважно відслідковувати ключові метрики (CTR, CPC, CPA) та проводити регулярне A/B тестування рекламних креативів і текстів для постійного зниження вартості залучення клієнта. Ми використаємо Facebook Ads Manager для глибокої аналітики."
+            content: "After hitting the launch button on an ad, the marketer's work has truly just begun. You need to constantly and closely monitor key metrics (CTR, CPC, CPA) and run regular A/B tests on ad creatives and copy to steadily reduce customer acquisition cost. We will use Facebook Ads Manager for in-depth analytics."
           }
         ]
       }
@@ -623,46 +623,46 @@ export const seedCourses: SeedCourse[] = [
   },
   {
     id: "course-english-it",
-    title: "Англійська для IT-спеціалістів",
-    shortDescription: "Підвищіть свій рівень англійської для успішного проходження інтерв'ю та роботи в міжнародній команді.",
-    fullDescription: "Впевнене знання англійської мови є критично важливим фактором для розвитку кар'єри в сучасному ІТ. Цей курс вузько фокусується на технічній лексиці розробників, правильному діловому листуванні та підготовці до технічних та софт-скіл співбесід англійською мовою. Ви навчитесь впевнено презентувати свої ідеї на щоденних дейлі-мітингах та писати зрозумілу, грамотну документацію до вашого коду.",
-    categoryName: "Англійська мова",
+    title: "English for IT Professionals",
+    shortDescription: "Boost your English proficiency to succeed in interviews and work effectively in an international team.",
+    fullDescription: "Confident knowledge of English is a critical factor for career advancement in modern IT. This course focuses specifically on technical vocabulary for developers, proper business correspondence, and preparing for technical and soft-skill interviews in English. You will learn to confidently pitch your ideas during daily standups and write clear, well-structured documentation for your code.",
+    categoryName: "English Language",
     instructorId: "instructor-ivan",
     level: "INTERMEDIATE",
     durationHours: 40,
     price: 2500,
     isPublished: true,
     learningOutcomes: [
-      "Вільне та впевнене проходження технічної співбесіди англійською",
-      "Глибоке розуміння сучасного професійного IT-сленгу",
-      "Ведення ввічливої ділової переписки з іноземними клієнтами",
-      "Активна участь у щоденних Scrum-мітингах без мовного бар'єру"
+      "Fluent and confident performance in technical interviews in English",
+      "Deep understanding of modern professional IT slang",
+      "Writing polite business correspondence with international clients",
+      "Active participation in daily Scrum meetings without a language barrier"
     ],
     modules: [
       {
-        title: "Модуль 1. Успішна технічна співбесіда",
+        title: "Module 1. A Successful Technical Interview",
         lessons: [
           {
-            title: "Урок 1. Розповідь про свій професійний досвід",
+            title: "Lesson 1. Talking about your professional experience",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=hUX_B7h0Xh8"
           },
           {
-            title: "Урок 2. Опис та захист технічних рішень",
+            title: "Lesson 2. Describing and defending technical decisions",
             contentType: "TEXT",
-            content: "На технічній співбесіді вас часто проситимуть детально пояснити, чому ви обрали ту чи іншу технологію, фреймворк або архітектурне рішення. Ми вивчимо корисні фрази та граматичні конструкції для чіткої аргументації свого вибору, порівняння альтернатив та опису технічних компромісів (trade-offs). Також ми розберемо типові помилки розробників при використанні англійської термінології."
+            content: "In a technical interview, you will often be asked to explain in detail why you chose a particular technology, framework, or architectural pattern. We will learn useful phrases and grammatical structures to clearly argue your choices, compare alternatives, and discuss trade-offs. We will also review common mistakes developers make when using English terminology."
           },
           {
-            title: "Урок 3. Влучні питання до рекрутера та команди",
+            title: "Lesson 3. Great questions for the recruiter and team",
             contentType: "PRESENTATION",
             content: "https://slides.example.com/english-interview-questions"
           }
         ],
         test: {
-          title: "Тест 1. Співбесіда англійською",
+          title: "Test 1. Interview in English",
           questions: [
             {
-              text: "Яка граматична конструкція найкраще підходить для опису вашого багаторічного досвіду, який триває і зараз?",
+              text: "Which grammatical construction is best suited to describe your years of experience that continues into the present?",
               allowMultiple: false,
               answers: [
                 { text: "I have been working in IT for 5 years...", isCorrect: true },
@@ -671,7 +671,7 @@ export const seedCourses: SeedCourse[] = [
               ]
             },
             {
-              text: "Які з наведених слів допоможуть професійно описати недоліки певного технічного рішення?",
+              text: "Which of the following words help professionally describe the drawbacks of a technical solution?",
               allowMultiple: true,
               answers: [
                 { text: "drawback", isCorrect: true },
@@ -681,7 +681,7 @@ export const seedCourses: SeedCourse[] = [
               ]
             },
             {
-              text: "Як ввічливо і професійно попросити інтерв'юера повторити незрозуміле запитання?",
+              text: "How can you politely and professionally ask an interviewer to repeat an unclear question?",
               allowMultiple: false,
               answers: [
                 { text: "Could you please rephrase that for me?", isCorrect: true },
@@ -693,22 +693,22 @@ export const seedCourses: SeedCourse[] = [
         }
       },
       {
-        title: "Модуль 2. Робота в міжнародній команді",
+        title: "Module 2. Working in an International Team",
         lessons: [
           {
-            title: "Урок 4. Словник для Daily Standups",
+            title: "Lesson 4. Vocabulary for Daily Standups",
             contentType: "TEXT",
-            content: "Щоденні мітинги з командою вимагають максимальної чіткості та лаконічності. Формат звіту зазвичай стандартний: що я робив вчора, що збираюся робити сьогодні, і чи є в мене якісь блокери. Ми розглянемо необхідний словник для короткого опису статусу завдань, зрозумілого звітування про знайдені баги та правильного прохання про допомогу колег з іншого часового поясу."
+            content: "Daily team meetings require maximum clarity and conciseness. The status report format is usually standard: what I did yesterday, what I plan to do today, and whether I have any blockers. We will cover the essential vocabulary for briefly describing task statuses, clearly reporting bugs, and properly asking colleagues in different time zones for assistance."
           },
           {
-            title: "Урок 5. Коментарі під час Code Review",
+            title: "Lesson 5. Comments during Code Review",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=F3aJ2K-B8Gg"
           },
           {
-            title: "Урок 6. Основи ділового листування",
+            title: "Lesson 6. Fundamentals of business correspondence",
             contentType: "TEXT",
-            content: "Електронні листи клієнтам та швидкі повідомлення в корпоративному Slack вимагають зовсім різного рівня формальності. Ми навчимося писати ввічливі та зрозумілі запити, ескалювати критичні проблеми менеджерам та максимально коректно і без емоцій відповідати на критику від незадоволеного замовника."
+            content: "Emails to clients and quick messages in corporate Slack require completely different levels of formality. We will learn how to write polite, clear requests, escalate critical issues to managers, and respond to criticism from dissatisfied clients as professionally and objectively as possible."
           }
         ]
       }
@@ -716,90 +716,90 @@ export const seedCourses: SeedCourse[] = [
   },
   {
     id: "course-personal-growth",
-    title: "Тайм-менеджмент та особиста ефективність",
-    shortDescription: "Перевірені методики управління часом для досягнення цілей без професійного вигорання.",
-    fullDescription: "Цей курс допоможе вам остаточно взяти під контроль свій робочий та особистий час. Ви дізнаєтесь про роботу найпопулярніших технік тайм-менеджменту: техніку Pomodoro, матрицю Ейзенхауера для пріоритезації, та систему GTD (Getting Things Done). Ми також детально обговоримо критичну важливість якісного відпочинку, здорового сну та регулярного цифрового детоксу для збереження стабільно високої продуктивності в довгостроковій перспективі, щоб уникнути вигорання.",
-    categoryName: "Особистий розвиток",
+    title: "Time Management and Personal Effectiveness",
+    shortDescription: "Proven time management techniques to achieve your goals without burnout.",
+    fullDescription: "This course will help you take full control of your work and personal time. You will discover how the most popular time management techniques work: the Pomodoro Technique, the Eisenhower Matrix for prioritization, and the GTD (Getting Things Done) system. We will also explore the critical importance of quality rest, healthy sleep, and regular digital detoxing to maintain consistently high productivity over the long term and prevent burnout.",
+    categoryName: "Personal Development",
     instructorId: "demo-instructor",
     level: "BEGINNER",
     durationHours: 6,
     price: 0,
     isPublished: true,
     learningOutcomes: [
-      "Вміння правильно пріоритезувати щоденні завдання",
-      "Застосування техніки Pomodoro для фокусування",
-      "Значне зниження рівня стресу від постійної багатозадачності",
-      "Побудова здорового балансу між роботою та життям (Work-life balance)"
+      "Ability to prioritize daily tasks effectively",
+      "Applying the Pomodoro Technique for focus",
+      "Significantly reducing stress caused by constant multitasking",
+      "Building a healthy work-life balance"
     ],
     modules: [
       {
-        title: "Модуль 1. Основи ефективності та фокус",
+        title: "Module 1. Fundamentals of Effectiveness and Focus",
         lessons: [
           {
-            title: "Урок 1. Руйнівний міф про багатозадачність",
+            title: "Lesson 1. The destructive myth of multitasking",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=Q8P2uK8E-Hw"
           },
           {
-            title: "Урок 2. Як працює Матриця Ейзенхауера",
+            title: "Lesson 2. How the Eisenhower Matrix works",
             contentType: "TEXT",
-            content: "Матриця Ейзенхауера — це надзвичайно простий, але потужний інструмент для щоденної пріоритезації. Всі ваші завдання діляться на чотири категорії: важливі і термінові, важливі але не термінові, не важливі але термінові, не важливі і не термінові. Секрет успіху продуктивних людей полягає в тому, щоб проводити більшість свого робочого часу саме у квадраті 'важливі, але не термінові', таким чином запобігаючи виникненню пожеж."
+            content: "The Eisenhower Matrix is an exceptionally simple yet powerful tool for daily prioritization. All your tasks are divided into four categories: important and urgent, important but not urgent, not important but urgent, and not important and not urgent. The secret of productive people is to spend most of their working time in the 'important, but not urgent' quadrant, thereby preventing emergencies before they occur."
           },
           {
-            title: "Урок 3. Секрети техніки Pomodoro",
+            title: "Lesson 3. Secrets of the Pomodoro Technique",
             contentType: "TEXT",
-            content: "Техніка Pomodoro передбачає розбиття монотонної роботи на 25-хвилинні інтервали максимальної концентрації (спринти), які обов'язково чергуються з 5-хвилинними перервами. Це допомагає мозку підтримувати високий рівень уваги та ефективно уникати перевтоми. Після кожних чотирьох таких 'помідорів' обов'язково робиться довга перерва на 20-30 хвилин."
+            content: "The Pomodoro Technique involves breaking monotonous work into 25-minute intervals of deep focus (sprints), each followed by a mandatory 5-minute break. This helps the brain maintain a high level of attention and effectively prevent fatigue. After every four such 'pomodoros', a longer break of 20–30 minutes is taken."
           }
         ],
         test: {
-          title: "Тест 1. Основи тайм-менеджменту",
+          title: "Test 1. Time Management Basics",
           questions: [
             {
-              text: "Які завдання з Матриці Ейзенхауера експерти радять делегувати іншим людям, якщо це можливо?",
+              text: "Which tasks from the Eisenhower Matrix do experts recommend delegating to others when possible?",
               allowMultiple: false,
               answers: [
-                { text: "Не важливі, але термінові завдання", isCorrect: true },
-                { text: "Важливі і термінові завдання", isCorrect: false },
-                { text: "Важливі, але не термінові стратегічні завдання", isCorrect: false }
+                { text: "Not important, but urgent tasks", isCorrect: true },
+                { text: "Important and urgent tasks", isCorrect: false },
+                { text: "Important, but not urgent strategic tasks", isCorrect: false }
               ]
             },
             {
-              text: "Які реальні переваги надає регулярне використання техніки Pomodoro?",
+              text: "What real benefits does regular use of the Pomodoro Technique provide?",
               allowMultiple: true,
               answers: [
-                { text: "Зменшує загальну втому в кінці дня", isCorrect: true },
-                { text: "Допомагає зробити перший крок у складному завданні", isCorrect: true },
-                { text: "Допомагає уникнути відволікань під час спринту", isCorrect: true },
-                { text: "Автоматизує рутинну роботу замість вас", isCorrect: false }
+                { text: "Reduces overall fatigue at the end of the day", isCorrect: true },
+                { text: "Helps take the first step on a difficult task", isCorrect: true },
+                { text: "Helps avoid distractions during a sprint", isCorrect: true },
+                { text: "Automates routine work for you", isCorrect: false }
               ]
             },
             {
-              text: "Чи є так звана багатозадачність ефективною для складної розумової роботи?",
+              text: "Is so-called multitasking effective for complex mental work?",
               allowMultiple: false,
               answers: [
-                { text: "Ні, вона катастрофічно знижує продуктивність через постійні затрати часу на перемикання контексту", isCorrect: true },
-                { text: "Так, вона дозволяє зробити вдвічі більше справ за той самий час", isCorrect: false },
-                { text: "Так, якщо слухати швидку музику під час роботи", isCorrect: false }
+                { text: "No, it drastically reduces productivity due to constant context-switching costs", isCorrect: true },
+                { text: "Yes, it allows getting twice as much done in the same amount of time", isCorrect: false },
+                { text: "Yes, if you listen to fast music while working", isCorrect: false }
               ]
             }
           ]
         }
       },
       {
-        title: "Модуль 2. Звички, енергія та відновлення",
+        title: "Module 2. Habits, Energy, and Recovery",
         lessons: [
           {
-            title: "Урок 4. Сила автоматичних звичок",
+            title: "Lesson 4. The power of automatic habits",
             contentType: "TEXT",
-            content: "Дослідження нейробіологів показують, що значна частина наших щоденних дій — це насправді автоматичні звички мозку, а не усвідомлені свідомі рішення. Формування корисних ранкових та вечірніх рутин дозволяє значно економити обмежену силу волі для дійсно важливих та складних завдань протягом робочого дня. Ми розберемо базовий механізм формування будь-якої звички: 'тригер - дія - винагорода'."
+            content: "Neuroscience research shows that a significant portion of our daily actions are actually automatic brain habits rather than conscious decisions. Forming healthy morning and evening routines saves limited willpower for truly important and complex tasks during the workday. We will explore the core habit loop behind any habit: 'trigger - action - reward'."
           },
           {
-            title: "Урок 5. Сон як фундамент продуктивності",
+            title: "Lesson 5. Sleep as the foundation of productivity",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=pwaWilO_Pig"
           },
           {
-            title: "Урок 6. Правила цифрового детоксу",
+            title: "Lesson 6. Rules of digital detox",
             contentType: "PRESENTATION",
             content: "https://slides.example.com/digital-detox"
           }
@@ -809,10 +809,10 @@ export const seedCourses: SeedCourse[] = [
   },
   {
     id: "course-management-agile",
-    title: "Управління проєктами з Agile",
-    shortDescription: "Практичний посібник з використання методологій Scrum та Kanban для сучасних IT-команд.",
-    fullDescription: "Гнучкі методології розробки вже давно стали стандартом де-факто в індустрії програмного забезпечення. Цей курс допоможе вам глибоко зрозуміти справжню філософію Agile та навчитися ефективно застосовувати фреймворки Scrum і Kanban на реальній практиці. Ми детально розберемо всі ролі, артефакти та церемонії, а також вивчимо типи поширених антипатернів, які щодня руйнують продуктивність команд замість того, щоб їй допомагати.",
-    categoryName: "Менеджмент",
+    title: "Project Management with Agile",
+    shortDescription: "A practical guide to using Scrum and Kanban methodologies for modern IT teams.",
+    fullDescription: "Agile methodologies have long been the de facto standard in the software industry. This course will help you deeply understand the true Agile philosophy and learn how to apply the Scrum and Kanban frameworks effectively in real practice. We will break down all roles, artifacts, and ceremonies in detail, and examine common antipatterns that ruin team productivity every day instead of helping it.",
+    categoryName: "Management",
     instructorId: "instructor-dmytro",
     level: "INTERMEDIATE",
     durationHours: 18,
@@ -820,80 +820,80 @@ export const seedCourses: SeedCourse[] = [
     discountPrice: 3500,
     isPublished: true,
     learningOutcomes: [
-      "Справжнє розуміння принципів маніфесту Agile",
-      "Правильна організація роботи команди за Scrum",
-      "Ефективне використання Kanban-дошок для візуалізації",
-      "Проведення корисних ретроспектив, що покращують процес"
+      "A true understanding of Agile Manifesto principles",
+      "Organizing team work properly using Scrum",
+      "Using Kanban boards effectively for visualization",
+      "Conducting effective retrospectives that improve processes"
     ],
     modules: [
       {
-        title: "Модуль 1. Вступ до філософії Agile та Scrum",
+        title: "Module 1. Introduction to Agile Philosophy and Scrum",
         lessons: [
           {
-            title: "Урок 1. Розбір Agile Manifesto",
+            title: "Lesson 1. Breaking down the Agile Manifesto",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=Z9QbYZh1YCE"
           },
           {
-            title: "Урок 2. Ролі у Scrum та їхні зони відповідальності",
+            title: "Lesson 2. Scrum roles and areas of responsibility",
             contentType: "TEXT",
-            content: "Фреймворк Scrum чітко визначає лише три ключові ролі: Product Owner (одноосібно відповідає за цінність створюваного продукту), Scrum Master (відповідає за дотримання процесу та постійне усунення перешкод команди) та безпосередньо Developers (команда розробки, що створює продукт). Вкрай важливо, щоб ці ролі не змішувались в одній людині, оскільки це завжди створює небезпечний конфлікт інтересів. Ми розглянемо типові помилки при такому розподілі ролей."
+            content: "The Scrum framework clearly defines only three key roles: Product Owner (solely responsible for maximizing the value of the product), Scrum Master (responsible for upholding the process and removing team impediments), and Developers (the development team building the product). It is critical that these roles are not combined in a single person, as this consistently creates a harmful conflict of interest. We will examine common pitfalls in role allocation."
           },
           {
-            title: "Урок 3. Артефакти фреймворку Scrum",
+            title: "Lesson 3. Scrum framework artifacts",
             contentType: "TEXT",
-            content: "Основними артефактами є Product Backlog (всі існуючі вимоги до продукту), Sprint Backlog (відібрані завдання на поточний спринт) та сам Increment (готова і працююча частина продукту). Абсолютна прозорість цих трьох артефактів є критичною умовою для успіху проєкту. Ми також навчимося писати якісні User Stories та визначати чіткий Definition of Done для команди."
+            content: "The core artifacts are the Product Backlog (all existing product requirements), Sprint Backlog (selected tasks for the current sprint), and the Increment itself (a finished, functioning part of the product). Absolute transparency of these three artifacts is a critical prerequisite for project success. We will also learn how to write quality User Stories and establish a clear Definition of Done for the team."
           }
         ],
         test: {
-          title: "Тест 1. Scrum фреймворк",
+          title: "Test 1. Scrum Framework",
           questions: [
             {
-              text: "Хто у Scrum-команді несе повну відповідальність за максимізацію цінності створюваного продукту?",
+              text: "Who on a Scrum team is fully responsible for maximizing the value of the product?",
               allowMultiple: false,
               answers: [
                 { text: "Product Owner", isCorrect: true },
                 { text: "Scrum Master", isCorrect: false },
-                { text: "Генеральний директор (CEO)", isCorrect: false }
+                { text: "Chief Executive Officer (CEO)", isCorrect: false }
               ]
             },
             {
-              text: "Які з наведених подій (церемоній) є обов'язковими згідно з керівництвом Scrum Guide?",
+              text: "Which of the following events (ceremonies) are required according to the Scrum Guide?",
               allowMultiple: true,
               answers: [
                 { text: "Daily Scrum", isCorrect: true },
                 { text: "Sprint Retrospective", isCorrect: true },
                 { text: "Sprint Planning", isCorrect: true },
-                { text: "Щомісячний звіт для інвесторів", isCorrect: false }
+                { text: "Monthly investor report", isCorrect: false }
               ]
             },
             {
-              text: "Що найкраще описує поняття Sprint у методології Scrum?",
+              text: "What best describes the concept of a Sprint in Scrum methodology?",
               allowMultiple: false,
               answers: [
-                { text: "Фіксований, короткий проміжок часу, протягом якого створюється робочий інкремент", isCorrect: true },
-                { text: "Спеціальна програма для швидкого бігу команди", isCorrect: false },
-                { text: "Тип складної задачі в системі Jira", isCorrect: false }
+                { text: "A fixed, short timebox during which a working increment is created", isCorrect: true },
+                { text: "A special running program for the team", isCorrect: false },
+                { text: "A type of complex issue in Jira", isCorrect: false }
               ]
             }
           ]
         }
       },
       {
-        title: "Модуль 2. Метод Kanban та безперервна оптимізація",
+        title: "Module 2. Kanban Method and Continuous Optimization",
         lessons: [
           {
-            title: "Урок 4. Базові принципи Kanban",
+            title: "Lesson 4. Core principles of Kanban",
             contentType: "TEXT",
-            content: "На відміну від Scrum з його жорсткими фіксованими спринтами, Kanban повністю фокусується на підтримці безперервного потоку виконання задач. Головний принцип цього методу — повна візуалізація всієї роботи та обов'язкове обмеження кількості задач, що виконуються командою одночасно (так звані WIP limits). Це дозволяє набагато швидше знаходити 'вузькі місця' в процесі розробки та усувати їх."
+            content: "Unlike Scrum with its strict, fixed sprints, Kanban focuses entirely on maintaining a continuous flow of task delivery. The primary principle of this method is complete visualization of all work and mandatory limits on the number of tasks in progress at any one time (known as WIP limits). This makes it possible to spot bottlenecks in the development process much faster and eliminate them."
           },
           {
-            title: "Урок 5. Як працюють обмеження WIP (Work In Progress)",
+            title: "Lesson 5. How WIP (Work In Progress) limits work",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=ndCGZnrKEG0"
           },
           {
-            title: "Урок 6. Ключові метрики потоку (Lead Time & Cycle Time)",
+            title: "Lesson 6. Key flow metrics (Lead Time & Cycle Time)",
             contentType: "PRESENTATION",
             content: "https://slides.example.com/kanban-metrics"
           }
@@ -903,57 +903,57 @@ export const seedCourses: SeedCourse[] = [
   },
   {
     id: "course-teaching-methods",
-    title: "Сучасні методики викладання",
-    shortDescription: "Дізнайтесь, як навчати дорослих максимально ефективно, використовуючи інтерактивні методи та мікронавчання.",
-    fullDescription: "Цей інтенсивний курс спеціально створений для тих, хто прагне ділитися своїми експертними знаннями: корпоративних менторів, тренерів, викладачів та майбутніх творців онлайн-курсів. Ми докладно розглянемо базові принципи андрагогіки (науки про навчання дорослих), сучасний дизайн освітніх програм (Instructional Design) та психологічні методи тривалої підтримки мотивації ваших студентів. Особлива увага в курсі приділяється саме практичному застосуванню цих теоретичних знань на реальних аудиторіях.",
-    categoryName: "Освіта",
+    title: "Modern Teaching Methodologies",
+    shortDescription: "Learn how to teach adults with maximum effectiveness using interactive methods and microlearning.",
+    fullDescription: "This intensive course is specifically designed for anyone aspiring to share their expertise: corporate mentors, trainers, educators, and future online course creators. We will thoroughly examine the core principles of andragogy (adult learning theory), modern instructional design, and psychological techniques to sustain student motivation over time. Special emphasis is placed on the practical application of this theoretical knowledge with real audiences.",
+    categoryName: "Education",
     instructorId: "instructor-maria",
     level: "INTERMEDIATE",
     durationHours: 10,
     price: 0,
     isPublished: true,
     learningOutcomes: [
-      "Глибоке розуміння ключових принципів андрагогіки",
-      "Вміння створювати логічно структуровані навчальні програми",
-      "Розробка валідних та ефективних тестів для перевірки знань",
-      "Успішна гейміфікація нудного освітнього процесу"
+      "Deep understanding of core andragogical principles",
+      "Ability to design logically structured learning curricula",
+      "Designing valid and effective knowledge assessment tests",
+      "Successfully gamifying mundane educational experiences"
     ],
     modules: [
       {
-        title: "Модуль 1. Особливості того, як вчаться дорослі люди",
+        title: "Module 1. How Adults Learn",
         lessons: [
           {
-            title: "Урок 1. Чим Андрагогіка відрізняється від Педагогіки",
+            title: "Lesson 1. How Andragogy differs from Pedagogy",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=vVj_m2w1L2U"
           },
           {
-            title: "Урок 2. Як підтримувати мотивацію дорослих студентів",
+            title: "Lesson 2. Sustaining adult student motivation",
             contentType: "TEXT",
-            content: "Дорослі студенти на відміну від дітей майже завжди мають дуже конкретну прагматичну мету свого навчання (наприклад, термінова зміна професії або підвищення зарплати на поточній роботі). Однак їхня мотивація може дуже швидко падати через банальну втому після роботи або брак вільного часу на домашні завдання. Використання мікронавчання (дуже коротких, сфокусованих уроків) та надання швидкого, конструктивного зворотного зв'язку допомагає підтримувати високий інтерес до курсу до самого кінця."
+            content: "Unlike children, adult learners almost always have very specific, pragmatic goals for their studies (such as an urgent career change or a salary increase at their current job). However, their motivation can decline rapidly due to fatigue after work or a lack of free time for homework. Utilizing microlearning (very short, focused lessons) and delivering prompt, constructive feedback helps keep interest in the course high until the very end."
           },
           {
-            title: "Урок 3. Навчальний цикл Девіда Колба",
+            title: "Lesson 3. David Kolb's Learning Cycle",
             contentType: "TEXT",
-            content: "Відомий цикл досвідного навчання Девіда Колба описує ефективний процес засвоєння знань як постійну трансформацію отриманого досвіду. Він включає чотири обов'язкові етапи: отримання конкретного досвіду, його вдумлива рефлексія, абстрактна концептуалізація (виведення правил) та активне експериментування з цими правилами на практиці. Ідеальний навчальний процес курсу має майстерно проводити студента через всі ці чотири етапи без винятків."
+            content: "David Kolb's well-known experiential learning cycle describes effective knowledge acquisition as a continuous transformation of experience. It includes four mandatory stages: concrete experience, reflective observation, abstract conceptualization (deriving rules), and active experimentation with these rules in practice. An ideal learning journey expertly guides the student through all four of these stages without exception."
           }
         ]
       },
       {
-        title: "Модуль 2. Сучасний дизайн навчального досвіду",
+        title: "Module 2. Modern Learning Experience Design",
         lessons: [
           {
-            title: "Урок 4. Класична модель ADDIE",
+            title: "Lesson 4. The classic ADDIE model",
             contentType: "TEXT",
-            content: "ADDIE — це найбільш класична та розповсюджена модель професійної розробки навчальних матеріалів. Ця абревіатура розшифровується як послідовність кроків: Analysis (аналіз потреб), Design (проектування), Development (розробка матеріалів), Implementation (впровадження) та Evaluation (оцінка ефективності). Кожен з цих п'яти етапів є критично важливим для створення дійсно якісного освітнього продукту, який буде вирішувати реальні проблеми студентів."
+            content: "ADDIE is the most classic and widely used model for professional instructional design. The acronym stands for a sequence of steps: Analysis, Design, Development, Implementation, and Evaluation. Each of these five phases is vital to crafting a truly high-quality educational product that solves real learner problems."
           },
           {
-            title: "Урок 5. Створення візуально ефективних презентацій",
+            title: "Lesson 5. Creating visually effective presentations",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=Iwpi1Lm6dFo"
           },
           {
-            title: "Урок 6. Правильне оцінювання знань студентів",
+            title: "Lesson 6. Accurately assessing student knowledge",
             contentType: "PRESENTATION",
             content: "https://slides.example.com/instructional-design-assessment"
           }
@@ -963,57 +963,57 @@ export const seedCourses: SeedCourse[] = [
   },
   {
     id: "course-career-dev",
-    title: "Побудова успішної кар'єри",
-    shortDescription: "Як написати виграшне сучасне резюме, пройти складну співбесіду та отримати бажаний офер.",
-    fullDescription: "Цей практичний курс розкриває всі секрети успішного пошуку гідної роботи в сучасних, висококонкурентних умовах ринку. Ми детально розберемо правильну структуру виграшного резюме, оформлення професійного профілю в мережі LinkedIn та дієві стратегії нетворкінгу для пошуку прихованих вакансій. Ви навчитесь впевнено відповідати на каверзні запитання досвідчених рекрутерів та грамотно вести переговори щодо рівня вашої заробітної плати. Курс містить багато реальних прикладів дуже хороших та відверто поганих резюме з поясненнями.",
-    categoryName: "Професійний розвиток",
+    title: "Building a Successful Career",
+    shortDescription: "How to write a winning modern resume, ace a challenging interview, and land your dream job offer.",
+    fullDescription: "This practical course reveals all the secrets of successfully finding a great job in today's highly competitive market. We will analyze the proper structure of a winning resume, building a professional LinkedIn profile, and effective networking strategies to uncover hidden job openings. You will learn how to answer tricky questions from seasoned recruiters with confidence and negotiate your salary effectively. The course contains many real examples of great and poor resumes with detailed breakdowns.",
+    categoryName: "Professional Development",
     instructorId: "instructor-dmytro",
     level: "BEGINNER",
     durationHours: 7,
     price: 0,
     isPublished: true,
     learningOutcomes: [
-      "Створення професійного CV та привабливого супровідного листа",
-      "Оформлення профілю зі статусом All-Star в мережі LinkedIn",
-      "Успішне проходження поведінкових співбесід за спеціальними методиками",
-      "Грамотні переговори про заробітну плату з майбутнім роботодавцем"
+      "Creating a professional CV and an engaging cover letter",
+      "Setting up an All-Star LinkedIn profile",
+      "Acing behavioral interviews using proven frameworks",
+      "Skillfully negotiating salary with prospective employers"
     ],
     modules: [
       {
-        title: "Модуль 1. Підготовка до активного пошуку роботи",
+        title: "Module 1. Preparing for an Active Job Search",
         lessons: [
           {
-            title: "Урок 1. Аналіз ринку праці та правильне цілепокладання",
+            title: "Lesson 1. Labor market analysis and effective goal setting",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=yGjNjcX2GZY"
           },
           {
-            title: "Урок 2. Секрети ідеального резюме, що продає",
+            title: "Lesson 2. Secrets of an ideal resume that sells",
             contentType: "TEXT",
-            content: "Ваше резюме — це ваш найголовніший маркетинговий інструмент на етапі пошуку. Воно має дуже чітко показувати вашу унікальну цінність для конкретного роботодавця. Завжди використовуйте сильні дієслова дії (наприклад: розробив, оптимізував, збільшив прибуток) та наводьте конкретні кількісні показники ваших досягнень. Категорично уникайте заїжджених кліше на кшталт 'комунікабельний', 'стресостійкий' або 'швидко навчаюся' без підкріплення цих слів реальними фактами з вашого досвіду."
+            content: "Your resume is your primary marketing tool during the job hunt. It must clearly demonstrate your unique value to a specific employer. Always use strong action verbs (such as developed, optimized, increased revenue) and provide concrete quantitative metrics for your achievements. Strictly avoid overused cliches like 'sociable', 'stress-resistant', or 'fast learner' without backing those words up with real facts from your experience."
           },
           {
-            title: "Урок 3. Налаштування профілю в LinkedIn на максимум",
+            title: "Lesson 3. Maximizing your LinkedIn profile",
             contentType: "TEXT",
-            content: "Сьогодні соціальна мережа LinkedIn — це інструмент пошуку талантів номер один для всіх сучасних рекрутерів у світі. Уважно заповніть абсолютно всі запропоновані секції вашого профілю, обов'язково додайте якісне ділове фото та не соромтесь попросити колишніх колег написати вам рекомендації. Активна участь у професійних дискусіях в коментарях значно підвищує видимість вашого профілю у пошуковій видачі рекрутерів."
+            content: "Today, LinkedIn is the number one talent search tool for recruiters worldwide. Carefully fill out all suggested profile sections, make sure to add a high-quality professional photo, and don't hesitate to ask former colleagues for recommendations. Active participation in professional discussions in comments significantly boosts your profile's visibility in recruiter search results."
           }
         ]
       },
       {
-        title: "Модуль 2. Співбесіда, торги та Офер",
+        title: "Module 2. Interview, Negotiation, and Offer",
         lessons: [
           {
-            title: "Урок 4. Поведінкова співбесіда за методом STAR",
+            title: "Lesson 4. Behavioral interviews using the STAR method",
             contentType: "TEXT",
-            content: "Спеціальний метод STAR (Situation, Task, Action, Result) є найкращим і найбільш професійним способом відповідати на популярні запитання типу 'Розкажіть про випадок з вашої практики, коли ви...'. Він допомагає чітко структурувати вашу розповідь та сфокусувати увагу інтерв'юера саме на ваших конкретних діях та реально досягнутих результатах, а не на абстрактних міркуваннях."
+            content: "The STAR framework (Situation, Task, Action, Result) is the best and most professional way to answer common questions like 'Tell me about a time when you...'. It helps structure your response clearly and focus the interviewer's attention specifically on your concrete actions and measurable results rather than abstract thoughts."
           },
           {
-            title: "Урок 5. Переговори про стартову зарплату",
+            title: "Lesson 5. Negotiating your starting salary",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=XY5Xp5hVj_A"
           },
           {
-            title: "Урок 6. Як обрати правильну компанію для себе",
+            title: "Lesson 6. How to choose the right company for you",
             contentType: "PRESENTATION",
             content: "https://slides.example.com/choosing-company"
           }
@@ -1023,46 +1023,46 @@ export const seedCourses: SeedCourse[] = [
   },
   {
     id: "course-react-native",
-    title: "Мобільна розробка на React Native",
-    shortDescription: "Створюйте продуктивні кросплатформні мобільні додатки для iOS та Android за допомогою JavaScript.",
-    fullDescription: "Фреймворк React Native дозволяє сучасним веб-розробникам створювати повноцінні, швидкі мобільні застосунки, використовуючи свій знайомий стек технологій. В цьому об'ємному курсі ви пройдете весь шлях з нуля: від налаштування локального середовища розробки до успішної публікації вашого додатка в магазинах App Store та Google Play. Ми докладно розглянемо роботу зі складними нативними модулями, налаштування навігації, створення плавних анімацій та управління глобальним станом додатка.",
-    categoryName: "Програмування",
+    title: "Mobile Development with React Native",
+    shortDescription: "Build high-performance cross-platform mobile apps for iOS and Android using JavaScript.",
+    fullDescription: "The React Native framework allows modern web developers to create full-featured, fast mobile apps using their familiar technology stack. In this comprehensive course, you will go all the way from scratch: from setting up a local development environment to successfully publishing your app to the App Store and Google Play. We will examine complex native modules, navigation setup, smooth animations, and global state management in detail.",
+    categoryName: "Programming",
     instructorId: "instructor-ivan",
     level: "ADVANCED",
     durationHours: 35,
     price: 5000,
     isPublished: true,
     learningOutcomes: [
-      "Розробка адаптивного UI для екранів мобільних пристроїв різних розмірів",
-      "Професійна робота зі стековою та табовою навігацією через React Navigation",
-      "Інтеграція нативних API пристрою (камера, геолокація, пуш-сповіщення)",
-      "Підготовка до релізу та публікація додатків у маркетах"
+      "Designing responsive UI for mobile screens of various sizes",
+      "Working professionally with stack and tab navigation via React Navigation",
+      "Integrating native device APIs (camera, geolocation, push notifications)",
+      "Preparing for release and publishing apps to app stores"
     ],
     modules: [
       {
-        title: "Модуль 1. Основи роботи з React Native",
+        title: "Module 1. Getting Started with React Native",
         lessons: [
           {
-            title: "Урок 1. Архітектура фреймворку React Native",
+            title: "Lesson 1. Architecture of the React Native framework",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=0-S5a0eXPoc"
           },
           {
-            title: "Урок 2. Налаштування оточення (React Native CLI vs Expo)",
+            title: "Lesson 2. Setting up the environment (React Native CLI vs Expo)",
             contentType: "TEXT",
-            content: "Для старту розробки мобільного додатка на React Native є два основні популярні шляхи: використання інструментарію Expo або ж React Native CLI. Expo значно спрощує самий початок роботи та налаштування проєктів, але водночас має певні обмеження при необхідності роботи з кастомним нативним кодом на Java чи Swift. Ми розглянемо переваги та недоліки обох цих підходів для різних типів та масштабів проєктів."
+            content: "There are two main popular routes to start developing a mobile app with React Native: using the Expo toolchain or the React Native CLI. Expo significantly simplifies initial setup and project configuration, but it also has certain limitations when working with custom native code in Java or Swift. We will examine the pros and cons of both approaches for different project types and scales."
           },
           {
-            title: "Урок 3. Базові компоненти (View, Text, Image)",
+            title: "Lesson 3. Core components (View, Text, Image)",
             contentType: "TEXT",
-            content: "У світі React Native замість звичних для вебу HTML-тегів використовуються спеціальні платформонезалежні компоненти. Компонент View є прямим аналогом веб-тегу div, Text використовується виключно для виведення будь-якого тексту на екран. Стилізація цих компонентів здійснюється за допомогою об'єкта StyleSheet, який дуже схожий на звичайний веб-CSS, але має певні специфічні відмінності у реалізації системи позиціонування Flexbox."
+            content: "In React Native, platform-independent components are used instead of familiar web HTML tags. The View component is a direct equivalent of the web div tag, while Text is used exclusively for rendering text on the screen. Styling these components is done using the StyleSheet object, which is very similar to standard web CSS, but has specific differences in its Flexbox positioning system implementation."
           }
         ],
         test: {
-          title: "Тест 1. Архітектура та компоненти React Native",
+          title: "Test 1. React Native Architecture and Components",
           questions: [
             {
-              text: "Який базовий компонент використовується у React Native замість стандартного HTML-тегу <div>?",
+              text: "Which core component is used in React Native instead of the standard HTML <div> tag?",
               allowMultiple: false,
               answers: [
                 { text: "<View>", isCorrect: true },
@@ -1072,7 +1072,7 @@ export const seedCourses: SeedCourse[] = [
               ]
             },
             {
-              text: "Які інструменти найчастіше використовуються для ініціалізації та створення нових проєктів на React Native?",
+              text: "Which tools are most commonly used to initialize and create new React Native projects?",
               allowMultiple: true,
               answers: [
                 { text: "Expo CLI", isCorrect: true },
@@ -1082,32 +1082,32 @@ export const seedCourses: SeedCourse[] = [
               ]
             },
             {
-              text: "Чи компілюється написаний розробником JavaScript код безпосередньо у нативний машинний код (Java/Kotlin або Objective-C/Swift)?",
+              text: "Does developer-written JavaScript code compile directly into native machine code (Java/Kotlin or Objective-C/Swift)?",
               allowMultiple: false,
               answers: [
-                { text: "Ні, JS код виконується у спеціальному рушії та спілкується з нативною частиною ОС асинхронно через міст (Bridge)", isCorrect: true },
-                { text: "Так, він повністю компілюється в машинний код перед запуском", isCorrect: false },
-                { text: "Так, але це працює тільки для платформи iOS", isCorrect: false }
+                { text: "No, JS code runs in a specialized engine and communicates with the native OS layer asynchronously via a bridge", isCorrect: true },
+                { text: "Yes, it compiles completely into machine code before running", isCorrect: false },
+                { text: "Yes, but this only works for the iOS platform", isCorrect: false }
               ]
             }
           ]
         }
       },
       {
-        title: "Модуль 2. Навігація, Стан та Анімації",
+        title: "Module 2. Navigation, State, and Animations",
         lessons: [
           {
-            title: "Урок 4. Маршрутизація з React Navigation",
+            title: "Lesson 4. Routing with React Navigation",
             contentType: "TEXT",
-            content: "Навігація в мобільних додатках суттєво відрізняється від традиційної навігації на веб-сайтах за допомогою посилань. Ми використаємо популярну бібліотеку React Navigation для створення звичної для користувачів стекової, табової (вкладки знизу) та бічної (drawer) навігації. Дуже важливо навчитися правильно налаштовувати передачу параметрів між різними екранами та коректну обробку апаратної кнопки 'Назад' на пристроях Android."
+            content: "Navigation in mobile apps differs substantially from traditional link-based navigation on websites. We will use the popular React Navigation library to build familiar stack, tab (bottom tabs), and drawer navigation for users. It is crucial to learn how to properly pass parameters between screens and handle the hardware 'Back' button correctly on Android devices."
           },
           {
-            title: "Урок 5. Робота з глобальним станом через Redux Toolkit",
+            title: "Lesson 5. Working with global state via Redux Toolkit",
             contentType: "VIDEO",
             content: "https://www.youtube.com/watch?v=9boMnm5X9ak"
           },
           {
-            title: "Урок 6. Створення 60fps анімацій з Reanimated",
+            title: "Lesson 6. Building 60fps animations with Reanimated",
             contentType: "PRESENTATION",
             content: "https://slides.example.com/react-native-animations"
           }
@@ -1119,33 +1119,33 @@ export const seedCourses: SeedCourse[] = [
 
 export const seedBlogPosts: SeedBlogPost[] = [
   {
-    title: "Як почати програмувати у 2024 році: повний посібник для початківців",
-    body: "Світ інформаційних технологій стрімко та постійно змінюється, і початок кар'єри в ІТ для багатьох може здаватися дуже складним завданням. Проте базові принципи входження в професію залишаються незмінними. Почніть з обрання одного конкретного напрямку: фронтенд, бекенд або мобільна розробка. Виберіть лише одну мову програмування та сфокусуйтесь виключно на ній, не розпорошуючи увагу. Постійна практика набагато важливіша за суху теорію з книжок, тому намагайтеся писати хоча б кілька рядків коду кожного дня. Створюйте власні невеличкі міні-проєкти, сміливо публікуйте їх на своєму профілі GitHub та ніколи не бійтеся робити помилки, адже їх виправлення — це і є найкращий спосіб навчання.",
-    category: "Кар'єра",
+    title: "How to Start Coding in 2024: A Complete Beginner's Guide",
+    body: "The world of information technology is changing rapidly and constantly, and launching a career in IT can seem daunting to many. However, the foundational principles of entering the profession remain unchanged. Start by choosing one specific direction: frontend, backend, or mobile development. Pick just one programming language and focus exclusively on it without spreading yourself thin. Consistent practice is far more important than dry textbook theory, so aim to write at least a few lines of code every day. Build your own small mini-projects, share them proudly on your GitHub profile, and never be afraid of making mistakes—fixing them is the best way to learn.",
+    category: "Career",
     isPublished: true
   },
   {
-    title: "Топ 5 критично важливих навичок, необхідних сучасному Data Scientist-у",
-    body: "Популярна професія Data Scientist вимагає гармонійного поєднання глибоких математичних знань, твердих навичок програмування та чіткого розуміння бізнес-процесів компанії. По-перше, ви обов'язково повинні відмінно знати мову Python та її основні аналітичні бібліотеки (Pandas, NumPy). По-друге, міцна база з математичної статистики та теорії ймовірностей допоможе вам правильно інтерпретувати результати роботи ваших моделей. По-третє, вміння швидко та ефективно працювати з мовою SQL є критично важливим для самостійного отримання необхідних даних з корпоративних баз. Четверта, не менш важлива навичка — розуміння алгоритмів класичного машинного навчання. І нарешті п'ята — відмінні комунікаційні навички для зрозумілої презентації ваших знахідок нетехнічному керівництву бізнесу.",
+    title: "Top 5 Critical Skills Needed by a Modern Data Scientist",
+    body: "The in-demand profession of a Data Scientist requires a harmonious blend of deep mathematical knowledge, strong programming skills, and a clear understanding of business processes. First, you must have an excellent command of Python and its core analytical libraries (Pandas, NumPy). Second, a solid foundation in mathematical statistics and probability theory will help you properly interpret model results. Third, the ability to work quickly and effectively with SQL is critical for independently retrieving needed data from corporate databases. The fourth equally important skill is an understanding of classical machine learning algorithms. And finally, the fifth is excellent communication skills to present your insights clearly to non-technical business leaders.",
     category: "Data Science",
     isPublished: true
   },
   {
-    title: "Чому розробникам життєво необхідно вивчати англійську мову",
-    body: "Англійська мова — це беззаперечна лінгва франка світової ІТ-індустрії. Уся найновіша та найякісніша технічна документація, передові статті розробників та майже всі розв'язання проблем на StackOverflow публікуються саме англійською. Знання мови миттєво відкриває доступ до глобального міжнародного ринку праці та дозволяє без бар'єрів працювати з клієнтами з усього світу. Більше того, синтаксис більшості сучасних мов програмування повністю базується на англійських словах, що робить його написання інтуїтивно зрозумілішим для тих, хто володіє мовою. Інвестуйте свій час та зусилля у вивчення англійської щодня, і ця інвестиція гарантовано окупиться багаторазово у вашій професійній кар'єрі.",
-    category: "Англійська мова",
+    title: "Why Learning English Is Vital for Developers",
+    body: "English is the undisputed lingua franca of the global IT industry. All the latest and highest-quality technical documentation, cutting-edge developer articles, and nearly all solutions on Stack Overflow are published in English. Knowing the language instantly opens access to the global job market and allows you to work seamlessly with clients worldwide. Moreover, the syntax of most modern programming languages is entirely based on English words, making writing code far more intuitive for those fluent in the language. Invest time and effort into learning English every day, and this investment is guaranteed to pay off many times over in your professional career.",
+    category: "English Language",
     isPublished: true
   },
   {
-    title: "Як ефективно управляти часом та завданнями, працюючи віддалено",
-    body: "Віддалена робота дійсно надає багато особистої свободи працівникам, але водночас вона вимагає надзвичайно високого рівня щоденної самодисципліни. Без чітко нормованого графіка в офісі дуже легко розмити тонкі межі між вашою роботою та особистим життям. Обов'язково створіть собі виділене, комфортне робоче місце вдома, де ви гарантовано не будете відволікатися на побутові справи. Встановіть собі чіткі години початку та закінчення свого робочого дня і неухильно дотримуйтесь їх щодня. Активно використовуйте техніку Pomodoro для підтримки глибокої концентрації на складних задачах та обов'язково робіть фізичні перерви з розминкою. Не забувайте щодня виходити на вулицю та спілкуватися з живими людьми поза екраном вашого монітора.",
-    category: "Особистий розвиток",
+    title: "How to Manage Time and Tasks Effectively While Working Remotely",
+    body: "Remote work offers employees immense personal freedom, but at the same time, it demands an exceptionally high level of daily self-discipline. Without a fixed office schedule, it is very easy to blur the fine line between work and personal life. Be sure to set up a dedicated, comfortable workspace at home where you won't get distracted by household chores. Establish clear start and end hours for your workday and stick to them consistently. Actively use the Pomodoro Technique to maintain deep focus on complex tasks, and always take physical stretch breaks. Don't forget to step outside daily and connect with real people away from your computer screen.",
+    category: "Personal Development",
     isPublished: true
   },
   {
-    title: "Головні секрети проходження складної технічної співбесіди (чернетка статті)",
-    body: "Ретельна підготовка до будь-якої технічної співбесіди — це абсолютно окрема, специфічна навичка розробника. На жаль, зовсім недостатньо просто добре знати обрану технологію, потрібно ще й вміти правильно та впевнено презентувати свої знання незнайомим людям у стресовій ситуації. У цій розлогій статті ми докладно розглянемо найбільш типові та каверзні запитання, які найчастіше ставлять рекрутери та технічні спеціалісти на інтерв'ю. Ми також обговоримо, як правильно поводитися під час секції лайв-кодингу та чому критично важливо завжди озвучувати хід своїх думок вголос, коли ви розв'язуєте незнайому алгоритмічну задачу на дошці. Окремо ми поговоримо про ті важливі питання, які ви самі обов'язково повинні поставити інтерв'юеру в самому кінці зустрічі, щоб не помилитися з вибором компанії.",
-    category: "Професійний розвиток",
+    title: "Key Secrets to Acing a Tough Technical Interview (Draft)",
+    body: "Thorough preparation for any technical interview is a distinct, specialized skill for a developer. Unfortunately, it is not enough to simply know your technology well; you must also be able to present your knowledge confidently to strangers in high-pressure situations. In this in-depth article, we will examine the most common and tricky questions frequently asked by recruiters and technical interviewers. We will also discuss how to handle live-coding sessions and why it is crucial to always think out loud when solving an unfamiliar algorithmic problem on the whiteboard. Finally, we will cover the essential questions you must ask the interviewer at the end of the meeting to make sure the company is the right fit for you.",
+    category: "Professional Development",
     isPublished: false
   }
 ];

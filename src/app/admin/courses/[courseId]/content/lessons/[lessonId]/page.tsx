@@ -20,11 +20,11 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
   try {
     [lesson, assignments] = await Promise.all([loadLessonForEdit(courseId, lessonId), loadLessonAssignments(courseId, lessonId)]);
   } catch (error) {
-    console.error("[admin/content] Не вдалося завантажити урок:", error);
+    console.error("[admin/content] Failed to load the lesson:", error);
     return (
       <main>
         <p role="alert" className={alertClassName("warning")}>
-          Не вдалося завантажити урок. Спробуйте оновити сторінку пізніше.
+          We could not load the lesson. Please refresh the page later.
         </p>
       </main>
     );
@@ -35,19 +35,19 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
 
   return (
     <main className="max-w-3xl">
-      <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand underline">
-        ← До структури курсу
+      <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand font-semibold hover:text-brand-strong">
+        ← Back to course structure
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">{lesson.title}</h1>
+      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">{lesson.title}</h1>
       <p className="mt-1 text-sm text-muted">
         {lesson.module.course.title} → {lesson.module.title} ·{" "}
-        <Link href={`/courses/${courseId}/lessons/${lesson.id}`} className="text-brand underline">
-          Переглянути як студент
+        <Link href={`/courses/${courseId}/lessons/${lesson.id}`} className="text-brand font-semibold hover:text-brand-strong">
+          Preview as student
         </Link>
       </p>
       {created === "1" && (
         <p role="status" className={cx(alertClassName("success"), "mt-4")}>
-          Урок створено.
+          Lesson created.
         </p>
       )}
 
@@ -56,15 +56,15 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
       </div>
 
       <section className="mt-10 border-t border-line pt-6">
-        <h2 className="text-lg font-semibold">Додаткові матеріали</h2>
+        <h2 className="font-serif text-2xl text-foreground">Additional materials</h2>
         {lesson.materials.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">Матеріалів ще немає.</p>
+          <p className="mt-2 text-sm text-muted">There are no materials yet.</p>
         ) : (
           <ul className="mt-3 divide-y divide-line-soft text-sm">
             {lesson.materials.map((material) => (
               <li key={material.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span>
-                  <a href={material.fileUrl} target="_blank" rel="noopener noreferrer" className="text-brand underline">
+                  <a href={material.fileUrl} target="_blank" rel="noopener noreferrer" className="text-brand font-semibold hover:text-brand-strong">
                     {material.title}
                   </a>
                   {material.fileType && <span className="ml-1 text-xs text-muted">({material.fileType})</span>}
@@ -72,8 +72,8 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
                 <ActionButton
                   action={deleteMaterialAction}
                   fields={{ courseId, lessonId: lesson.id, materialId: material.id }}
-                  label="Видалити"
-                  className="text-xs text-danger underline"
+                  label="Delete"
+                  className="text-xs text-danger font-semibold hover:underline"
                 />
               </li>
             ))}
@@ -85,19 +85,19 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
       </section>
 
       <section className="mt-10 border-t border-line pt-6">
-        <h2 className="text-lg font-semibold">Практичні завдання</h2>
-        {assignments.length === 0 && <p className="mt-2 text-sm text-muted">Завдань до уроку немає.</p>}
+        <h2 className="font-serif text-2xl text-foreground">Assignments</h2>
+        {assignments.length === 0 && <p className="mt-2 text-sm text-muted">This lesson has no assignments.</p>}
         <ul className="mt-3 space-y-4">
           {assignments.map((assignment) => (
-            <li key={assignment.id} className="rounded-control border border-line p-3">
+            <li key={assignment.id} className="rounded-card bg-white shadow-card p-3">
               <AssignmentForm courseId={courseId} lessonId={lesson.id} assignment={assignment} />
               <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted">
-                <span>Відповідей студентів: {assignment._count.submissions}</span>
+                <span>Student answers: {assignment._count.submissions}</span>
                 <ActionButton
                   action={deleteAssignmentAction}
                   fields={{ courseId, assignmentId: assignment.id }}
-                  label="Видалити завдання"
-                  className="text-danger underline"
+                  label="Delete assignment"
+                  className="text-danger font-semibold hover:underline"
                 />
               </div>
             </li>
@@ -109,8 +109,8 @@ export default async function EditLessonPage({ params, searchParams }: PageProps
       </section>
 
       <section className="mt-10 border-t border-line pt-6">
-        <Link href={`/admin/courses/${courseId}/content/lessons/${lesson.id}/delete`} className="text-sm text-danger underline">
-          Видалити урок…
+        <Link href={`/admin/courses/${courseId}/content/lessons/${lesson.id}/delete`} className="text-sm text-danger font-semibold hover:underline">
+          Delete lesson…
         </Link>
       </section>
     </main>

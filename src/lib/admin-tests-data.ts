@@ -13,7 +13,7 @@ import { canDeleteAssignment, canDeleteQuestion, canDeleteTest, type QuestionInp
 // (вони лишаються «як були на момент проходження»). Каскадом їх стирає лише видалення
 // тесту — тому тест зі спробами не видаляємо (canDeleteTest).
 
-const NOT_FOUND: RuleResult = { ok: false, message: "Запис не знайдено в цьому курсі — можливо, його вже видалено." };
+const NOT_FOUND: RuleResult = { ok: false, message: "This item was not found in this course. It may have been deleted already." };
 
 export async function loadModuleTestEditor(courseId: string, moduleId: string) {
   return prisma.module.findFirst({
@@ -73,7 +73,7 @@ export async function createTestWithQuestion(
   } catch (error) {
     // Test.moduleId унікальний: тест для модуля вже створили в іншій вкладці.
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      return { ok: false, message: "Для цього модуля тест уже існує — оновіть сторінку." };
+      return { ok: false, message: "A test already exists for this module. Refresh the page." };
     }
     throw error;
   }

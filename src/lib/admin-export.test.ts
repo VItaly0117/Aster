@@ -18,12 +18,12 @@ const user = {
 };
 
 describe("usersToCsv", () => {
-  it("starts with a UTF-8 BOM for Excel and uses Ukrainian headers", () => {
+  it("starts with a UTF-8 BOM for Excel and uses English headers", () => {
     const csv = usersToCsv([user]);
     expect(csv.startsWith("﻿")).toBe(true);
     expect(csv.slice(1).split("\r\n")).toEqual([
-      "Ім'я,Прізвище,Email,Роль,Статус,Зареєстровано",
-      "Іван,Петренко,ivan@example.com,Студент,Активний,2026-09-30T10:00:00.000Z",
+      "First name,Last name,Email,Role,Status,Registered",
+      "Іван,Петренко,ivan@example.com,Student,Active,2026-09-30T10:00:00.000Z",
     ]);
   });
 
@@ -33,7 +33,7 @@ describe("usersToCsv", () => {
     ]);
     const row = csv.split("\r\n")[1];
     expect(row).toBe(
-      `"'=HYPERLINK(""http://evil.example"",""Натисніть"")",'+cmd,ivan@example.com,Адміністратор,Заблокований,2026-09-30T10:00:00.000Z`,
+      `"'=HYPERLINK(""http://evil.example"",""Натисніть"")",'+cmd,ivan@example.com,Administrator,Blocked,2026-09-30T10:00:00.000Z`,
     );
   });
 });
@@ -52,7 +52,7 @@ describe("certificatesToCsv", () => {
       "https://prom.example/",
     );
     expect(csv.slice(1).split("\r\n")).toEqual([
-      "Номер,Студент,Email,Курс,Видано,Перевірка",
+      "Number,Student,Email,Course,Issued,Verification",
       'PROM-20260930-000001,Іван Петренко,ivan@example.com,"Python, основи",2026-09-30T12:00:00.000Z,https://prom.example/certificates/PROM-20260930-000001',
     ]);
   });

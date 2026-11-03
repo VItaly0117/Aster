@@ -42,7 +42,7 @@ export async function loadSubmissionList(filters: SubmissionFilters, page: numbe
     });
     return { loaded: true as const, submissions, courses, window };
   } catch (error) {
-    console.error("[admin/assignments] Не вдалося завантажити відповіді:", error);
+    console.error("[admin/assignments] Failed to load answers:", error);
     return { loaded: false as const, submissions: [], courses: [], window: resolvePageWindow(0, 1, SUBMISSIONS_PAGE_SIZE) satisfies PageWindow };
   }
 }

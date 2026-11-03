@@ -43,14 +43,14 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
       <FormError message={formError} />
       <FormField label="Email" name="email" type="email" autoComplete="email" error={fieldErrors.email} />
       <FormField
-        label="Пароль"
+        label="Password"
         name="password"
         type="password"
         autoComplete="current-password"
         error={fieldErrors.password}
       />
       <button type="submit" disabled={isSubmitting} className={submitButtonClassName}>
-        {isSubmitting ? "Вхід..." : "Увійти"}
+        {isSubmitting ? "Logging in..." : "Log In"}
       </button>
     </form>
   );

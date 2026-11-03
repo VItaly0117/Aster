@@ -1,11 +1,17 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { ArrowLeft, ArrowRight, Check, FileText } from "lucide-react";
+import { Alert } from "@/components/ui/alert";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageShell, Panel } from "@/components/ui/page";
+import { ProgressBar } from "@/components/ui/progress-bar";
 import { SUBMISSION_STATUS_LABELS } from "@/lib/assignment-review";
 import { requireUser } from "@/lib/auth-guards";
 import { canViewLesson, getPrevNextLessonIds } from "@/lib/lesson-nav";
 import { getCourseCompletionState } from "@/lib/lesson-progress";
 import { loadLessonPageData, type LessonPageData } from "@/lib/lesson-progress-data";
+import { buttonClassName, cx } from "@/lib/ui-variants";
 import { getYouTubeEmbedUrl } from "@/lib/video";
 import { AssignmentForm } from "./assignment-form";
 import { CompleteLessonButton } from "./complete-lesson-button";
@@ -15,7 +21,7 @@ import { CompleteLessonButton } from "./complete-lesson-button";
 // практичне завдання (Епік 10).
 export const dynamic = "force-dynamic";
 
-const dateFormatter = new Intl.DateTimeFormat("uk-UA", { dateStyle: "long", timeStyle: "short" });
+const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "short" });
 
 // URL з контенту/матеріалів вводить адміністратор; усе, що не http(s) чи відносний шлях
 // (напр. javascript:), не робимо посиланням.
@@ -37,15 +43,18 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
   }
   if (result.type === "error") {
     return (
-      <main className="mx-auto w-full max-w-3xl px-4 py-12">
-        <h1 className="text-2xl font-semibold">Урок тимчасово недоступний</h1>
-        <p className="mt-2 text-sm text-muted">
-          Не вдалося завантажити урок. Спробуйте оновити сторінку пізніше.
-        </p>
-        <Link className="mt-4 inline-block text-brand underline" href="/dashboard">
-          До особистого кабінету
-        </Link>
-      </main>
+      <PageShell width="reading">
+        <EmptyState
+          title="This lesson is temporarily unavailable"
+          action={
+            <Link className={buttonClassName()} href="/dashboard">
+              Back to dashboard
+            </Link>
+          }
+        >
+          We could not load the lesson. Please refresh the page later.
+        </EmptyState>
+      </PageShell>
     );
   }
 
@@ -61,55 +70,50 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
   const lessonHref = (id: string) => `/courses/${courseId}/lessons/${id}`;
 
   return (
-    <main className="mx-auto grid w-full max-w-5xl gap-8 px-4 py-8 lg:grid-cols-[1fr_16rem]">
+    <PageShell width="wide" className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-12">
       <article className="min-w-0">
         <Breadcrumbs items={[{ label: data.course.title, href: `/courses/${courseId}` }, { label: data.module.title }, { label: data.lesson.title }]} />
 
-        <h1 className="mt-3 text-2xl font-semibold">{data.lesson.title}</h1>
+        <header className="mb-6 flex flex-col gap-3">
+          <p className="text-[11px] font-semibold uppercase leading-normal tracking-wide text-brand">{data.module.title}</p>
+          <h1 className="font-serif text-4xl leading-[1.15] text-foreground lg:text-[40px]">{data.lesson.title}</h1>
+        </header>
 
         {data.enrollmentStatus === "COMPLETED" && (
-          <p role="status" className="mt-4 rounded-control bg-success-soft px-3 py-2 text-sm text-green-800">
-            Курс завершено.{" "}
+          <Alert tone="success" className="mb-6">
+            Course completed.{" "}
             {data.certificateNumber && (
-              <Link className="underline" href={`/certificates/${data.certificateNumber}`}>
-                Переглянути сертифікат
+              <Link className="font-semibold underline" href={`/certificates/${data.certificateNumber}`}>
+                View certificate
               </Link>
             )}
-          </p>
+          </Alert>
         )}
 
-        <div className="mt-4">
-          <div className="flex justify-between text-sm">
-            <span>Прогрес курсу</span>
-            <span>{progressPercent}%</span>
+        <div className="mb-6">
+          <div className="mb-2 flex justify-between text-sm text-muted">
+            <span>Course progress</span>
+            <span className="font-semibold text-foreground">{progressPercent}%</span>
           </div>
-          <div
-            role="progressbar"
-            aria-label="Прогрес проходження курсу"
-            aria-valuenow={progressPercent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            className="mt-1 h-2 rounded-control bg-neutral-200"
-          >
-            <div className="h-2 rounded-control bg-brand" style={{ width: `${progressPercent}%` }} />
-          </div>
+          <ProgressBar label="Course completion progress" value={progressPercent} />
         </div>
 
-        <section className="mt-6">
+        <Panel className="p-6 lg:p-8">
           <LessonContent lesson={data.lesson} />
-        </section>
+        </Panel>
 
         {data.lesson.materials.length > 0 && (
-          <section className="mt-8">
-            <h2 className="text-lg font-semibold">Додаткові матеріали</h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+          <section className="mt-8" aria-labelledby="materials-heading">
+            <h2 id="materials-heading" className="font-serif text-2xl text-foreground">Additional materials</h2>
+            <ul className="mt-4 grid gap-3">
               {data.lesson.materials.map((material) => {
                 const href = safeHref(material.fileUrl);
                 const label = material.fileType ? `${material.title} (${material.fileType})` : material.title;
                 return (
-                  <li key={material.id}>
+                  <li key={material.id} className="flex items-center gap-3 rounded-card bg-white px-5 py-4 text-sm shadow-card">
+                    <FileText aria-hidden="true" className="size-5 shrink-0 text-brand" />
                     {href ? (
-                      <a className="text-brand underline" href={href} target="_blank" rel="noopener noreferrer" download>
+                      <a className="font-semibold text-foreground hover:text-brand" href={href} target="_blank" rel="noopener noreferrer" download>
                         {label}
                       </a>
                     ) : (
@@ -123,30 +127,30 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
         )}
 
         {data.assignments.map((assignment) => (
-          <section key={assignment.id} className="mt-8 rounded-control border border-line p-4">
-            <h2 className="text-lg font-semibold">Практичне завдання</h2>
-            <p className="mt-2 whitespace-pre-line text-sm">{assignment.taskText}</p>
+          <Panel key={assignment.id} className="mt-8 p-6">
+            <h2 className="font-serif text-2xl text-foreground">Assignment</h2>
+            <p className="mt-3 whitespace-pre-line text-sm leading-6 text-muted-strong">{assignment.taskText}</p>
             {assignment.lastSubmission && (
-              <p className="mt-3 text-sm text-muted-strong">
-                Статус:{" "}
-                <strong className={assignment.lastSubmission.status === "REVIEWED" ? "text-success" : "text-amber-800"}>
+              <p className="mt-4 text-sm text-muted">
+                Status:{" "}
+                <strong className={assignment.lastSubmission.status === "REVIEWED" ? "text-success" : "text-warning"}>
                   {SUBMISSION_STATUS_LABELS[assignment.lastSubmission.status]}
                 </strong>{" "}
-                (остання відповідь {dateFormatter.format(assignment.lastSubmission.submittedAt)})
+                (last answer {dateFormatter.format(assignment.lastSubmission.submittedAt)})
               </p>
             )}
             {isEnrolled ? (
               <AssignmentForm assignmentId={assignment.id} />
             ) : (
-              <p className="mt-3 text-sm text-muted">Надсилати відповіді можуть лише записані на курс.</p>
+              <p className="mt-3 text-sm text-muted">Only students enrolled in the course can submit answers.</p>
             )}
-          </section>
+          </Panel>
         ))}
 
-        <div className="mt-10 flex flex-wrap items-start justify-between gap-4 border-t border-line pt-6">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
           {prevLessonId ? (
-            <Link className="text-brand underline" href={lessonHref(prevLessonId)}>
-              ← Попередній урок
+            <Link className={buttonClassName({ variant: "secondary" })} href={lessonHref(prevLessonId)}>
+              ← Previous lesson
             </Link>
           ) : (
             <span />
@@ -154,11 +158,11 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
           {isEnrolled ? (
             <CompleteLessonButton courseId={courseId} lessonId={lessonId} isCompleted={completed.has(lessonId)} />
           ) : (
-            <p className="text-sm text-muted">Перегляд адміністратора: прогрес не зберігається.</p>
+            <p className="text-sm text-muted">Administrator preview: progress is not saved.</p>
           )}
           {nextLessonId ? (
-            <Link className="text-brand underline" href={lessonHref(nextLessonId)}>
-              Наступний урок →
+            <Link className={buttonClassName({ variant: "secondary" })} href={lessonHref(nextLessonId)}>
+              Next lesson →
             </Link>
           ) : (
             <span />
@@ -166,39 +170,63 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
         </div>
       </article>
 
-      <aside aria-label="Зміст курсу" className="text-sm">
-        <h2 className="font-semibold">Зміст курсу</h2>
-        <ol className="mt-2 space-y-3">
-          {data.outline.map((module) => (
-            <li key={module.id}>
-              <p className="font-medium">{module.title}</p>
-              <ol className="mt-1 space-y-1">
-                {module.lessons.map((lesson) => (
-                  <li key={lesson.id}>
-                    <Link
-                      href={lessonHref(lesson.id)}
-                      aria-current={lesson.id === lessonId ? "page" : undefined}
-                      className={lesson.id === lessonId ? "font-semibold" : "text-brand underline"}
-                    >
-                      {completed.has(lesson.id) ? "✓ " : ""}
-                      {lesson.title}
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-              {module.hasTest && (
-                <Link
-                  className="mt-1 inline-block text-brand underline"
-                  href={`/courses/${courseId}/modules/${module.id}/test`}
-                >
-                  Пройти тест модуля
-                </Link>
-              )}
-            </li>
-          ))}
-        </ol>
+      <aside aria-label="Course contents" className="lg:sticky lg:top-6">
+        <Panel as="div" className="p-5">
+          <h2 className="font-serif text-2xl text-foreground">Course contents</h2>
+          <ol className="mt-4 space-y-5">
+            {data.outline.map((module) => (
+              <li key={module.id}>
+                <p className="text-[13px] font-semibold text-foreground">{module.title}</p>
+                <ol className="mt-2 space-y-1">
+                  {module.lessons.map((lesson) => {
+                    const current = lesson.id === lessonId;
+                    const done = completed.has(lesson.id);
+                    return (
+                      <li key={lesson.id}>
+                        <Link
+                          href={lessonHref(lesson.id)}
+                          aria-current={current ? "page" : undefined}
+                          className={cx(
+                            "flex items-start gap-2.5 rounded-control px-3 py-2 text-[13px] leading-normal",
+                            current ? "bg-brand-soft font-semibold text-brand" : "text-muted-strong hover:bg-surface-muted",
+                          )}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={cx(
+                              "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border",
+                              done ? "border-success bg-success text-white" : "border-line-strong",
+                            )}
+                          >
+                            {done && <Check className="size-3" strokeWidth={3} />}
+                          </span>
+                          <span>
+                            {done ? <span className="sr-only">Completed: </span> : null}
+                            {lesson.title}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+                {module.hasTest && (
+                  <Link
+                    className={cx(buttonClassName({ variant: "secondary", size: "sm" }), "mt-2")}
+                    href={`/courses/${courseId}/modules/${module.id}/test`}
+                  >
+                    Take the module test
+                    <ArrowRight aria-hidden="true" className="size-3.5" />
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ol>
+          <Link className="mt-5 flex items-center gap-2 text-[13px] font-semibold text-brand hover:text-brand-strong" href={`/courses/${courseId}`}>
+            <ArrowLeft aria-hidden="true" className="size-4" /> Course page
+          </Link>
+        </Panel>
       </aside>
-    </main>
+    </PageShell>
   );
 }
 
@@ -216,16 +244,16 @@ function LessonContent({ lesson }: { lesson: LessonPageData["lesson"] }) {
         />
       );
     }
-    return <ExternalLink url={lesson.content} label="Відкрити відео" />;
+    return <ExternalLink url={lesson.content} label="Open video" />;
   }
 
   if (lesson.contentType === "PRESENTATION") {
-    return <ExternalLink url={lesson.content} label="Відкрити презентацію" />;
+    return <ExternalLink url={lesson.content} label="Open presentation" />;
   }
 
   const paragraphs = lesson.content.split(/\n\s*\n/).filter((paragraph) => paragraph.trim() !== "");
   return (
-    <div className="space-y-4 leading-relaxed">
+    <div className="space-y-5 text-[17px] leading-8 text-foreground">
       {paragraphs.map((paragraph, index) => (
         <p key={index} className="whitespace-pre-line">
           {paragraph.trim()}
@@ -238,10 +266,10 @@ function LessonContent({ lesson }: { lesson: LessonPageData["lesson"] }) {
 function ExternalLink({ url, label }: { url: string; label: string }) {
   const href = safeHref(url);
   if (!href) {
-    return <p className="text-sm text-muted">Матеріал недоступний: некоректне посилання.</p>;
+    return <p className="text-sm text-muted">This material is unavailable: the link is invalid.</p>;
   }
   return (
-    <a className="text-brand underline" href={href} target="_blank" rel="noopener noreferrer">
+    <a className={buttonClassName()} href={href} target="_blank" rel="noopener noreferrer">
       {label}
     </a>
   );
