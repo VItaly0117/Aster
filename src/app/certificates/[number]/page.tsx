@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { isValidCertificateNumberFormat } from "@/lib/certificate-format";
 import { prisma } from "@/lib/prisma";
 import { SITE_NAME } from "@/lib/site-config";
+import { Sparkles } from "lucide-react";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageShell } from "@/components/ui/page";
 import { PrintButton } from "./print-button";
 
 // Публічна сторінка перевірки сертифіката — Епік 11 (docs/07-task-backlog.md).
@@ -54,12 +57,11 @@ export default async function CertificatePage({ params }: PageProps<"/certificat
   }
   if (result.type === "error") {
     return (
-      <main className="mx-auto w-full max-w-2xl px-4 py-12">
-        <h1 className="text-2xl font-semibold">Certificate verification</h1>
-        <p className="mt-2 text-sm text-muted">
+      <PageShell width="reading">
+        <EmptyState title="Certificate verification">
           We could not verify the certificate. Please refresh the page later.
-        </p>
-      </main>
+        </EmptyState>
+      </PageShell>
     );
   }
 
@@ -67,30 +69,41 @@ export default async function CertificatePage({ params }: PageProps<"/certificat
   const fullName = `${certificate.user.firstName} ${certificate.user.lastName}`;
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-12 print:max-w-none print:p-0">
-      {/* Друкуємо лише сам сертифікат: шапку сайту ховаємо. */}
-      <style>{"@media print { body > header { display: none; } }"}</style>
-      <section className="rounded-control border-4 border-double border-neutral-400 px-8 py-12 text-center print:border-neutral-800">
-        <p className="text-sm uppercase tracking-widest text-muted">{SITE_NAME}</p>
-        <h1 className="mt-4 text-3xl font-semibold">Certificate</h1>
-        <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed">
-          This certificate confirms that <strong>{fullName}</strong> has successfully completed the course{" "}
-          <strong>“{certificate.course.title}”</strong>
-        </p>
-        <dl className="mt-10 flex flex-wrap justify-center gap-x-12 gap-y-4 text-sm">
-          <div>
-            <dt className="text-muted">Certificate number</dt>
-            <dd className="mt-1 font-mono">{certificate.certificateNumber}</dd>
-          </div>
-          <div>
-            <dt className="text-muted">Date of issue</dt>
-            <dd className="mt-1">{dateFormatter.format(certificate.issuedAt)}</dd>
-          </div>
-        </dl>
+    <PageShell width="reading" className="print:max-w-none print:p-0">
+      {/* Друкуємо лише сам сертифікат: шапку й футер сайту ховаємо. */}
+      <style>{"@media print { body > header, body > footer { display: none; } }"}</style>
+      <section className="rounded-panel bg-white p-3 shadow-float print:shadow-none">
+        <div className="rounded-[24px] border-2 border-brand px-6 py-14 text-center sm:px-14">
+          <span aria-hidden="true" className="mx-auto flex size-12 items-center justify-center rounded-[14px] bg-brand text-white">
+            <Sparkles className="size-6" strokeWidth={1.75} />
+          </span>
+          <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">{SITE_NAME}</p>
+          <h1 className="mt-6 font-serif text-5xl leading-[1.1] text-foreground">Certificate</h1>
+          <p className="mx-auto mt-10 max-w-xl text-lg leading-relaxed text-muted-strong">
+            This certificate confirms that
+          </p>
+          <p className="mt-3 font-serif text-4xl text-brand">{fullName}</p>
+          <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-muted-strong">
+            has successfully completed the course
+          </p>
+          <p className="mx-auto mt-3 max-w-xl font-serif text-2xl leading-[1.3] text-foreground">
+            <strong className="font-normal">“{certificate.course.title}”</strong>
+          </p>
+          <dl className="mt-12 flex flex-wrap justify-center gap-x-14 gap-y-5 border-t border-line pt-8 text-sm">
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-muted">Certificate number</dt>
+              <dd className="mt-1 font-mono text-foreground">{certificate.certificateNumber}</dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-muted">Date of issue</dt>
+              <dd className="mt-1 text-foreground">{dateFormatter.format(certificate.issuedAt)}</dd>
+            </div>
+          </dl>
+        </div>
       </section>
       <div className="mt-6 flex justify-center">
         <PrintButton />
       </div>
-    </main>
+    </PageShell>
   );
 }

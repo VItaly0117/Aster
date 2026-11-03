@@ -30,10 +30,10 @@ export default async function DeleteLessonPage({ params }: PageProps<"/admin/cou
   }
   return (
     <main className="max-w-2xl">
-      <Link href={`/admin/courses/${courseId}/content/lessons/${lessonId}`} className="text-sm text-brand underline">
+      <Link href={`/admin/courses/${courseId}/content/lessons/${lessonId}`} className="text-sm text-brand font-semibold hover:text-brand-strong">
         ← Back to lesson
       </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Delete lesson “{data.lesson.title}”?</h1>
+      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">Delete lesson “{data.lesson.title}”?</h1>
       <DeleteImpact
         kind="lesson"
         courseId={courseId}

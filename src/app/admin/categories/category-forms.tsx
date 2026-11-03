@@ -4,8 +4,9 @@ import { useActionState } from "react";
 import { dangerButtonClassName, FormMessage, primaryButtonClassName, secondaryButtonClassName } from "@/components/admin/fields";
 import { INITIAL_ADMIN_FORM_STATE } from "@/lib/admin-form-state";
 import { deleteCategoryAction, saveCategoryAction } from "./actions";
+import { ADMIN_INPUT } from "@/lib/admin-styles";
 
-const inputClassName = "rounded-control border border-line-strong px-3 py-1.5 text-sm";
+const inputClassName = ADMIN_INPUT;
 
 export function NewCategoryForm() {
   const [state, formAction, isPending] = useActionState(saveCategoryAction, INITIAL_ADMIN_FORM_STATE);

@@ -3,13 +3,15 @@ import { buildSubmissionListHref, parseSubmissionListParams, SUBMISSION_STATUS_L
 import { loadSubmissionList } from "@/lib/assignment-review-data";
 import { requireAdmin } from "@/lib/auth-guards";
 import { SubmissionStatusBadge } from "./status-badge";
+import { ADMIN_BUTTON, ADMIN_INPUT } from "@/lib/admin-styles";
+import { Pagination } from "@/components/ui/pagination";
 
 // Адмін-панель: відповіді на практичні завдання (ТЗ, розділ 14). Фільтри й сторінка — у
 // GET-параметрах; позначка «Перевірено» — на сторінці відповіді (Server Action).
 export const dynamic = "force-dynamic";
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
-const inputClassName = "rounded-control border border-line-strong px-3 py-2 text-sm";
+const inputClassName = ADMIN_INPUT;
 
 export default async function AdminAssignmentsPage({ searchParams }: PageProps<"/admin/assignments">) {
   await requireAdmin();
@@ -19,7 +21,7 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
 
   return (
     <main>
-      <h1 className="text-2xl font-semibold">Assignments</h1>
+      <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Assignments</h1>
 
       <form action="/admin/assignments" method="get" className="mt-4 flex flex-wrap items-end gap-3">
         <label className="flex flex-col text-sm">
@@ -39,11 +41,11 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
             <option value="REVIEWED">{SUBMISSION_STATUS_LABELS.REVIEWED}</option>
           </select>
         </label>
-        <button type="submit" className="rounded-control bg-brand px-4 py-2 text-sm font-medium text-white">
+        <button type="submit" className={ADMIN_BUTTON}>
           Apply
         </button>
         {hasFilters && (
-          <Link href="/admin/assignments" className="py-2 text-sm text-brand underline">
+          <Link href="/admin/assignments" className="py-2 text-sm text-brand font-semibold hover:text-brand-strong">
             Reset filters
           </Link>
         )}
@@ -54,33 +56,33 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
       ) : submissions.length === 0 ? (
         <p className="mt-6 text-sm text-muted">{hasFilters ? "No answers match these filters." : "Students have not submitted any answers yet."}</p>
       ) : (
-        <div className="mt-6 overflow-x-auto">
+        <div className="mt-6 overflow-x-auto rounded-card bg-white shadow-card">
           <p className="mb-2 text-sm text-muted">Found: {window.totalItems}</p>
-          <table className="w-full min-w-[40rem] text-left text-sm">
-            <thead className="border-b border-line text-muted">
+          <table className="w-full min-w-[40rem] text-left text-sm [&_td:first-child]:min-w-[14rem] [&_td:not(:first-child)]:whitespace-nowrap [&_th]:whitespace-nowrap">
+            <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted">
               <tr>
-                <th className="py-2 pr-3 font-medium">Student</th>
-                <th className="py-2 pr-3 font-medium">Course and lesson</th>
-                <th className="py-2 pr-3 font-medium">Submitted</th>
-                <th className="py-2 pr-3 font-medium">Status</th>
-                <th className="py-2 font-medium">Actions</th>
+                <th className="px-3 py-3 font-semibold">Student</th>
+                <th className="px-3 py-3 font-semibold">Course and lesson</th>
+                <th className="px-3 py-3 font-semibold">Submitted</th>
+                <th className="px-3 py-3 font-semibold">Status</th>
+                <th className="px-3 py-3 font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody>
               {submissions.map((submission) => (
-                <tr key={submission.id} className="border-b border-line-soft align-top">
-                  <td className="py-2 pr-3">
+                <tr key={submission.id} className="border-b border-line-soft align-top last:border-0">
+                  <td className="px-3 py-3">
                     <p className="font-medium">{submission.user.firstName} {submission.user.lastName}</p>
                     <p className="text-muted">{submission.user.email}</p>
                   </td>
-                  <td className="py-2 pr-3">
+                  <td className="px-3 py-3">
                     <p>{submission.assignment.lesson.module.course.title}</p>
                     <p className="text-muted">{submission.assignment.lesson.title}</p>
                   </td>
-                  <td className="py-2 pr-3 text-muted">{dateFormatter.format(submission.submittedAt)}</td>
-                  <td className="py-2 pr-3"><SubmissionStatusBadge status={submission.status} /></td>
-                  <td className="py-2">
-                    <Link className="text-brand underline" href={`/admin/assignments/${submission.id}`}>
+                  <td className="px-3 py-3 text-muted">{dateFormatter.format(submission.submittedAt)}</td>
+                  <td className="px-3 py-3"><SubmissionStatusBadge status={submission.status} /></td>
+                  <td className="px-3 py-3">
+                    <Link className="text-brand font-semibold hover:text-brand-strong" href={`/admin/assignments/${submission.id}`}>
                       View
                     </Link>
                   </td>
@@ -91,13 +93,7 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
         </div>
       )}
 
-      {window.totalPages > 1 && (
-        <nav aria-label="Answer pages" className="mt-6 flex items-center gap-4 text-sm">
-          {window.hasPrev && <Link className="text-brand underline" href={buildSubmissionListHref(filters, window.page - 1)}>← Previous</Link>}
-          <span>Page {window.page} of {window.totalPages}</span>
-          {window.hasNext && <Link className="text-brand underline" href={buildSubmissionListHref(filters, window.page + 1)}>Next →</Link>}
-        </nav>
-      )}
+      <Pagination buildHref={(p) => buildSubmissionListHref(filters, p)} label="Answer pages" page={window.page} totalPages={window.totalPages} className="mt-6" />
     </main>
   );
 }

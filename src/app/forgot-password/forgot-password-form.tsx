@@ -60,13 +60,13 @@ export function ForgotPasswordForm() {
         </button>
       </form>
       {result && (
-        <div className="mt-6 rounded-control bg-surface-muted px-3 py-3 text-sm">
+        <div className="mt-6 rounded-control bg-brand-soft px-4 py-3 text-sm text-foreground">
           <p>{result.message}</p>
           {/* Навчальна версія: посилання показується на екрані замість листа на пошту. */}
           {result.resetUrl && (
             <p className="mt-2 break-all">
               Link (shown here instead of an email):{" "}
-              <a className="text-brand underline" href={result.resetUrl}>
+              <a className="font-semibold text-brand underline" href={result.resetUrl}>
                 {result.resetUrl}
               </a>
             </p>

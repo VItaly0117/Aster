@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 test("головна: бренд Aster, hero і картки курсів", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Aster/);
-  await expect(page.locator("header").getByRole("link", { name: "Aster, home" })).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("link", { name: "Aster, home" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Curiosity opens a world of possibility.");
 
   // Картки беруться з БД (сід): перша веде на сторінку курсу.

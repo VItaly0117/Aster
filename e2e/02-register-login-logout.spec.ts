@@ -18,13 +18,13 @@ test("реєстрація, вхід і вихід нового студента
   await page.locator("main button[type=submit]").click();
 
   await expect(page).toHaveURL(/\/dashboard/);
-  await expect(page.locator("header")).toContainText("Olena");
+  await expect(page.getByRole("banner")).toContainText("Olena");
 
   await logoutViaHeader(page);
   await page.goto("/dashboard");
   await expect(page).toHaveURL(/\/login\?callbackUrl=%2Fdashboard/);
 
   await loginViaForm(page, email, E2E_PASSWORD);
-  await expect(page.locator("header")).toContainText("Olena");
+  await expect(page.getByRole("banner")).toContainText("Olena");
   await logoutViaHeader(page);
 });

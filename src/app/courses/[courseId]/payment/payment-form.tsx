@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useToast } from "@/components/toast-provider";
+import { FIELD_CONTROL_CLASS, FIELD_HINT_CLASS, FIELD_LABEL_CLASS } from "@/lib/field-styles";
+import { alertClassName, buttonClassName } from "@/lib/ui-variants";
 
 export function DemoPaymentForm({ courseId }: { courseId: string }) {
   const [pending, setPending] = useState(false);
@@ -20,11 +22,24 @@ export function DemoPaymentForm({ courseId }: { courseId: string }) {
       notify("We could not complete the demo payment.", "error");
     } finally { setPending(false); }
   }
-  if (success) return <section className="mt-6" role="status"><h2 className="text-2xl font-semibold">Demo payment successful</h2><p className="my-4">You are enrolled in the course. No real money was charged.</p><Link className="rounded-control bg-brand-strong px-4 py-3 text-white" href="/dashboard">Go to my courses</Link></section>;
-  return <form onSubmit={submit} className="grid gap-4">
-    <label className="grid gap-1">Demo card<input aria-describedby="demo-card-help" className="rounded-control border p-3" value="DEMO •••• •••• 0000" disabled readOnly /></label>
-    <p id="demo-card-help" className="text-sm">The card details are fixed and are not sent anywhere.</p>
-    {error && <p role="alert">{error}</p>}
-    <button disabled={pending} className="rounded-control bg-brand-strong px-4 py-3 text-white disabled:opacity-60">{pending ? "Processing…" : "Pay (demo)"}</button>
-  </form>;
+  if (success) {
+    return (
+      <section role="status" className="text-center">
+        <h2 className="font-serif text-3xl text-foreground">Demo payment successful</h2>
+        <p className="my-4 text-sm text-muted">You are enrolled in the course. No real money was charged.</p>
+        <Link className={buttonClassName({ size: "lg" })} href="/dashboard">Go to my courses</Link>
+      </section>
+    );
+  }
+  return (
+    <form onSubmit={submit} className="grid gap-4">
+      <label className="grid gap-1.5">
+        <span className={FIELD_LABEL_CLASS}>Demo card</span>
+        <input aria-describedby="demo-card-help" className={FIELD_CONTROL_CLASS} value="DEMO •••• •••• 0000" disabled readOnly />
+      </label>
+      <p id="demo-card-help" className={FIELD_HINT_CLASS}>The card details are fixed and are not sent anywhere.</p>
+      {error && <p role="alert" className={alertClassName("danger")}>{error}</p>}
+      <button disabled={pending} className={buttonClassName({ size: "lg", fullWidth: true })} type="submit">{pending ? "Processing…" : "Pay (demo)"}</button>
+    </form>
+  );
 }

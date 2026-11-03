@@ -14,9 +14,9 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cx("rounded-card border border-dashed border-line-strong px-6 py-10 text-center", className)}>
-      <p className="font-semibold">{title}</p>
-      {children ? <div className="mt-2 text-sm text-muted-strong">{children}</div> : null}
+    <div className={cx("rounded-card border border-dashed border-line-strong bg-white px-6 py-12 text-center", className)}>
+      <p className="font-serif text-xl text-foreground">{title}</p>
+      {children ? <div className="mt-2 text-sm text-muted">{children}</div> : null}
       {action ? <div className="mt-4">{action}</div> : null}
     </div>
   );

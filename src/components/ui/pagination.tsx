@@ -5,7 +5,7 @@ import { cx } from "@/lib/ui-variants";
 // Спільна пагінація: стала кількість елементів (7), «Назад/Далі», aria-current на поточній сторінці.
 // Посилання будує викликач (buildHref), тож компонент не знає ні про фільтри, ні про GET-параметри.
 
-const itemClassName = "inline-flex min-w-9 items-center justify-center rounded-control border px-2 py-1 text-sm";
+const itemClassName = "inline-flex h-9 min-w-9 items-center justify-center rounded-full border px-3 text-[13px] font-semibold";
 
 export function Pagination({
   page,
@@ -30,11 +30,11 @@ export function Pagination({
   return (
     <nav aria-label={label} className={cx("mt-6 flex flex-wrap items-center gap-1", className)}>
       {hasPrev ? (
-        <Link className={cx(itemClassName, "border-line-strong hover:bg-surface-muted")} href={buildHref(page - 1)} rel="prev">
+        <Link className={cx(itemClassName, "border-line bg-white text-foreground hover:border-brand hover:text-brand")} href={buildHref(page - 1)} rel="prev">
           ← Previous
         </Link>
       ) : (
-        <span className={cx(itemClassName, "border-line text-muted")} aria-disabled="true">
+        <span className={cx(itemClassName, "border-line bg-surface-muted text-muted")} aria-disabled="true">
           ← Previous
         </span>
       )}
@@ -44,21 +44,21 @@ export function Pagination({
             …
           </span>
         ) : item === page ? (
-          <span key={item} aria-current="page" className={cx(itemClassName, "border-brand bg-brand font-medium text-white")}>
+          <span key={item} aria-current="page" className={cx(itemClassName, "border-brand bg-brand text-white")}>
             {item}
           </span>
         ) : (
-          <Link key={item} className={cx(itemClassName, "border-line-strong hover:bg-surface-muted")} href={buildHref(item)} aria-label={`Page ${item}`}>
+          <Link key={item} className={cx(itemClassName, "border-line bg-white text-foreground hover:border-brand hover:text-brand")} href={buildHref(item)} aria-label={`Page ${item}`}>
             {item}
           </Link>
         ),
       )}
       {hasNext ? (
-        <Link className={cx(itemClassName, "border-line-strong hover:bg-surface-muted")} href={buildHref(page + 1)} rel="next">
+        <Link className={cx(itemClassName, "border-line bg-white text-foreground hover:border-brand hover:text-brand")} href={buildHref(page + 1)} rel="next">
           Next →
         </Link>
       ) : (
-        <span className={cx(itemClassName, "border-line text-muted")} aria-disabled="true">
+        <span className={cx(itemClassName, "border-line bg-surface-muted text-muted")} aria-disabled="true">
           Next →
         </span>
       )}

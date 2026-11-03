@@ -21,7 +21,7 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
 
   return (
     <main className="space-y-8">
-      <Link className="text-sm text-brand underline" href={`/admin/users?q=${encodeURIComponent(user.email)}`}>
+      <Link className="text-sm text-brand font-semibold hover:text-brand-strong" href={`/admin/users?q=${encodeURIComponent(user.email)}`}>
         ← Back to users
       </Link>
       <section className="flex flex-wrap items-center gap-4">
@@ -30,7 +30,7 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
           <img src={user.avatarUrl} alt="" className="h-16 w-16 rounded-full object-cover" />
         )}
         <div>
-          <h1 className="text-2xl font-semibold">{user.firstName} {user.lastName}</h1>
+          <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">{user.firstName} {user.lastName}</h1>
           <p className="text-muted-strong">{user.email}</p>
           <p className="text-sm text-muted">
             {user.role === "ADMIN" ? "Administrator" : "Student"} · {user.isBlocked ? "Blocked" : "Active"} · registered {dateFormatter.format(user.createdAt)}
@@ -47,7 +47,7 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
           ["Assignment answers", user._count.assignmentAnswers],
           ["Reviews", user._count.reviews],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-control border border-line p-3">
+          <div key={label} className="rounded-card bg-white shadow-card p-3">
             <dt className="text-muted">{label}</dt>
             <dd className="text-xl font-semibold">{value}</dd>
           </div>
@@ -55,14 +55,14 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
       </dl>
 
       <section>
-        <h2 className="text-lg font-semibold">Courses</h2>
+        <h2 className="font-serif text-2xl text-foreground">Courses</h2>
         {user.enrollments.length === 0 ? (
           <p className="mt-2 text-sm text-muted">This user is not enrolled in any courses yet.</p>
         ) : (
           <ul className="mt-2 divide-y divide-line-soft text-sm">
             {user.enrollments.map((enrollment) => (
               <li key={enrollment.course.id} className="flex flex-wrap justify-between gap-2 py-2">
-                <Link className="text-brand underline" href={`/courses/${enrollment.course.id}`}>{enrollment.course.title}</Link>
+                <Link className="text-brand font-semibold hover:text-brand-strong" href={`/courses/${enrollment.course.id}`}>{enrollment.course.title}</Link>
                 <span className="text-muted-strong">
                   {enrollment.status === "COMPLETED" ? "Completed" : "Learning"} · {percentByCourse.get(enrollment.course.id) ?? 0}% · of {dateFormatter.format(enrollment.enrolledAt)}{enrollment.paymentStatus === "DEMO_PAID" ? " · demo payment" : ""}
                 </span>
@@ -73,14 +73,14 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold">Certificates</h2>
+        <h2 className="font-serif text-2xl text-foreground">Certificates</h2>
         {user.certificates.length === 0 ? (
           <p className="mt-2 text-sm text-muted">No certificates.</p>
         ) : (
           <ul className="mt-2 space-y-1 text-sm">
             {user.certificates.map((certificate) => (
               <li key={certificate.certificateNumber}>
-                <Link className="text-brand underline" href={`/certificates/${certificate.certificateNumber}`}>
+                <Link className="text-brand font-semibold hover:text-brand-strong" href={`/certificates/${certificate.certificateNumber}`}>
                   {certificate.certificateNumber}
                 </Link>{" "}
                 — {certificate.course.title}, {dateFormatter.format(certificate.issuedAt)}

@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { MAX_SUBMISSION_LENGTH, validateSubmission } from "@/lib/assignments";
+import { FIELD_CONTROL_CLASS, FIELD_LABEL_CLASS } from "@/lib/field-styles";
+import { buttonClassName } from "@/lib/ui-variants";
 
 const VALIDATION_MESSAGES = {
   empty: "The answer cannot be empty",
@@ -48,14 +50,14 @@ export function AssignmentForm({ assignmentId }: { assignmentId: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-3 space-y-2">
+    <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-3">
       <label className="block">
-        <span className="text-sm font-medium">Your answer</span>
+        <span className={FIELD_LABEL_CLASS}>Your answer</span>
         <textarea
           name="answerText"
           rows={6}
           maxLength={MAX_SUBMISSION_LENGTH}
-          className="mt-1 block w-full rounded-control border border-line-strong px-3 py-2 font-mono text-sm"
+          className={`mt-1.5 font-mono ${FIELD_CONTROL_CLASS}`}
         />
       </label>
       {error && (
@@ -71,7 +73,7 @@ export function AssignmentForm({ assignmentId }: { assignmentId: string }) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="rounded-control bg-brand px-4 py-2 font-medium text-white disabled:opacity-60"
+        className={buttonClassName()}
       >
         {isSubmitting ? "Submitting..." : "Submit"}
       </button>

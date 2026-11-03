@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { effectivePrice } from "@/lib/catalog";
 import { ImagePlaceholder } from "./image-placeholder";
+import type { CourseFilterInput } from "@/lib/catalog";
 import type { HomeCourse } from "@/lib/home-data";
 
 function formatMoney(amount: number): string {
@@ -14,7 +15,7 @@ function formatHours(hours: number): string {
 
 // Картка курсу з макета «Aster · Home». Увесь блок клікабельний через розтягнуте посилання на заголовку,
 // тож для скрінрідера це одне посилання з назвою курсу.
-export function CourseTile({ course }: { course: HomeCourse }) {
+export function CourseTile({ course, headingLevel: Heading = "h3" }: { course: HomeCourse; headingLevel?: "h2" | "h3" }) {
   const cover = course.imageUrl?.trim() || null;
   const actualPrice = effectivePrice(course);
   const isFree = actualPrice === 0;
@@ -51,11 +52,11 @@ export function CourseTile({ course }: { course: HomeCourse }) {
             {course.categoryName}
           </span>
         )}
-        <h3 className="min-h-14 font-serif text-[23px] leading-[1.2] text-foreground">
+        <Heading className="min-h-14 font-serif text-[23px] leading-[1.2] text-foreground">
           <Link href={`/courses/${course.id}`} className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-brand">
             {course.title}
           </Link>
-        </h3>
+        </Heading>
         {course.instructorName && <p className="text-[13px] text-muted">{course.instructorName}</p>}
         <div className="flex items-center justify-between gap-3">
           <p className="text-xs text-muted">{formatHours(course.durationHours)}</p>
@@ -75,4 +76,20 @@ export function CourseTile({ course }: { course: HomeCourse }) {
       </div>
     </article>
   );
+}
+
+/** Перетворює рядок каталогу (CourseFilterInput) на дані картки; так само вигляд мають курси на головній. */
+export function toTileCourse(course: CourseFilterInput): HomeCourse {
+  return {
+    id: course.id,
+    title: course.title,
+    imageUrl: course.imageUrl ?? null,
+    categoryName: course.categoryName,
+    instructorName: course.instructorName,
+    durationHours: course.durationHours,
+    price: course.price,
+    discountPrice: course.discountPrice ?? null,
+    ratingAvg: course.ratingAvg,
+    ratingCount: course.ratingCount ?? 0,
+  };
 }

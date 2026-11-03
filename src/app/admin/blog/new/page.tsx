@@ -1,8 +1,17 @@
 import Link from "next/link";
+import { Alert } from "@/components/ui/alert";
+import { PageHeading, Panel } from "@/components/ui/page";
 import { requireAdmin } from "@/lib/auth-guards";
 import { PostForm } from "../post-form";
 export const dynamic = "force-dynamic";
 export default async function NewPostPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   await requireAdmin();
-  return <main className="mx-auto max-w-3xl px-4 py-10"><Link className="underline" href="/admin/blog">Back to list</Link><h1 className="text-3xl font-semibold">New article</h1>{(await searchParams).error && <p role="alert">Check the title, text and category.</p>}<PostForm /></main>;
+  return (
+    <main className="max-w-3xl">
+      <Link className="text-sm font-semibold text-brand hover:text-brand-strong" href="/admin/blog">← Back to list</Link>
+      <PageHeading className="mt-3" title="New article" />
+      {(await searchParams).error && <Alert tone="danger" className="mb-4">Check the title, text and category.</Alert>}
+      <Panel className="p-6 lg:p-8"><PostForm /></Panel>
+    </main>
+  );
 }
