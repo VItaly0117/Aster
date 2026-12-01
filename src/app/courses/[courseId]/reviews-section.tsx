@@ -13,6 +13,7 @@ import { saveReview } from "./review-actions";
 const REVIEW_ERRORS: Record<string, string> = {
   invalid: "Choose a rating from 1 to 5 and write up to 2,000 characters.",
   forbidden: "Only students enrolled in the course can leave a review.",
+  no_progress: "Complete at least one lesson of the course before leaving a review.",
   rate_limited: "Too many attempts to save a review. Please try again later.",
 };
 
@@ -26,8 +27,9 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-export async function ReviewsSection({ courseId, user, enrolled, page, status }: {
-  courseId: string; user: { id: string; role: string } | null; enrolled: boolean; page: number; status?: string;
+export async function ReviewsSection({ courseId, user, enrolled, canReview, firstLessonHref, page, status }: {
+  courseId: string; user: { id: string; role: string } | null; enrolled: boolean; canReview: boolean;
+  firstLessonHref: string | null; page: number; status?: string;
 }) {
   const reviews = await (async () => {
     try { return await prisma.review.findMany({ where: { courseId }, include: { user: { select: { firstName: true, lastName: true } } }, orderBy: [{ createdAt: "desc" }, { id: "asc" }] }); }
@@ -61,9 +63,19 @@ export async function ReviewsSection({ courseId, user, enrolled, page, status }:
       {!user ? (
         <Link className={`${buttonClassName({ variant: "secondary" })} w-fit`} href={loginHref}>Log in to leave a review</Link>
       ) : !enrolled ? (
-        <p className="text-sm text-muted">Enroll in the course</p>
+        <p className="text-sm text-muted">Enroll in the course to leave a review.</p>
       ) : user.role !== "STUDENT" ? (
         <p className="text-sm text-muted">Reviews are left by students of the course.</p>
+      ) : !canReview ? (
+        <p className="text-sm text-muted">
+          You can leave a review after completing at least one lesson.
+          {firstLessonHref && (
+            <>
+              {" "}
+              <Link className="font-semibold text-foreground underline underline-offset-4" href={firstLessonHref}>Start learning</Link>
+            </>
+          )}
+        </p>
       ) : (
         <Panel as="div" className="p-5">
           <form action={saveReview} className="grid max-w-xl gap-4">

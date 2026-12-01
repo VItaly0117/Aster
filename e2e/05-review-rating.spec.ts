@@ -1,13 +1,15 @@
 import { expect, test } from "@playwright/test";
 import { STUDENT_STATE } from "./helpers/accounts";
-import { createCourse, db, demoStudentId, enroll } from "./helpers/db";
+import { completeLesson, createCourse, db, demoStudentId, enroll } from "./helpers/db";
 
 test.use({ storageState: STUDENT_STATE });
 
-// 5. Записаний студент залишає відгук — рейтинг курсу оновлюється.
-test("відгук записаного студента оновлює рейтинг", async ({ page }) => {
+// 5. Студент, що пройшов частину курсу, залишає відгук — рейтинг курсу оновлюється.
+test("відгук студента з пройденим уроком оновлює рейтинг", async ({ page }) => {
   const course = await createCourse();
-  await enroll(await demoStudentId(), course.id);
+  const studentId = await demoStudentId();
+  await enroll(studentId, course.id);
+  await completeLesson(studentId, course.lessonIds[0]);
 
   await page.goto(`/courses/${course.id}`);
   await page.locator("select[name=rating]").selectOption("4");
@@ -21,4 +23,18 @@ test("відгук записаного студента оновлює рейт
   await page.reload();
   await expect(page.locator("main")).toContainText("4.0 / 5 (1 review)");
   await expect(page.locator("main")).toContainText("Useful course, everything is clear.");
+});
+
+// ТЗ, розділ 16: відгук — лише «після завершення або проходження частини курсу».
+test("записаний студент без пройдених уроків не може залишити відгук", async ({ page }) => {
+  const course = await createCourse();
+  await enroll(await demoStudentId(), course.id);
+
+  await page.goto(`/courses/${course.id}`);
+  await expect(page.locator("#reviews")).toContainText("You can leave a review after completing at least one lesson.");
+  await expect(page.locator("select[name=rating]")).toHaveCount(0);
+  await expect(page.locator("#reviews").getByRole("link", { name: "Start learning" })).toHaveAttribute(
+    "href",
+    `/courses/${course.id}/lessons/${course.lessonIds[0]}`,
+  );
 });

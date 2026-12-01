@@ -99,3 +99,7 @@ export async function demoStudentId(): Promise<string> {
 export async function enroll(userId: string, courseId: string) {
   await db.enrollment.create({ data: { userId, courseId } });
 }
+
+export async function completeLesson(userId: string, lessonId: string) {
+  await db.lessonCompletion.create({ data: { userId, lessonId } });
+}
