@@ -65,8 +65,9 @@ export default async function AdminDashboardPage() {
           {stats.topCourses.length === 0 ? (
             <p className="mt-3 text-sm text-muted">There are no course enrollments yet.</p>
           ) : (
-            <table className="mt-3 w-full text-left text-sm [&_td:first-child]:min-w-[14rem] [&_td:not(:first-child)]:whitespace-nowrap [&_th]:whitespace-nowrap">
-              <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted">
+            <div className="mt-3 overflow-x-auto rounded-card bg-white shadow-card">
+            <table className="w-full text-left text-sm [&_th]:whitespace-nowrap">
+              <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted-strong">
                 <tr>
                   <th className="px-3 py-3 pr-2 font-semibold">#</th>
                   <th className="px-3 py-3 pr-2 font-semibold">Course</th>
@@ -87,6 +88,7 @@ export default async function AdminDashboardPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
 

@@ -293,7 +293,7 @@ export default async function Home() {
                   <CircleCheck className="size-[22px] shrink-0 text-brand" aria-hidden="true" />
                   <div className="flex flex-col gap-1">
                     <p className="text-sm font-semibold leading-normal text-foreground">{benefit.title}</p>
-                    <p className="text-[13px] leading-normal text-muted">{benefit.text}</p>
+                    <p className="text-[13px] leading-normal text-muted-strong">{benefit.text}</p>
                   </div>
                 </li>
               ))}
@@ -336,7 +336,7 @@ export default async function Home() {
             <h2 className="font-serif text-4xl leading-[1.18] text-foreground lg:text-[42px]">
               Your next chapter starts with curiosity.
             </h2>
-            <p className="text-sm leading-normal text-muted">
+            <p className="text-sm leading-normal text-muted-strong">
               Join {SITE_NAME} today. Find your people, your pace, and your possibility.
             </p>
           </div>
@@ -352,7 +352,7 @@ export default async function Home() {
                 <ArrowRight className="size-[17px]" aria-hidden="true" />
               </Link>
             )}
-            <p className="text-[11px] leading-normal text-muted">No subscription. Just your next step.</p>
+            <p className="text-[11px] leading-normal text-muted-strong">No subscription. Just your next step.</p>
           </div>
         </div>
       </section>

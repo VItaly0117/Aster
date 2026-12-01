@@ -18,7 +18,7 @@ export function ImagePlaceholder({
   return (
     <div aria-hidden="true" className={`flex size-full flex-col items-center justify-center gap-2 text-brand ${TONES[tone]}`}>
       <ImageIcon className="size-8 opacity-60" strokeWidth={1.5} />
-      <span className="text-xs font-semibold opacity-70">{label}</span>
+      <span className="text-xs font-semibold text-brand-strong">{label}</span>
     </div>
   );
 }
