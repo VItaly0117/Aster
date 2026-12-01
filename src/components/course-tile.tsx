@@ -22,7 +22,7 @@ export function CourseTile({ course, headingLevel: Heading = "h3" }: { course: H
   const hasRating = course.ratingCount > 0;
 
   return (
-    <article className="relative flex min-w-0 flex-col gap-3.5 rounded-card bg-white p-3 shadow-card transition-shadow focus-within:shadow-float hover:shadow-float">
+    <article data-reveal className="relative flex min-w-0 flex-col gap-3.5 rounded-card bg-white p-3 shadow-card transition duration-300 focus-within:shadow-float hover:-translate-y-1 hover:shadow-float">
       <div className="relative h-[185px] overflow-hidden rounded-[12px] bg-brand-soft">
         {cover ? (
           <Image
@@ -34,7 +34,7 @@ export function CourseTile({ course, headingLevel: Heading = "h3" }: { course: H
             unoptimized={/^https?:/.test(cover)}
           />
         ) : (
-          <ImagePlaceholder />
+          <ImagePlaceholder category={`${course.categoryName} ${course.title}`} seed={course.id} />
         )}
         {hasRating && (
           <span className="absolute right-3 top-3 flex items-center gap-[5px] rounded-full bg-white px-2.5 py-1.5 text-xs">

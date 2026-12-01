@@ -59,7 +59,7 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
         <div className="mt-6 overflow-x-auto rounded-card bg-white shadow-card">
           <p className="mb-2 text-sm text-muted">Found: {window.totalItems}</p>
           <table className="w-full min-w-[40rem] text-left text-sm [&_td:first-child]:min-w-[14rem] [&_td:not(:first-child)]:whitespace-nowrap [&_th]:whitespace-nowrap">
-            <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted">
+            <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted-strong">
               <tr>
                 <th className="px-3 py-3 font-semibold">Student</th>
                 <th className="px-3 py-3 font-semibold">Course and lesson</th>

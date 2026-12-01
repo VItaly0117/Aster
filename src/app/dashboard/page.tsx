@@ -59,7 +59,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
 
       <ul className="mt-6 grid gap-4 sm:grid-cols-3">
         {stats.map(({ label, value, icon: Icon }) => (
-          <li key={label} className="flex items-center gap-4 rounded-card bg-white p-5 shadow-card">
+          <li key={label} data-reveal className="flex items-center gap-4 rounded-card bg-white p-5 shadow-card">
             <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-[14px] bg-brand-soft text-brand">
               <Icon className="size-5" />
             </span>
@@ -150,14 +150,14 @@ function CourseCard({
     : `/courses/${course.courseId}`;
 
   return (
-    <li className="flex flex-col gap-3.5 rounded-card bg-white p-3 shadow-card">
+    <li data-reveal className="flex flex-col gap-3.5 rounded-card bg-white p-3 shadow-card">
       <div className="relative h-[140px] overflow-hidden rounded-[12px]">
         {course.imageUrl ? (
           // Довільні зовнішні URL з адмінки: next/image вимагав би переліку доменів у next.config.
           // eslint-disable-next-line @next/next/no-img-element
           <img src={course.imageUrl} alt="" className="size-full object-cover" />
         ) : (
-          <ImagePlaceholder />
+          <ImagePlaceholder category={course.title} seed={course.courseId} />
         )}
       </div>
       <div className="flex flex-1 flex-col gap-3 px-2 pb-2 text-sm">

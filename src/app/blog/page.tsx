@@ -86,9 +86,9 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {posts.map(post => (
-            <article key={post.id} className="relative flex min-w-0 flex-col gap-3.5 rounded-card bg-white p-3 shadow-card transition-shadow focus-within:shadow-float hover:shadow-float">
+            <article key={post.id} data-reveal className="relative flex min-w-0 flex-col gap-3.5 rounded-card bg-white p-3 shadow-card transition duration-300 focus-within:shadow-float hover:-translate-y-1 hover:shadow-float">
               <div className="h-[160px] overflow-hidden rounded-[12px]">
-                <ImagePlaceholder />
+                <ImagePlaceholder category={`${post.category ?? ""} ${post.title}`} seed={post.id} />
               </div>
               <div className="flex flex-col gap-[9px] px-2 pb-2">
                 {post.category && <Badge tone="brand" className="w-fit px-3 py-1.5 text-[11px] font-semibold">{post.category}</Badge>}

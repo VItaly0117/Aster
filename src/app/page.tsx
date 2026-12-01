@@ -130,12 +130,12 @@ export default async function Home() {
     <main className="flex flex-col">
       {/* Hero */}
       <section className={`${CONTAINER} flex flex-col gap-10 pb-9 pt-10 lg:pt-[60px]`}>
-        <div className="flex flex-col items-center gap-10 lg:flex-row lg:gap-16">
+        <div className="flex flex-col items-center gap-10 xl:flex-row xl:gap-16">
           <div className="flex min-w-0 flex-1 flex-col items-start gap-6">
             <span className="rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-semibold uppercase leading-none text-brand">
               For the lifelong learner in you
             </span>
-            <h1 className="font-serif text-[44px] leading-[1.08] text-foreground sm:text-6xl lg:text-[66px]">
+            <h1 className="font-serif text-[44px] leading-[1.08] text-foreground sm:text-6xl xl:text-[66px]">
               Curiosity opens a world of possibility.
             </h1>
             <p className="max-w-[560px] text-lg leading-normal text-muted">
@@ -168,13 +168,13 @@ export default async function Home() {
             )}
           </div>
 
-          <div className="relative hidden h-[440px] w-[562px] shrink-0 lg:block" aria-hidden="true">
+          <div className="relative hidden h-[440px] w-[562px] shrink-0 xl:block" aria-hidden="true">
             <div className="absolute -left-2.5 -top-5 h-[470px] w-[600px] rounded-full bg-brand-soft" />
             <div className="absolute left-10 top-0 h-[418px] w-[482px] overflow-hidden rounded-b-panel rounded-t-[180px]">
-              <ImagePlaceholder label="Photo coming soon" tone="muted" />
+              <ImagePlaceholder kind="book" seed="aster-hero" />
             </div>
             {stats && (
-              <div className="absolute left-0 top-[315px] flex items-center gap-3 rounded-card bg-white p-4 shadow-float">
+              <div className="float-y absolute left-0 top-[315px] flex items-center gap-3 rounded-card bg-white p-4 shadow-float">
                 <Users className="size-7 text-brand" />
                 <div className="flex flex-col gap-0.5">
                   <p className="text-[22px] font-semibold leading-normal text-foreground">
@@ -184,7 +184,7 @@ export default async function Home() {
                 </div>
               </div>
             )}
-            <div className="absolute right-0 top-7 flex items-center gap-2 rounded-full bg-white p-3 shadow-card">
+            <div className="float-y-slow absolute right-0 top-7 flex items-center gap-2 rounded-full bg-white p-3 shadow-card">
               <CircleCheck className="size-5 text-brand" />
               <p className="text-xs font-semibold leading-normal text-foreground">One step closer. Well done!</p>
             </div>
@@ -265,7 +265,7 @@ export default async function Home() {
         {statItems.length > 0 && (
           <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-y border-line py-6 lg:grid-cols-4 lg:gap-x-[70px]">
             {statItems.map((item) => (
-              <div key={item.label} className="flex flex-col-reverse gap-1">
+              <div key={item.label} data-reveal className="flex flex-col-reverse gap-1">
                 <dt className="text-xs leading-normal text-muted">{item.label}</dt>
                 <dd className="font-serif text-[34px] leading-none text-foreground">{item.value}</dd>
               </div>
@@ -280,7 +280,7 @@ export default async function Home() {
       <section id="how-it-works" className="scroll-mt-4 bg-brand-soft">
         <div className={`${CONTAINER} flex flex-col items-center gap-10 py-12 lg:flex-row lg:gap-20 lg:py-16`}>
           <div className="relative h-[300px] w-full shrink-0 overflow-hidden rounded-panel sm:h-[400px] lg:w-[530px]">
-            <ImagePlaceholder label="Photo coming soon" tone="white" />
+            <ImagePlaceholder kind="education" seed="aster-study" />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-6">
             <Eyebrow>Small steps. Real possibilities.</Eyebrow>
@@ -289,11 +289,11 @@ export default async function Home() {
             </h2>
             <ul className="flex flex-col gap-6">
               {BENEFITS.map((benefit) => (
-                <li key={benefit.title} className="flex gap-3.5">
+                <li key={benefit.title} data-reveal className="flex gap-3.5">
                   <CircleCheck className="size-[22px] shrink-0 text-brand" aria-hidden="true" />
                   <div className="flex flex-col gap-1">
                     <p className="text-sm font-semibold leading-normal text-foreground">{benefit.title}</p>
-                    <p className="text-[13px] leading-normal text-muted">{benefit.text}</p>
+                    <p className="text-[13px] leading-normal text-muted-strong">{benefit.text}</p>
                   </div>
                 </li>
               ))}
@@ -314,7 +314,7 @@ export default async function Home() {
           </h2>
           <ul className="grid gap-6 md:grid-cols-3">
             {reviews.map((review) => (
-              <li key={review.id} className="flex flex-col gap-5 rounded-card bg-white p-6 shadow-card">
+              <li key={review.id} data-reveal className="flex flex-col gap-5 rounded-card bg-white p-6 shadow-card">
                 <Stars count={review.stars} />
                 <blockquote className="font-serif text-[22px] leading-[1.4] text-foreground">
                   “{review.text}”
@@ -331,12 +331,12 @@ export default async function Home() {
 
       {/* Next chapter invitation */}
       <section className={`${CONTAINER} py-12 lg:py-[72px]`}>
-        <div className="flex flex-col items-start gap-8 rounded-panel bg-brand-soft p-8 lg:flex-row lg:items-center lg:p-12">
+        <div data-reveal className="flex flex-col items-start gap-8 rounded-panel bg-brand-soft p-8 lg:flex-row lg:items-center lg:p-12">
           <div className="flex min-w-0 flex-1 flex-col gap-3">
             <h2 className="font-serif text-4xl leading-[1.18] text-foreground lg:text-[42px]">
               Your next chapter starts with curiosity.
             </h2>
-            <p className="text-sm leading-normal text-muted">
+            <p className="text-sm leading-normal text-muted-strong">
               Join {SITE_NAME} today. Find your people, your pace, and your possibility.
             </p>
           </div>
@@ -352,7 +352,7 @@ export default async function Home() {
                 <ArrowRight className="size-[17px]" aria-hidden="true" />
               </Link>
             )}
-            <p className="text-[11px] leading-normal text-muted">No subscription. Just your next step.</p>
+            <p className="text-[11px] leading-normal text-muted-strong">No subscription. Just your next step.</p>
           </div>
         </div>
       </section>

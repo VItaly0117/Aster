@@ -74,7 +74,7 @@ export default async function AdminCoursesPage({ searchParams }: PageProps<"/adm
       ) : (
         <div className="mt-3 overflow-x-auto rounded-card bg-white shadow-card">
           <table className="w-full min-w-[48rem] text-left text-sm [&_td:first-child]:min-w-[14rem] [&_td:not(:first-child)]:whitespace-nowrap [&_th]:whitespace-nowrap">
-            <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted">
+            <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted-strong">
               <tr>
                 <th className="px-3 py-3 font-semibold">Course</th>
                 <th className="px-3 py-3 font-semibold">Category</th>

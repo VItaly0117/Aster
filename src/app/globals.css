@@ -74,7 +74,7 @@ body {
 }
 
 :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
-main { min-width: 0; width: 100%; overflow-wrap: anywhere; }
+main { min-width: 0; width: 100%; overflow-wrap: anywhere; animation: page-in 0.35s ease-out; }
 input, select, textarea { max-width: 100%; min-width: 0; }
 img, video, iframe { max-width: 100%; }
 pre { overflow-x: auto; max-width: 100%; }
@@ -101,5 +101,31 @@ pre { overflow-x: auto; max-width: 100%; }
   [role="button"]:not([aria-disabled="true"]),
   summary {
     cursor: pointer;
+  }
+}
+
+/* MOTION: анімації інтерфейсу. Усе вимикається при prefers-reduced-motion. */
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.float-y { animation: float-y 5s ease-in-out infinite; }
+.float-y-slow { animation: float-y 7s ease-in-out infinite; animation-delay: -2s; }
+
+/* Поява блоків під час прокрутки: чистий CSS (scroll-driven animations). Без підтримки браузера блоки просто видно. */
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 28%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

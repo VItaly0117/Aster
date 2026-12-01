@@ -40,7 +40,7 @@ export default async function CategoriesPage() {
           {categories.map((category, index) => {
             const Icon = ICONS[index % ICONS.length];
             return (
-              <li key={category.id} className="relative flex flex-col gap-4 rounded-card bg-white p-6 shadow-card transition-shadow focus-within:shadow-float hover:shadow-float">
+              <li key={category.id} data-reveal className="relative flex flex-col gap-4 rounded-card bg-white p-6 shadow-card transition duration-300 focus-within:shadow-float hover:-translate-y-1 hover:shadow-float">
                 <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-[14px] bg-brand-soft text-brand">
                   <Icon className="size-5" />
                 </span>
