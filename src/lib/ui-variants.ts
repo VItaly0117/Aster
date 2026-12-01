@@ -12,7 +12,7 @@ export function cx(...parts: Array<string | false | null | undefined>): string {
 export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
 
-const BUTTON_BASE = "inline-flex items-center justify-center gap-2 rounded-full font-semibold disabled:pointer-events-none disabled:opacity-50";
+const BUTTON_BASE = "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
 
 // Словники констант замість switch/case гарантують константний час доступу (O(1)) та зменшують цикломатичну складність
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {

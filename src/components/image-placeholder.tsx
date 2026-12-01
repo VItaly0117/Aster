@@ -1,24 +1,11 @@
-import { ImageIcon } from "lucide-react";
+import { CourseArt, type ArtKind } from "@/components/art/course-art";
 
-// Заглушка на місці фото. Реальні зображення дизайнери передадуть пізніше (ліцензію на фото з макета не підтверджено,
-// тому в репозиторії їх немає). Декоративна: поруч завжди є текст (назва курсу тощо).
-const TONES = {
-  soft: "bg-brand-soft",
-  muted: "bg-surface-muted",
-  white: "bg-white",
-} as const;
-
-export function ImagePlaceholder({
-  label = "Image coming soon",
-  tone = "soft",
-}: {
-  label?: string;
-  tone?: keyof typeof TONES;
-}) {
+// Місце під зображення: поки справжніх фото немає (ліцензію на фото з макета не підтверджено), показуємо
+// власну SVG-обкладинку за темою. Декоративна: поруч завжди є текст (назва курсу тощо).
+export function ImagePlaceholder({ seed = "default", category, kind }: { seed?: string; category?: string; kind?: ArtKind }) {
   return (
-    <div aria-hidden="true" className={`flex size-full flex-col items-center justify-center gap-2 text-brand ${TONES[tone]}`}>
-      <ImageIcon className="size-8 opacity-60" strokeWidth={1.5} />
-      <span className="text-xs font-semibold text-brand-strong">{label}</span>
+    <div aria-hidden="true" className="size-full overflow-hidden">
+      <CourseArt category={category} kind={kind} seed={seed} />
     </div>
   );
 }

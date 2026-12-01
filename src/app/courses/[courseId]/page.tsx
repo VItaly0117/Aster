@@ -200,7 +200,7 @@ export default async function CoursePage({
               {course.imageUrl ? (
                 <Image alt="" className="object-cover" fill sizes="(min-width: 1024px) 760px, 100vw" src={course.imageUrl} unoptimized={/^https?:/.test(course.imageUrl)} />
               ) : (
-                <ImagePlaceholder label="Course image coming soon" />
+                <ImagePlaceholder category={`${categoryName} ${course.title}`} seed={course.id} />
               )}
             </div>
 

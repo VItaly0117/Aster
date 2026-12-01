@@ -61,6 +61,28 @@ curl -s https://<ваш-домен>/sitemap.xml | grep -c "/courses/"
 запис на безкоштовний курс, вхід адміном (`/admin`), сторінка `/api-docs.html`. Для заміру швидкості:
 `npx lighthouse https://<ваш-домен>/catalog --only-categories=performance`.
 
+## Власний сервер (VPS) і домен
+
+Те саме без Vercel: Linux-сервер, Node 22, PostgreSQL 16+, Nginx або Caddy як зворотний проксі з HTTPS.
+
+```bash
+# Linux (на сервері)
+git clone https://github.com/VItaly0117/prometheus-clone.git && cd prometheus-clone
+npm ci
+cat > .env <<'EOF'
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/aster?schema=public"
+AUTH_SECRET="<openssl rand -base64 32>"
+AUTH_URL="https://ваш-домен"
+NEXT_PUBLIC_SITE_URL="https://ваш-домен"
+EOF
+npx prisma migrate deploy
+SEED_ADMIN_PASSWORD='довгий-пароль-від-12-символів' npm run db:seed   # один раз
+npm run build && npm start -- -p 3000                                  # краще під pm2 або systemd
+```
+
+Домен: A-запис на IP сервера, потім у Caddy `ваш-домен { reverse_proxy localhost:3000 }` (HTTPS видається автоматично).
+Заголовки HSTS вмикаються самі, коли `AUTH_URL`/`NEXT_PUBLIC_SITE_URL` починаються з `https://`.
+
 ## Обмеження та ризики
 
 - **Холодний старт.** Безкоштовна база Neon засинає після простою; перший запит після паузи займає кілька секунд. Перед показом відкрийте сайт заздалегідь.
