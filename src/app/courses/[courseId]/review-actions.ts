@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 import { calculateAverageRating } from "@/lib/reviews";
+import { hasReviewProgress } from "@/lib/review-eligibility";
 import { validateReview } from "@/lib/review-validation";
 import { normalizeUserText } from "@/lib/text-normalize";
 import { limiters } from "@/lib/rate-limiters";
@@ -35,6 +36,8 @@ export async function saveReview(form: FormData) {
         tx.enrollment.findUnique({ where: { userId_courseId: { userId: user.id, courseId } } }),
       ]);
       if (!student || student.isBlocked || student.role !== "STUDENT" || !course?.isPublished || !enrollment) return "forbidden";
+      const completedLessons = await tx.lessonCompletion.count({ where: { userId: user.id, lesson: { module: { courseId } } } });
+      if (!hasReviewProgress({ enrollmentStatus: enrollment.status, completedLessons })) return "no_progress";
       const previous = await tx.review.findFirst({ where: { userId: user.id, courseId }, orderBy: { createdAt: "asc" } });
       // У БД історично шкала 1–10; форма використовує 1–5 зірок.
       const data = { rating: result.value.rating * 2, text: result.value.text || null };

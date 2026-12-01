@@ -16,6 +16,7 @@ import { formatCourseType } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { courseStructuredData, resolveBaseUrl } from "@/lib/seo";
 import { ReviewsSection } from "./reviews-section";
+import { hasReviewProgress } from "@/lib/review-eligibility";
 import { formatCount } from "@/lib/plural";
 import { SimilarCourses } from "./similar-courses";
 import { buttonClassName } from "@/lib/ui-variants";
@@ -128,12 +129,19 @@ export default async function CoursePage({
 
   const course = result.course;
   let existingEnrollment = null;
+  let canReview = false;
   if (currentUser) {
     try {
       existingEnrollment = await prisma.enrollment.findUnique({
         where: { userId_courseId: { userId: currentUser.id, courseId } },
-        select: { id: true },
+        select: { id: true, status: true },
       });
+      if (existingEnrollment) {
+        const completedLessons = await prisma.lessonCompletion.count({
+          where: { userId: currentUser.id, lesson: { module: { courseId } } },
+        });
+        canReview = hasReviewProgress({ enrollmentStatus: existingEnrollment.status, completedLessons });
+      }
     } catch {
       return <DataUnavailable />;
     }
@@ -256,7 +264,7 @@ export default async function CoursePage({
             </section>
           </article>
 
-          <ReviewsSection courseId={courseId} user={currentUser} enrolled={Boolean(existingEnrollment)} page={Number(query.reviewsPage)} status={query.review} />
+          <ReviewsSection courseId={courseId} user={currentUser} enrolled={Boolean(existingEnrollment)} canReview={canReview} firstLessonHref={firstLessonId ? `/courses/${course.id}/lessons/${firstLessonId}` : null} page={Number(query.reviewsPage)} status={query.review} />
         </div>
 
         <aside className="lg:sticky lg:top-6">
