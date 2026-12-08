@@ -36,7 +36,7 @@ export async function ReviewsSection({ courseId, user, enrolled, page, status }:
   if (!reviews) {
     return (
       <section id="reviews" className="mt-12">
-        <h2 className="font-serif text-3xl text-foreground">Reviews</h2>
+        <h2 className="font-display text-3xl text-foreground">Reviews</h2>
         <EmptyState className="mt-5" title="Reviews are temporarily unavailable." />
       </section>
     );
@@ -48,7 +48,7 @@ export async function ReviewsSection({ courseId, user, enrolled, page, status }:
   return (
     <section id="reviews" className="mt-12 flex flex-col gap-6" aria-labelledby="reviews-heading">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 id="reviews-heading" className="font-serif text-3xl text-foreground">Reviews</h2>
+        <h2 id="reviews-heading" className="font-display text-3xl text-foreground">Reviews</h2>
         <p className="text-sm text-muted">
           Average rating: <strong className="font-semibold text-foreground">{average.toFixed(1)} / 5</strong> · Reviews:{" "}
           <strong className="font-semibold text-foreground">{reviews.length}</strong>
@@ -88,7 +88,7 @@ export async function ReviewsSection({ courseId, user, enrolled, page, status }:
       ) : (
         <ul className="grid gap-4">
           {result.items.map(review => (
-            <li key={review.id} className="rounded-card bg-white p-5 shadow-card">
+            <li key={review.id} className="rounded-card bg-surface p-5 shadow-card">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-semibold text-foreground">
                   {review.user.firstName} {review.user.lastName} · {(review.rating / 2).toFixed(1)} / 5

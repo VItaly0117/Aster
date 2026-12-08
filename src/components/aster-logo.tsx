@@ -10,11 +10,11 @@ export function AsterLogo({ tone = "light" }: { tone?: "light" | "dark" }) {
     <Link href="/" aria-label={`${SITE_NAME}, home`} className="flex items-center gap-[9px]">
       <span
         aria-hidden="true"
-        className={`flex size-8 items-center justify-center rounded-[10px] ${dark ? "bg-white text-brand" : "bg-brand text-white"}`}
+        className={`flex size-8 items-center justify-center rounded-[10px] ${dark ? "bg-surface text-brand" : "bg-brand-fill text-white"}`}
       >
         <Sparkles className="size-[23px]" strokeWidth={1.75} />
       </span>
-      <span className={`font-serif text-[30px] leading-none ${dark ? "text-white" : "text-foreground"}`}>
+      <span className={`font-display text-[30px] leading-none ${dark ? "text-white" : "text-foreground"}`}>
         {SITE_NAME.toLowerCase()}
       </span>
     </Link>

@@ -47,7 +47,7 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
       <Link href={`/admin/courses/${course.id}/edit`} className="text-sm text-brand font-semibold hover:text-brand-strong">
         ← Back to course
       </Link>
-      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">Structure: {course.title}</h1>
+      <h1 className="mt-2 font-display text-[32px] leading-[1.15] text-foreground">Structure: {course.title}</h1>
       <p className="mt-1 text-sm text-muted">{course.isPublished ? "Published" : "Draft"}</p>
 
       {deleted && (
@@ -61,7 +61,7 @@ export default async function CourseContentPage({ params, searchParams }: PagePr
       ) : (
         <ol className="mt-6 space-y-4">
           {course.modules.map((module, moduleIndex) => (
-            <li key={module.id} className="rounded-card bg-white shadow-card p-4">
+            <li key={module.id} className="rounded-card bg-surface shadow-card p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex items-start gap-2">
                   <span className="pt-1.5 text-sm text-muted">{moduleIndex + 1}.</span>

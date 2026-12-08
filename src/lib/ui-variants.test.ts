@@ -24,14 +24,14 @@ describe("buttonClassName", () => {
 
   it("за замовчуванням — primary, md", () => {
     const c = classes(buttonClassName());
-    expect(c).toContain("bg-brand");
+    expect(c).toContain("bg-brand-fill");
     expect(c).toContain("text-white");
     expect(c).toContain("rounded-full");
     expect(c).toContain("px-4.5");
   });
 
   it("primary має hover на brand-strong; secondary — межа line-strong; danger — токени danger", () => {
-    expect(classes(buttonClassName({ variant: "primary" }))).toContain("hover:bg-brand-strong");
+    expect(classes(buttonClassName({ variant: "primary" }))).toContain("hover:bg-brand-fill-strong");
     const secondary = classes(buttonClassName({ variant: "secondary" }));
     expect(secondary).toContain("border");
     expect(secondary).toContain("border-line-strong");

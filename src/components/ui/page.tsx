@@ -47,7 +47,7 @@ export function PageHeading({
     <header className={cx("mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4", className)}>
       <div className="flex min-w-0 flex-col gap-2.5">
         {eyebrow && <p className="text-[11px] font-semibold uppercase leading-normal tracking-wide text-brand">{eyebrow}</p>}
-        <Tag className="font-serif text-4xl leading-[1.1] text-foreground lg:text-[44px]">{title}</Tag>
+        <Tag className="font-display text-4xl leading-[1.1] text-foreground lg:text-[44px]">{title}</Tag>
         {description && <p className="max-w-2xl text-base leading-normal text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
@@ -65,5 +65,5 @@ export function Panel({
   className?: string;
   children: ReactNode;
 }) {
-  return <Tag className={cx("rounded-card bg-white p-6 shadow-card", className)}>{children}</Tag>;
+  return <Tag className={cx("rounded-card bg-surface p-6 shadow-card", className)}>{children}</Tag>;
 }

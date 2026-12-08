@@ -1,7 +1,7 @@
 import { z } from "zod";
 import "./zod-config";
 import { validateInput, type ValidationResult } from "./auth-validation";
-import { optionalHttpUrl, requiredText } from "./form-fields";
+import { optionalImageUrl, requiredText } from "./form-fields";
 
 // Валідація картки викладача в адмінці (Епік 14).
 
@@ -12,7 +12,7 @@ const instructorSchema = z.object({
     .transform((value) => (typeof value === "string" ? value.trim() : ""))
     .pipe(z.string().max(2000, { error: "The biography can be up to 2,000 characters" }))
     .transform((value) => (value === "" ? null : value)),
-  photoUrl: optionalHttpUrl(),
+  photoUrl: optionalImageUrl(),
 });
 
 export type InstructorFormData = z.infer<typeof instructorSchema>;

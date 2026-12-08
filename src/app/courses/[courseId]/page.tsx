@@ -175,7 +175,7 @@ export default async function CoursePage({
                   {categoryName}
                 </Badge>
               </Link>
-              <h1 className="font-serif text-4xl leading-[1.1] text-foreground lg:text-[48px]">{course.title}</h1>
+              <h1 className="font-display text-4xl leading-[1.1] text-foreground lg:text-[48px]">{course.title}</h1>
               <p className="max-w-2xl text-lg leading-normal text-muted">{course.shortDescription}</p>
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
                 <li>
@@ -205,12 +205,12 @@ export default async function CoursePage({
             </div>
 
             <section aria-labelledby="about-heading">
-              <h2 id="about-heading" className="font-serif text-3xl text-foreground">About this course</h2>
+              <h2 id="about-heading" className="font-display text-3xl text-foreground">About this course</h2>
               <p className="mt-4 whitespace-pre-line text-base leading-7 text-muted-strong">{course.fullDescription}</p>
             </section>
 
             <section aria-labelledby="learn-heading">
-              <h2 id="learn-heading" className="font-serif text-3xl text-foreground">What you will learn</h2>
+              <h2 id="learn-heading" className="font-display text-3xl text-foreground">What you will learn</h2>
               {course.learningOutcomes.length > 0 ? (
                 <ul className="mt-5 grid gap-4 rounded-card bg-brand-soft p-6 sm:grid-cols-2">
                   {course.learningOutcomes.map((outcome) => (
@@ -226,11 +226,11 @@ export default async function CoursePage({
             </section>
 
             <section aria-labelledby="syllabus-heading">
-              <h2 id="syllabus-heading" className="font-serif text-3xl text-foreground">Course syllabus</h2>
+              <h2 id="syllabus-heading" className="font-display text-3xl text-foreground">Course syllabus</h2>
               {course.modules.length > 0 ? (
                 <div className="mt-5 space-y-3">
                   {course.modules.map((courseModule, index) => (
-                    <details className="group rounded-card bg-white shadow-card" key={courseModule.id} open={index === 0}>
+                    <details className="group rounded-card bg-surface shadow-card" key={courseModule.id} open={index === 0}>
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
                         <span className="font-semibold text-foreground">{courseModule.title}</span>
                         <span className="flex shrink-0 items-center gap-3 text-xs text-muted">
@@ -261,7 +261,7 @@ export default async function CoursePage({
 
         <aside className="lg:sticky lg:top-6">
           <Panel as="div" className="p-6 shadow-float">
-            <p className="font-serif text-4xl leading-none text-foreground">
+            <p className="font-display text-4xl leading-none text-foreground">
               <PriceTag {...priceProps} />
             </p>
             <div className="mt-5">

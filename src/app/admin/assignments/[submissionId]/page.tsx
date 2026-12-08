@@ -25,7 +25,7 @@ export default async function AdminSubmissionPage({ params }: PageProps<"/admin/
     <main className="space-y-6">
       <Link className="text-sm text-brand font-semibold hover:text-brand-strong" href="/admin/assignments">← Back to answers</Link>
       <div>
-        <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Assignment answer</h1>
+        <h1 className="font-display text-[32px] leading-[1.15] text-foreground">Assignment answer</h1>
         <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-strong">
           <SubmissionStatusBadge status={submission.status} />
           submitted {dateFormatter.format(submission.submittedAt)}
@@ -50,11 +50,11 @@ export default async function AdminSubmissionPage({ params }: PageProps<"/admin/
       </dl>
 
       <section>
-        <h2 className="font-serif text-2xl text-foreground">Assignment</h2>
-        <p className="mt-2 whitespace-pre-line rounded-card bg-white p-4 text-sm shadow-card">{assignment.taskText}</p>
+        <h2 className="font-display text-2xl text-foreground">Assignment</h2>
+        <p className="mt-2 whitespace-pre-line rounded-card bg-surface p-4 text-sm shadow-card">{assignment.taskText}</p>
       </section>
       <section>
-        <h2 className="font-serif text-2xl text-foreground">Student’s answer</h2>
+        <h2 className="font-display text-2xl text-foreground">Student’s answer</h2>
         <pre className="mt-2 whitespace-pre-wrap break-words rounded-card bg-surface-muted p-4 font-mono text-sm">{submission.answerText}</pre>
       </section>
 

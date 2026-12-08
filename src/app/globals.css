@@ -1,79 +1,158 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8f9fa;
-  --foreground: #1e2229;
-  /* Інтерфейс спроєктовано лише під світлу тему (білі картки, сірі підписи Tailwind). Автоперемикання
-     на темну за prefers-color-scheme лишилося від шаблону create-next-app і давало нечитабельний
-     контраст на всіх сторінках, тож тему зафіксовано. Темну тему варто додавати разом із дизайнерами. */
-  color-scheme: light;
-}
+/* Темна тема вмикається класом .dark на <html> (див. public/theme-init.js і перемикач у шапці),
+   а не лише media-запитом: так користувач може обрати тему вручну. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------
-   Дизайн-токени. ЄДИНЕ місце, де задано кольори й радіуси інтерфейсу: компоненти й сторінки
-   використовують семантичні класи (bg-brand, text-muted, border-line, rounded-card...), а не палітру
-   Tailwind напряму. Нові макети дизайнерів застосовуються зміною значень нижче, без правки сотень класів.
-   Значення відповідають макету дизайнерів «Aster · Home» (Figma): палітра, шрифти Lora/Inter, радіуси, тіні.
-   Перелік і приклади — сторінка /ui-kit. Тест src/lib/design-tokens.test.ts забороняє повертати сирі класи.
+   Дизайн-токени Aster V2 (Figma, світла й темна теми). ЄДИНЕ місце, де задано кольори:
+   компоненти використовують семантичні класи (bg-surface, text-brand, border-line...), а значення
+   перемикаються між :root і .dark. Тест src/lib/design-tokens.test.ts забороняє сирі класи палітри.
+   brand — колір акцентного ТЕКСТУ й рамок; brand-fill — заливка кнопок. У темній темі вони різні:
+   світло-блакитний текст #99bbff читається на темно-синьому фоні, а синя заливка #2356d8 — під білим текстом.
    --------------------------------------------------------------------------- */
-@theme {
-  /* Основний (акцентний) колір: кнопки, посилання, активні елементи */
-  --color-brand: #2356d8;
-  --color-brand-strong: #1a43b0;
-  --color-brand-soft: #e8f2ff;
+:root {
+  color-scheme: light;
+  --background: #f8f9fa;
+  --foreground: #1e2229;
+  --page-glow-1: #b2d5f3;
+  --page-glow-2: #cae0f7;
 
-  /* Текст: основний задається --foreground нижче; приглушений і допоміжний */
-  --color-muted: #687484;
-  --color-muted-strong: #475467;
+  --surface: #ffffff;
+  --surface-muted: #f1f4f8;
+  --brand: #2356d8;
+  --brand-strong: #1a43b0;
+  --brand-soft: #e8f2ff;
+  --brand-fill: #2356d8;
+  --brand-fill-strong: #1a43b0;
+  --muted: #687484;
+  --muted-strong: #475467;
+  --line-soft: #eef1f6;
+  --line: #e3e8ef;
+  --line-strong: #cbd3df;
 
-  /* Поверхні та лінії */
-  --color-surface-muted: #f1f4f8;
-  --color-line-soft: #eef1f6;
-  --color-line: #e3e8ef;
-  --color-line-strong: #cbd3df;
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --danger-line: #fda29b;
+  /* Зелений макета (#238167) на світло-зеленому фоні дає 4,21:1; трохи темніший відтінок проходить AA */
+  --success: #1f7a60;
+  --success-soft: #e6f4ef;
+  --warning: #8a5a00;
+  --warning-soft: #fff8e1;
+  --star: #b88322;
 
-  /* Стани: помилка, успіх, попередження (текст / фон / межа) */
-  --color-danger: oklch(50.5% 0.213 27.518);
-  --color-danger-soft: oklch(97.1% 0.013 17.38);
-  --color-danger-line: oklch(80.8% 0.114 19.571);
-  /* Зелений макета (#238167) на світло-зеленому фоні дає 4,21:1; трохи темніший відтінок проходить AA (4,63:1) */
-  --color-success: #1f7a60;
-  --color-success-soft: #e6f4ef;
-  --color-warning: oklch(47.6% 0.114 61.907);
-  --color-warning-soft: oklch(98.7% 0.026 102.212);
+  /* Смуга-підкладка секцій і футер */
+  --band: #e8f2ff;
+  --night: #2356d8;
+  --night-muted: #e8f2ff;
 
-  /* Зірки рейтингу й темна поверхня (футер) */
-  --color-star: #b88322;
-  --color-night: #152b4a;
-  --color-night-muted: #b7d9ff;
-
-  /* Радіуси: поля / картки / великі панелі й зображення. Кнопки, бейджі й чипи мають повне
-     скруглення (rounded-full). */
-  --radius-control: 0.75rem;
-  --radius-card: 1.25rem;
-  --radius-panel: 2rem;
-
-  /* Тіні: картка й плаваючий елемент */
   --shadow-card: 0 6px 24px rgba(32, 61, 100, 0.06);
   --shadow-float: 0 12px 36px rgba(25, 59, 106, 0.13);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #000e26;
+  --foreground: #edf3ff;
+  --page-glow-1: #08215b;
+  --page-glow-2: #051a49;
+
+  --surface: #0d367c;
+  --surface-muted: #0a2c66;
+  --brand: #99bbff;
+  --brand-strong: #c2d6ff;
+  --brand-soft: #0045a2;
+  --brand-fill: #2356d8;
+  --brand-fill-strong: #3a6cf0;
+  --muted: #adbcd3;
+  --muted-strong: #cdd8ea;
+  --line-soft: #123f8a;
+  --line: #1a4a98;
+  --line-strong: #2b5cad;
+
+  --danger: #ffb4ab;
+  --danger-soft: #4a1414;
+  --danger-line: #a33a33;
+  --success: #75ddbd;
+  --success-soft: #0d3b33;
+  --warning: #ffd479;
+  --warning-soft: #3d2f05;
+  --star: #ffcf5c;
+
+  --band: #010f28;
+  --night: #051a47;
+  --night-muted: #c9dbff;
+
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.25);
+  --shadow-float: 0 12px 36px rgba(0, 0, 0, 0.4);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  /* Акцент: текст і рамки / заливка кнопок */
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-fill: var(--brand-fill);
+  --color-brand-fill-strong: var(--brand-fill-strong);
+
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-line-soft: var(--line-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-star: var(--star);
+
+  --color-band: var(--band);
+  --color-night: var(--night);
+  --color-night-muted: var(--night-muted);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-lora);
+  --font-display: var(--font-montserrat-alt);
   --font-mono: var(--font-geist-mono);
 }
 
+@theme {
+  /* Радіуси: поля / картки / великі панелі й зображення. Кнопки, бейджі й чипи — rounded-full. */
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 2rem;
+}
+
+/* Заголовки макета V2: Montserrat Alternates Bold */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
 
 body {
-  background: var(--background);
+  /* Фон макета: світлий (або темно-синій) з м'якими блакитними плямами */
+  background:
+    radial-gradient(900px 600px at 8% -5%, color-mix(in srgb, var(--page-glow-1) 55%, transparent), transparent 70%),
+    radial-gradient(800px 700px at 100% 30%, color-mix(in srgb, var(--page-glow-2) 50%, transparent), transparent 70%),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 
-:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 main { min-width: 0; width: 100%; overflow-wrap: anywhere; animation: page-in 0.35s ease-out; }
 input, select, textarea { max-width: 100%; min-width: 0; }
 img, video, iframe { max-width: 100%; }
@@ -85,16 +164,16 @@ pre { overflow-x: auto; max-width: 100%; }
   input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="range"]),
   select,
   textarea {
-    border: 1px solid var(--color-line-strong);
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius-control);
-    background-color: #fff;
+    background-color: var(--surface);
     padding: 0.625rem 1rem;
     font-size: 0.875rem;
     line-height: 1.5;
     color: var(--foreground);
   }
   ::placeholder {
-    color: var(--color-muted);
+    color: var(--muted);
     opacity: 1;
   }
   button:not(:disabled),
@@ -109,9 +188,11 @@ pre { overflow-x: auto; max-width: 100%; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: none; } }
 
 .float-y { animation: float-y 5s ease-in-out infinite; }
 .float-y-slow { animation: float-y 7s ease-in-out infinite; animation-delay: -2s; }
+.pop-in { animation: pop-in 0.35s ease-out both; }
 
 /* Поява блоків під час прокрутки: чистий CSS (scroll-driven animations). Без підтримки браузера блоки просто видно. */
 @supports (animation-timeline: view()) {

@@ -30,7 +30,7 @@ export function Pagination({
   return (
     <nav aria-label={label} className={cx("mt-6 flex flex-wrap items-center gap-1", className)}>
       {hasPrev ? (
-        <Link className={cx(itemClassName, "border-line bg-white text-foreground hover:border-brand hover:text-brand")} href={buildHref(page - 1)} rel="prev">
+        <Link className={cx(itemClassName, "border-line bg-surface text-foreground hover:border-brand hover:text-brand")} href={buildHref(page - 1)} rel="prev">
           ← Previous
         </Link>
       ) : (
@@ -44,17 +44,17 @@ export function Pagination({
             …
           </span>
         ) : item === page ? (
-          <span key={item} aria-current="page" className={cx(itemClassName, "border-brand bg-brand text-white")}>
+          <span key={item} aria-current="page" className={cx(itemClassName, "border-brand bg-brand-fill text-white")}>
             {item}
           </span>
         ) : (
-          <Link key={item} className={cx(itemClassName, "border-line bg-white text-foreground hover:border-brand hover:text-brand")} href={buildHref(item)} aria-label={`Page ${item}`}>
+          <Link key={item} className={cx(itemClassName, "border-line bg-surface text-foreground hover:border-brand hover:text-brand")} href={buildHref(item)} aria-label={`Page ${item}`}>
             {item}
           </Link>
         ),
       )}
       {hasNext ? (
-        <Link className={cx(itemClassName, "border-line bg-white text-foreground hover:border-brand hover:text-brand")} href={buildHref(page + 1)} rel="next">
+        <Link className={cx(itemClassName, "border-line bg-surface text-foreground hover:border-brand hover:text-brand")} href={buildHref(page + 1)} rel="next">
           Next →
         </Link>
       ) : (

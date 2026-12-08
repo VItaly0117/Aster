@@ -1897,3 +1897,37 @@ export const seedBlogPosts: SeedBlogPost[] = [
     isPublished: false
   }
 ];
+
+// Фото з макета Aster V2 (public/images/aster). Курси без власного фото отримують знімок за темою.
+const IMG = (name: string) => `/images/aster/${name}.jpg`;
+
+export const COURSE_IMAGES: Record<string, string> = {
+  "demo-course-python": IMG("course-python"),
+  "course-js-advanced": IMG("course-digital-skills"),
+  "course-ai-intro": IMG("course-ai"),
+  "course-ds-pandas": IMG("course-data"),
+  "course-business-strategy": IMG("course-business"),
+  "course-marketing-basics": IMG("course-design"),
+  "course-english-it": IMG("course-storytelling"),
+  "course-personal-growth": IMG("course-notebook"),
+  "course-management-agile": IMG("course-remote-learning"),
+  "course-teaching-methods": IMG("study-together"),
+  "course-career-dev": IMG("course-remote-learning"),
+  "course-react-native": IMG("course-digital-skills"),
+  "course-sql-analytics": IMG("course-data"),
+  "course-git-github": IMG("course-python"),
+  "course-cybersecurity": IMG("course-ai"),
+  "course-ux-ui": IMG("course-design"),
+  "course-public-speaking": IMG("course-storytelling"),
+  "course-excel-business": IMG("course-business"),
+  "course-prompt-engineering": IMG("course-ai"),
+  "course-teach-online": IMG("study-together"),
+};
+
+export const INSTRUCTOR_PHOTOS: Record<string, string> = {
+  "demo-instructor": IMG("instructor-olena"),
+  "instructor-maria": IMG("instructor-maya"),
+  "instructor-sofia": IMG("instructor-sofia"),
+};
+
+export const STUDENT_AVATAR = IMG("avatar-emma");

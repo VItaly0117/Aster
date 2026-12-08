@@ -54,16 +54,16 @@ export async function SimilarCourses({ current, userId }: { current: SimilarBase
   }
   return (
     <section className="mt-16" aria-labelledby="similar-courses-heading">
-      <h2 id="similar-courses-heading" className="font-serif text-3xl text-foreground">
+      <h2 id="similar-courses-heading" className="font-display text-3xl text-foreground">
         Similar courses
       </h2>
       <ul className="mt-6 grid gap-6 sm:grid-cols-3">
         {similar.map((course) => (
           <li
             key={course.id}
-            className="relative flex flex-col gap-3 rounded-card bg-white p-6 shadow-card transition-shadow focus-within:shadow-float hover:shadow-float"
+            className="relative flex flex-col gap-3 rounded-card bg-surface p-6 shadow-card transition-shadow focus-within:shadow-float hover:shadow-float"
           >
-            <h3 className="font-serif text-xl leading-[1.2] text-foreground">
+            <h3 className="font-display text-xl leading-[1.2] text-foreground">
               <Link
                 className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-brand"
                 href={`/courses/${course.id}`}

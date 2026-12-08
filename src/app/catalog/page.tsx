@@ -127,8 +127,8 @@ export default async function CatalogPage({
               className={cx(
                 "rounded-full border px-[18px] py-[9px] text-[13px] font-semibold leading-normal",
                 active
-                  ? "border-brand bg-brand text-white"
-                  : "border-line bg-white text-foreground hover:border-brand hover:text-brand",
+                  ? "border-brand bg-brand-fill text-white"
+                  : "border-line bg-surface text-foreground hover:border-brand hover:text-brand",
               )}
               href={link.href}
               key={link.href}

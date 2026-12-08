@@ -1,3 +1,4 @@
+import { LOCAL_IMAGE_PATH } from "./form-fields";
 import { z } from "zod";
 import "./zod-config";
 import { registerSchema } from "./auth-validation";
@@ -14,8 +15,10 @@ const avatarUrlSchema = z
   .transform((value) => (value === "" ? null : value))
   .pipe(
     z
-      .url({ protocol: /^https?$/, error: "Enter a link that starts with http:// or https://" })
-      .max(AVATAR_URL_MAX_LENGTH, { error: "The link is too long" })
+      .union([
+        z.string().regex(LOCAL_IMAGE_PATH),
+        z.url({ protocol: /^https?$/ }).max(AVATAR_URL_MAX_LENGTH),
+      ], { error: "Enter a link that starts with http:// or https://" })
       .nullable(),
   );
 

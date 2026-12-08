@@ -44,7 +44,7 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
       </Link>
       <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">{course.title}</h1>
+          <h1 className="font-display text-[32px] leading-[1.15] text-foreground">{course.title}</h1>
           <p className="mt-1 text-sm text-muted">
             {course.isPublished ? "Published" : "Draft"} · Modules: {course._count.modules} · Enrollments:{" "}
             {course._count.enrollments}
@@ -71,7 +71,7 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
         </p>
       )}
 
-      <div className="mt-6 rounded-card bg-white p-6 shadow-card lg:p-8">
+      <div className="mt-6 rounded-card bg-surface p-6 shadow-card lg:p-8">
         <CourseForm
           course={{ ...course, level: course.level }}
           categories={options.categories}
@@ -79,8 +79,8 @@ export default async function EditCoursePage({ params, searchParams }: PageProps
         />
       </div>
 
-      <section className="mt-8 rounded-card border border-danger-line bg-white p-6">
-        <h2 className="font-serif text-2xl text-danger">Danger zone</h2>
+      <section className="mt-8 rounded-card border border-danger-line bg-surface p-6">
+        <h2 className="font-display text-2xl text-danger">Danger zone</h2>
         <Link href={`/admin/courses/${course.id}/delete`} className="mt-2 inline-block text-sm text-danger font-semibold hover:underline">
           Delete course…
         </Link>

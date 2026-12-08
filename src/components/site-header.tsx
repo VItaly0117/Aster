@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { AsterLogo } from "./aster-logo";
+import { ThemeToggle } from "./theme-toggle";
 import { MobileNavigation } from "./mobile-navigation";
 import { requireUser } from "@/lib/auth-guards";
 import { auth, signOut } from "@/auth";
@@ -19,7 +20,7 @@ export async function SiteHeader() {
   const user = session?.user;
 
   return (
-    <header className="relative border-b border-line bg-white">
+    <header className="relative border-b border-line bg-surface">
       <nav
         aria-label="Main"
         className="mx-auto flex min-h-[88px] max-w-[1440px] items-center gap-x-8 px-4 py-3 text-sm sm:px-8 lg:px-[72px]"
@@ -37,6 +38,7 @@ export async function SiteHeader() {
             <Link href="/catalog" aria-label="Search courses" className="text-foreground hover:text-brand">
               <Search className="size-5" />
             </Link>
+            <ThemeToggle />
             {user ? (
               <>
                 <Link href="/dashboard" className="font-semibold text-foreground hover:text-brand">

@@ -21,7 +21,7 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
 
   return (
     <main>
-      <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Assignments</h1>
+      <h1 className="font-display text-[32px] leading-[1.15] text-foreground">Assignments</h1>
 
       <form action="/admin/assignments" method="get" className="mt-4 flex flex-wrap items-end gap-3">
         <label className="flex flex-col text-sm">
@@ -56,7 +56,7 @@ export default async function AdminAssignmentsPage({ searchParams }: PageProps<"
       ) : submissions.length === 0 ? (
         <p className="mt-6 text-sm text-muted">{hasFilters ? "No answers match these filters." : "Students have not submitted any answers yet."}</p>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-card bg-white shadow-card">
+        <div className="mt-6 overflow-x-auto rounded-card bg-surface shadow-card">
           <p className="mb-2 text-sm text-muted">Found: {window.totalItems}</p>
           <table className="w-full min-w-[40rem] text-left text-sm [&_td:first-child]:min-w-[14rem] [&_td:not(:first-child)]:whitespace-nowrap [&_th]:whitespace-nowrap">
             <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted-strong">

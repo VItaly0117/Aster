@@ -76,7 +76,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
         <header className="mb-6 flex flex-col gap-3">
           <p className="text-[11px] font-semibold uppercase leading-normal tracking-wide text-brand">{data.module.title}</p>
-          <h1 className="font-serif text-4xl leading-[1.15] text-foreground lg:text-[40px]">{data.lesson.title}</h1>
+          <h1 className="font-display text-4xl leading-[1.15] text-foreground lg:text-[40px]">{data.lesson.title}</h1>
         </header>
 
         {data.enrollmentStatus === "COMPLETED" && (
@@ -104,13 +104,13 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
         {data.lesson.materials.length > 0 && (
           <section className="mt-8" aria-labelledby="materials-heading">
-            <h2 id="materials-heading" className="font-serif text-2xl text-foreground">Additional materials</h2>
+            <h2 id="materials-heading" className="font-display text-2xl text-foreground">Additional materials</h2>
             <ul className="mt-4 grid gap-3">
               {data.lesson.materials.map((material) => {
                 const href = safeHref(material.fileUrl);
                 const label = material.fileType ? `${material.title} (${material.fileType})` : material.title;
                 return (
-                  <li key={material.id} className="flex items-center gap-3 rounded-card bg-white px-5 py-4 text-sm shadow-card">
+                  <li key={material.id} className="flex items-center gap-3 rounded-card bg-surface px-5 py-4 text-sm shadow-card">
                     <FileText aria-hidden="true" className="size-5 shrink-0 text-brand" />
                     {href ? (
                       <a className="font-semibold text-foreground hover:text-brand" href={href} target="_blank" rel="noopener noreferrer" download>
@@ -128,7 +128,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
         {data.assignments.map((assignment) => (
           <Panel key={assignment.id} className="mt-8 p-6">
-            <h2 className="font-serif text-2xl text-foreground">Assignment</h2>
+            <h2 className="font-display text-2xl text-foreground">Assignment</h2>
             <p className="mt-3 whitespace-pre-line text-sm leading-6 text-muted-strong">{assignment.taskText}</p>
             {assignment.lastSubmission && (
               <p className="mt-4 text-sm text-muted">
@@ -172,7 +172,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
       <aside aria-label="Course contents" className="lg:sticky lg:top-6">
         <Panel as="div" className="p-5">
-          <h2 className="font-serif text-2xl text-foreground">Course contents</h2>
+          <h2 className="font-display text-2xl text-foreground">Course contents</h2>
           <ol className="mt-4 space-y-5">
             {data.outline.map((module) => (
               <li key={module.id}>

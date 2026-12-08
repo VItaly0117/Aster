@@ -48,7 +48,7 @@ export default async function PaymentPage({ params }: { params: Promise<{ course
       <PageHeading eyebrow="Checkout" title="Demo payment" />
       <Panel as="div" className="p-6 shadow-float lg:p-8">
         <p className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line-soft pb-5">
-          <span className="font-serif text-2xl text-foreground">{data.course.title}</span>
+          <span className="font-display text-2xl text-foreground">{data.course.title}</span>
           <span className="text-xl font-semibold text-brand">
             <PriceTag price={data.course.price} discountPrice={data.course.isDiscounted ? data.course.discountPrice : null} />
           </span>

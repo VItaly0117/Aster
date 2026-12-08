@@ -33,7 +33,7 @@ export default async function NewLessonPage({ params, searchParams }: PageProps<
       <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand font-semibold hover:text-brand-strong">
         ← Back to course structure
       </Link>
-      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">New lesson</h1>
+      <h1 className="mt-2 font-display text-[32px] leading-[1.15] text-foreground">New lesson</h1>
       <p className="mt-1 text-sm text-muted">
         {moduleRow.course.title} → {moduleRow.title}
       </p>

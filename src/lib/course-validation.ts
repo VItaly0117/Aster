@@ -1,7 +1,7 @@
 import { z } from "zod";
 import "./zod-config";
 import { validateInput, type ValidationResult } from "./auth-validation";
-import { integerField, optionalHttpUrl, optionalId, requiredText } from "./form-fields";
+import { integerField, optionalImageUrl, optionalId, requiredText } from "./form-fields";
 
 // Валідація форми курсу в адмінці (Епік 14). Сервер (Server Action) викликає її завжди —
 // перевірки в браузері лише для зручності.
@@ -51,7 +51,7 @@ const courseSchema = z
           .array(z.string().max(MAX_OUTCOME_LENGTH, { error: `Each outcome can be up to ${MAX_OUTCOME_LENGTH} characters` }))
           .max(MAX_OUTCOMES, { error: `At most ${MAX_OUTCOMES} learning outcomes` }),
       ),
-    imageUrl: optionalHttpUrl(),
+    imageUrl: optionalImageUrl(),
   })
   .superRefine((data, context) => {
     if (data.discountPrice === null) {

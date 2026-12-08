@@ -75,8 +75,8 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
 
   if (result) {
     return (
-      <section aria-live="polite" className="mt-6 space-y-5 rounded-card bg-white p-6 shadow-card">
-        <h2 className="font-serif text-3xl text-foreground">Result: {result.resultLabel}</h2>
+      <section aria-live="polite" className="mt-6 space-y-5 rounded-card bg-surface p-6 shadow-card">
+        <h2 className="font-display text-3xl text-foreground">Result: {result.resultLabel}</h2>
         <ul className="grid gap-1 text-sm text-muted-strong">
           <li>Correct answers: {result.correctCount}</li>
           <li>Incorrect answers: {result.wrongCount}</li>
@@ -105,8 +105,8 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
   return (
     <form onSubmit={submit} className="mt-6 space-y-5">
       {questions.map((question, index) => (
-        <fieldset key={question.id} className="space-y-2.5 rounded-card bg-white p-6 shadow-card">
-          <legend className="float-left mb-1 w-full font-serif text-xl leading-[1.3] text-foreground">
+        <fieldset key={question.id} className="space-y-2.5 rounded-card bg-surface p-6 shadow-card">
+          <legend className="float-left mb-1 w-full font-display text-xl leading-[1.3] text-foreground">
             {index + 1}. {question.text}
           </legend>
           {question.allowMultiple && (

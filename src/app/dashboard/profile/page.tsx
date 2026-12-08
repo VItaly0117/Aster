@@ -59,13 +59,13 @@ export default async function ProfilePage() {
         ) : (
           <div
             aria-hidden
-            className="flex size-16 items-center justify-center rounded-full bg-brand-soft font-serif text-2xl text-brand"
+            className="flex size-16 items-center justify-center rounded-full bg-brand-soft font-display text-2xl text-brand"
           >
             {profile.firstName.charAt(0).toUpperCase()}
           </div>
         )}
         <div>
-          <p className="font-serif text-2xl leading-tight text-foreground">
+          <p className="font-display text-2xl leading-tight text-foreground">
             {profile.firstName} {profile.lastName}
           </p>
           <p className="text-sm text-muted">{profile.email}</p>
@@ -73,12 +73,12 @@ export default async function ProfilePage() {
       </Panel>
 
       <Panel className="mb-8 p-6 lg:p-8">
-        <h2 className="font-serif text-2xl text-foreground">Personal details</h2>
+        <h2 className="font-display text-2xl text-foreground">Personal details</h2>
         <ProfileForm firstName={profile.firstName} lastName={profile.lastName} avatarUrl={profile.avatarUrl} />
       </Panel>
 
       <Panel className="p-6 lg:p-8">
-        <h2 className="font-serif text-2xl text-foreground">Change password</h2>
+        <h2 className="font-display text-2xl text-foreground">Change password</h2>
         <ChangePasswordForm />
       </Panel>
     </PageShell>

@@ -30,7 +30,7 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
           <img src={user.avatarUrl} alt="" className="h-16 w-16 rounded-full object-cover" />
         )}
         <div>
-          <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">{user.firstName} {user.lastName}</h1>
+          <h1 className="font-display text-[32px] leading-[1.15] text-foreground">{user.firstName} {user.lastName}</h1>
           <p className="text-muted-strong">{user.email}</p>
           <p className="text-sm text-muted">
             {user.role === "ADMIN" ? "Administrator" : "Student"} · {user.isBlocked ? "Blocked" : "Active"} · registered {dateFormatter.format(user.createdAt)}
@@ -47,7 +47,7 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
           ["Assignment answers", user._count.assignmentAnswers],
           ["Reviews", user._count.reviews],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-card bg-white shadow-card p-3">
+          <div key={label} className="rounded-card bg-surface shadow-card p-3">
             <dt className="text-muted">{label}</dt>
             <dd className="text-xl font-semibold">{value}</dd>
           </div>
@@ -55,7 +55,7 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
       </dl>
 
       <section>
-        <h2 className="font-serif text-2xl text-foreground">Courses</h2>
+        <h2 className="font-display text-2xl text-foreground">Courses</h2>
         {user.enrollments.length === 0 ? (
           <p className="mt-2 text-sm text-muted">This user is not enrolled in any courses yet.</p>
         ) : (
@@ -73,7 +73,7 @@ export default async function AdminUserProfilePage({ params }: PageProps<"/admin
       </section>
 
       <section>
-        <h2 className="font-serif text-2xl text-foreground">Certificates</h2>
+        <h2 className="font-display text-2xl text-foreground">Certificates</h2>
         {user.certificates.length === 0 ? (
           <p className="mt-2 text-sm text-muted">No certificates.</p>
         ) : (
