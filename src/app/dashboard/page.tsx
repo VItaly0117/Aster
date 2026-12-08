@@ -77,7 +77,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         </Alert>
       )}
 
-      <ul className="grid gap-4 lg:grid-cols-3">
+      <ul className="grid gap-4 sm:grid-cols-3">
         {stats.map(({ label, value, icon: Icon }) => (
           <li key={label} data-reveal className="flex items-center gap-4 rounded-card bg-surface p-[22px] shadow-card">
             <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-[14px] bg-brand-soft text-brand">
