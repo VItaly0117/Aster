@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowRight, PartyPopper, RotateCcw, X } from "lucide-react";
 import { useToast } from "@/components/toast-provider";
 import type { ClientQuizQuestion } from "@/lib/quiz";
 import { alertClassName, buttonClassName } from "@/lib/ui-variants";
@@ -17,12 +19,32 @@ interface SubmitResult {
   perQuestion: { questionId: string; isCorrect: boolean }[];
 }
 
-export function QuizForm({ testId, questions }: { testId: string; questions: ClientQuizQuestion[] }) {
+const PASS_THRESHOLD_PERCENT = 60;
+
+export function QuizForm({
+  testId,
+  courseId,
+  questions,
+}: {
+  testId: string;
+  courseId: string;
+  questions: ClientQuizQuestion[];
+}) {
   const notify = useToast();
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmitResult | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setModalOpen(false);
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [modalOpen]);
 
   function select(question: ClientQuizQuestion, answerId: string) {
     setAnswers((prev) => {
@@ -58,6 +80,7 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
         return;
       }
       setResult(data as SubmitResult);
+      setModalOpen(true);
       notify("Answers saved. Your test result is ready.");
     } catch {
       notify("We could not submit your answers.", "error");
@@ -70,35 +93,153 @@ export function QuizForm({ testId, questions }: { testId: string; questions: Cli
   function retry() {
     setAnswers({});
     setResult(null);
+    setModalOpen(false);
     setError(null);
   }
 
   if (result) {
+    const passed = result.percent >= PASS_THRESHOLD_PERCENT;
+    const missedIndex = questions.findIndex((question) => {
+      const item = result.perQuestion.find((entry) => entry.questionId === question.id);
+      return item && !item.isCorrect;
+    });
+    const firstMissed = missedIndex >= 0 ? questions[missedIndex] : null;
+
     return (
-      <section aria-live="polite" className="mt-6 space-y-5 rounded-card bg-surface p-6 shadow-card">
-        <h2 className="font-display text-3xl text-foreground">Result: {result.resultLabel}</h2>
-        <ul className="grid gap-1 text-sm text-muted-strong">
-          <li>Correct answers: {result.correctCount}</li>
-          <li>Incorrect answers: {result.wrongCount}</li>
-          <li>Percent correct: {result.percent}%</li>
-        </ul>
-        <ol className="list-decimal space-y-2 pl-5 text-sm text-foreground">
-          {questions.map((question) => {
-            const item = result.perQuestion.find((entry) => entry.questionId === question.id);
-            return (
-              <li key={question.id}>
-                {question.text}{" "}
-                <span className={item?.isCorrect ? "font-semibold text-success" : "font-semibold text-danger"}>
-                  {item?.isCorrect ? "- correct" : "- incorrect"}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-        <button type="button" onClick={retry} className={buttonClassName({ variant: "secondary" })}>
-          Try again
-        </button>
-      </section>
+      <>
+        <section aria-live="polite" className="mt-6 space-y-5 rounded-card bg-surface p-6 shadow-card sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-2xl text-foreground sm:text-3xl">Result: {result.resultLabel}</h2>
+            <button type="button" onClick={() => setModalOpen(true)} className={buttonClassName({ variant: "ghost", size: "sm" })}>
+              View summary
+            </button>
+          </div>
+          <ul className="grid gap-1 text-sm text-muted-strong">
+            <li>Correct answers: {result.correctCount}</li>
+            <li>Incorrect answers: {result.wrongCount}</li>
+            <li>Percent correct: {result.percent}%</li>
+          </ul>
+          <ol className="list-decimal space-y-2 pl-5 text-sm text-foreground">
+            {questions.map((question) => {
+              const item = result.perQuestion.find((entry) => entry.questionId === question.id);
+              return (
+                <li key={question.id}>
+                  {question.text}{" "}
+                  <span className={item?.isCorrect ? "font-semibold text-success" : "font-semibold text-danger"}>
+                    {item?.isCorrect ? "— correct" : "— incorrect"}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link href={`/courses/${courseId}`} className={buttonClassName()}>
+              Continue to assignment
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+            <button type="button" onClick={retry} className={buttonClassName({ variant: "secondary" })}>
+              Try again
+            </button>
+          </div>
+        </section>
+
+        {modalOpen && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="quiz-result-title"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-night/75 p-4 backdrop-blur-xs"
+          >
+            <div className="pop-in relative flex max-h-[92vh] w-full max-w-[520px] flex-col items-center gap-5 overflow-y-auto rounded-card bg-surface p-6 text-center shadow-float sm:p-9">
+              <button
+                type="button"
+                aria-label="Close results"
+                onClick={() => setModalOpen(false)}
+                className="self-end rounded-full p-1 text-muted transition hover:bg-surface-muted hover:text-foreground"
+              >
+                <X aria-hidden="true" className="size-5" />
+              </button>
+
+              {/* Зберігаємо заголовок формату «Result: …» для скрінрідерів та e2e-тестів */}
+              <p className="sr-only">Result: {result.resultLabel}</p>
+
+              <div
+                aria-hidden="true"
+                className={
+                  passed
+                    ? "flex size-[72px] shrink-0 items-center justify-center rounded-full bg-success-soft text-success"
+                    : "flex size-[72px] shrink-0 items-center justify-center rounded-full bg-warning-soft text-warning"
+                }
+              >
+                {passed ? <PartyPopper className="size-8" /> : <RotateCcw className="size-8" />}
+              </div>
+
+              <p
+                id="quiz-result-title"
+                className="font-display text-[28px] leading-[1.15] text-brand sm:text-[36px]"
+              >
+                {passed ? "Look at you, moving forward." : "Keep going, you’re getting closer."}
+              </p>
+
+              <span
+                className={
+                  passed
+                    ? "rounded-full bg-success-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-success"
+                    : "rounded-full bg-warning-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-warning"
+                }
+              >
+                {passed ? "Quiz passed" : "Keep practicing"}
+              </span>
+
+              <div className="flex w-full items-start justify-center gap-8 sm:gap-10">
+                <div className="flex flex-col items-center gap-1">
+                  <p className="font-display text-[42px] leading-none text-brand sm:text-[48px]">{result.percent}%</p>
+                  <p className="text-xs text-muted">Your score</p>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <p className="font-display text-[42px] leading-none text-foreground sm:text-[48px]">
+                    {result.correctCount}/{result.totalCount}
+                  </p>
+                  <p className="text-xs text-muted">Correct answers</p>
+                </div>
+              </div>
+
+              <p className="text-[13px] leading-relaxed text-muted">
+                {result.wrongCount === 0
+                  ? "Every answer spot on. You’re ready for what’s next."
+                  : "You’ve got the essentials. Take another look at what you missed, then keep building your confidence."}
+              </p>
+
+              {firstMissed && (
+                <div className="flex w-full flex-col gap-1.5 rounded-[12px] bg-warning-soft p-4 text-left text-xs leading-relaxed">
+                  <p className="font-semibold text-warning">
+                    One idea to revisit · Question {missedIndex + 1}
+                  </p>
+                  <p className="text-foreground">{firstMissed.text}</p>
+                </div>
+              )}
+
+              <Link href={`/courses/${courseId}`} className={buttonClassName({ size: "lg", fullWidth: true })}>
+                Continue to assignment
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+
+              <div className="flex items-center justify-center gap-6 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  className="font-semibold text-brand hover:text-brand-strong"
+                >
+                  Review answers
+                </button>
+                <button type="button" onClick={retry} className="text-muted hover:text-foreground">
+                  Try again
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </>
     );
   }
 

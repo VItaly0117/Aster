@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { E2E_PASSWORD } from "./helpers/accounts";
 import { uniqueSuffix } from "./helpers/db";
-import { loginViaForm, logoutViaHeader } from "./helpers/ui";
+import { loginViaForm, logoutViaHeader, openAccountMenu } from "./helpers/ui";
 
 // 2. Реєстрація нового студента → кабінет → вихід → вхід → вихід.
 // Одна реєстрація й один вхід за прогін — у межах rate limit (PR #16).
@@ -18,6 +18,7 @@ test("реєстрація, вхід і вихід нового студента
   await page.locator("main button[type=submit]").click();
 
   await expect(page).toHaveURL(/\/dashboard/);
+  await openAccountMenu(page);
   await expect(page.getByRole("banner")).toContainText("Olena");
 
   await logoutViaHeader(page);
@@ -25,6 +26,7 @@ test("реєстрація, вхід і вихід нового студента
   await expect(page).toHaveURL(/\/login\?callbackUrl=%2Fdashboard/);
 
   await loginViaForm(page, email, E2E_PASSWORD);
+  await openAccountMenu(page);
   await expect(page.getByRole("banner")).toContainText("Olena");
   await logoutViaHeader(page);
 });

@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { Bell, Search } from "lucide-react";
 import { AsterLogo } from "./aster-logo";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileNavigation } from "./mobile-navigation";
+import { UserMenu } from "./user-menu";
 import { requireUser } from "@/lib/auth-guards";
+import { prisma } from "@/lib/prisma";
 import { auth, signOut } from "@/auth";
 import { buttonClassName } from "@/lib/ui-variants";
 
@@ -18,6 +20,20 @@ const NAV_LINKS = [
 export async function SiteHeader() {
   const session = await auth();
   const user = session?.user;
+  let avatarUrl: string | null = null;
+  if (user) {
+    try {
+      avatarUrl = (await prisma.user.findUnique({ where: { id: user.id }, select: { avatarUrl: true } }))?.avatarUrl ?? null;
+    } catch {
+      // Без БД показуємо ініціали у меню профілю.
+    }
+  }
+
+  async function logoutAction() {
+    "use server";
+    await requireUser();
+    await signOut({ redirectTo: "/" });
+  }
 
   return (
     <header className="relative border-b border-line bg-surface">
@@ -41,25 +57,17 @@ export async function SiteHeader() {
             <ThemeToggle />
             {user ? (
               <>
-                <Link href="/dashboard" className="font-semibold text-foreground hover:text-brand">
-                  {user.firstName} {user.lastName}
+                <Link href="/dashboard" aria-label="Notifications" className="text-foreground hover:text-brand">
+                  <Bell className="size-5" />
                 </Link>
-                {user.role === "ADMIN" && (
-                  <Link href="/admin" className="font-semibold text-foreground hover:text-brand">
-                    Admin
-                  </Link>
-                )}
-                <form
-                  action={async () => {
-                    "use server";
-                    await requireUser();
-                    await signOut({ redirectTo: "/" });
-                  }}
-                >
-                  <button type="submit" className={buttonClassName({ variant: "secondary" })}>
-                    Log out
-                  </button>
-                </form>
+                <UserMenu
+                  firstName={user.firstName}
+                  lastName={user.lastName}
+                  email={user.email ?? ""}
+                  avatarUrl={avatarUrl}
+                  isAdmin={user.role === "ADMIN"}
+                  logoutAction={logoutAction}
+                />
               </>
             ) : (
               <>

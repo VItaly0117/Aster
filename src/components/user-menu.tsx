@@ -1,0 +1,124 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { BookOpen, LogOut, Settings, Shield } from "lucide-react";
+
+interface UserMenuProps {
+  firstName: string;
+  lastName: string;
+  email: string;
+  avatarUrl: string | null;
+  isAdmin: boolean;
+  logoutAction: () => Promise<void>;
+}
+
+export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logoutAction }: UserMenuProps) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function handlePointerDown(event: MouseEvent) {
+      if (!containerRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  const initials = `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase() || "A";
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-label="Account menu"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        onClick={() => setOpen((value) => !value)}
+        className="relative flex size-9 items-center justify-center overflow-hidden rounded-full border border-line bg-brand-soft font-display text-sm text-brand transition hover:border-brand"
+      >
+        {avatarUrl ? (
+          <Image alt="" className="object-cover" fill sizes="36px" src={avatarUrl} unoptimized={/^https?:/.test(avatarUrl)} />
+        ) : (
+          initials
+        )}
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          className="absolute right-0 top-full z-50 mt-2 w-60 rounded-card border border-line bg-surface p-2 text-sm shadow-float"
+        >
+          <div className="border-b border-line-soft px-3 py-2.5">
+            <p className="truncate font-semibold text-foreground">
+              {firstName} {lastName}
+            </p>
+            {email && <p className="truncate text-xs text-muted">{email}</p>}
+          </div>
+          <div className="py-1">
+            <Link
+              role="menuitem"
+              href="/dashboard"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2.5 rounded-control px-3 py-2 text-foreground hover:bg-surface-muted hover:text-brand"
+            >
+              <BookOpen aria-hidden="true" className="size-4 text-muted" />
+              My learning
+            </Link>
+            <Link
+              role="menuitem"
+              href="/dashboard/profile"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2.5 rounded-control px-3 py-2 text-foreground hover:bg-surface-muted hover:text-brand"
+            >
+              <Settings aria-hidden="true" className="size-4 text-muted" />
+              Profile &amp; settings
+            </Link>
+            {isAdmin && (
+              <Link
+                role="menuitem"
+                href="/admin"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2.5 rounded-control px-3 py-2 text-foreground hover:bg-surface-muted hover:text-brand"
+              >
+                <Shield aria-hidden="true" className="size-4 text-muted" />
+                Admin
+              </Link>
+            )}
+          </div>
+          <div className="border-t border-line-soft pt-1">
+            <form action={logoutAction}>
+              <button
+                role="menuitem"
+                type="submit"
+                className="flex w-full items-center gap-2.5 rounded-control px-3 py-2 text-left font-medium text-danger hover:bg-danger-soft"
+              >
+                <LogOut aria-hidden="true" className="size-4" />
+                Log out
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
