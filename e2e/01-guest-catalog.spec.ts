@@ -6,10 +6,10 @@ test("гість: каталог, пошук-фільтр, сторінка ку
   const course = await createCourse();
 
   await page.goto("/catalog");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Course catalog");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Find what moves you forward");
 
   await page.locator("input[name=search]").fill(course.title);
-  await page.getByRole("button", { name: "Apply" }).click();
+  await page.getByRole("button", { name: "Apply filters" }).click();
   await expect(page).toHaveURL(/search=/);
   const card = page.getByRole("link", { name: course.title });
   await expect(card).toHaveCount(1);

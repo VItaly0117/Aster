@@ -8,7 +8,9 @@ export function ThemeToggle() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
+    // Читаємо клас після монтування: на сервері теми немає, тож початковий стан змінюється лише тут.
+    const frame = requestAnimationFrame(() => setDark(document.documentElement.classList.contains("dark")));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   function toggle() {
