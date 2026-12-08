@@ -1,9 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Award, BookOpen, GraduationCap } from "lucide-react";
+import { Award, BookOpen, GraduationCap, Play } from "lucide-react";
 import { ImagePlaceholder } from "@/components/image-placeholder";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
-import { PageHeading, PageShell, Panel } from "@/components/ui/page";
+import { Panel } from "@/components/ui/page";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { ACCESS_DENIED_PARAM } from "@/lib/access-control";
 import { requireUser } from "@/lib/auth-guards";
@@ -19,7 +20,9 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
 
 export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
   const user = await requireUser();
-  const accessDenied = (await searchParams)[ACCESS_DENIED_PARAM] === "1";
+  const query = await searchParams;
+  const accessDenied = query[ACCESS_DENIED_PARAM] === "1";
+  const tab = query.tab === "completed" ? "completed" : "enrolled";
   const { courses, certificates, loaded } = await loadDashboardData(user.id);
 
   const activeCourses = courses.filter((course) => course.status === "ACTIVE");
@@ -33,23 +36,26 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
     { label: "Certificates earned", value: certificates.length, icon: Award },
   ];
 
+  const resume = activeCourses.find((course) => course.progress.nextLessonId) ?? null;
+  const shown = tab === "completed" ? completedCourses : activeCourses;
+
   return (
-    <PageShell width="wide">
+    <>
       {accessDenied && (
         <Alert tone="danger" className="mb-6">
           Access denied: this page is available to administrators only.
         </Alert>
       )}
-      <PageHeading
-        eyebrow="Dashboard"
-        title="Dashboard"
-        description={`Welcome back, ${user.firstName} ${user.lastName}!`}
-        actions={
-          <Link className={buttonClassName({ variant: "secondary" })} href="/dashboard/profile">
-            Profile and settings
-          </Link>
-        }
-      />
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-brand">Your learning space</p>
+          <h1 className="font-display text-4xl leading-[1.1] text-brand sm:text-5xl">Welcome back, {user.firstName}.</h1>
+          <p className="text-sm text-muted">A little progress today. A little more possibility tomorrow.</p>
+        </div>
+        <Link className={buttonClassName({ variant: "secondary" })} href="/catalog">
+          Explore courses
+        </Link>
+      </header>
       <StreakBadge userId={user.id} />
       {!loaded && (
         <Alert tone="warning" className="mt-4">
@@ -71,45 +77,63 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         ))}
       </ul>
 
-      <section className="mt-12" aria-labelledby="my-courses-heading">
+      {resume && (
+        <Panel as="div" className="mt-6 flex flex-col gap-5 bg-brand-soft p-6 shadow-none sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-brand">Pick up where you left off</p>
+            <p className="font-display text-2xl leading-tight text-foreground">{resume.title}</p>
+            <p className="text-sm text-muted-strong">{resume.progress.percent}% complete</p>
+          </div>
+          <Link className={buttonClassName({ size: "lg" })} href={`/courses/${resume.courseId}/lessons/${resume.progress.nextLessonId}`}>
+            Continue learning
+            <Play aria-hidden="true" className="size-4" />
+          </Link>
+        </Panel>
+      )}
+
+      <section className="mt-10" aria-labelledby="my-courses-heading">
         <h2 id="my-courses-heading" className="font-display text-3xl text-foreground">My courses</h2>
-        {activeCourses.length === 0 ? (
+        <nav aria-label="Course status" className="mt-4 flex gap-1 rounded-full bg-surface p-1.5 text-sm shadow-card">
+          {[
+            ["enrolled", `Enrolled (${activeCourses.length})`, "/dashboard"],
+            ["completed", `Completed (${completedCourses.length})`, "/dashboard?tab=completed"],
+          ].map(([key, label, href]) => (
+            <Link
+              key={key}
+              href={href}
+              aria-current={tab === key ? "page" : undefined}
+              className={tab === key ? "rounded-full bg-brand-soft px-5 py-2.5 font-semibold text-brand" : "rounded-full px-5 py-2.5 text-muted hover:text-brand"}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        {shown.length === 0 ? (
           <EmptyState
             className="mt-5"
-            title="You are not enrolled in any course yet."
+            title={tab === "completed" ? "You have not completed any courses yet." : "You are not enrolled in any course yet."}
             action={
-              <Link className={buttonClassName()} href="/catalog">
-                Browse the catalog
-              </Link>
+              tab === "enrolled" ? (
+                <Link className={buttonClassName()} href="/catalog">
+                  Browse the catalog
+                </Link>
+              ) : undefined
             }
           />
         ) : (
-          <ul className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {activeCourses.map((course) => (
-              <CourseCard key={course.enrollmentId} course={course} />
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="mt-12" aria-labelledby="completed-heading">
-        <h2 id="completed-heading" className="font-display text-3xl text-foreground">Completed courses</h2>
-        {completedCourses.length === 0 ? (
-          <EmptyState className="mt-5" title="You have not completed any courses yet." />
-        ) : (
-          <ul className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {completedCourses.map((course) => (
+          <ul className="mt-5 flex flex-col gap-4">
+            {shown.map((course) => (
               <CourseCard
                 key={course.enrollmentId}
                 course={course}
-                certificateNumber={certificateByCourseId.get(course.courseId) ?? null}
+                certificateNumber={tab === "completed" ? (certificateByCourseId.get(course.courseId) ?? null) : null}
               />
             ))}
           </ul>
         )}
       </section>
 
-      <section className="mt-12" aria-labelledby="certificates-heading">
+      <section id="certificates" className="mt-12 scroll-mt-6" aria-labelledby="certificates-heading">
         <h2 id="certificates-heading" className="font-display text-3xl text-foreground">Certificates earned</h2>
         {certificates.length === 0 ? (
           <EmptyState className="mt-5" title="You have no certificates yet." />
@@ -133,7 +157,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
           </Panel>
         )}
       </section>
-    </PageShell>
+    </>
   );
 }
 
@@ -150,48 +174,43 @@ function CourseCard({
     : `/courses/${course.courseId}`;
 
   return (
-    <li data-reveal className="flex flex-col gap-3.5 rounded-card bg-surface p-3 shadow-card">
-      <div className="relative h-[140px] overflow-hidden rounded-[12px]">
+    <li data-reveal className="flex flex-col gap-4 rounded-card bg-surface p-4 shadow-card sm:flex-row sm:items-center">
+      <div className="relative h-[124px] shrink-0 overflow-hidden rounded-[12px] sm:w-[180px]">
         {course.imageUrl ? (
-          // Довільні зовнішні URL з адмінки: next/image вимагав би переліку доменів у next.config.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={course.imageUrl} alt="" className="size-full object-cover" />
+          <Image alt="" className="object-cover" fill sizes="180px" src={course.imageUrl} unoptimized={/^https?:/.test(course.imageUrl)} />
         ) : (
           <ImagePlaceholder category={course.title} seed={course.courseId} />
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-3 px-2 pb-2 text-sm">
-        <h3 className="font-display text-[22px] leading-[1.2] text-foreground">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 text-sm">
+        <h3 className="font-display text-xl leading-[1.2] text-foreground">
           <Link className="hover:text-brand" href={`/courses/${course.courseId}`}>
             {course.title}
           </Link>
         </h3>
         {course.instructorName && <p className="text-[13px] text-muted">{course.instructorName}</p>}
-        <p className="text-xs text-muted">Started: {dateFormatter.format(course.enrolledAt)}</p>
-        <div>
-          <div className="mb-1.5 flex justify-between text-xs text-muted">
-            <span>Progress</span>
-            <span className="font-semibold text-foreground">{progress.percent}%</span>
-          </div>
-          <ProgressBar label={`Progress in “${course.title}”`} value={progress.percent} />
+        <div className="flex items-center justify-between gap-3 text-xs text-muted">
+          <span>
+            Modules completed: {progress.completedModules} of {progress.totalModules}
+          </span>
+          <span className="font-semibold text-brand">{progress.percent}% complete</span>
         </div>
+        <ProgressBar label={`Progress in “${course.title}”`} value={progress.percent} />
         <p className="text-xs text-muted">
-          Modules completed: {progress.completedModules} of {progress.totalModules}
-        </p>
-        {course.status === "COMPLETED" && (
-          <p className="text-xs font-semibold text-success">
-            Course completed.{" "}
-            {certificateNumber && (
-              <Link className="underline" href={`/certificates/${encodeURIComponent(certificateNumber)}`}>
+          Started {dateFormatter.format(course.enrolledAt)}
+          {course.status === "COMPLETED" && certificateNumber && (
+            <>
+              {" · "}
+              <Link className="font-semibold text-success underline" href={`/certificates/${encodeURIComponent(certificateNumber)}`}>
                 Certificate
               </Link>
-            )}
-          </p>
-        )}
-        <Link className={`${buttonClassName({ fullWidth: true })} mt-auto`} href={continueHref}>
-          {course.status === "COMPLETED" || !progress.nextLessonId ? "View course" : "Continue learning"}
-        </Link>
+            </>
+          )}
+        </p>
       </div>
+      <Link className={buttonClassName({ variant: "secondary" })} href={continueHref}>
+        {course.status === "COMPLETED" || !progress.nextLessonId ? "View course" : "Continue learning"}
+      </Link>
     </li>
   );
 }

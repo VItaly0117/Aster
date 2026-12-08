@@ -1,10 +1,8 @@
-import Link from "next/link";
 import { requireUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 import { ChangePasswordForm, ProfileForm } from "./profile-forms";
 import { Alert } from "@/components/ui/alert";
-import { PageHeading, PageShell, Panel } from "@/components/ui/page";
-import { buttonClassName } from "@/lib/ui-variants";
+import { Panel } from "@/components/ui/page";
 
 // Профіль і налаштування — Епік 2: перегляд/редагування даних, зміна пароля.
 // Email змінити не можна (він є логіном).
@@ -35,42 +33,17 @@ export default async function ProfilePage() {
   }
 
   return (
-    <PageShell width="reading">
-      <PageHeading
-        eyebrow="Settings"
-        title="Profile"
-        actions={
-          <Link className={buttonClassName({ variant: "secondary" })} href="/dashboard">
-            ← Back to dashboard
-          </Link>
-        }
-      />
+    <div className="flex max-w-3xl flex-col">
+      <header className="mb-8 flex flex-col gap-2">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-brand">Settings</p>
+        <h1 className="font-display text-4xl leading-[1.1] text-brand sm:text-5xl">Profile &amp; settings</h1>
+        <p className="text-sm text-muted">{profile.email}</p>
+      </header>
       {!loaded && (
         <Alert tone="warning" className="mb-6">
           We could not load your profile. Showing the details from your current session.
         </Alert>
       )}
-
-      <Panel as="div" className="mb-8 flex items-center gap-5 p-6">
-        {profile.avatarUrl ? (
-          // Довільний зовнішній URL, який вказав користувач, — next/image потребував би переліку доменів.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={profile.avatarUrl} alt="" className="size-16 rounded-full object-cover" />
-        ) : (
-          <div
-            aria-hidden
-            className="flex size-16 items-center justify-center rounded-full bg-brand-soft font-display text-2xl text-brand"
-          >
-            {profile.firstName.charAt(0).toUpperCase()}
-          </div>
-        )}
-        <div>
-          <p className="font-display text-2xl leading-tight text-foreground">
-            {profile.firstName} {profile.lastName}
-          </p>
-          <p className="text-sm text-muted">{profile.email}</p>
-        </div>
-      </Panel>
 
       <Panel className="mb-8 p-6 lg:p-8">
         <h2 className="font-display text-2xl text-foreground">Personal details</h2>
@@ -81,6 +54,6 @@ export default async function ProfilePage() {
         <h2 className="font-display text-2xl text-foreground">Change password</h2>
         <ChangePasswordForm />
       </Panel>
-    </PageShell>
+    </div>
   );
 }
