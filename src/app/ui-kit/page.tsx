@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 // Класи записані літералами, щоб Tailwind їх знайшов під час збірки.
 const SWATCHES: { token: string; className: string; note: string }[] = [
-  { token: "brand", className: "bg-brand", note: "main accent, buttons, links" },
+  { token: "brand", className: "bg-brand-fill", note: "main accent, buttons, links" },
   { token: "brand-strong", className: "bg-brand-strong", note: "hover and emphasis" },
   { token: "brand-soft", className: "bg-brand-soft border border-line", note: "light accent background" },
   { token: "muted", className: "bg-muted", note: "muted text" },
@@ -74,8 +74,8 @@ export default function UiKitPage() {
       <Section title="Radii" hint="rounded-control (fields), rounded-card (cards), rounded-panel (large images and panels), rounded-full (buttons, badges, chips). Shadows: shadow-card, shadow-float.">
         <div className="flex gap-4">
           <div className="flex h-16 w-32 items-center justify-center rounded-control border border-line-strong text-sm">control</div>
-          <div className="flex h-16 w-32 items-center justify-center rounded-card border border-line-strong bg-white text-sm shadow-card">card</div>
-          <div className="flex h-16 w-32 items-center justify-center rounded-panel border border-line-strong bg-white text-sm shadow-float">panel</div>
+          <div className="flex h-16 w-32 items-center justify-center rounded-card border border-line-strong bg-surface text-sm shadow-card">card</div>
+          <div className="flex h-16 w-32 items-center justify-center rounded-panel border border-line-strong bg-surface text-sm shadow-float">panel</div>
           <div className="flex h-16 w-32 items-center justify-center rounded-full border border-line-strong text-sm">full</div>
         </div>
       </Section>

@@ -16,7 +16,7 @@ export default async function AdminCategoriesPage() {
 
   return (
     <main className="max-w-3xl">
-      <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Categories</h1>
+      <h1 className="font-display text-[32px] leading-[1.15] text-foreground">Categories</h1>
       <div className="mt-4">
         <NewCategoryForm />
       </div>

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter, Lora } from "next/font/google";
+import { Geist_Mono, Inter, Montserrat_Alternates } from "next/font/google";
+import Script from "next/script";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ToastProvider } from "@/components/toast-provider";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site-config";
 import "./globals.css";
 
-// Шрифти макета: Inter для тексту й інтерфейсу, Lora для заголовків (клас font-serif).
+// Шрифти макета V2: Inter для тексту й інтерфейсу, Montserrat Alternates для заголовків (клас font-display).
 // Кирилиця обов'язкова: без підмножини cyrillic браузер підставить системний шрифт для українських літер.
 const inter = Inter({
   variable: "--font-inter",
@@ -14,8 +15,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const lora = Lora({
-  variable: "--font-lora",
+const montserratAlt = Montserrat_Alternates({
+  variable: "--font-montserrat-alt",
+  weight: ["600", "700"],
   subsets: ["latin", "cyrillic"],
   display: "swap",
 });
@@ -34,13 +36,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${lora.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${montserratAlt.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Тема ставиться до першого малювання, інакше темна тема блимає світлою. Клас .dark на <html>
+            додає скрипт, тому React бачить розбіжність атрибутів — звідси suppressHydrationWarning. */}
+        <Script src="/theme-init.js" strategy="beforeInteractive" />
         <ToastProvider>
           <a
             href="#main-content"
-            className="sr-only z-[100] rounded-control bg-white px-4 py-2 font-medium text-brand-strong shadow focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+            className="sr-only z-[100] rounded-control bg-surface px-4 py-2 font-medium text-brand-strong shadow focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
           >
             Skip to main content
           </a>

@@ -1,6 +1,6 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Image from "next/image";
-import { ChevronDown, CircleCheck } from "lucide-react";
+import { Award, CalendarDays, Check, ChevronDown, Infinity as InfinityIcon, Info, Layers, Play, Video } from "lucide-react";
 import { ImagePlaceholder } from "@/components/image-placeholder";
 import { PriceTag } from "@/components/price-tag";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +12,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnrollButton } from "@/app/courses/[courseId]/enroll-button";
 import { getCurrentUser } from "@/lib/auth-guards";
-import { formatCourseType } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { courseStructuredData, resolveBaseUrl } from "@/lib/seo";
 import { ReviewsSection } from "./reviews-section";
@@ -63,7 +62,7 @@ const getCourse = cache(async (courseId: string) => {
         // Потрібні для блоку «Схожі курси» (порівняння категорії та викладача).
         categoryId: true,
         instructorId: true,
-        instructor: { select: { fullName: true } },
+        instructor: { select: { fullName: true, bio: true, photoUrl: true } },
         category: { select: { name: true, slug: true } },
         modules: {
           orderBy: { orderIndex: "asc" },
@@ -158,15 +157,6 @@ export default async function CoursePage({
 
   const priceProps = { price: course.price, discountPrice: course.isDiscounted ? course.discountPrice : null };
   const lessonCount = course.modules.reduce((total, courseModule) => total + courseModule.lessons.length, 0);
-  const facts: [string, React.ReactNode][] = [
-    ["Instructor", course.instructor?.fullName ?? "Not specified"],
-    ["Category", categoryName],
-    ["Level", COURSE_LEVEL_LABELS[course.level]],
-    ["Duration", `${course.durationHours} hours`],
-    ["Modules", course.modules.length],
-    ["Lessons", lessonCount],
-    ["Course type", formatCourseType(course.price)],
-  ];
 
   return (
     <PageShell width="wide">
@@ -179,11 +169,11 @@ export default async function CoursePage({
           <article className="flex flex-col gap-10">
             <header className="flex flex-col gap-4">
               <Link className="w-fit" href={categoryHref}>
-                <Badge tone="brand" className="px-3 py-1.5 text-[11px] font-semibold">
-                  {categoryName}
+                <Badge tone="brand" className="px-3 py-1.5 text-[11px] font-semibold uppercase">
+                  {COURSE_LEVEL_LABELS[course.level]} friendly · {categoryName}
                 </Badge>
               </Link>
-              <h1 className="font-serif text-4xl leading-[1.1] text-foreground lg:text-[48px]">{course.title}</h1>
+              <h1 className="font-display text-4xl leading-[1.1] text-brand sm:text-5xl lg:text-[60px]">{course.title}</h1>
               <p className="max-w-2xl text-lg leading-normal text-muted">{course.shortDescription}</p>
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
                 <li>
@@ -200,30 +190,39 @@ export default async function CoursePage({
               </ul>
             </header>
 
-            <div
-              className="relative h-[260px] overflow-hidden rounded-panel sm:h-[360px]"
-              role={course.imageUrl ? "img" : undefined}
-              aria-label={course.imageUrl ? `Course image: ${course.title}` : undefined}
-            >
-              {course.imageUrl ? (
-                <Image alt="" className="object-cover" fill sizes="(min-width: 1024px) 760px, 100vw" src={course.imageUrl} unoptimized={/^https?:/.test(course.imageUrl)} />
-              ) : (
-                <ImagePlaceholder category={`${categoryName} ${course.title}`} seed={course.id} />
-              )}
-            </div>
+            <nav aria-label="Course sections" className="flex flex-wrap gap-1 rounded-full bg-surface p-1.5 text-sm shadow-card">
+              {[
+                ["#overview", "Overview"],
+                ["#syllabus-heading", "Syllabus"],
+                ["#instructor-heading", "Instructor"],
+                ["#reviews", "Reviews"],
+              ].map(([href, label], index) => (
+                <a
+                  key={href}
+                  href={href}
+                  className={index === 0 ? "rounded-full bg-brand-soft px-5 py-2.5 font-semibold text-brand" : "rounded-full px-5 py-2.5 text-muted hover:text-brand"}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
 
-            <section aria-labelledby="about-heading">
-              <h2 id="about-heading" className="font-serif text-3xl text-foreground">About this course</h2>
+            <section id="overview" className="scroll-mt-6" aria-labelledby="about-heading">
+              <h2 id="about-heading" className="font-display text-3xl text-foreground">About this course</h2>
               <p className="mt-4 whitespace-pre-line text-base leading-7 text-muted-strong">{course.fullDescription}</p>
+              <p className="mt-5 flex items-center gap-3 rounded-card bg-surface px-5 py-4 text-sm text-muted-strong shadow-card">
+                <Info aria-hidden="true" className="size-5 shrink-0 text-brand" />
+                All you need: a laptop, an internet connection, and a little curiosity.
+              </p>
             </section>
 
             <section aria-labelledby="learn-heading">
-              <h2 id="learn-heading" className="font-serif text-3xl text-foreground">What you will learn</h2>
+              <h2 id="learn-heading" className="font-display text-3xl text-foreground">What you’ll take with you</h2>
               {course.learningOutcomes.length > 0 ? (
-                <ul className="mt-5 grid gap-4 rounded-card bg-brand-soft p-6 sm:grid-cols-2">
+                <ul className="mt-5 grid gap-5 rounded-card bg-surface p-6 shadow-card sm:grid-cols-2">
                   {course.learningOutcomes.map((outcome) => (
                     <li className="flex gap-3 text-sm leading-normal text-foreground" key={outcome}>
-                      <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand" />
+                      <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-success" />
                       <span>{outcome}</span>
                     </li>
                   ))}
@@ -234,13 +233,19 @@ export default async function CoursePage({
             </section>
 
             <section aria-labelledby="syllabus-heading">
-              <h2 id="syllabus-heading" className="font-serif text-3xl text-foreground">Course syllabus</h2>
+              <h2 id="syllabus-heading" className="scroll-mt-6 font-display text-3xl text-foreground">Your learning path</h2>
+              <p className="mt-2 text-sm text-muted">
+                {formatCount(course.modules.length, ["module", "modules"])} · {formatCount(lessonCount, ["lesson", "lessons"])} · {course.durationHours} hours of learning
+              </p>
               {course.modules.length > 0 ? (
-                <div className="mt-5 space-y-3">
+                <div className="mt-5 divide-y divide-line-soft overflow-hidden rounded-card bg-surface shadow-card">
                   {course.modules.map((courseModule, index) => (
-                    <details className="group rounded-card bg-white shadow-card" key={courseModule.id} open={index === 0}>
+                    <details className="group" key={courseModule.id} open={index === 0}>
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
-                        <span className="font-semibold text-foreground">{courseModule.title}</span>
+                        <span className="flex items-center gap-4">
+                          <span className="text-sm font-semibold text-brand">{String(index + 1).padStart(2, "0")}</span>
+                          <span className="font-semibold text-foreground">{courseModule.title}</span>
+                        </span>
                         <span className="flex shrink-0 items-center gap-3 text-xs text-muted">
                           {courseModule.lessons.length} {courseModule.lessons.length === 1 ? "lesson" : "lessons"}
                           <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
@@ -262,15 +267,47 @@ export default async function CoursePage({
                 <p className="mt-4 text-muted">The course syllabus has not been added yet.</p>
               )}
             </section>
+
+            {course.instructor && (
+              <section aria-labelledby="instructor-heading" className="scroll-mt-6">
+                <h2 id="instructor-heading" className="font-display text-3xl text-foreground">Meet your guide</h2>
+                <div className="mt-5 flex flex-col gap-5 rounded-card bg-surface p-6 shadow-card sm:flex-row sm:items-center">
+                  <div className="relative size-24 shrink-0 overflow-hidden rounded-full bg-brand-soft">
+                    {course.instructor.photoUrl ? (
+                      <Image alt="" className="object-cover" fill sizes="96px" src={course.instructor.photoUrl} unoptimized={/^https?:/.test(course.instructor.photoUrl)} />
+                    ) : (
+                      <ImagePlaceholder category="people" seed={course.instructor.fullName} />
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <p className="text-lg font-semibold text-foreground">{course.instructor.fullName}</p>
+                    {course.instructor.bio && <p className="text-sm leading-normal text-muted-strong">{course.instructor.bio}</p>}
+                  </div>
+                </div>
+              </section>
+            )}
           </article>
 
           <ReviewsSection courseId={courseId} user={currentUser} enrolled={Boolean(existingEnrollment)} canReview={canReview} firstLessonHref={firstLessonId ? `/courses/${course.id}/lessons/${firstLessonId}` : null} page={Number(query.reviewsPage)} status={query.review} />
         </div>
 
         <aside className="lg:sticky lg:top-6">
-          <Panel as="div" className="p-6 shadow-float">
-            <p className="font-serif text-4xl leading-none text-foreground">
-              <PriceTag {...priceProps} />
+          <Panel as="div" className="p-5 shadow-float">
+            <div className="relative mb-5 h-[175px] overflow-hidden rounded-[12px] bg-brand-soft">
+              {course.imageUrl ? (
+                <Image alt="" className="object-cover" fill sizes="340px" src={course.imageUrl} unoptimized={/^https?:/.test(course.imageUrl)} />
+              ) : (
+                <ImagePlaceholder category={`${categoryName} ${course.title}`} seed={course.id} />
+              )}
+              <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+                <span className="flex size-12 items-center justify-center rounded-full bg-surface text-brand shadow-card">
+                  <Play className="size-5 fill-current" />
+                </span>
+              </span>
+            </div>
+            <p className="flex items-baseline gap-3">
+              <span className="text-4xl leading-none text-foreground"><PriceTag {...priceProps} /></span>
+              {course.price > 0 && <span className="text-xs text-muted">One payment. A lifetime of learning.</span>}
             </p>
             <div className="mt-5">
               {!currentUser ? (
@@ -289,14 +326,23 @@ export default async function CoursePage({
                 <EnrollButton courseId={course.id} />
               )}
             </div>
-            <dl className="mt-6 divide-y divide-line-soft text-sm">
-              {facts.map(([label, value]) => (
-                <div className="flex items-center justify-between gap-4 py-3" key={label}>
-                  <dt className="text-muted">{label}</dt>
-                  <dd className="text-right font-semibold text-foreground">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <ul className="mt-6 flex flex-col gap-3.5 text-[13px] text-muted-strong">
+              {[
+                [Video, `${course.durationHours} hours of expert-led learning`],
+                [Layers, `${formatCount(course.modules.length, ["module", "modules"])} · ${formatCount(lessonCount, ["lesson", "lessons"])}`],
+                [CalendarDays, `${COURSE_LEVEL_LABELS[course.level]} level · learn at your own pace`],
+                [Award, "Verified digital certificate"],
+                [InfinityIcon, "Lifetime access, on any device"],
+              ].map(([Icon, text]) => {
+                const I = Icon as typeof Video;
+                return (
+                  <li key={text as string} className="flex items-center gap-3">
+                    <I aria-hidden="true" className="size-[18px] shrink-0 text-brand" />
+                    {text as string}
+                  </li>
+                );
+              })}
+            </ul>
           </Panel>
         </aside>
       </div>

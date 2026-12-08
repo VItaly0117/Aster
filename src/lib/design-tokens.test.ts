@@ -58,7 +58,7 @@ describe("дизайн-токени", () => {
   it("globals.css визначає всі семантичні токени кольору", () => {
     const css = readFileSync(path.join(ROOT, "app/globals.css"), "utf8");
     const names = [
-      "brand", "brand-strong", "brand-soft", "muted", "muted-strong", "surface-muted",
+      "brand", "brand-strong", "brand-soft", "brand-fill", "brand-fill-strong", "surface", "band", "muted", "muted-strong", "surface-muted",
       "line-soft", "line", "line-strong", "danger", "danger-soft", "danger-line",
       "success", "success-soft", "warning", "warning-soft", "star", "night", "night-muted",
     ];

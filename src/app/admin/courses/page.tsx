@@ -22,7 +22,7 @@ export default async function AdminCoursesPage({ searchParams }: PageProps<"/adm
   return (
     <main>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Courses</h1>
+        <h1 className="font-display text-[32px] leading-[1.15] text-foreground">Courses</h1>
         <Link href="/admin/courses/new" className={ADMIN_BUTTON}>
           + New course
         </Link>
@@ -72,7 +72,7 @@ export default async function AdminCoursesPage({ searchParams }: PageProps<"/adm
       {courses.length === 0 ? (
         loaded && <p className="mt-3 text-sm text-muted">No courses found.</p>
       ) : (
-        <div className="mt-3 overflow-x-auto rounded-card bg-white shadow-card">
+        <div className="mt-3 overflow-x-auto rounded-card bg-surface shadow-card">
           <table className="w-full min-w-[48rem] text-left text-sm [&_td:first-child]:min-w-[14rem] [&_td:not(:first-child)]:whitespace-nowrap [&_th]:whitespace-nowrap">
             <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted-strong">
               <tr>

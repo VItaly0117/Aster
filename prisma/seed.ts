@@ -14,7 +14,16 @@ import { generateCertificateNumber } from "../src/lib/certificate";
 import { addRating } from "../src/lib/rating-aggregate";
 import { resolveSeedCredentials } from "../src/lib/seed-credentials";
 import { slugify } from "../src/lib/slug";
-import { CATEGORY_NAMES, seedBlogPosts, seedCourses, seedInstructors, type SeedCourse } from "./seed-data";
+import {
+  CATEGORY_NAMES,
+  COURSE_IMAGES,
+  INSTRUCTOR_PHOTOS,
+  STUDENT_AVATAR,
+  seedBlogPosts,
+  seedCourses,
+  seedInstructors,
+  type SeedCourse,
+} from "./seed-data";
 
 const prisma = new PrismaClient();
 
@@ -282,6 +291,20 @@ async function seedBlog() {
   }
 }
 
+/**
+ * Фото курсів, викладачів і демо-студента. Лише там, де зображення ще не задано: повторний запуск на вже
+ * засіяній базі (прод) додає фото, але не перетирає те, що адміністратор змінив вручну.
+ */
+async function seedImages(studentId: string) {
+  for (const [id, imageUrl] of Object.entries(COURSE_IMAGES)) {
+    await prisma.course.updateMany({ where: { id, imageUrl: null }, data: { imageUrl } });
+  }
+  for (const [id, photoUrl] of Object.entries(INSTRUCTOR_PHOTOS)) {
+    await prisma.instructor.updateMany({ where: { id, photoUrl: null }, data: { photoUrl } });
+  }
+  await prisma.user.updateMany({ where: { id: studentId, avatarUrl: null }, data: { avatarUrl: STUDENT_AVATAR } });
+}
+
 async function main() {
   console.log("Seeding database...");
   const categoryIds = await seedCategories();
@@ -291,6 +314,7 @@ async function main() {
   await seedReviews(extras.slice(0, 3));
   await seedStudentProgress(student.id);
   await seedBlog();
+  await seedImages(student.id);
 
   const courses = await prisma.course.count();
   const users = await prisma.user.count();

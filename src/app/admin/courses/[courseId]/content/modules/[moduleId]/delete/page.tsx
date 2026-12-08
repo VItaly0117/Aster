@@ -33,7 +33,7 @@ export default async function DeleteModulePage({ params }: PageProps<"/admin/cou
       <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand font-semibold hover:text-brand-strong">
         ← Back to course structure
       </Link>
-      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">Delete module “{data.moduleRow.title}”?</h1>
+      <h1 className="mt-2 font-display text-[32px] leading-[1.15] text-foreground">Delete module “{data.moduleRow.title}”?</h1>
       <DeleteImpact
         kind="module"
         courseId={courseId}

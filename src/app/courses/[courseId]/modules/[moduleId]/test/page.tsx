@@ -85,7 +85,7 @@ export default async function ModuleTestPage({
       {test.questions.length === 0 ? (
         <EmptyState title="This test has no questions yet." />
       ) : (
-        <QuizForm testId={test.id} questions={toClientQuiz(test.questions)} />
+        <QuizForm testId={test.id} courseId={test.courseId} questions={toClientQuiz(test.questions)} />
       )}
     </PageShell>
   );

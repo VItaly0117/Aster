@@ -92,6 +92,16 @@ export const seedInstructors: SeedInstructor[] = [
     id: "instructor-dmytro",
     fullName: "Dmytro Tkachenko",
     bio: "Certified project manager and business consultant. Helps IT companies build effective development processes and grow teams."
+  },
+  {
+    id: "instructor-sofia",
+    fullName: "Sofia Marchenko",
+    bio: "UX designer and teacher with a focus on accessible interfaces and clear communication. Helps beginners build their first design portfolio."
+  },
+  {
+    id: "instructor-andrii",
+    fullName: "Andrii Bondarenko",
+    bio: "Security engineer and data analyst. Explains complex topics in simple language and loves practical, hands-on exercises."
   }
 ];
 
@@ -120,7 +130,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 1. What is Python and why do we need it",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+            content: "https://www.youtube.com/watch?v=rfscVS0vtbw"
           },
           {
             title: "Lesson 2. Installing the interpreter",
@@ -305,7 +315,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 1. History and evolution of AI",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=ad79nYk2kEg"
+            content: "https://www.youtube.com/watch?v=LPZh9BOjkQs"
           },
           {
             title: "Lesson 2. Machine Learning vs Classical Programming",
@@ -492,7 +502,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 1. Auditing the current state of the company",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=xV30kQf88V4"
+            content: "https://www.youtube.com/watch?v=qp0HIF3SfI4"
           },
           {
             title: "Lesson 2. SWOT analysis under uncertainty",
@@ -550,7 +560,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 5. Effective cost optimization",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=J9HjQ1rV_0Q"
+            content: "https://www.youtube.com/watch?v=502ILHjX9EE"
           },
           {
             title: "Lesson 6. Working with a demotivated team",
@@ -585,7 +595,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 1. Overview of key acquisition channels",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=nU6UeU3G_iI"
+            content: "https://www.youtube.com/watch?v=qp0HIF3SfI4"
           },
           {
             title: "Lesson 2. Creating a target audience profile",
@@ -610,7 +620,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 5. Setting up Meta Ads Manager",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=3R4Q7V48-Xk"
+            content: "https://www.youtube.com/watch?v=qp0HIF3SfI4"
           },
           {
             title: "Lesson 6. Analyzing results after campaign launch",
@@ -645,7 +655,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 1. Talking about your professional experience",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=hUX_B7h0Xh8"
+            content: "https://www.youtube.com/watch?v=d0yGdNEWdn0"
           },
           {
             title: "Lesson 2. Describing and defending technical decisions",
@@ -703,7 +713,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 5. Comments during Code Review",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=F3aJ2K-B8Gg"
+            content: "https://www.youtube.com/watch?v=d0yGdNEWdn0"
           },
           {
             title: "Lesson 6. Fundamentals of business correspondence",
@@ -738,7 +748,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 1. The destructive myth of multitasking",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=Q8P2uK8E-Hw"
+            content: "https://www.youtube.com/watch?v=arj7oStGLkU"
           },
           {
             title: "Lesson 2. How the Eisenhower Matrix works",
@@ -796,7 +806,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 5. Sleep as the foundation of productivity",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=pwaWilO_Pig"
+            content: "https://www.youtube.com/watch?v=arj7oStGLkU"
           },
           {
             title: "Lesson 6. Rules of digital detox",
@@ -832,7 +842,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 1. Breaking down the Agile Manifesto",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=Z9QbYZh1YCE"
+            content: "https://www.youtube.com/watch?v=502ILHjX9EE"
           },
           {
             title: "Lesson 2. Scrum roles and areas of responsibility",
@@ -890,7 +900,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 5. How WIP (Work In Progress) limits work",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=ndCGZnrKEG0"
+            content: "https://www.youtube.com/watch?v=2Vt7Ik8Ublw"
           },
           {
             title: "Lesson 6. Key flow metrics (Lead Time & Cycle Time)",
@@ -925,7 +935,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 1. How Andragogy differs from Pedagogy",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=vVj_m2w1L2U"
+            content: "https://www.youtube.com/watch?v=iG9CE55wbtY"
           },
           {
             title: "Lesson 2. Sustaining adult student motivation",
@@ -985,7 +995,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 1. Labor market analysis and effective goal setting",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=yGjNjcX2GZY"
+            content: "https://www.youtube.com/watch?v=qp0HIF3SfI4"
           },
           {
             title: "Lesson 2. Secrets of an ideal resume that sells",
@@ -1010,7 +1020,7 @@ export const seedCourses: SeedCourse[] = [
           {
             title: "Lesson 5. Negotiating your starting salary",
             contentType: "VIDEO",
-            content: "https://www.youtube.com/watch?v=XY5Xp5hVj_A"
+            content: "https://www.youtube.com/watch?v=qp0HIF3SfI4"
           },
           {
             title: "Lesson 6. How to choose the right company for you",
@@ -1114,6 +1124,744 @@ export const seedCourses: SeedCourse[] = [
         ]
       }
     ]
+  },
+  {
+    id: "course-sql-analytics",
+    title: "SQL for Data Analysis",
+    shortDescription: "Learn to ask databases real business questions with SELECT, JOIN and GROUP BY.",
+    fullDescription: "This course teaches you to work with relational databases the way analysts do every day. You will write queries to filter, sort and combine data from several tables, and summarize it with aggregate functions. Every lesson uses small realistic datasets so you can see how a query turns raw rows into an answer. By the end you will be able to prepare your own reports without waiting for a developer.",
+    categoryName: "Data Science",
+    instructorId: "instructor-andrii",
+    level: "BEGINNER",
+    durationHours: 14,
+    price: 0,
+    isPublished: true,
+    learningOutcomes: [
+      "Write SELECT queries with filtering and sorting",
+      "Combine tables with INNER and LEFT JOIN",
+      "Summarize data with GROUP BY and aggregate functions",
+      "Turn a business question into a correct query",
+    ],
+    modules: [
+      {
+        title: "Module 1. Querying a single table",
+        lessons: [
+          {
+            title: "Lesson 1. What is a relational database",
+            contentType: "VIDEO",
+            content: "https://www.youtube.com/watch?v=HXV3zeQKqGY"
+          },
+          {
+            title: "Lesson 2. SELECT and WHERE",
+            contentType: "TEXT",
+            content: "SELECT chooses the columns you want to see and FROM names the table. WHERE keeps only the rows that match a condition, for example WHERE price > 100. Conditions can be combined with AND and OR, and parentheses make the order explicit."
+          },
+          {
+            title: "Lesson 3. Sorting and limiting results",
+            contentType: "TEXT",
+            content: "ORDER BY sorts the result by one or more columns, ascending by default and descending with DESC. LIMIT returns only the first rows, which is useful for top-N reports such as the five best-selling products."
+          },
+        ],
+        test: {
+          title: "Test 1. Querying basics",
+          questions: [
+            {
+              text: "Which clause keeps only the rows that match a condition?",
+              allowMultiple: false,
+              answers: [
+                { text: "WHERE", isCorrect: true },
+                { text: "ORDER BY", isCorrect: false },
+                { text: "LIMIT", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which keyword sorts the result from the highest to the lowest value?",
+              allowMultiple: false,
+              answers: [
+                { text: "ORDER BY ... DESC", isCorrect: true },
+                { text: "GROUP BY ... DESC", isCorrect: false },
+                { text: "SORT ... DOWN", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which of these are aggregate functions?",
+              allowMultiple: true,
+              answers: [
+                { text: "COUNT", isCorrect: true },
+                { text: "SUM", isCorrect: true },
+                { text: "AVG", isCorrect: true },
+                { text: "WHERE", isCorrect: false },
+              ]
+            },
+          ]
+        }
+      },
+      {
+        title: "Module 2. Joins and aggregation",
+        lessons: [
+          {
+            title: "Lesson 4. Combining tables with JOIN",
+            contentType: "TEXT",
+            content: "A JOIN links rows from two tables through a shared column, such as customer_id. INNER JOIN keeps only rows that match in both tables, while LEFT JOIN keeps every row from the left table and fills missing matches with NULL."
+          },
+          {
+            title: "Lesson 5. GROUP BY and aggregate functions",
+            contentType: "TEXT",
+            content: "GROUP BY splits rows into groups and an aggregate function such as COUNT, SUM or AVG summarizes each group. HAVING filters groups after aggregation, while WHERE filters rows before it."
+          },
+          {
+            title: "Lesson 6. From question to query",
+            contentType: "PRESENTATION",
+            content: "https://slides.example.com/sql-question-to-query"
+          },
+        ],
+      },
+    ]
+  },
+  {
+    id: "course-git-github",
+    title: "Git and GitHub Essentials",
+    shortDescription: "Track your changes, work in branches and collaborate through GitHub like a professional.",
+    fullDescription: "Version control is a daily tool for every developer, and Git is the standard. This course starts from an empty folder and takes you through commits, branches, merging and pull requests. You will learn how to undo mistakes safely and how to resolve conflicts without panic. The practical tasks use GitHub so you finish with a public profile and your first contribution.",
+    categoryName: "IT",
+    instructorId: "instructor-ivan",
+    level: "BEGINNER",
+    durationHours: 8,
+    price: 0,
+    isPublished: true,
+    learningOutcomes: [
+      "Create a repository and make meaningful commits",
+      "Work with branches and merge them",
+      "Open and review a pull request on GitHub",
+      "Resolve a merge conflict and undo mistakes safely",
+    ],
+    modules: [
+      {
+        title: "Module 1. Git fundamentals",
+        lessons: [
+          {
+            title: "Lesson 1. Why version control",
+            contentType: "VIDEO",
+            content: "https://www.youtube.com/watch?v=hwP7WQkmECE"
+          },
+          {
+            title: "Lesson 2. Your first repository",
+            contentType: "TEXT",
+            content: "git init creates a repository in the current folder. git add chooses which changes go into the next snapshot and git commit saves that snapshot with a message. A good message explains why the change was made, not only what changed."
+          },
+          {
+            title: "Lesson 3. Reading the history",
+            contentType: "TEXT",
+            content: "git status shows what has changed, git log lists previous commits and git diff shows the exact lines that differ. Reading the history before you act helps you avoid most mistakes."
+          },
+        ],
+        test: {
+          title: "Test 1. Git basics",
+          questions: [
+            {
+              text: "Which command saves a snapshot of the staged changes?",
+              allowMultiple: false,
+              answers: [
+                { text: "git commit", isCorrect: true },
+                { text: "git init", isCorrect: false },
+                { text: "git log", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which command shows the list of previous commits?",
+              allowMultiple: false,
+              answers: [
+                { text: "git log", isCorrect: true },
+                { text: "git add", isCorrect: false },
+                { text: "git push", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which of these are good habits when committing?",
+              allowMultiple: true,
+              answers: [
+                { text: "Write a message that explains why", isCorrect: true },
+                { text: "Commit small, related changes", isCorrect: true },
+                { text: "Commit everything once a month", isCorrect: false },
+              ]
+            },
+          ]
+        }
+      },
+      {
+        title: "Module 2. Branches and GitHub",
+        lessons: [
+          {
+            title: "Lesson 4. Branches and merging",
+            contentType: "TEXT",
+            content: "A branch is a separate line of work, so you can try an idea without touching the main code. git switch -c feature creates and opens a branch, and git merge brings its commits back into another branch when the work is ready."
+          },
+          {
+            title: "Lesson 5. Pull requests",
+            contentType: "TEXT",
+            content: "A pull request asks the team to review your branch before it is merged. A good one is small, has a clear description and links to the problem it solves. Reviewers leave comments, and you push more commits until everyone agrees."
+          },
+          {
+            title: "Lesson 6. Conflicts and undoing mistakes",
+            contentType: "PRESENTATION",
+            content: "https://slides.example.com/git-conflicts-and-undo"
+          },
+        ],
+      },
+    ]
+  },
+  {
+    id: "course-cybersecurity",
+    title: "Cybersecurity Basics for Everyone",
+    shortDescription: "Protect your accounts, devices and data from the most common online threats.",
+    fullDescription: "Most attacks succeed because of simple human mistakes, not advanced hacking. This course explains how phishing, weak passwords and unsafe networks lead to real losses, and what you can do about each one. You will set up strong authentication, learn to recognize suspicious messages and build a short personal security checklist. No technical background is required.",
+    categoryName: "IT",
+    instructorId: "instructor-andrii",
+    level: "BEGINNER",
+    durationHours: 10,
+    price: 0,
+    isPublished: true,
+    learningOutcomes: [
+      "Recognize phishing messages and fake websites",
+      "Create and manage strong unique passwords",
+      "Enable two-factor authentication on key accounts",
+      "Keep devices and public Wi-Fi use safe",
+    ],
+    modules: [
+      {
+        title: "Module 1. Threats you meet every day",
+        lessons: [
+          {
+            title: "Lesson 1. How attackers think",
+            contentType: "TEXT",
+            content: "Attackers choose the easiest target, not the most valuable one. They automate attacks and rely on reused passwords, outdated software and urgent-sounding messages that make people act without thinking."
+          },
+          {
+            title: "Lesson 2. Phishing and social engineering",
+            contentType: "TEXT",
+            content: "Phishing messages imitate a bank, a delivery service or a colleague and push you to click a link or share a code. Warning signs are a sense of urgency, an unexpected request, a mismatched sender address and a link that does not lead to the official domain."
+          },
+          {
+            title: "Lesson 3. Passwords and password managers",
+            contentType: "PRESENTATION",
+            content: "https://slides.example.com/passwords-and-managers"
+          },
+        ],
+        test: {
+          title: "Test 1. Everyday security",
+          questions: [
+            {
+              text: "What is the safest way to handle many different passwords?",
+              allowMultiple: false,
+              answers: [
+                { text: "Use a password manager with unique passwords", isCorrect: true },
+                { text: "Reuse one strong password everywhere", isCorrect: false },
+                { text: "Write them in a public document", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which message is most likely phishing?",
+              allowMultiple: false,
+              answers: [
+                { text: "An urgent email asking you to confirm your bank login through a link", isCorrect: true },
+                { text: "A calendar invite from a colleague you were just talking to", isCorrect: false },
+                { text: "A receipt for a purchase you just made on the official site", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which of these reduce the risk of account takeover?",
+              allowMultiple: true,
+              answers: [
+                { text: "Two-factor authentication", isCorrect: true },
+                { text: "Unique passwords", isCorrect: true },
+                { text: "Sharing your verification code with support chat", isCorrect: false },
+              ]
+            },
+          ]
+        }
+      },
+      {
+        title: "Module 2. Protecting devices and data",
+        lessons: [
+          {
+            title: "Lesson 4. Two-factor authentication",
+            contentType: "TEXT",
+            content: "Two-factor authentication asks for something you know, your password, and something you have, such as a code from an app. Even if your password leaks, an attacker without the second factor cannot log in. Authenticator apps are safer than text messages."
+          },
+          {
+            title: "Lesson 5. Updates, backups and public Wi-Fi",
+            contentType: "TEXT",
+            content: "Software updates close known vulnerabilities, so install them promptly. Keep a backup in a second place so a lost device or ransomware does not erase your work. On public Wi-Fi avoid sensitive logins or use a trusted VPN."
+          },
+          {
+            title: "Lesson 6. Your personal security checklist",
+            contentType: "VIDEO",
+            content: "https://www.youtube.com/watch?v=LPZh9BOjkQs"
+          },
+        ],
+      },
+    ]
+  },
+  {
+    id: "course-ux-ui",
+    title: "UX/UI Design Fundamentals",
+    shortDescription: "Understand users, structure interfaces and design screens that are clear and accessible.",
+    fullDescription: "Good design starts with understanding people, not with colors. In this course you will learn how designers research users, map their journeys and turn insights into wireframes and polished interfaces. You will practice layout, typography, color and accessibility, and finish with a small portfolio project reviewed against real usability principles.",
+    categoryName: "Professional Development",
+    instructorId: "instructor-sofia",
+    level: "BEGINNER",
+    durationHours: 20,
+    price: 1400,
+    isPublished: true,
+    learningOutcomes: [
+      "Explain the difference between UX and UI",
+      "Plan a user journey and create wireframes",
+      "Apply hierarchy, spacing and typography consistently",
+      "Check a design for contrast and accessibility",
+    ],
+    modules: [
+      {
+        title: "Module 1. Thinking like a designer",
+        lessons: [
+          {
+            title: "Lesson 1. UX versus UI",
+            contentType: "TEXT",
+            content: "UX is the whole experience of using a product: whether people can reach their goal easily. UI is the visual layer people touch, such as buttons, text and color. A beautiful interface cannot fix a confusing flow, so UX decisions come first."
+          },
+          {
+            title: "Lesson 2. Researching users",
+            contentType: "TEXT",
+            content: "Interviews and observation reveal what people really do, which often differs from what they say. Summarize findings as user needs and pain points, and write them down before drawing any screen."
+          },
+          {
+            title: "Lesson 3. User journeys and wireframes",
+            contentType: "PRESENTATION",
+            content: "https://slides.example.com/ux-journeys-wireframes"
+          },
+        ],
+        test: {
+          title: "Test 1. UX foundations",
+          questions: [
+            {
+              text: "What does UX describe?",
+              allowMultiple: false,
+              answers: [
+                { text: "The whole experience of reaching a goal with a product", isCorrect: true },
+                { text: "Only the color palette", isCorrect: false },
+                { text: "Only the code behind the screen", isCorrect: false },
+              ]
+            },
+            {
+              text: "When should user research happen?",
+              allowMultiple: false,
+              answers: [
+                { text: "Before drawing the screens", isCorrect: true },
+                { text: "After the product is released only", isCorrect: false },
+                { text: "Never, designers just know", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which of these are part of a user journey map?",
+              allowMultiple: true,
+              answers: [
+                { text: "The user's goal", isCorrect: true },
+                { text: "Steps and touchpoints", isCorrect: true },
+                { text: "The server hosting bill", isCorrect: false },
+              ]
+            },
+          ]
+        }
+      },
+      {
+        title: "Module 2. Designing the interface",
+        lessons: [
+          {
+            title: "Lesson 4. Hierarchy, spacing and typography",
+            contentType: "TEXT",
+            content: "Hierarchy tells people what to read first using size, weight and position. Consistent spacing groups related items and separates the rest. Limit yourself to one or two typefaces and a clear type scale so pages feel calm and readable."
+          },
+          {
+            title: "Lesson 5. Color and accessibility",
+            contentType: "TEXT",
+            content: "Text must have enough contrast with its background, at least 4.5 to 1 for normal text. Never use color as the only way to show a state, and make sure every interactive element can be reached and used with a keyboard."
+          },
+          {
+            title: "Lesson 6. Design review in practice",
+            contentType: "VIDEO",
+            content: "https://www.youtube.com/watch?v=iG9CE55wbtY"
+          },
+        ],
+      },
+    ]
+  },
+  {
+    id: "course-public-speaking",
+    title: "Public Speaking and Presentations",
+    shortDescription: "Structure your message, manage nerves and present with confidence to any audience.",
+    fullDescription: "Speaking well is a skill that can be trained. This course gives you a simple structure for any talk, techniques to calm nerves and practical rules for slides that support instead of distract. You will rehearse short presentations, receive a checklist for feedback and learn how to handle questions without losing your composure.",
+    categoryName: "Personal Development",
+    instructorId: "instructor-sofia",
+    level: "BEGINNER",
+    durationHours: 9,
+    price: 800,
+    isPublished: true,
+    learningOutcomes: [
+      "Structure a talk with a clear opening and key message",
+      "Manage nervousness before and during a talk",
+      "Design slides that support what you say",
+      "Answer difficult questions calmly",
+    ],
+    modules: [
+      {
+        title: "Module 1. Preparing your talk",
+        lessons: [
+          {
+            title: "Lesson 1. Start with the audience",
+            contentType: "TEXT",
+            content: "Before you write anything, decide who will listen, what they already know and what you want them to do afterwards. A talk built around one clear message is easier to remember than one that tries to cover everything."
+          },
+          {
+            title: "Lesson 2. A simple structure",
+            contentType: "TEXT",
+            content: "Use three parts: an opening that earns attention, three main points with examples and a closing that repeats the key message and asks for an action. Examples and short stories make abstract points concrete."
+          },
+          {
+            title: "Lesson 3. Slides that help",
+            contentType: "PRESENTATION",
+            content: "https://slides.example.com/slides-that-help"
+          },
+        ],
+        test: {
+          title: "Test 1. Preparing a talk",
+          questions: [
+            {
+              text: "What should you decide first when preparing a talk?",
+              allowMultiple: false,
+              answers: [
+                { text: "Who the audience is and what you want from them", isCorrect: true },
+                { text: "Which font to use", isCorrect: false },
+                { text: "How many slides to make", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which structure works well for most talks?",
+              allowMultiple: false,
+              answers: [
+                { text: "Opening, main points with examples, closing with a call to action", isCorrect: true },
+                { text: "A long list of facts without a summary", isCorrect: false },
+                { text: "Only questions from the audience", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which of these make slides easier to follow?",
+              allowMultiple: true,
+              answers: [
+                { text: "One idea per slide", isCorrect: true },
+                { text: "Large, readable text", isCorrect: true },
+                { text: "Reading long paragraphs aloud", isCorrect: false },
+              ]
+            },
+          ]
+        }
+      },
+      {
+        title: "Module 2. Delivery and confidence",
+        lessons: [
+          {
+            title: "Lesson 4. Managing nerves",
+            contentType: "TEXT",
+            content: "Nervousness is normal and it can be used as energy. Prepare thoroughly, rehearse out loud, breathe slowly before you start and focus on helping the audience instead of on how you look."
+          },
+          {
+            title: "Lesson 5. Voice, pace and body language",
+            contentType: "TEXT",
+            content: "Speak slightly slower than in conversation and pause after key points. Stand steadily, keep open gestures and look at different people in the room one at a time."
+          },
+          {
+            title: "Lesson 6. Handling questions",
+            contentType: "VIDEO",
+            content: "https://www.youtube.com/watch?v=iG9CE55wbtY"
+          },
+        ],
+      },
+    ]
+  },
+  {
+    id: "course-excel-business",
+    title: "Excel for Business Analytics",
+    shortDescription: "Clean data, build formulas and pivot tables, and present results that managers can act on.",
+    fullDescription: "Excel remains the most common analytics tool in business. This course moves from reliable formulas to lookup functions, pivot tables and charts, always on realistic sales and finance datasets. You will learn to clean messy data, check your own work and present findings in a clear one-page summary.",
+    categoryName: "Business",
+    instructorId: "instructor-dmytro",
+    level: "INTERMEDIATE",
+    durationHours: 16,
+    price: 1200,
+    discountPrice: 900,
+    isPublished: true,
+    learningOutcomes: [
+      "Clean and structure raw data in Excel",
+      "Use XLOOKUP, SUMIFS and logical functions",
+      "Summarize data with pivot tables and charts",
+      "Present a clear one-page analysis for managers",
+    ],
+    modules: [
+      {
+        title: "Module 1. Formulas and clean data",
+        lessons: [
+          {
+            title: "Lesson 1. Structuring data as a table",
+            contentType: "TEXT",
+            content: "Keep one record per row and one value per column, with a single header row and no merged cells. Converting a range to a table gives automatic filtering, formatting and formulas that expand when you add data."
+          },
+          {
+            title: "Lesson 2. Logical and conditional functions",
+            contentType: "TEXT",
+            content: "IF returns one value when a condition is true and another when it is false. SUMIFS and COUNTIFS add or count only the rows that meet several conditions, which replaces many manual filters."
+          },
+          {
+            title: "Lesson 3. Lookup functions",
+            contentType: "PRESENTATION",
+            content: "https://slides.example.com/excel-lookup-functions"
+          },
+        ],
+        test: {
+          title: "Test 1. Formulas",
+          questions: [
+            {
+              text: "Which function adds values only when several conditions are met?",
+              allowMultiple: false,
+              answers: [
+                { text: "SUMIFS", isCorrect: true },
+                { text: "SUM", isCorrect: false },
+                { text: "COUNTA", isCorrect: false },
+              ]
+            },
+            {
+              text: "What is a good structure for raw data?",
+              allowMultiple: false,
+              answers: [
+                { text: "One record per row, one value per column", isCorrect: true },
+                { text: "Merged cells for each report section", isCorrect: false },
+                { text: "Several tables on one sheet without gaps", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which of these are lookup or conditional functions?",
+              allowMultiple: true,
+              answers: [
+                { text: "XLOOKUP", isCorrect: true },
+                { text: "IF", isCorrect: true },
+                { text: "ROUND", isCorrect: false },
+              ]
+            },
+          ]
+        }
+      },
+      {
+        title: "Module 2. Pivot tables and reporting",
+        lessons: [
+          {
+            title: "Lesson 4. Pivot tables",
+            contentType: "TEXT",
+            content: "A pivot table summarizes thousands of rows in seconds. Drag fields into rows, columns and values to see totals by region, product or month, and refresh it when the source data changes."
+          },
+          {
+            title: "Lesson 5. Charts that communicate",
+            contentType: "TEXT",
+            content: "Choose the chart for the question: lines for trends over time, bars for comparisons and tables when exact numbers matter. Remove clutter, label what matters and give every chart a title that states the finding."
+          },
+          {
+            title: "Lesson 6. The one-page summary",
+            contentType: "VIDEO",
+            content: "https://www.youtube.com/watch?v=502ILHjX9EE"
+          },
+        ],
+      },
+    ]
+  },
+  {
+    id: "course-prompt-engineering",
+    title: "Generative AI and Prompt Engineering at Work",
+    shortDescription: "Use AI assistants effectively: write clear prompts, check results and protect sensitive data.",
+    fullDescription: "AI assistants can save hours of routine work, but only if you ask well and verify what you get. This course teaches a repeatable way to write prompts with context, task and format, to iterate on the output and to recognize typical mistakes such as invented facts. You will also learn rules for working safely with confidential information.",
+    categoryName: "Artificial Intelligence",
+    instructorId: "instructor-maria",
+    level: "INTERMEDIATE",
+    durationHours: 12,
+    price: 1800,
+    isPublished: true,
+    learningOutcomes: [
+      "Write prompts with context, task and desired format",
+      "Iterate on an answer instead of starting over",
+      "Verify AI output and spot invented facts",
+      "Apply safe rules for confidential data",
+    ],
+    modules: [
+      {
+        title: "Module 1. Writing effective prompts",
+        lessons: [
+          {
+            title: "Lesson 1. How language models work in practice",
+            contentType: "VIDEO",
+            content: "https://www.youtube.com/watch?v=LPZh9BOjkQs"
+          },
+          {
+            title: "Lesson 2. Context, task and format",
+            contentType: "TEXT",
+            content: "A strong prompt states who the answer is for and what the situation is, describes the task precisely and defines the format, such as a table or five bullet points. Giving an example of the output you want improves the result more than adding adjectives."
+          },
+          {
+            title: "Lesson 3. Iterating on answers",
+            contentType: "TEXT",
+            content: "Treat the first answer as a draft. Point out what is missing, ask for a shorter or more formal version, or ask the assistant to explain its reasoning. Small corrections in the same conversation usually work better than rewriting the whole prompt."
+          },
+        ],
+        test: {
+          title: "Test 1. Prompting",
+          questions: [
+            {
+              text: "Which prompt part defines how the answer should look?",
+              allowMultiple: false,
+              answers: [
+                { text: "The output format", isCorrect: true },
+                { text: "The politeness phrase", isCorrect: false },
+                { text: "The date of the request", isCorrect: false },
+              ]
+            },
+            {
+              text: "What should you do with a first AI answer?",
+              allowMultiple: false,
+              answers: [
+                { text: "Treat it as a draft and refine it", isCorrect: true },
+                { text: "Publish it unchanged", isCorrect: false },
+                { text: "Delete the conversation", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which of these improve the quality of a prompt?",
+              allowMultiple: true,
+              answers: [
+                { text: "Giving context about the audience", isCorrect: true },
+                { text: "Showing an example of the desired output", isCorrect: true },
+                { text: "Asking for 'something good' without details", isCorrect: false },
+              ]
+            },
+          ]
+        }
+      },
+      {
+        title: "Module 2. Reliability and safety",
+        lessons: [
+          {
+            title: "Lesson 4. Checking results",
+            contentType: "TEXT",
+            content: "Language models can produce confident statements that are wrong. Check numbers, names and quotations against a reliable source, and ask the assistant to list its assumptions so you know what to verify."
+          },
+          {
+            title: "Lesson 5. Confidential data",
+            contentType: "TEXT",
+            content: "Never paste passwords, personal data of clients or unpublished company documents into a public tool. Anonymize the example or use an approved internal service, and follow your organization's policy."
+          },
+          {
+            title: "Lesson 6. Building a prompt library",
+            contentType: "PRESENTATION",
+            content: "https://slides.example.com/generative-ai-prompt-library"
+          },
+        ],
+      },
+    ]
+  },
+  {
+    id: "course-teach-online",
+    title: "Teaching Online: Tools and Practice",
+    shortDescription: "Plan, run and assess engaging online lessons with simple free tools.",
+    fullDescription: "Online teaching needs different habits from a classroom. This course shows how to structure a session, keep attention on a screen and choose simple tools for video, collaboration and assessment. You will design a short lesson, test it with a peer and learn how to give feedback that keeps learners motivated.",
+    categoryName: "Education",
+    instructorId: "instructor-maria",
+    level: "BEGINNER",
+    durationHours: 11,
+    price: 0,
+    isPublished: true,
+    learningOutcomes: [
+      "Structure an online session with clear activities",
+      "Choose free tools for video, whiteboards and quizzes",
+      "Keep learners engaged and active",
+      "Give short, useful feedback online",
+    ],
+    modules: [
+      {
+        title: "Module 1. Planning an online lesson",
+        lessons: [
+          {
+            title: "Lesson 1. What changes online",
+            contentType: "VIDEO",
+            content: "https://www.youtube.com/watch?v=iG9CE55wbtY"
+          },
+          {
+            title: "Lesson 2. Structuring a session",
+            contentType: "TEXT",
+            content: "Plan sessions in blocks of about ten minutes and change the activity between blocks: explain, discuss, practice. Begin with a short warm-up question and end by asking learners to state what they will apply next."
+          },
+          {
+            title: "Lesson 3. Choosing tools",
+            contentType: "PRESENTATION",
+            content: "https://slides.example.com/online-teaching-tools"
+          },
+        ],
+        test: {
+          title: "Test 1. Planning",
+          questions: [
+            {
+              text: "How long should one uninterrupted explanation block usually be online?",
+              allowMultiple: false,
+              answers: [
+                { text: "About ten minutes", isCorrect: true },
+                { text: "Sixty minutes", isCorrect: false },
+                { text: "Only one sentence", isCorrect: false },
+              ]
+            },
+            {
+              text: "What is a good way to end a session?",
+              allowMultiple: false,
+              answers: [
+                { text: "Ask learners what they will apply next", isCorrect: true },
+                { text: "End abruptly when time is over", isCorrect: false },
+                { text: "Send a long text without a summary", isCorrect: false },
+              ]
+            },
+            {
+              text: "Which of these keep learners engaged?",
+              allowMultiple: true,
+              answers: [
+                { text: "Polls and quick questions", isCorrect: true },
+                { text: "Breakout discussions", isCorrect: true },
+                { text: "Reading slides aloud without interaction", isCorrect: false },
+              ]
+            },
+          ]
+        }
+      },
+      {
+        title: "Module 2. Engagement and assessment",
+        lessons: [
+          {
+            title: "Lesson 4. Keeping attention",
+            contentType: "TEXT",
+            content: "Ask a question every few minutes, use short polls and invite learners to write in the chat. Name people when you ask for answers so that everyone knows they are expected to take part."
+          },
+          {
+            title: "Lesson 5. Assessing learning",
+            contentType: "TEXT",
+            content: "Use short quizzes after each block to check understanding and a small practical task at the end of the course. Clear criteria let learners judge their own work before you do."
+          },
+          {
+            title: "Lesson 6. Feedback that motivates",
+            contentType: "TEXT",
+            content: "Good feedback names one thing that works, one thing to improve and a concrete next step. Give it quickly while the work is still fresh, and keep the tone respectful so learners want to continue."
+          },
+        ],
+      },
+    ]
   }
 ];
 
@@ -1149,3 +1897,37 @@ export const seedBlogPosts: SeedBlogPost[] = [
     isPublished: false
   }
 ];
+
+// Фото з макета Aster V2 (public/images/aster). Курси без власного фото отримують знімок за темою.
+const IMG = (name: string) => `/images/aster/${name}.jpg`;
+
+export const COURSE_IMAGES: Record<string, string> = {
+  "demo-course-python": IMG("course-python"),
+  "course-js-advanced": IMG("course-digital-skills"),
+  "course-ai-intro": IMG("course-ai"),
+  "course-ds-pandas": IMG("course-data"),
+  "course-business-strategy": IMG("course-business"),
+  "course-marketing-basics": IMG("course-design"),
+  "course-english-it": IMG("course-storytelling"),
+  "course-personal-growth": IMG("course-notebook"),
+  "course-management-agile": IMG("course-remote-learning"),
+  "course-teaching-methods": IMG("study-together"),
+  "course-career-dev": IMG("course-remote-learning"),
+  "course-react-native": IMG("course-digital-skills"),
+  "course-sql-analytics": IMG("course-data"),
+  "course-git-github": IMG("course-python"),
+  "course-cybersecurity": IMG("course-ai"),
+  "course-ux-ui": IMG("course-design"),
+  "course-public-speaking": IMG("course-storytelling"),
+  "course-excel-business": IMG("course-business"),
+  "course-prompt-engineering": IMG("course-ai"),
+  "course-teach-online": IMG("study-together"),
+};
+
+export const INSTRUCTOR_PHOTOS: Record<string, string> = {
+  "demo-instructor": IMG("instructor-olena"),
+  "instructor-maria": IMG("instructor-maya"),
+  "instructor-sofia": IMG("instructor-sofia"),
+};
+
+export const STUDENT_AVATAR = IMG("avatar-emma");

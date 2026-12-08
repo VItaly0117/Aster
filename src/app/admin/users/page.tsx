@@ -25,7 +25,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
 
   return (
     <main>
-      <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Users</h1>
+      <h1 className="font-display text-[32px] leading-[1.15] text-foreground">Users</h1>
 
       <form method="get" action="/admin/users" className="mt-4 flex flex-wrap items-end gap-2" role="search">
         <label className="flex flex-col text-sm">
@@ -79,7 +79,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
       {users.length === 0 ? (
         loaded && <p className="mt-3 text-sm text-muted">No one found.</p>
       ) : (
-        <div className="mt-3 overflow-x-auto rounded-card bg-white shadow-card">
+        <div className="mt-3 overflow-x-auto rounded-card bg-surface shadow-card">
           <table className="w-full min-w-[40rem] text-left text-sm [&_td:first-child]:min-w-[14rem] [&_td:not(:first-child)]:whitespace-nowrap [&_th]:whitespace-nowrap">
             <thead className="bg-surface-muted text-xs uppercase tracking-wide text-muted-strong">
               <tr>

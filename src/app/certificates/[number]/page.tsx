@@ -72,21 +72,21 @@ export default async function CertificatePage({ params }: PageProps<"/certificat
     <PageShell width="reading" className="print:max-w-none print:p-0">
       {/* Друкуємо лише сам сертифікат: шапку й футер сайту ховаємо. */}
       <style>{"@media print { body > header, body > footer { display: none; } }"}</style>
-      <section className="rounded-panel bg-white p-3 shadow-float print:shadow-none">
+      <section className="rounded-panel bg-surface p-3 shadow-float print:shadow-none">
         <div className="rounded-[24px] border-2 border-brand px-6 py-14 text-center sm:px-14">
-          <span aria-hidden="true" className="mx-auto flex size-12 items-center justify-center rounded-[14px] bg-brand text-white">
+          <span aria-hidden="true" className="mx-auto flex size-12 items-center justify-center rounded-[14px] bg-brand-fill text-white">
             <Sparkles className="size-6" strokeWidth={1.75} />
           </span>
           <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">{SITE_NAME}</p>
-          <h1 className="mt-6 font-serif text-5xl leading-[1.1] text-foreground">Certificate</h1>
+          <h1 className="mt-6 font-display text-5xl leading-[1.1] text-foreground">Certificate</h1>
           <p className="mx-auto mt-10 max-w-xl text-lg leading-relaxed text-muted-strong">
             This certificate confirms that
           </p>
-          <p className="mt-3 font-serif text-4xl text-brand">{fullName}</p>
+          <p className="mt-3 font-display text-4xl text-brand">{fullName}</p>
           <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-muted-strong">
             has successfully completed the course
           </p>
-          <p className="mx-auto mt-3 max-w-xl font-serif text-2xl leading-[1.3] text-foreground">
+          <p className="mx-auto mt-3 max-w-xl font-display text-2xl leading-[1.3] text-foreground">
             <strong className="font-normal">“{certificate.course.title}”</strong>
           </p>
           <dl className="mt-12 flex flex-wrap justify-center gap-x-14 gap-y-5 border-t border-line pt-8 text-sm">

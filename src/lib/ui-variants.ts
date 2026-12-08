@@ -16,9 +16,9 @@ const BUTTON_BASE = "inline-flex items-center justify-center gap-2 rounded-full 
 
 // Словники констант замість switch/case гарантують константний час доступу (O(1)) та зменшують цикломатичну складність
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  primary: "bg-brand text-white hover:bg-brand-strong",
-  secondary: "border border-line-strong bg-white hover:bg-surface-muted",
-  danger: "border border-danger-line bg-white text-danger hover:bg-danger-soft",
+  primary: "bg-brand-fill text-white hover:bg-brand-fill-strong",
+  secondary: "border border-line-strong bg-surface hover:bg-surface-muted",
+  danger: "border border-danger-line bg-surface text-danger hover:bg-danger-soft",
   ghost: "text-brand hover:bg-brand-soft",
 };
 

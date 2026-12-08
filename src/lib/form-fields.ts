@@ -13,6 +13,25 @@ export function optionalHttpUrl(message = "Enter a link that starts with http://
     .pipe(z.url({ protocol: /^https?$/, error: message }).max(2048, { error: "The link is too long" }).nullable());
 }
 
+/** Локальне зображення сайту (/images/...): так сид посилається на фото з public/. */
+export const LOCAL_IMAGE_PATH = /^\/images\/(?:[\w-]+\/)*[\w-]+\.(?:jpe?g|png|webp|svg)$/i;
+
+/** Optional image link: http(s) URL or a local /images/... path; empty -> null. */
+export function optionalImageUrl(message = "Enter a link that starts with http:// or https://") {
+  return z
+    .unknown()
+    .transform((value) => (typeof value === "string" ? value.trim() : ""))
+    .transform((value) => (value === "" ? null : value))
+    .pipe(
+      z
+        .union([
+          z.string().regex(LOCAL_IMAGE_PATH),
+          z.url({ protocol: /^https?$/, error: message }).max(2048, { error: "The link is too long" }),
+        ], { error: message })
+        .nullable(),
+    );
+}
+
 /** Required trimmed text with inner whitespace collapsed. */
 export function requiredText(label: string, min: number, max: number) {
   return z

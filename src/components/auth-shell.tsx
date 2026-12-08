@@ -17,7 +17,7 @@ export function AuthShell({
   return (
     <PageShell width="narrow" className="py-10 lg:py-16">
       <Panel as="div" className="p-8 shadow-float">
-        <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">{title}</h1>
+        <h1 className="font-display text-[32px] leading-[1.15] text-foreground">{title}</h1>
         {description && <p className="mt-2 text-sm leading-normal text-muted">{description}</p>}
         {children}
       </Panel>

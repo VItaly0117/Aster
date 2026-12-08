@@ -50,7 +50,7 @@ export default async function DeleteCoursePage({ params }: PageProps<"/admin/cou
       <Link href={`/admin/courses/${course.id}/edit`} className="text-sm text-brand font-semibold hover:text-brand-strong">
         ← Back to editing
       </Link>
-      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">Delete course “{course.title}”?</h1>
+      <h1 className="mt-2 font-display text-[32px] leading-[1.15] text-foreground">Delete course “{course.title}”?</h1>
 
       {rule.ok ? (
         <div className="mt-4 space-y-4">

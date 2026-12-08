@@ -21,8 +21,8 @@ export default async function EditPostPage({ params, searchParams }: { params: P
       <PageHeading className="mt-3" title="Edit article" />
       {(await searchParams).error && <Alert tone="danger" className="mb-4">Check the title, text and category.</Alert>}
       <Panel className="p-6 lg:p-8"><PostForm post={post} /></Panel>
-      <form action={deletePost} className="mt-8 rounded-card border border-danger-line bg-white p-6">
-        <h2 className="font-serif text-2xl text-danger">Delete article</h2>
+      <form action={deletePost} className="mt-8 rounded-card border border-danger-line bg-surface p-6">
+        <h2 className="font-display text-2xl text-danger">Delete article</h2>
         <p className="mt-1 text-sm text-muted">This action cannot be undone.</p>
         <input type="hidden" name="id" value={id} />
         <label className="my-4 flex items-center gap-2 text-sm"><input type="checkbox" name="confirm" value="yes" required className="size-4 accent-brand" /> I confirm deleting this article</label>

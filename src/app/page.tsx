@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -15,7 +16,6 @@ import {
 } from "lucide-react";
 import { auth } from "@/auth";
 import { CourseTile } from "@/components/course-tile";
-import { ImagePlaceholder } from "@/components/image-placeholder";
 import { categoryCatalogHref } from "@/lib/category-links";
 import {
   getFeaturedReviews,
@@ -88,7 +88,7 @@ function CourseSection({
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="flex flex-col gap-2.5">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="font-serif text-3xl leading-[1.18] text-foreground sm:text-[38px]">{title}</h2>
+          <h2 className="font-display text-3xl leading-[1.18] text-foreground sm:text-[38px]">{title}</h2>
         </div>
         <Link href="/catalog" className="text-[13px] font-semibold text-brand hover:text-brand-strong">
           View all courses
@@ -135,7 +135,7 @@ export default async function Home() {
             <span className="rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-semibold uppercase leading-none text-brand">
               For the lifelong learner in you
             </span>
-            <h1 className="font-serif text-[44px] leading-[1.08] text-foreground sm:text-6xl xl:text-[66px]">
+            <h1 className="font-display text-[44px] leading-[1.08] text-brand sm:text-6xl xl:text-[66px]">
               Curiosity opens a world of possibility.
             </h1>
             <p className="max-w-[560px] text-lg leading-normal text-muted">
@@ -171,10 +171,10 @@ export default async function Home() {
           <div className="relative hidden h-[440px] w-[562px] shrink-0 xl:block" aria-hidden="true">
             <div className="absolute -left-2.5 -top-5 h-[470px] w-[600px] rounded-full bg-brand-soft" />
             <div className="absolute left-10 top-0 h-[418px] w-[482px] overflow-hidden rounded-b-panel rounded-t-[180px]">
-              <ImagePlaceholder kind="book" seed="aster-hero" />
+              <Image src="/images/aster/hero-graduation.jpg" alt="" fill priority sizes="482px" className="object-cover" />
             </div>
             {stats && (
-              <div className="float-y absolute left-0 top-[315px] flex items-center gap-3 rounded-card bg-white p-4 shadow-float">
+              <div className="float-y absolute left-0 top-[315px] flex items-center gap-3 rounded-card bg-surface p-4 shadow-float">
                 <Users className="size-7 text-brand" />
                 <div className="flex flex-col gap-0.5">
                   <p className="text-[22px] font-semibold leading-normal text-foreground">
@@ -184,7 +184,7 @@ export default async function Home() {
                 </div>
               </div>
             )}
-            <div className="float-y-slow absolute right-0 top-7 flex items-center gap-2 rounded-full bg-white p-3 shadow-card">
+            <div className="float-y-slow absolute right-0 top-7 flex items-center gap-2 rounded-full bg-surface p-3 shadow-card">
               <CircleCheck className="size-5 text-brand" />
               <p className="text-xs font-semibold leading-normal text-foreground">One step closer. Well done!</p>
             </div>
@@ -197,7 +197,7 @@ export default async function Home() {
           method="get"
           role="search"
           aria-label="Find a course"
-          className="flex flex-col gap-2 rounded-card bg-white p-3 shadow-float lg:flex-row lg:items-center lg:rounded-full"
+          className="flex flex-col gap-2 rounded-card bg-surface p-3 shadow-float lg:flex-row lg:items-center lg:rounded-full"
         >
           <div className="flex min-w-0 flex-1 flex-col lg:flex-row">
             <FinderField label="Category" id="finder-category">
@@ -251,7 +251,7 @@ export default async function Home() {
                   <li key={name}>
                     <Link
                       href={categoryCatalogHref(name)}
-                      className="flex items-center gap-2 rounded-full border border-line bg-white px-[18px] py-[11px] text-[13px] leading-normal text-foreground hover:border-brand hover:text-brand"
+                      className="flex items-center gap-2 rounded-full border border-line bg-surface px-[18px] py-[11px] text-[13px] leading-normal text-foreground hover:border-brand hover:text-brand"
                     >
                       <Icon className="size-[17px]" aria-hidden="true" />
                       {name}
@@ -267,7 +267,7 @@ export default async function Home() {
             {statItems.map((item) => (
               <div key={item.label} data-reveal className="flex flex-col-reverse gap-1">
                 <dt className="text-xs leading-normal text-muted">{item.label}</dt>
-                <dd className="font-serif text-[34px] leading-none text-foreground">{item.value}</dd>
+                <dd className="font-display text-[34px] leading-none text-foreground">{item.value}</dd>
               </div>
             ))}
           </dl>
@@ -280,11 +280,11 @@ export default async function Home() {
       <section id="how-it-works" className="scroll-mt-4 bg-brand-soft">
         <div className={`${CONTAINER} flex flex-col items-center gap-10 py-12 lg:flex-row lg:gap-20 lg:py-16`}>
           <div className="relative h-[300px] w-full shrink-0 overflow-hidden rounded-panel sm:h-[400px] lg:w-[530px]">
-            <ImagePlaceholder kind="education" seed="aster-study" />
+            <Image src="/images/aster/study-together.jpg" alt="" fill sizes="(min-width: 1024px) 530px, 100vw" className="object-cover" />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-6">
             <Eyebrow>Small steps. Real possibilities.</Eyebrow>
-            <h2 className="font-serif text-4xl leading-[1.18] text-foreground lg:text-[42px]">
+            <h2 className="font-display text-4xl leading-[1.18] text-foreground lg:text-[42px]">
               A thoughtful way to move forward.
             </h2>
             <ul className="flex flex-col gap-6">
@@ -309,14 +309,14 @@ export default async function Home() {
       {reviews.length > 0 && (
         <section id="stories" className={`${CONTAINER} flex scroll-mt-4 flex-col gap-7 py-12`}>
           <Eyebrow>A community of possibility</Eyebrow>
-          <h2 className="font-serif text-4xl leading-[1.18] text-foreground lg:text-[40px]">
+          <h2 className="font-display text-4xl leading-[1.18] text-foreground lg:text-[40px]">
             Different beginnings. Brighter next chapters.
           </h2>
           <ul className="grid gap-6 md:grid-cols-3">
             {reviews.map((review) => (
-              <li key={review.id} data-reveal className="flex flex-col gap-5 rounded-card bg-white p-6 shadow-card">
+              <li key={review.id} data-reveal className="flex flex-col gap-5 rounded-card bg-surface p-6 shadow-card">
                 <Stars count={review.stars} />
-                <blockquote className="font-serif text-[22px] leading-[1.4] text-foreground">
+                <blockquote className="font-display text-[22px] leading-[1.4] text-foreground">
                   “{review.text}”
                 </blockquote>
                 <div className="mt-auto flex flex-col gap-1">
@@ -333,7 +333,7 @@ export default async function Home() {
       <section className={`${CONTAINER} py-12 lg:py-[72px]`}>
         <div data-reveal className="flex flex-col items-start gap-8 rounded-panel bg-brand-soft p-8 lg:flex-row lg:items-center lg:p-12">
           <div className="flex min-w-0 flex-1 flex-col gap-3">
-            <h2 className="font-serif text-4xl leading-[1.18] text-foreground lg:text-[42px]">
+            <h2 className="font-display text-4xl leading-[1.18] text-foreground lg:text-[42px]">
               Your next chapter starts with curiosity.
             </h2>
             <p className="text-sm leading-normal text-muted-strong">

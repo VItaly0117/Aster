@@ -15,8 +15,8 @@ export default async function AdminInstructorsPage() {
 
   return (
     <main className="max-w-3xl">
-      <h1 className="font-serif text-[32px] leading-[1.15] text-foreground">Instructors</h1>
-      <section className="mt-4 rounded-card bg-white shadow-card p-4">
+      <h1 className="font-display text-[32px] leading-[1.15] text-foreground">Instructors</h1>
+      <section className="mt-4 rounded-card bg-surface shadow-card p-4">
         <h2 className="mb-3 font-semibold">New instructor</h2>
         <InstructorForm />
       </section>
@@ -30,7 +30,7 @@ export default async function AdminInstructorsPage() {
       ) : (
         <ul className="mt-6 space-y-4">
           {instructors.map((instructor) => (
-            <li key={instructor.id} className="rounded-card bg-white shadow-card p-4">
+            <li key={instructor.id} className="rounded-card bg-surface shadow-card p-4">
               <details>
                 <summary className="cursor-pointer">
                   <span className="font-medium">{instructor.fullName}</span>{" "}

@@ -12,7 +12,7 @@ export function ProgressBar({ value, label, className }: { value: number; label:
       aria-valuenow={percent}
       className={cx("h-2 w-full overflow-hidden rounded-full bg-surface-muted", className)}
     >
-      <div className="h-full origin-left animate-[bar-grow_0.9s_ease-out] rounded-full bg-brand" style={{ width: `${percent}%` }} />
+      <div className="h-full origin-left animate-[bar-grow_0.9s_ease-out] rounded-full bg-brand-fill" style={{ width: `${percent}%` }} />
     </div>
   );
 }

@@ -19,9 +19,9 @@ export default async function NewCoursePage() {
       <Link href="/admin/courses" className="text-sm text-brand font-semibold hover:text-brand-strong">
         ← Back to courses
       </Link>
-      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">New course</h1>
+      <h1 className="mt-2 font-display text-[32px] leading-[1.15] text-foreground">New course</h1>
       {options ? (
-        <div className="mt-6 rounded-card bg-white p-6 shadow-card lg:p-8">
+        <div className="mt-6 rounded-card bg-surface p-6 shadow-card lg:p-8">
           <CourseForm course={EMPTY_COURSE} categories={options.categories} instructors={options.instructors} />
         </div>
       ) : (

@@ -37,11 +37,11 @@ export default async function ModuleTestEditorPage({ params }: PageProps<"/admin
       <Link href={`/admin/courses/${courseId}/content`} className="text-sm text-brand font-semibold hover:text-brand-strong">
         ← Back to course structure
       </Link>
-      <h1 className="mt-2 font-serif text-[32px] leading-[1.15] text-foreground">Module test “{moduleRow.title}”</h1>
+      <h1 className="mt-2 font-display text-[32px] leading-[1.15] text-foreground">Module test “{moduleRow.title}”</h1>
       <p className="mt-1 text-sm text-muted">{moduleRow.course.title}</p>
 
       {!test ? (
-        <section className="mt-6 rounded-card bg-white shadow-card p-4">
+        <section className="mt-6 rounded-card bg-surface shadow-card p-4">
           <p className="mb-4 text-sm text-muted-strong">This module has no test yet. A test is created together with its first question.</p>
           <CreateTestForm courseId={courseId} moduleId={moduleRow.id} />
         </section>
@@ -63,7 +63,7 @@ export default async function ModuleTestEditorPage({ params }: PageProps<"/admin
 
           <ol className="mt-6 space-y-4">
             {test.questions.map((question, index) => (
-              <li key={question.id} className="rounded-card bg-white shadow-card p-4">
+              <li key={question.id} className="rounded-card bg-surface shadow-card p-4">
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <h2 className="font-semibold">Question {index + 1}</h2>
                   <ActionButton
@@ -78,13 +78,13 @@ export default async function ModuleTestEditorPage({ params }: PageProps<"/admin
             ))}
           </ol>
 
-          <section className="mt-8 rounded-card border border-dashed border-line-strong bg-white p-5">
+          <section className="mt-8 rounded-card border border-dashed border-line-strong bg-surface p-5">
             <h2 className="mb-3 font-semibold">New question</h2>
             <QuestionForm courseId={courseId} testId={test.id} />
           </section>
 
           <section className="mt-10 border-t border-line pt-6">
-            <h2 className="font-serif text-2xl text-danger">Delete test</h2>
+            <h2 className="font-display text-2xl text-danger">Delete test</h2>
             {deleteRule?.ok ? (
               <div className="mt-2">
                 <ActionButton

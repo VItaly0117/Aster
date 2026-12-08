@@ -43,7 +43,7 @@ export default async function ArticlePage({ params }: Props) {
       <article className="break-words">
         <header className="mb-8 flex flex-col gap-4">
           {post.category && <Badge tone="brand" className="w-fit px-3 py-1.5 text-[11px] font-semibold">{post.category}</Badge>}
-          <h1 className="font-serif text-4xl leading-[1.15] text-foreground lg:text-[44px]">{post.title}</h1>
+          <h1 className="font-display text-4xl leading-[1.15] text-foreground lg:text-[44px]">{post.title}</h1>
           <time className="text-sm text-muted" dateTime={(post.publishedAt ?? post.createdAt).toISOString()}>
             {(post.publishedAt ?? post.createdAt).toLocaleDateString("en-GB", { dateStyle: "long" })}
           </time>
@@ -57,11 +57,11 @@ export default async function ArticlePage({ params }: Props) {
       </Link>
       {related.length > 0 && (
         <section className="mt-12 border-t border-line pt-8">
-          <h2 className="font-serif text-2xl text-foreground">More articles</h2>
+          <h2 className="font-display text-2xl text-foreground">More articles</h2>
           <ul className="mt-4 grid gap-3">
             {related.map(item => (
               <li key={item.id}>
-                <Link className="block rounded-card bg-white px-5 py-4 text-[15px] font-semibold text-foreground shadow-card hover:text-brand" href={`/blog/${blogSlug(item)}`}>
+                <Link className="block rounded-card bg-surface px-5 py-4 text-[15px] font-semibold text-foreground shadow-card hover:text-brand" href={`/blog/${blogSlug(item)}`}>
                   {item.title}
                 </Link>
               </li>

@@ -22,7 +22,7 @@ export function CourseTile({ course, headingLevel: Heading = "h3" }: { course: H
   const hasRating = course.ratingCount > 0;
 
   return (
-    <article data-reveal className="relative flex min-w-0 flex-col gap-3.5 rounded-card bg-white p-3 shadow-card transition duration-300 focus-within:shadow-float hover:-translate-y-1 hover:shadow-float">
+    <article data-reveal className="relative flex min-w-0 flex-col gap-3.5 rounded-card bg-surface p-3 shadow-card transition duration-300 focus-within:shadow-float hover:-translate-y-1 hover:shadow-float">
       <div className="relative h-[185px] overflow-hidden rounded-[12px] bg-brand-soft">
         {cover ? (
           <Image
@@ -37,7 +37,7 @@ export function CourseTile({ course, headingLevel: Heading = "h3" }: { course: H
           <ImagePlaceholder category={`${course.categoryName} ${course.title}`} seed={course.id} />
         )}
         {hasRating && (
-          <span className="absolute right-3 top-3 flex items-center gap-[5px] rounded-full bg-white px-2.5 py-1.5 text-xs">
+          <span className="absolute right-3 top-3 flex items-center gap-[5px] rounded-full bg-surface px-2.5 py-1.5 text-xs">
             <span aria-hidden="true" className="text-star">★</span>
             <span className="font-semibold text-foreground">
               {(course.ratingAvg / 2).toFixed(1)}
@@ -52,7 +52,7 @@ export function CourseTile({ course, headingLevel: Heading = "h3" }: { course: H
             {course.categoryName}
           </span>
         )}
-        <Heading className="min-h-14 font-serif text-[23px] leading-[1.2] text-foreground">
+        <Heading className="min-h-14 font-display text-[23px] leading-[1.2] text-foreground">
           <Link href={`/courses/${course.id}`} className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-brand">
             {course.title}
           </Link>

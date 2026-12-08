@@ -1,10 +1,8 @@
-import Link from "next/link";
 import { requireUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
 import { ChangePasswordForm, ProfileForm } from "./profile-forms";
 import { Alert } from "@/components/ui/alert";
-import { PageHeading, PageShell, Panel } from "@/components/ui/page";
-import { buttonClassName } from "@/lib/ui-variants";
+import { Panel } from "@/components/ui/page";
 
 // Профіль і налаштування — Епік 2: перегляд/редагування даних, зміна пароля.
 // Email змінити не можна (він є логіном).
@@ -35,52 +33,49 @@ export default async function ProfilePage() {
   }
 
   return (
-    <PageShell width="reading">
-      <PageHeading
-        eyebrow="Settings"
-        title="Profile"
-        actions={
-          <Link className={buttonClassName({ variant: "secondary" })} href="/dashboard">
-            ← Back to dashboard
-          </Link>
-        }
-      />
+    <div className="flex flex-col gap-7">
+      <header className="flex flex-col gap-2.5">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-brand">Make yourself at home</p>
+        <h1 className="font-display text-[32px] leading-[1.15] text-brand sm:text-[42px] sm:leading-[1.18]">
+          Profile &amp; settings
+        </h1>
+        <p className="text-sm text-muted">Your details, your security, your learning journey.</p>
+      </header>
+
+      <nav aria-label="Profile sections" className="inline-flex w-fit gap-1 rounded-full bg-surface p-1.5 text-sm shadow-card sm:flex sm:w-full">
+        <a href="#personal-details" className="rounded-full bg-brand-soft px-4 py-2.5 font-semibold text-brand sm:px-[18px]">
+          Personal details
+        </a>
+        <a href="#password-security" className="rounded-full px-4 py-2.5 text-muted hover:text-brand sm:px-[18px]">
+          Password &amp; security
+        </a>
+      </nav>
+
       {!loaded && (
-        <Alert tone="warning" className="mb-6">
+        <Alert tone="warning">
           We could not load your profile. Showing the details from your current session.
         </Alert>
       )}
 
-      <Panel as="div" className="mb-8 flex items-center gap-5 p-6">
-        {profile.avatarUrl ? (
-          // Довільний зовнішній URL, який вказав користувач, — next/image потребував би переліку доменів.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={profile.avatarUrl} alt="" className="size-16 rounded-full object-cover" />
-        ) : (
-          <div
-            aria-hidden
-            className="flex size-16 items-center justify-center rounded-full bg-brand-soft font-serif text-2xl text-brand"
-          >
-            {profile.firstName.charAt(0).toUpperCase()}
-          </div>
-        )}
-        <div>
-          <p className="font-serif text-2xl leading-tight text-foreground">
-            {profile.firstName} {profile.lastName}
-          </p>
-          <p className="text-sm text-muted">{profile.email}</p>
-        </div>
-      </Panel>
+      <section id="personal-details" className="scroll-mt-6">
+        <Panel as="div" className="p-6 sm:p-8">
+          <h2 className="font-display text-2xl leading-[1.18] text-foreground sm:text-[28px]">A little about you</h2>
+          <ProfileForm
+            firstName={profile.firstName}
+            lastName={profile.lastName}
+            email={profile.email}
+            avatarUrl={profile.avatarUrl}
+          />
+        </Panel>
+      </section>
 
-      <Panel className="mb-8 p-6 lg:p-8">
-        <h2 className="font-serif text-2xl text-foreground">Personal details</h2>
-        <ProfileForm firstName={profile.firstName} lastName={profile.lastName} avatarUrl={profile.avatarUrl} />
-      </Panel>
-
-      <Panel className="p-6 lg:p-8">
-        <h2 className="font-serif text-2xl text-foreground">Change password</h2>
-        <ChangePasswordForm />
-      </Panel>
-    </PageShell>
+      <section id="password-security" className="scroll-mt-6">
+        <Panel as="div" className="p-6 sm:p-8">
+          <h2 className="font-display text-2xl leading-[1.18] text-foreground sm:text-[28px]">Keep your account safe</h2>
+          <p className="mt-2 text-[13px] text-muted">Choose a strong password you don’t use elsewhere.</p>
+          <ChangePasswordForm />
+        </Panel>
+      </section>
+    </div>
   );
 }

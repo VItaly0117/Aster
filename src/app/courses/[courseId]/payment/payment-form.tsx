@@ -25,7 +25,7 @@ export function DemoPaymentForm({ courseId }: { courseId: string }) {
   if (success) {
     return (
       <section role="status" className="text-center">
-        <h2 className="font-serif text-3xl text-foreground">Demo payment successful</h2>
+        <h2 className="font-display text-3xl text-foreground">Demo payment successful</h2>
         <p className="my-4 text-sm text-muted">You are enrolled in the course. No real money was charged.</p>
         <Link className={buttonClassName({ size: "lg" })} href="/dashboard">Go to my courses</Link>
       </section>
