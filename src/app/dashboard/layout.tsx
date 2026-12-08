@@ -43,7 +43,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
               <p className="text-sm font-semibold text-foreground">Here to help you grow</p>
             </div>
             <p className="text-xs leading-normal text-muted-strong">Questions along the way? Your learning team is here.</p>
-            <Link className="shrink-0 text-xs font-semibold text-brand hover:text-brand-strong" href="/blog">
+            <Link className="shrink-0 text-xs font-semibold text-brand hover:text-brand-strong" href="/help">
               Visit help center →
             </Link>
           </div>

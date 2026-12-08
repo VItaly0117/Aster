@@ -10,11 +10,10 @@ import { auth, signOut } from "@/auth";
 import { buttonClassName } from "@/lib/ui-variants";
 
 // Шапка за макетом «Aster · Home»: логотип, три посилання по центру, дії акаунта справа.
-// Макет має «Our story», але такої сторінки немає: замість неї ведемо в блог.
 const NAV_LINKS = [
   { href: "/catalog", label: "Explore courses" },
   { href: "/#how-it-works", label: "How it works" },
-  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "Our story" },
 ];
 
 export async function SiteHeader() {

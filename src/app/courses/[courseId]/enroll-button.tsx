@@ -3,9 +3,17 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useToast } from "@/components/toast-provider";
-import { alertClassName, buttonClassName } from "@/lib/ui-variants";
+import { alertClassName, buttonClassName, type ButtonSize } from "@/lib/ui-variants";
 
-export function EnrollButton({ courseId }: { courseId: string }) {
+export function EnrollButton({
+  courseId,
+  size = "lg",
+  fullWidth = true,
+}: {
+  courseId: string;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+}) {
   const router = useRouter();
   const notify = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -47,7 +55,7 @@ export function EnrollButton({ courseId }: { courseId: string }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <button className={buttonClassName({ size: "lg", fullWidth: true })} disabled={isSubmitting} type="submit">
+      <button className={buttonClassName({ size, fullWidth })} disabled={isSubmitting} type="submit">
         {isSubmitting ? "Enrolling..." : "Enroll in course"}
       </button>
       {error ? (

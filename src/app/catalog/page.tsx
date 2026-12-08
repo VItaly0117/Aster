@@ -1,5 +1,5 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CourseTile, toTileCourse } from "@/components/course-tile";
@@ -8,7 +8,6 @@ import { PageHeading, PageShell, Panel } from "@/components/ui/page";
 import { Pagination } from "@/components/ui/pagination";
 import { loadCatalogData } from "@/lib/catalog-data";
 import { parseCatalogParams } from "@/lib/catalog-query";
-import { sortCategoryNames } from "@/lib/categories";
 import { FIELD_CONTROL_CLASS, FIELD_LABEL_CLASS } from "@/lib/field-styles";
 import { buttonClassName, cx } from "@/lib/ui-variants";
 
@@ -93,7 +92,14 @@ export default async function CatalogPage({
 
   if (filters.category && !catalogData.categories.includes(filters.category)) notFound();
   const coursesPage = catalogData;
-  const categories = sortCategoryNames(catalogData.categories);
+  // Перші 5 найбільших категорій (уже відсортовані за кількістю курсів); обрану категорію лишаємо видимою.
+  const allCategories = coursesPage.categories;
+  const topCategories = allCategories.slice(0, 5);
+  const visibleCategories =
+    filters.category && !topCategories.includes(filters.category)
+      ? [...topCategories, filters.category]
+      : topCategories;
+  const extraCategories = allCategories.filter((c) => !visibleCategories.includes(c));
 
   return (
     <PageShell width="wide">
@@ -138,7 +144,7 @@ export default async function CatalogPage({
           <fieldset className="mt-5">
             <legend className="mb-3 text-sm font-semibold text-foreground">Category</legend>
             <div className="flex flex-wrap gap-2.5">
-              {[{ value: "", label: "All categories" }, ...categories.map((c) => ({ value: c, label: c }))].map((item) => (
+              {[{ value: "", label: "All categories" }, ...visibleCategories.map((c) => ({ value: c, label: c }))].map((item) => (
                 <label key={item.value}>
                   <input
                     className="peer sr-only"
@@ -153,6 +159,30 @@ export default async function CatalogPage({
                 </label>
               ))}
             </div>
+            {extraCategories.length > 0 && (
+              <details className="group mt-3">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-[13px] font-medium text-brand hover:border-brand [&::-webkit-details-marker]:hidden">
+                  More ({extraCategories.length})
+                  <ChevronDown aria-hidden="true" className="size-3.5 transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  {extraCategories.map((category) => (
+                    <label key={category}>
+                      <input
+                        className="peer sr-only"
+                        defaultChecked={filters.category === category}
+                        name="category"
+                        type="radio"
+                        value={category}
+                      />
+                      <span className="block cursor-pointer rounded-full border border-line bg-surface-muted px-[18px] py-[9px] text-[13px] text-foreground hover:border-brand peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:font-semibold peer-checked:text-brand peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-brand">
+                        {category}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </details>
+            )}
           </fieldset>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

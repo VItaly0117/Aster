@@ -2,8 +2,7 @@ import Link from "next/link";
 import { AsterLogo } from "./aster-logo";
 import { SITE_NAME } from "@/lib/site-config";
 
-// Тёмный футер за макетом. Групи посилань містять лише існуючі сторінки
-// (у макеті є «Teach with us», «Help center», політики, але таких сторінок у проєкті немає).
+// Синій футер за макетом V2.
 const LINK_GROUPS = [
   {
     title: "Learn",
@@ -16,6 +15,8 @@ const LINK_GROUPS = [
   {
     title: SITE_NAME,
     links: [
+      { href: "/about", label: "Our story" },
+      { href: "/help", label: "Help center" },
       { href: "/blog", label: "Blog" },
       { href: "/login", label: "Log In" },
       { href: "/register", label: "Sign Up" },
