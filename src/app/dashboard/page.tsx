@@ -12,6 +12,7 @@ import { requireUser } from "@/lib/auth-guards";
 import { loadDashboardData, type DashboardCourse } from "@/lib/dashboard-data";
 import { getHomeCourses } from "@/lib/home-data";
 import { buttonClassName } from "@/lib/ui-variants";
+import { CertificateCeremony } from "./certificate-ceremony";
 import { StreakBadge } from "./streak-badge";
 
 // Особий кабінет студента — Епік 2 (docs/07-task-backlog.md):
@@ -47,9 +48,22 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   const resume = activeCourses.find((course) => course.progress.nextLessonId) ?? null;
   const shown = tab === "completed" ? completedCourses : activeCourses;
   const studentFullName = `${user.firstName} ${user.lastName}`.trim();
+  // ?certificate=<номер> ставить кнопка завершення останнього уроку: показуємо вручення лише свого сертифіката.
+  const ceremony =
+    typeof query.certificate === "string"
+      ? (certificates.find((certificate) => certificate.certificateNumber === query.certificate) ?? null)
+      : null;
 
   return (
     <div className="flex flex-col gap-7">
+      {ceremony && (
+        <CertificateCeremony
+          certificateNumber={ceremony.certificateNumber}
+          studentName={studentFullName}
+          courseTitle={ceremony.courseTitle}
+          issuedOn={dateFormatter.format(ceremony.issuedAt)}
+        />
+      )}
       {accessDenied && (
         <Alert tone="danger">
           Access denied: this page is available to administrators only.

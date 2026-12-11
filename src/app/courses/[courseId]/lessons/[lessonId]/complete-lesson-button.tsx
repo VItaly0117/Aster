@@ -9,6 +9,7 @@ type CompleteResponse = {
   progressPercent?: number;
   nextLessonId?: string | null;
   courseCompleted?: boolean;
+  certificateNumber?: string | null;
   error?: string;
 };
 
@@ -46,7 +47,8 @@ export function CompleteLessonButton({
         await new Promise((resolve) => setTimeout(resolve, 550));
       }
       if (body.courseCompleted) {
-        router.push("/dashboard");
+        // З номером сертифіката кабінет відкриється з церемонією вручення.
+        router.push(body.certificateNumber ? `/dashboard?certificate=${encodeURIComponent(body.certificateNumber)}` : "/dashboard");
       } else if (body.nextLessonId && body.nextLessonId !== lessonId) {
         router.push(`/courses/${courseId}/lessons/${body.nextLessonId}`);
       }

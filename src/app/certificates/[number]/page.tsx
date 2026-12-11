@@ -72,8 +72,14 @@ export default async function CertificatePage({ params }: PageProps<"/certificat
     <PageShell width="reading" className="print:max-w-none print:p-0">
       {/* Друкуємо лише сам сертифікат: шапку й футер сайту ховаємо. */}
       <style>{"@media print { body > header, body > footer { display: none; } }"}</style>
-      <section className="rounded-panel bg-surface p-3 shadow-float print:shadow-none">
-        <div className="rounded-[24px] border-2 border-brand px-6 py-14 text-center sm:px-14">
+      <section className="cert-flip relative overflow-hidden rounded-panel bg-surface p-3 shadow-float print:animate-none print:shadow-none [perspective:1400px]">
+        <span aria-hidden="true" className="cert-shine print:hidden" />
+        <div className="relative rounded-[24px] border-2 border-brand px-6 py-14 text-center sm:px-14">
+          <span aria-hidden="true" className="seal-stamp absolute right-6 top-6 flex size-[84px] items-center justify-center rounded-full border-[3px] border-success text-center text-[11px] font-bold uppercase leading-tight tracking-wide text-success sm:right-10 sm:top-10">
+            Verified
+            <br />
+            by Aster
+          </span>
           <span aria-hidden="true" className="mx-auto flex size-12 items-center justify-center rounded-[14px] bg-brand-fill text-white">
             <Sparkles className="size-6" strokeWidth={1.75} />
           </span>
