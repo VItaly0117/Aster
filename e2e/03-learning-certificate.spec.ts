@@ -25,7 +25,13 @@ test("студент проходить безкоштовний курс і о�
   await page.getByRole("button", { name: "Complete lesson" }).click();
   await expect(page).toHaveURL(new RegExp(`/lessons/${course.lessonIds[1]}`));
   await page.getByRole("button", { name: "Complete lesson" }).click();
-  await expect(page).toHaveURL(/\/dashboard/);
+  await expect(page).toHaveURL(/\/dashboard\?certificate=/);
+  // Кабінет відкривається з врученням сертифіката; після закриття параметр зникає.
+  const ceremony = page.getByRole("dialog", { name: "You did it! Here is your certificate." });
+  await expect(ceremony).toContainText(course.title);
+  await ceremony.getByRole("button", { name: "Back to dashboard" }).click();
+  await expect(ceremony).toBeHidden();
+  await expect(page).toHaveURL(/\/dashboard$/);
 
   const certificate = await db.certificate.findFirstOrThrow({
     where: { courseId: course.id, userId: await demoStudentId() },
