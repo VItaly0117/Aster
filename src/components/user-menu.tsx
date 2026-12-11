@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { useFormStatus } from "react-dom";
 import { BookOpen, LogOut, Settings, Shield } from "lucide-react";
 
 interface UserMenuProps {
@@ -12,6 +14,35 @@ interface UserMenuProps {
   avatarUrl: string | null;
   isAdmin: boolean;
   logoutAction: () => Promise<void>;
+}
+
+// Кнопка виходу: поки сервер знищує сесію, показуємо спінер і напівпрозорий екран, а не «мовчки» чекаємо редиректу.
+function LogoutButton() {
+  const { pending } = useFormStatus();
+  return (
+    <>
+      <button
+        role="menuitem"
+        type="submit"
+        disabled={pending}
+        className="flex w-full items-center gap-2.5 rounded-control px-3 py-2 text-left font-medium text-danger hover:bg-danger-soft"
+      >
+        {pending ? null : <LogOut aria-hidden="true" className="size-4" />}
+        {pending ? "Signing out…" : "Log out"}
+      </button>
+      {pending &&
+        createPortal(
+          <div
+            role="status"
+            className="signout-overlay fixed inset-0 z-[80] flex flex-col items-center justify-center gap-3 bg-background/85 backdrop-blur-sm"
+          >
+            <span aria-hidden="true" className="size-8 animate-spin rounded-full border-[3px] border-brand border-r-transparent" />
+            <p className="font-display text-xl text-foreground">Signing you out…</p>
+          </div>,
+          document.body,
+        )}
+    </>
+  );
 }
 
 export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logoutAction }: UserMenuProps) {
@@ -107,14 +138,7 @@ export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logou
           </div>
           <div className="border-t border-line-soft pt-1">
             <form action={logoutAction}>
-              <button
-                role="menuitem"
-                type="submit"
-                className="flex w-full items-center gap-2.5 rounded-control px-3 py-2 text-left font-medium text-danger hover:bg-danger-soft"
-              >
-                <LogOut aria-hidden="true" className="size-4" />
-                Log out
-              </button>
+              <LogoutButton />
             </form>
           </div>
         </div>

@@ -31,7 +31,7 @@ export async function SiteHeader() {
   async function logoutAction() {
     "use server";
     await requireUser();
-    await signOut({ redirectTo: "/" });
+    await signOut({ redirectTo: "/?signedout=1" });
   }
 
   return (

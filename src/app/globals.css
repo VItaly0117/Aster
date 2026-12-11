@@ -215,6 +215,22 @@ pre { overflow-x: auto; max-width: 100%; }
 
 .confetti-piece { animation: confetti-fall 2s cubic-bezier(0.2, 0.7, 0.4, 1) both; }
 
+/* Спінер на кнопках відправки форм: усі disabled-кнопки в проєкті означають «запит виконується». */
+@keyframes spin { to { transform: rotate(360deg); } }
+button[type="submit"]:disabled::before {
+  content: ""; display: inline-block; width: 1em; height: 1em; margin-right: 0.55em; vertical-align: -0.15em;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite;
+}
+button[type="submit"]:disabled { cursor: progress; }
+
+/* Смуга переходу між сторінками (NavigationProgress). */
+@keyframes nav-progress { from { width: 0; } to { width: 85%; } }
+.nav-progress { width: 0; animation: nav-progress 8s cubic-bezier(0.1, 0.6, 0.2, 1) forwards; }
+.nav-progress-done { width: 100%; transition: width 0.2s ease-out, opacity 0.3s ease 0.15s; opacity: 0; }
+
+/* Екран виходу з акаунта. */
+.signout-overlay { animation: fade-in 0.25s ease-out both; }
+
 /* Липка шапка з тінню, що з'являється при прокрутці; смуга прогресу читання. */
 html { scroll-padding-top: 7rem; interpolate-size: allow-keywords; }
 @supports (animation-timeline: scroll()) {

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter, Montserrat_Alternates } from "next/font/google";
 import Script from "next/script";
+import { Suspense } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { FlashMessage } from "@/components/flash-message";
+import { NavigationProgress } from "@/components/navigation-progress";
 import { PointerGlow } from "@/components/pointer-glow";
 import { ToastProvider } from "@/components/toast-provider";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site-config";
@@ -57,6 +60,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
           <SiteFooter />
           <PointerGlow />
+          <NavigationProgress />
+          <Suspense fallback={null}>
+            <FlashMessage />
+          </Suspense>
         </ToastProvider>
       </body>
     </html>
