@@ -35,7 +35,7 @@ export async function SiteHeader() {
   }
 
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-line bg-surface">
+    <header style={{ viewTransitionName: "site-header" }} className="site-header sticky top-0 z-40 border-b border-line bg-surface">
       <nav
         aria-label="Main"
         className="mx-auto flex min-h-[88px] max-w-[1440px] items-center gap-x-8 px-4 py-3 text-sm sm:px-8 lg:px-[72px]"

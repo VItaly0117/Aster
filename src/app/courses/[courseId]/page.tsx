@@ -6,7 +6,7 @@ import { PriceTag } from "@/components/price-tag";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageShell, Panel } from "@/components/ui/page";
-import { cache } from "react";
+import { ViewTransition, cache } from "react";
 import type { CourseLevel } from "@prisma/client";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -213,7 +213,9 @@ export default async function CoursePage({
                   {COURSE_LEVEL_LABELS[course.level]} friendly · {categoryName}
                 </Badge>
               </Link>
-              <h1 className="font-display text-4xl leading-[1.1] text-brand sm:text-5xl lg:text-[60px]">{course.title}</h1>
+              <ViewTransition name={`course-title-${course.id}`} share="morph" default="none">
+                <h1 className="font-display text-4xl leading-[1.1] text-brand sm:text-5xl lg:text-[60px]">{course.title}</h1>
+              </ViewTransition>
               <p className="max-w-2xl text-lg leading-normal text-muted">{course.shortDescription}</p>
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
                 <li>
@@ -333,6 +335,7 @@ export default async function CoursePage({
 
         <aside className="lg:sticky lg:top-28">
           <Panel as="div" className="p-5 shadow-float">
+            <ViewTransition name={`course-cover-${course.id}`} share="morph" default="none">
             <div className="relative mb-5 h-[175px] overflow-hidden rounded-[12px] bg-brand-soft">
               {course.imageUrl ? (
                 <Image alt="" className="object-cover" fill sizes="340px" src={course.imageUrl} unoptimized={/^https?:/.test(course.imageUrl)} />
@@ -345,6 +348,7 @@ export default async function CoursePage({
                 </span>
               </span>
             </div>
+            </ViewTransition>
             <p className="flex items-baseline gap-3">
               <span className="text-4xl leading-none text-foreground"><PriceTag {...priceProps} /></span>
               {course.price > 0 && <span className="text-xs text-muted">One payment. A lifetime of learning.</span>}

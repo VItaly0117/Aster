@@ -247,7 +247,21 @@ button[type="submit"]:disabled { cursor: progress; }
 .theme-icon { animation: icon-spin-in 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
 
 /* Хвиля теми (ThemeToggle): вимикаємо стандартний кросфейд, коло малює сам компонент. */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-wave::view-transition-old(root), html.theme-wave::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Під час хвилі шапка має бути частиною кореня, інакше вона перемкнеться окремо, повз коло. */
+html.theme-wave .site-header { view-transition-name: none !important; }
+
+/* Переходи між сторінками (React ViewTransition): морф обкладинки й назви курсу, шапка стоїть на місці. */
+::view-transition { pointer-events: none; }
+::view-transition-group(.morph) { animation-duration: 450ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-image-pair(.morph) { animation-name: via-blur; }
+@keyframes via-blur { 30% { filter: blur(3px); } }
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+}
 
 /* Екран виходу з акаунта. */
 .signout-overlay { animation: fade-in 0.25s ease-out both; }
