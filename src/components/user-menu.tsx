@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFormStatus } from "react-dom";
@@ -48,6 +49,15 @@ function LogoutButton() {
 export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logoutAction }: UserMenuProps) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
+  const currentPathname = usePathname();
+  const [pathname, setPathname] = useState(currentPathname);
+
+  // Перехід на іншу сторінку (зокрема кнопками «назад/вперед») закриває меню.
+  if (currentPathname !== pathname) {
+    setPathname(currentPathname);
+    setOpen(false);
+    setClosing(false);
+  }
 
   // Закриття через анімацію menu-out; панель зникає по animationend. Без анімацій — одразу.
   function close() {
@@ -60,7 +70,8 @@ export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logou
   useEffect(() => {
     if (!open) return;
 
-    function handlePointerDown(event: MouseEvent) {
+    // pointerdown, а не mousedown: на сенсорних екранах спрацьовує одразу на дотик.
+    function handlePointerDown(event: PointerEvent) {
       if (!containerRef.current?.contains(event.target as Node)) {
         close();
       }
@@ -73,10 +84,10 @@ export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logou
       }
     }
 
-    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [open]);
