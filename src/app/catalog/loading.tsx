@@ -4,7 +4,7 @@ export default function CatalogLoading() {
       <p role="status" className="sr-only">
         Loading catalog…
       </p>
-      <div aria-hidden="true" className="motion-safe:animate-pulse space-y-8">
+      <div aria-hidden="true" className="shimmer space-y-8">
         <div className="space-y-3">
           <div className="h-4 w-32 rounded-full bg-surface-muted" />
           <div className="h-12 w-2/3 max-w-xl rounded-full bg-surface-muted" />

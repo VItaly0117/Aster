@@ -1,5 +1,6 @@
 "use client";
 
+import { Confetti } from "@/components/confetti";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, PartyPopper, RotateCcw, X } from "lucide-react";
@@ -150,6 +151,7 @@ export function QuizForm({
             aria-labelledby="quiz-result-title"
             className="fade-in fixed inset-0 z-50 flex items-center justify-center bg-night/75 p-4 backdrop-blur-xs"
           >
+            {passed && <Confetti />}
             <div className="pop-in relative flex max-h-[92vh] w-full max-w-[520px] flex-col items-center gap-5 overflow-y-auto rounded-card bg-surface p-6 text-center shadow-float sm:p-9">
               <button
                 type="button"
@@ -165,9 +167,10 @@ export function QuizForm({
 
               <div
                 aria-hidden="true"
+                style={{ animationDelay: "0.15s" }}
                 className={
                   passed
-                    ? "flex size-[72px] shrink-0 items-center justify-center rounded-full bg-success-soft text-success"
+                    ? "pop-in flex size-[72px] shrink-0 items-center justify-center rounded-full bg-success-soft text-success"
                     : "flex size-[72px] shrink-0 items-center justify-center rounded-full bg-warning-soft text-warning"
                 }
               >
