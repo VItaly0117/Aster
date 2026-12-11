@@ -1,6 +1,7 @@
 "use client";
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 // Тема живе в класі .dark на <html>; початковий стан ставить public/theme-init.js до малювання.
 // Іконки перемикає CSS (dark:), а не стан: інакше розмітка сервера й клієнта розійдеться.
@@ -13,18 +14,46 @@ export function ThemeToggle() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  function toggle() {
-    const root = document.documentElement;
-    const next = !root.classList.contains("dark");
-    root.classList.add("theme-transition");
-    root.classList.toggle("dark", next);
-    window.setTimeout(() => root.classList.remove("theme-transition"), 350);
+  function applyTheme(next: boolean) {
+    document.documentElement.classList.toggle("dark", next);
     try {
       localStorage.setItem("aster-theme", next ? "dark" : "light");
     } catch {
       // Сховище недоступне (приватний режим): тема діє до перезавантаження.
     }
-    setDark(next);
+    // flushSync: знімок «після» у View Transition має вже містити новий aria-pressed.
+    flushSync(() => setDark(next));
+  }
+
+  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
+    const root = document.documentElement;
+    const next = !root.classList.contains("dark");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Хвиля як у Telegram: нова тема розходиться колом від кнопки (View Transitions API).
+    if (typeof document.startViewTransition === "function" && !reduced) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const transition = document.startViewTransition(() => applyTheme(next));
+      transition.ready
+        .then(() => {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 550, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+          );
+        })
+        .catch(() => {
+          // Перехід скасовано (наприклад, інший уже йде): тема все одно застосована.
+        });
+      return;
+    }
+
+    // Запасний шлях: плавна зміна кольорів без хвилі.
+    root.classList.add("theme-transition");
+    applyTheme(next);
+    window.setTimeout(() => root.classList.remove("theme-transition"), 350);
   }
 
   return (
@@ -35,8 +64,8 @@ export function ThemeToggle() {
       aria-label="Dark theme"
       className="flex size-9 items-center justify-center rounded-full text-foreground transition-colors active:scale-90 hover:bg-brand-soft hover:text-brand"
     >
-      <Moon className="size-5 dark:hidden" aria-hidden="true" />
-      <Sun className="hidden size-5 dark:block" aria-hidden="true" />
+      <Moon className="theme-icon size-5 dark:hidden" aria-hidden="true" />
+      <Sun className="theme-icon hidden size-5 dark:block" aria-hidden="true" />
     </button>
   );
 }

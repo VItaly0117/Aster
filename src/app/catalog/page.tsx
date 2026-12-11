@@ -153,7 +153,7 @@ export default async function CatalogPage({
                     type="radio"
                     value={item.value}
                   />
-                  <span className="block cursor-pointer rounded-full border border-line bg-surface-muted px-[18px] py-[9px] text-[13px] text-foreground hover:border-brand peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:font-semibold peer-checked:text-brand peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-brand">
+                  <span className="block cursor-pointer rounded-full border border-line bg-surface-muted px-[18px] py-[9px] text-[13px] text-foreground transition-colors duration-200 active:scale-95 hover:border-brand peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:font-semibold peer-checked:text-brand peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-brand">
                     {item.label}
                   </span>
                 </label>
@@ -175,7 +175,7 @@ export default async function CatalogPage({
                         type="radio"
                         value={category}
                       />
-                      <span className="block cursor-pointer rounded-full border border-line bg-surface-muted px-[18px] py-[9px] text-[13px] text-foreground hover:border-brand peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:font-semibold peer-checked:text-brand peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-brand">
+                      <span className="block cursor-pointer rounded-full border border-line bg-surface-muted px-[18px] py-[9px] text-[13px] text-foreground transition-colors duration-200 active:scale-95 hover:border-brand peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:font-semibold peer-checked:text-brand peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-brand">
                         {category}
                       </span>
                     </label>

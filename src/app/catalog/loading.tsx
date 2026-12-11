@@ -1,6 +1,6 @@
 export default function CatalogLoading() {
   return (
-    <main aria-busy="true" aria-label="Loading catalog" className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 lg:px-[72px] lg:py-14">
+    <div aria-busy="true" className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 lg:px-[72px] lg:py-14">
       <p role="status" className="sr-only">
         Loading catalog…
       </p>
@@ -36,6 +36,6 @@ export default function CatalogLoading() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

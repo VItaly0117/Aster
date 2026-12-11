@@ -228,6 +228,27 @@ button[type="submit"]:disabled { cursor: progress; }
 .nav-progress { width: 0; animation: nav-progress 8s cubic-bezier(0.1, 0.6, 0.2, 1) forwards; }
 .nav-progress-done { width: 100%; transition: width 0.2s ease-out, opacity 0.3s ease 0.15s; opacity: 0; }
 
+/* Закриття з анимацією: компоненти чекають animationend, а при reduced-motion закриваються одразу. */
+@keyframes menu-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-6px) scale(0.97); } }
+@keyframes pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(8px) scale(0.97); } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes slide-out-right { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(24px); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes icon-spin-in { from { opacity: 0; transform: rotate(-90deg) scale(0.5); } to { opacity: 1; transform: none; } }
+.menu-out { transform-origin: top right; animation: menu-out 0.14s ease-in both; }
+.pop-out { animation: pop-out 0.18s ease-in both; }
+.fade-out { animation: fade-out 0.2s ease-in both; }
+.slide-out-right { animation: slide-out-right 0.22s ease-in both; }
+.rise-in { animation: rise-in 0.2s ease-out both; }
+.shake { animation: shake 0.32s ease-in-out; }
+.draw-check { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw 0.4s ease-out 0.05s forwards; }
+.theme-icon { animation: icon-spin-in 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Хвиля теми (ThemeToggle): вимикаємо стандартний кросфейд, коло малює сам компонент. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 /* Екран виходу з акаунта. */
 .signout-overlay { animation: fade-in 0.25s ease-out both; }
 

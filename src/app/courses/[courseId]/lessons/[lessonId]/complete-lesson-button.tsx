@@ -25,6 +25,7 @@ export function CompleteLessonButton({
   const notify = useToast();
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [justCompleted, setJustCompleted] = useState(false);
 
   async function handleClick() {
     setError(null);
@@ -39,6 +40,11 @@ export function CompleteLessonButton({
         return;
       }
       notify("Lesson completed. Progress saved.");
+      // Даємо галочці домалюватися (0,4 с), потім переходимо далі.
+      setJustCompleted(true);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        await new Promise((resolve) => setTimeout(resolve, 550));
+      }
       if (body.courseCompleted) {
         router.push("/dashboard");
       } else if (body.nextLessonId && body.nextLessonId !== lessonId) {
@@ -61,7 +67,20 @@ export function CompleteLessonButton({
         disabled={isSubmitting}
         className={buttonClassName({ size: "lg" })}
       >
-        {isSubmitting ? "Saving..." : isCompleted ? "Lesson completed - continue" : "Complete lesson"}
+        {justCompleted ? (
+          <span className="inline-flex items-center gap-2">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+              <path className="draw-check" d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+            Completed
+          </span>
+        ) : isSubmitting ? (
+          "Saving..."
+        ) : isCompleted ? (
+          "Lesson completed - continue"
+        ) : (
+          "Complete lesson"
+        )}
       </button>
       {error && (
         <p role="alert" className="mt-2 text-xs text-danger">
