@@ -331,7 +331,7 @@ export default async function CoursePage({
           <ReviewsSection courseId={courseId} user={currentUser} enrolled={Boolean(existingEnrollment)} canReview={canReview} firstLessonHref={firstLessonId ? `/courses/${course.id}/lessons/${firstLessonId}` : null} page={Number(query.reviewsPage)} status={query.review} />
         </div>
 
-        <aside className="lg:sticky lg:top-6">
+        <aside className="lg:sticky lg:top-28">
           <Panel as="div" className="p-5 shadow-float">
             <div className="relative mb-5 h-[175px] overflow-hidden rounded-[12px] bg-brand-soft">
               {course.imageUrl ? (

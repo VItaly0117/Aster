@@ -1,3 +1,4 @@
+import { ScrollProgress } from "@/components/scroll-progress";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -71,6 +72,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
   return (
     <PageShell width="wide" className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-12">
+      <ScrollProgress />
       <article className="min-w-0">
         <Breadcrumbs items={[{ label: data.course.title, href: `/courses/${courseId}` }, { label: data.module.title }, { label: data.lesson.title }]} />
 
@@ -170,7 +172,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
         </div>
       </article>
 
-      <aside aria-label="Course contents" className="lg:sticky lg:top-6">
+      <aside aria-label="Course contents" className="lg:sticky lg:top-28">
         <Panel as="div" className="p-5">
           <h2 className="font-display text-2xl text-foreground">Course contents</h2>
           <ol className="mt-4 space-y-5">

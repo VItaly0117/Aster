@@ -4,7 +4,7 @@ export default function CourseLoading() {
       <p role="status" className="sr-only">
         Loading course…
       </p>
-      <div aria-hidden="true" className="motion-safe:animate-pulse space-y-6">
+      <div aria-hidden="true" className="shimmer space-y-6">
         <div className="h-4 w-56 rounded-full bg-surface-muted" />
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
           <div className="space-y-8">

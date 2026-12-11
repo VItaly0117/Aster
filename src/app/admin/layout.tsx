@@ -16,7 +16,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
             <AdminNav />
           </nav>
         </details>
-        <nav aria-label="Admin panel" className="hidden rounded-card bg-surface p-3 shadow-card lg:sticky lg:top-6 lg:block">
+        <nav aria-label="Admin panel" className="hidden rounded-card bg-surface p-3 shadow-card lg:sticky lg:top-28 lg:block">
           <p className="px-3 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wide text-brand">Admin panel</p>
           <AdminNav />
         </nav>

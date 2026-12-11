@@ -1,3 +1,4 @@
+import { ScrollProgress } from "@/components/scroll-progress";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { cache } from "react";
 import Link from "next/link";
@@ -40,6 +41,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <PageShell width="reading">
       <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: post.title }]} />
+      <ScrollProgress />
       <article className="break-words">
         <header className="mb-8 flex flex-col gap-4">
           {post.category && <Badge tone="brand" className="w-fit px-3 py-1.5 text-[11px] font-semibold">{post.category}</Badge>}

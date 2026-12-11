@@ -185,6 +185,12 @@ pre { overflow-x: auto; max-width: 100%; }
 
 /* MOTION: анімації інтерфейсу. Усе вимикається при prefers-reduced-motion. */
 @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(420px) rotate(var(--rot, 360deg)); opacity: 0; }
+}
+@keyframes header-shadow { from { box-shadow: 0 0 0 transparent; } to { box-shadow: 0 6px 20px -12px rgb(0 14 38 / 0.35); } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -196,6 +202,36 @@ pre { overflow-x: auto; max-width: 100%; }
 .float-y { animation: float-y 5s ease-in-out infinite; }
 .float-y-slow { animation: float-y 7s ease-in-out infinite; animation-delay: -2s; }
 .pop-in { animation: pop-in 0.35s ease-out both; }
+/* Скелетони: світловий відблиск замість однакового мерехтіння. Відблиск малюється лише на кінцевих блоках. */
+.shimmer :not(:has(*)) { background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--surface) 65%, transparent) 50%, transparent 70%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+
+/* Підсвітка картки під курсором (позицію ставить PointerGlow). */
+.glow::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%);
+  transition: opacity 0.25s ease;
+}
+.glow:hover::before { opacity: 1; }
+
+.confetti-piece { animation: confetti-fall 2s cubic-bezier(0.2, 0.7, 0.4, 1) both; }
+
+/* Липка шапка з тінню, що з'являється при прокрутці; смуга прогресу читання. */
+html { scroll-padding-top: 7rem; interpolate-size: allow-keywords; }
+@supports (animation-timeline: scroll()) {
+  .site-header { animation: header-shadow linear both; animation-timeline: scroll(root); animation-range: 0 80px; }
+  .scroll-progress {
+    position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; background: var(--brand-fill);
+    transform-origin: left; animation: bar-grow linear both; animation-timeline: scroll(root);
+  }
+}
+@supports not (animation-timeline: scroll()) { .scroll-progress { display: none; } }
+
+/* <details> розкривається плавно (висота анімується через ::details-content). */
+@supports selector(::details-content) {
+  details::details-content { height: 0; overflow: clip; transition: height 0.25s ease, content-visibility 0.25s allow-discrete; }
+  details[open]::details-content { height: auto; }
+}
+
 .fade-in { animation: fade-in 0.2s ease-out both; }
 .menu-pop { transform-origin: top right; animation: menu-pop 0.18s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .slide-in-right { animation: slide-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }

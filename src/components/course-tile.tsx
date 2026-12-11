@@ -22,7 +22,7 @@ export function CourseTile({ course, headingLevel: Heading = "h3" }: { course: H
   const hasRating = course.ratingCount > 0;
 
   return (
-    <article data-reveal className="relative flex min-w-0 flex-col gap-3.5 rounded-card bg-surface p-3 shadow-card transition duration-300 focus-within:shadow-float hover:-translate-y-1 hover:shadow-float">
+    <article data-reveal data-glow className="glow relative flex min-w-0 flex-col gap-3.5 rounded-card bg-surface p-3 shadow-card transition duration-300 focus-within:shadow-float hover:-translate-y-1 hover:shadow-float">
       <div className="relative h-[185px] overflow-hidden rounded-[12px] bg-brand-soft">
         {cover ? (
           <Image

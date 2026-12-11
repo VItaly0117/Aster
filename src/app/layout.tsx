@@ -3,6 +3,7 @@ import { Geist_Mono, Inter, Montserrat_Alternates } from "next/font/google";
 import Script from "next/script";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { PointerGlow } from "@/components/pointer-glow";
 import { ToastProvider } from "@/components/toast-provider";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site-config";
 import "./globals.css";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </div>
           <SiteFooter />
+          <PointerGlow />
         </ToastProvider>
       </body>
     </html>

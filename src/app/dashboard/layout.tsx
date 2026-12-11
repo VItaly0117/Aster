@@ -19,7 +19,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
 
   return (
     <PageShell width="wide" className="grid items-start gap-6 py-6 sm:gap-7 sm:py-8 lg:grid-cols-[216px_minmax(0,1fr)] lg:py-8">
-      <aside className="flex flex-col gap-4 lg:sticky lg:top-6">
+      <aside className="flex flex-col gap-4 lg:sticky lg:top-28">
         <Panel as="div" className="flex flex-col gap-3 p-2.5 sm:gap-4 sm:p-5 lg:px-5 lg:py-6">
           <div className="hidden items-center gap-3.5 sm:flex lg:flex-col lg:items-start lg:gap-2.5 lg:pb-4">
             <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft font-display text-lg text-brand lg:size-14 lg:text-xl">
