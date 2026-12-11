@@ -90,7 +90,10 @@ export async function loadCatalogData(
       const { where, orderBy } = buildCatalogQuery({ ...filters, search: undefined }, sort);
       const [rows, categoryRows] = await Promise.all([
         prisma.course.findMany({ where, orderBy, take: SEARCH_FETCH_LIMIT, select: courseSelect }),
-        prisma.category.findMany({ select: { name: true } }),
+        prisma.category.findMany({
+          select: { name: true },
+          orderBy: [{ courses: { _count: "desc" } }, { name: "asc" }],
+        }),
       ]);
       return {
         status: "success",
@@ -108,7 +111,10 @@ export async function loadCatalogData(
     const { where, orderBy } = buildCatalogQuery(filters, sort);
     const [totalItems, categoryRows] = await Promise.all([
       prisma.course.count({ where }),
-      prisma.category.findMany({ select: { name: true } }),
+      prisma.category.findMany({
+        select: { name: true },
+        orderBy: [{ courses: { _count: "desc" } }, { name: "asc" }],
+      }),
     ]);
     const totalPages = Math.ceil(totalItems / pageSize);
     const page = totalPages === 0 ? 1 : Math.min(requestedPage, totalPages);

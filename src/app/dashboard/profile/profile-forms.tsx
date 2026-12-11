@@ -110,8 +110,9 @@ export function ProfileForm({
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <span className={FIELD_LABEL_CLASS}>Email address</span>
+          <label className={cx("block", FIELD_LABEL_CLASS)} htmlFor="profile-email">Email address</label>
           <input
+            id="profile-email"
             type="email"
             value={email}
             readOnly

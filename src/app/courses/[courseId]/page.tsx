@@ -18,7 +18,7 @@ import { ReviewsSection } from "./reviews-section";
 import { hasReviewProgress } from "@/lib/review-eligibility";
 import { formatCount } from "@/lib/plural";
 import { SimilarCourses } from "./similar-courses";
-import { buttonClassName } from "@/lib/ui-variants";
+import { buttonClassName, type ButtonSize } from "@/lib/ui-variants";
 
 const REVIEW_FORMS: [string, string] = ["review", "reviews"];
 
@@ -104,7 +104,47 @@ function DataUnavailable() {
   );
 }
 
-const CTA = buttonClassName({ size: "lg", fullWidth: true });
+function CourseEnrollCta({
+  courseId,
+  price,
+  isLoggedIn,
+  isEnrolled,
+  firstLessonId,
+  size = "lg",
+  fullWidth = true,
+}: {
+  courseId: string;
+  price: number;
+  isLoggedIn: boolean;
+  isEnrolled: boolean;
+  firstLessonId?: string;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+}) {
+  const className = buttonClassName({ size, fullWidth });
+  if (!isLoggedIn) {
+    return (
+      <Link className={className} href={`/login?callbackUrl=${encodeURIComponent(`/courses/${courseId}`)}`}>
+        Enroll in course
+      </Link>
+    );
+  }
+  if (isEnrolled) {
+    return (
+      <Link className={className} href={firstLessonId ? `/courses/${courseId}/lessons/${firstLessonId}` : "/dashboard"}>
+        Continue learning
+      </Link>
+    );
+  }
+  if (price > 0) {
+    return (
+      <Link className={className} href={`/courses/${courseId}/payment`}>
+        Enroll in course (demo payment)
+      </Link>
+    );
+  }
+  return <EnrollButton courseId={courseId} size={size} fullWidth={fullWidth} />;
+}
 
 export default async function CoursePage({
   params,
@@ -159,7 +199,7 @@ export default async function CoursePage({
   const lessonCount = course.modules.reduce((total, courseModule) => total + courseModule.lessons.length, 0);
 
   return (
-    <PageShell width="wide">
+    <PageShell width="wide" className="pb-28 lg:pb-14">
       {/* schema.org Course для пошукових систем; serializeJsonLd екранує "<" (див. Next docs json-ld.md). */}
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />}
       <Breadcrumbs items={[{ label: "Catalog", href: "/catalog" }, { label: categoryName, href: categoryHref }, { label: course.title }]} />
@@ -190,7 +230,7 @@ export default async function CoursePage({
               </ul>
             </header>
 
-            <nav aria-label="Course sections" className="flex flex-wrap gap-1 rounded-full bg-surface p-1.5 text-sm shadow-card">
+            <nav aria-label="Course sections" className="flex gap-1 overflow-x-auto rounded-full bg-surface p-1.5 text-sm shadow-card">
               {[
                 ["#overview", "Overview"],
                 ["#syllabus-heading", "Syllabus"],
@@ -200,7 +240,7 @@ export default async function CoursePage({
                 <a
                   key={href}
                   href={href}
-                  className={index === 0 ? "rounded-full bg-brand-soft px-5 py-2.5 font-semibold text-brand" : "rounded-full px-5 py-2.5 text-muted hover:text-brand"}
+                  className={index === 0 ? "shrink-0 rounded-full bg-brand-soft px-5 py-2.5 font-semibold text-brand" : "shrink-0 rounded-full px-5 py-2.5 text-muted hover:text-brand"}
                 >
                   {label}
                 </a>
@@ -310,21 +350,13 @@ export default async function CoursePage({
               {course.price > 0 && <span className="text-xs text-muted">One payment. A lifetime of learning.</span>}
             </p>
             <div className="mt-5">
-              {!currentUser ? (
-                <Link className={CTA} href={`/login?callbackUrl=${encodeURIComponent(`/courses/${course.id}`)}`}>
-                  Enroll in course
-                </Link>
-              ) : existingEnrollment ? (
-                <Link className={CTA} href={firstLessonId ? `/courses/${course.id}/lessons/${firstLessonId}` : "/dashboard"}>
-                  Continue learning
-                </Link>
-              ) : course.price > 0 ? (
-                <Link className={CTA} href={`/courses/${course.id}/payment`}>
-                  Enroll in course (demo payment)
-                </Link>
-              ) : (
-                <EnrollButton courseId={course.id} />
-              )}
+              <CourseEnrollCta
+                courseId={course.id}
+                price={course.price}
+                isLoggedIn={Boolean(currentUser)}
+                isEnrolled={Boolean(existingEnrollment)}
+                firstLessonId={firstLessonId}
+              />
             </div>
             <ul className="mt-6 flex flex-col gap-3.5 text-[13px] text-muted-strong">
               {[
@@ -357,6 +389,28 @@ export default async function CoursePage({
         }}
         userId={currentUser?.id}
       />
+
+      {/* Липка нижня панель покупки для телефонів і планшетів (< 1024 px) */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-float lg:hidden">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
+          <div className="min-w-0">
+            <span className="text-xl font-semibold leading-none text-foreground">
+              <PriceTag {...priceProps} />
+            </span>
+          </div>
+          <div className="shrink-0">
+            <CourseEnrollCta
+              courseId={course.id}
+              price={course.price}
+              isLoggedIn={Boolean(currentUser)}
+              isEnrolled={Boolean(existingEnrollment)}
+              firstLessonId={firstLessonId}
+              size="md"
+              fullWidth={false}
+            />
+          </div>
+        </div>
+      </div>
     </PageShell>
   );
 }

@@ -2,8 +2,7 @@ import Link from "next/link";
 import { AsterLogo } from "./aster-logo";
 import { SITE_NAME } from "@/lib/site-config";
 
-// Тёмный футер за макетом. Групи посилань містять лише існуючі сторінки
-// (у макеті є «Teach with us», «Help center», політики, але таких сторінок у проєкті немає).
+// Синій футер за макетом V2.
 const LINK_GROUPS = [
   {
     title: "Learn",
@@ -16,6 +15,8 @@ const LINK_GROUPS = [
   {
     title: SITE_NAME,
     links: [
+      { href: "/about", label: "Our story" },
+      { href: "/help", label: "Help center" },
       { href: "/blog", label: "Blog" },
       { href: "/login", label: "Log In" },
       { href: "/register", label: "Sign Up" },
@@ -25,7 +26,7 @@ const LINK_GROUPS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-night text-night-muted">
+    <footer className="site-footer mt-auto text-night-muted">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-4 py-10 sm:px-8 lg:px-[72px]">
         <div className="flex flex-col gap-8 md:flex-row md:justify-between">
           <div className="flex max-w-[430px] flex-col gap-3">
@@ -37,7 +38,7 @@ export function SiteFooter() {
               <div key={group.title} className="flex flex-col gap-2.5">
                 <p className="font-semibold text-white">{group.title}</p>
                 {group.links.map((link) => (
-                  <Link key={link.href} href={link.href} className="hover:text-white">
+                  <Link key={link.href} href={link.href} className="transition-colors hover:text-white">
                     {link.label}
                   </Link>
                 ))}

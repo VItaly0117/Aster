@@ -54,7 +54,7 @@ export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logou
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => setOpen((value) => !value)}
-        className="relative flex size-9 items-center justify-center overflow-hidden rounded-full border border-line bg-brand-soft font-display text-sm text-brand transition hover:border-brand"
+        className="relative flex size-9 items-center justify-center overflow-hidden rounded-full border border-line bg-brand-soft font-display text-sm text-brand transition active:scale-95 hover:border-brand"
       >
         {avatarUrl ? (
           <Image alt="" className="object-cover" fill sizes="36px" src={avatarUrl} unoptimized={/^https?:/.test(avatarUrl)} />
@@ -66,7 +66,7 @@ export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logou
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-50 mt-2 w-60 rounded-card border border-line bg-surface p-2 text-sm shadow-float"
+          className="menu-pop z-50 mt-2 max-md:fixed max-md:inset-x-4 md:absolute md:right-0 md:top-full md:w-60 rounded-card border border-line bg-surface p-2 text-sm shadow-float"
         >
           <div className="border-b border-line-soft px-3 py-2.5">
             <p className="truncate font-semibold text-foreground">
