@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Темна тема вмикається класом .dark на <html> (див. public/theme-init.js і перемикач у шапці),
+/* Темна тема вмикається класом .dark на <html> (див. src/lib/theme-init.ts і перемикач у шапці),
    а не лише media-запитом: так користувач може обрати тему вручну. */
 @custom-variant dark (&:where(.dark, .dark *));
 
