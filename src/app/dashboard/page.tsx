@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, BookOpen, GraduationCap, Play } from "lucide-react";
+import { CountUp } from "@/components/count-up";
 import { CourseTile } from "@/components/course-tile";
 import { ImagePlaceholder } from "@/components/image-placeholder";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Panel } from "@/components/ui/page";
 import { ProgressBar } from "@/components/ui/progress-bar";
+import { ProgressRing } from "@/components/ui/progress-ring";
 import { ACCESS_DENIED_PARAM } from "@/lib/access-control";
 import { requireUser } from "@/lib/auth-guards";
 import { loadDashboardData, type DashboardCourse } from "@/lib/dashboard-data";
@@ -98,7 +100,9 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
               <Icon className="size-5" />
             </span>
             <div className="min-w-0">
-              <p className="font-display text-[30px] leading-none text-foreground">{value}</p>
+              <p className="font-display text-[30px] leading-none text-foreground">
+                <CountUp value={String(value)} />
+              </p>
               <p className="mt-1 text-xs text-muted">{label}</p>
             </div>
           </li>
@@ -107,12 +111,15 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
 
       {resume && (
         <Panel as="div" className="flex flex-col gap-5 bg-brand-soft p-6 shadow-none sm:p-7 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex min-w-0 flex-col gap-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-brand">Pick up where you left off</p>
-            <p className="font-display text-2xl leading-[1.18] text-foreground sm:text-[29px]">{resume.title}</p>
-            <p className="text-[13px] text-muted">
-              {resume.progress.completedLessons} of {resume.progress.totalLessons} lessons · {resume.progress.percent}% complete
-            </p>
+          <div className="flex min-w-0 items-center gap-5">
+            <ProgressRing value={resume.progress.percent} label={`${resume.title} progress`} />
+            <div className="flex min-w-0 flex-col gap-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-brand">Pick up where you left off</p>
+              <p className="font-display text-2xl leading-[1.18] text-foreground sm:text-[29px]">{resume.title}</p>
+              <p className="text-[13px] text-muted">
+                {resume.progress.completedLessons} of {resume.progress.totalLessons} lessons · {resume.progress.percent}% complete
+              </p>
+            </div>
           </div>
           <Link
             className={`${buttonClassName({ size: "lg" })} w-fit sm:w-full lg:w-auto shrink-0`}

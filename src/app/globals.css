@@ -201,6 +201,17 @@ pre { overflow-x: auto; max-width: 100%; }
 
 .float-y { animation: float-y 5s ease-in-out infinite; }
 .float-y-slow { animation: float-y 7s ease-in-out infinite; animation-delay: -2s; }
+
+/* Кабінет: кільце прогресу закручується, вогник серії мерехтить. */
+@keyframes ring-fill { from { stroke-dashoffset: var(--ring-from); } }
+.ring-fill { animation: ring-fill 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both; }
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  25% { transform: scale(1.08, 0.96) rotate(2deg); }
+  50% { transform: scale(0.96, 1.06) rotate(-1deg); }
+  75% { transform: scale(1.05) rotate(1.5deg); }
+}
+.flame-flicker { transform-origin: 50% 85%; animation: flame-flicker 1.6s ease-in-out infinite; }
 .pop-in { animation: pop-in 0.35s ease-out both; }
 /* Скелетони: світловий відблиск замість однакового мерехтіння. Відблиск малюється лише на кінцевих блоках. */
 .shimmer :not(:has(*)) { background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--surface) 65%, transparent) 50%, transparent 70%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
