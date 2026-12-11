@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Bell, Search } from "lucide-react";
+import { Bell } from "lucide-react";
+import { CommandPalette } from "./command-palette";
 import { AsterLogo } from "./aster-logo";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileNavigation } from "./mobile-navigation";
@@ -50,9 +51,7 @@ export async function SiteHeader() {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/catalog" aria-label="Search courses" className="text-foreground transition-colors hover:text-brand">
-              <Search className="size-5" />
-            </Link>
+            <CommandPalette signedIn={Boolean(user)} />
             <ThemeToggle />
             {user ? (
               <>

@@ -372,6 +372,49 @@ paths:
                 status: degraded
                 checks:
                   database: down
+  /api/search-index:
+    get:
+      summary: Course index for the search palette
+      description: >-
+        Public list of published courses (id, title, short description, category, instructor) that the
+        ⌘K search palette filters in the browser. Cached for 60 seconds.
+      tags:
+        - System
+      responses:
+        "200":
+          description: Published courses, most popular first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [courses]
+                properties:
+                  courses:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, title, shortDescription, categoryName, instructorName]
+                      properties:
+                        id: { type: string }
+                        title: { type: string }
+                        shortDescription: { type: string }
+                        categoryName: { type: string, nullable: true }
+                        instructorName: { type: string, nullable: true }
+              example:
+                courses:
+                  - id: demo-course-python
+                    title: Python for Beginners
+                    shortDescription: Learn the basics of Python.
+                    categoryName: Programming
+                    instructorName: Olena Kovalenko
+        "503":
+          description: The database is unavailable; the palette still searches site pages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  courses: { type: array, items: {}, maxItems: 0 }
   /api/lessons/{lessonId}/complete:
     post:
       summary: Complete a lesson
