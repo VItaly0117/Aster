@@ -47,6 +47,13 @@ function LogoutButton() {
 
 export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logoutAction }: UserMenuProps) {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+
+  // Закриття через анімацію menu-out; панель зникає по animationend. Без анімацій — одразу.
+  function close() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setOpen(false);
+    else setClosing(true);
+  }
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -55,13 +62,13 @@ export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logou
 
     function handlePointerDown(event: MouseEvent) {
       if (!containerRef.current?.contains(event.target as Node)) {
-        setOpen(false);
+        close();
       }
     }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setOpen(false);
+        close();
         triggerRef.current?.focus();
       }
     }
@@ -82,9 +89,9 @@ export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logou
         ref={triggerRef}
         type="button"
         aria-label="Account menu"
-        aria-expanded={open}
+        aria-expanded={open && !closing}
         aria-haspopup="menu"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => (open && !closing ? close() : (setClosing(false), setOpen(true)))}
         className="relative flex size-9 items-center justify-center overflow-hidden rounded-full border border-line bg-brand-soft font-display text-sm text-brand transition active:scale-95 hover:border-brand"
       >
         {avatarUrl ? (
@@ -97,7 +104,13 @@ export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logou
       {open && (
         <div
           role="menu"
-          className="menu-pop z-50 mt-2 max-md:fixed max-md:inset-x-4 md:absolute md:right-0 md:top-full md:w-60 rounded-card border border-line bg-surface p-2 text-sm shadow-float"
+          onAnimationEnd={(event) => {
+            if (closing && event.target === event.currentTarget) {
+              setOpen(false);
+              setClosing(false);
+            }
+          }}
+          className={`${closing ? "menu-out" : "menu-pop"} z-50 mt-2 max-md:fixed max-md:inset-x-4 md:absolute md:right-0 md:top-full md:w-60 rounded-card border border-line bg-surface p-2 text-sm shadow-float`}
         >
           <div className="border-b border-line-soft px-3 py-2.5">
             <p className="truncate font-semibold text-foreground">
@@ -109,7 +122,7 @@ export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logou
             <Link
               role="menuitem"
               href="/dashboard"
-              onClick={() => setOpen(false)}
+              onClick={close}
               className="flex items-center gap-2.5 rounded-control px-3 py-2 text-foreground hover:bg-surface-muted hover:text-brand"
             >
               <BookOpen aria-hidden="true" className="size-4 text-muted" />
@@ -118,7 +131,7 @@ export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logou
             <Link
               role="menuitem"
               href="/dashboard/profile"
-              onClick={() => setOpen(false)}
+              onClick={close}
               className="flex items-center gap-2.5 rounded-control px-3 py-2 text-foreground hover:bg-surface-muted hover:text-brand"
             >
               <Settings aria-hidden="true" className="size-4 text-muted" />
@@ -128,7 +141,7 @@ export function UserMenu({ firstName, lastName, email, avatarUrl, isAdmin, logou
               <Link
                 role="menuitem"
                 href="/admin"
-                onClick={() => setOpen(false)}
+                onClick={close}
                 className="flex items-center gap-2.5 rounded-control px-3 py-2 text-foreground hover:bg-surface-muted hover:text-brand"
               >
                 <Shield aria-hidden="true" className="size-4 text-muted" />

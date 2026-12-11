@@ -1,6 +1,6 @@
 export default function CourseLoading() {
   return (
-    <main aria-busy="true" aria-label="Loading course" className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 lg:px-[72px] lg:py-14">
+    <div aria-busy="true" className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 lg:px-[72px] lg:py-14">
       <p role="status" className="sr-only">
         Loading course…
       </p>
@@ -24,6 +24,6 @@ export default function CourseLoading() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

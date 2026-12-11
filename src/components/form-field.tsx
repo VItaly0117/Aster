@@ -23,7 +23,7 @@ export function FormField({ label, name, error, className, ...inputProps }: Form
         {...inputProps}
       />
       {error && (
-        <span id={errorId} className={cx("mt-1.5 block", FIELD_ERROR_CLASS)}>
+        <span id={errorId} className={cx("rise-in mt-1.5 block", FIELD_ERROR_CLASS)}>
           {error}
         </span>
       )}
@@ -36,7 +36,7 @@ export function FormError({ message }: { message: string | null }) {
     return null;
   }
   return (
-    <p role="alert" className={alertClassName("danger")}>
+    <p role="alert" className={cx("rise-in", alertClassName("danger"))}>
       {message}
     </p>
   );

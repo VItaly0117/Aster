@@ -2,7 +2,7 @@
 
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { FormError, FormField, submitButtonClassName } from "@/components/form-field";
 import { loginErrorMessage, loginSchema, validateInput, type FieldErrors } from "@/lib/auth-validation";
 
@@ -11,6 +11,17 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Струшування форми на невдалий вхід. Клас знімаємо й ставимо знову, щоб анімація стартувала щоразу,
+  // не перемонтовуючи форму (інакше зітреться введений email).
+  function shake() {
+    const form = formRef.current;
+    if (!form) return;
+    form.classList.remove("shake");
+    void form.offsetWidth;
+    form.classList.add("shake");
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,6 +41,7 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
     const result = await signIn("credentials", { ...validation.data, redirect: false });
     if (!result || result.error) {
       setFormError(loginErrorMessage(result?.error, result?.code));
+      shake();
       setIsSubmitting(false);
       return;
     }
@@ -39,7 +51,7 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+    <form ref={formRef} onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
       <FormError message={formError} />
       <FormField label="Email" name="email" type="email" autoComplete="email" error={fieldErrors.email} />
       <FormField

@@ -36,12 +36,19 @@ export function QuizForm({
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmitResult | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [modalClosing, setModalClosing] = useState(false);
+
+  // Діалог закривається анімацією (fade-out + pop-out) і зникає по animationend підкладки.
+  function closeModal() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setModalOpen(false);
+    else setModalClosing(true);
+  }
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!modalOpen) return;
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setModalOpen(false);
+      if (event.key === "Escape") closeModal();
     }
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
@@ -149,14 +156,20 @@ export function QuizForm({
             role="dialog"
             aria-modal="true"
             aria-labelledby="quiz-result-title"
-            className="fade-in fixed inset-0 z-50 flex items-center justify-center bg-night/75 p-4 backdrop-blur-xs"
+            onAnimationEnd={(event) => {
+              if (modalClosing && event.target === event.currentTarget) {
+                setModalOpen(false);
+                setModalClosing(false);
+              }
+            }}
+            className={`${modalClosing ? "fade-out" : "fade-in"} fixed inset-0 z-50 flex items-center justify-center bg-night/75 p-4 backdrop-blur-xs`}
           >
             {passed && <Confetti />}
-            <div className="pop-in relative flex max-h-[92vh] w-full max-w-[520px] flex-col items-center gap-5 overflow-y-auto rounded-card bg-surface p-6 text-center shadow-float sm:p-9">
+            <div className={`${modalClosing ? "pop-out" : "pop-in"} relative flex max-h-[92vh] w-full max-w-[520px] flex-col items-center gap-5 overflow-y-auto rounded-card bg-surface p-6 text-center shadow-float sm:p-9`}>
               <button
                 type="button"
                 aria-label="Close results"
-                onClick={() => setModalOpen(false)}
+                onClick={closeModal}
                 className="self-end rounded-full p-1 text-muted transition hover:bg-surface-muted hover:text-foreground"
               >
                 <X aria-hidden="true" className="size-5" />
@@ -230,7 +243,7 @@ export function QuizForm({
               <div className="flex items-center justify-center gap-6 text-xs">
                 <button
                   type="button"
-                  onClick={() => setModalOpen(false)}
+                  onClick={closeModal}
                   className="font-semibold text-brand hover:text-brand-strong"
                 >
                   Review answers
@@ -259,7 +272,7 @@ export function QuizForm({
           {question.answers.map((answer) => {
             const checked = (answers[question.id] ?? []).includes(answer.id);
             return (
-              <label key={answer.id} className="clear-both flex cursor-pointer items-center gap-3 rounded-control border border-line px-4 py-3 text-sm text-foreground hover:border-brand has-[:checked]:border-brand has-[:checked]:bg-brand-soft">
+              <label key={answer.id} className="clear-both flex cursor-pointer items-center gap-3 rounded-control border border-line px-4 py-3 text-sm text-foreground hover:border-brand transition-colors duration-200 has-[:checked]:border-brand has-[:checked]:bg-brand-soft">
                 <input
                   className="size-4 accent-brand"
                   type={question.allowMultiple ? "checkbox" : "radio"}
