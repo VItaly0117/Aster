@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { effectivePrice } from "@/lib/catalog";
 import { ImagePlaceholder } from "./image-placeholder";
 import type { CourseFilterInput } from "@/lib/catalog";
@@ -23,6 +24,8 @@ export function CourseTile({ course, headingLevel: Heading = "h3" }: { course: H
 
   return (
     <article data-reveal data-glow className="glow relative flex min-w-0 flex-col gap-3.5 rounded-card bg-surface p-3 shadow-card transition duration-300 focus-within:shadow-float hover:-translate-y-1 hover:shadow-float">
+      {/* Спільні імена з app/courses/[courseId]/page.tsx: обкладинка й назва «перетікають» у сторінку курсу. */}
+      <ViewTransition name={`course-cover-${course.id}`} share="morph" default="none">
       <div className="relative h-[185px] overflow-hidden rounded-[12px] bg-brand-soft">
         {cover ? (
           <Image
@@ -46,17 +49,20 @@ export function CourseTile({ course, headingLevel: Heading = "h3" }: { course: H
           </span>
         )}
       </div>
+      </ViewTransition>
       <div className="flex flex-col gap-[9px] px-2 pb-2">
         {course.categoryName && (
           <span className="w-fit rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-semibold leading-none text-brand">
             {course.categoryName}
           </span>
         )}
+        <ViewTransition name={`course-title-${course.id}`} share="morph" default="none">
         <Heading className="min-h-14 font-display text-[23px] leading-[1.2] text-foreground">
           <Link href={`/courses/${course.id}`} className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-brand">
             {course.title}
           </Link>
         </Heading>
+        </ViewTransition>
         {course.instructorName && <p className="text-[13px] text-muted">{course.instructorName}</p>}
         <div className="flex items-center justify-between gap-3">
           <p className="text-xs text-muted">{formatHours(course.durationHours)}</p>

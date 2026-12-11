@@ -36,7 +36,10 @@ export function ThemeToggle() {
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 2;
       const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      // Клас обмежує CSS хвилі саме цим переходом: навігація між сторінками лишає свій кросфейд.
+      root.classList.add("theme-wave");
       const transition = document.startViewTransition(() => applyTheme(next));
+      transition.finished.finally(() => root.classList.remove("theme-wave"));
       transition.ready
         .then(() => {
           root.animate(
