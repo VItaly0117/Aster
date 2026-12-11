@@ -369,6 +369,31 @@ html.theme-transition, html.theme-transition *, html.theme-transition *::before,
     animation-timeline: view();
     animation-range: entry 0% entry 28%;
   }
+
+  /* Таймлайн «Our story»: лінія росте, поки список проходить через центр екрана. */
+  .story-timeline { view-timeline: --story block; }
+  .story-line-fill {
+    animation: story-line linear both;
+    animation-timeline: --story;
+    animation-range: cover 15% contain 60%;
+  }
+  .story-step {
+    animation: story-step linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 35%;
+  }
+  .story-dot {
+    animation: story-dot linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 40%;
+  }
+}
+@keyframes story-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes story-step { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes story-dot {
+  0% { transform: scale(0.6); background: var(--color-surface); color: var(--color-muted); border-color: var(--color-line); }
+  70% { transform: scale(1.12); }
+  100% { transform: scale(1); background: var(--color-brand-fill); color: #fff; border-color: var(--color-brand-fill); }
 }
 
 @media (prefers-reduced-motion: reduce) {
