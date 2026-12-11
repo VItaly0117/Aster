@@ -20,8 +20,27 @@ async function login(page, account) {
   await page.waitForURL(/\/dashboard/);
 }
 
+// next/image вантажить картинки лениво: на знімку на всю висоту обкладинки нижче першого екрана лишались порожніми.
+async function loadAllImages(page) {
+  await page.evaluate(async () => {
+    const images = [...document.images];
+    for (const image of images) image.loading = "eager";
+    await Promise.all(
+      images.map((image) =>
+        image.complete
+          ? null
+          : new Promise((resolve) => {
+              image.addEventListener("load", resolve, { once: true });
+              image.addEventListener("error", resolve, { once: true });
+            }),
+      ),
+    );
+  });
+}
+
 async function capture(page, name, route, width) {
   await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
+  await loadAllImages(page);
   await page.screenshot({
     path: path.join(outputDir, `${name}-${width}.jpg`),
     type: "jpeg",
@@ -35,13 +54,14 @@ async function captureTestResult(page, testRoute, width) {
   for (const fieldset of await page.locator("fieldset").all()) {
     await fieldset.locator('input[type="radio"], input[type="checkbox"]').first().check();
   }
-  await page.getByRole("button", { name: "Завершити тест" }).click();
-  await page.getByText(/Результат:/).waitFor();
+  await page.getByRole("button", { name: "Finish test" }).click();
+  await page.getByRole("heading", { name: /Result:/ }).waitFor();
   await page.screenshot({
     path: path.join(outputDir, `test-result-${width}.jpg`),
     type: "jpeg",
     quality: 58,
-    fullPage: true,
+    // Результат — фіксоване модальне вікно: знімаємо лише екран, на всю висоту сторінки воно «з'їжджає».
+    fullPage: false,
   });
 }
 
@@ -86,16 +106,22 @@ async function main() {
     for (const width of [1440, 375]) {
       const viewport = { width, height: width === 375 ? 812 : 900 };
 
-      const guestContext = await browser.newContext({ viewport, locale: "uk-UA" });
+      const guestContext = await browser.newContext({ viewport, locale: "en-US", reducedMotion: "reduce" });
       const guestPage = await guestContext.newPage();
-      await guestPage.emulateMedia({ reducedMotion: "reduce" });
       await capture(guestPage, "home", "/", width);
       await capture(guestPage, "catalog", "/catalog", width);
       await capture(guestPage, "course", courseRoute, width);
       await capture(guestPage, "blog", "/blog", width);
+      await capture(guestPage, "about", "/about", width);
       await guestContext.close();
 
-      const studentContext = await browser.newContext({ viewport, locale: "uk-UA" });
+      // Темна тема головної: тема береться з prefers-color-scheme, коли вибір ще не збережено.
+      const darkContext = await browser.newContext({ viewport, locale: "en-US", reducedMotion: "reduce", colorScheme: "dark" });
+      const darkPage = await darkContext.newPage();
+      await capture(darkPage, "home-dark", "/", width);
+      await darkContext.close();
+
+      const studentContext = await browser.newContext({ viewport, locale: "en-US", reducedMotion: "reduce" });
       const studentPage = await studentContext.newPage();
       await login(studentPage, accounts.student);
       await capture(studentPage, "lesson", lessonRoute, width);
@@ -105,7 +131,7 @@ async function main() {
       await capture(studentPage, "dashboard", "/dashboard", width);
       await studentContext.close();
 
-      const adminContext = await browser.newContext({ viewport, locale: "uk-UA" });
+      const adminContext = await browser.newContext({ viewport, locale: "en-US", reducedMotion: "reduce" });
       const adminPage = await adminContext.newPage();
       await login(adminPage, accounts.admin);
       await capture(adminPage, "admin-dashboard", "/admin", width);
