@@ -1,4 +1,4 @@
-import type { ElementType, ReactNode } from "react";
+import type { ElementType, HTMLAttributes, ReactNode } from "react";
 import { cx } from "@/lib/ui-variants";
 
 // Каркас внутренних сторінок у стилі Aster: ширина контейнера, відступи, заголовок розділу.
@@ -60,10 +60,16 @@ export function Panel({
   as: Tag = "section",
   className,
   children,
+  ...rest
 }: {
   as?: ElementType;
   className?: string;
   children: ReactNode;
-}) {
-  return <Tag className={cx("rounded-card bg-surface p-6 shadow-card", className)}>{children}</Tag>;
+} & Omit<HTMLAttributes<HTMLElement>, "className" | "children"> & { [dataAttribute: `data-${string}`]: unknown }) {
+  // ...rest: id, aria-* і data-* (напр. data-reveal) мають дійти до елемента, а не загубитися.
+  return (
+    <Tag className={cx("rounded-card bg-surface p-6 shadow-card", className)} {...rest}>
+      {children}
+    </Tag>
+  );
 }
