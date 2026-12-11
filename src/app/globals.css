@@ -239,6 +239,9 @@ button[type="submit"]:disabled { cursor: progress; }
 @keyframes icon-spin-in { from { opacity: 0; transform: rotate(-90deg) scale(0.5); } to { opacity: 1; transform: none; } }
 .menu-out { transform-origin: top right; animation: menu-out 0.14s ease-in both; }
 .pop-out { animation: pop-out 0.18s ease-in both; }
+/* Палітра пошуку (⌘K): виринає зверху з легким масштабом. */
+@keyframes palette-in { from { opacity: 0; transform: translateY(-12px) scale(0.97); } to { opacity: 1; transform: none; } }
+.palette-in { animation: palette-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .fade-out { animation: fade-out 0.2s ease-in both; }
 .slide-out-right { animation: slide-out-right 0.22s ease-in both; }
 .rise-in { animation: rise-in 0.2s ease-out both; }
