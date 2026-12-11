@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -25,6 +26,8 @@ import {
   type HomeCourse,
 } from "@/lib/home-data";
 import { CountUp } from "@/components/count-up";
+import { HeroParallax } from "@/components/hero-parallax";
+import { firstOccurrences } from "@/lib/first-occurrences";
 import { SITE_NAME } from "@/lib/site-config";
 import { buttonClassName } from "@/lib/ui-variants";
 
@@ -37,6 +40,7 @@ export const metadata = {
 // Макет «Aster · Home · Desktop» (Figma). Дані (курси, відгуки, цифри) беруться з БД, а не з макета:
 // вигадані курси, відгуки й показники з макета на сайт не переносяться.
 
+const HERO_TITLE = "Curiosity opens a world of possibility.";
 const CONTAINER = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[72px]";
 const CHIP_ICONS: LucideIcon[] = [CodeXml, Sparkles, BriefcaseBusiness, PenTool, ChartNoAxesCombined];
 
@@ -77,11 +81,13 @@ function CourseSection({
   title,
   courses,
   wide = false,
+  morphIds,
 }: {
   eyebrow: string;
   title: string;
   courses: HomeCourse[];
   wide?: boolean;
+  morphIds: Set<string>;
 }) {
   if (courses.length === 0) return null;
   return (
@@ -97,7 +103,7 @@ function CourseSection({
       </div>
       <div className={`grid gap-6 ${wide ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
         {courses.map((course) => (
-          <CourseTile key={course.id} course={course} />
+          <CourseTile key={course.id} course={course} morph={morphIds.has(`${title}:${course.id}`)} />
         ))}
       </div>
     </section>
@@ -113,6 +119,12 @@ export default async function Home() {
     getHomeCourses("new", 3),
     getHomeCourses("free", 2),
     getFeaturedReviews(3),
+  ]);
+  // Курс може потрапити в кілька добірок: морф у сторінку курсу отримує лише перша картка.
+  const morphIds = firstOccurrences([
+    ["A little curiosity. A big next step.", popular],
+    ["Fresh ideas, just added.", fresh],
+    ["Your first step is on us.", free],
   ]);
   const signedIn = Boolean(session?.user);
 
@@ -130,20 +142,26 @@ export default async function Home() {
   return (
     <main className="flex flex-col">
       {/* Hero */}
-      <section className={`${CONTAINER} flex flex-col gap-10 pb-9 pt-10 lg:pt-[60px]`}>
+      <section className={`${CONTAINER} hero-aurora relative isolate flex overflow-x-clip flex-col gap-10 pb-9 pt-10 lg:pt-[60px]`}>
         <div className="flex flex-col items-center gap-10 xl:flex-row xl:gap-16">
           <div className="flex min-w-0 flex-1 flex-col items-start gap-6">
-            <span className="rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-semibold uppercase leading-none text-brand">
+            <span className="hero-rise rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-semibold uppercase leading-none text-brand">
               For the lifelong learner in you
             </span>
             <h1 className="font-display text-[44px] leading-[1.08] text-brand sm:text-6xl xl:text-[66px]">
-              Curiosity opens a world of possibility.
+              {HERO_TITLE.split(" ").map((word, index) => (
+                <Fragment key={index}>
+                  <span className="word-in inline-block" style={{ animationDelay: `${120 + index * 70}ms` }}>
+                    {word}
+                  </span>{" "}
+                </Fragment>
+              ))}
             </h1>
-            <p className="max-w-[560px] text-lg leading-normal text-muted">
+            <p className="hero-rise max-w-[560px] text-lg leading-normal text-muted [animation-delay:520ms]">
               Learn something meaningful. Build skills that stay with you. Expert-led courses, made for your next
               chapter.
             </p>
-            <div className="flex flex-wrap items-center gap-x-[18px] gap-y-3">
+            <div className="hero-rise flex flex-wrap items-center gap-x-[18px] gap-y-3 [animation-delay:640ms]">
               <Link href="/catalog" className={buttonClassName({ size: "lg" })}>
                 Start Exploring
                 <ArrowRight className="size-[17px]" aria-hidden="true" />
@@ -155,7 +173,7 @@ export default async function Home() {
               </p>
             </div>
             {stats?.averageRating != null && (
-              <div className="flex items-center gap-3">
+              <div className="hero-rise flex items-center gap-3 [animation-delay:760ms]">
                 <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-brand-soft text-brand">
                   <User className="size-5" />
                 </span>
@@ -169,13 +187,13 @@ export default async function Home() {
             )}
           </div>
 
-          <div className="relative hidden h-[440px] w-[562px] shrink-0 xl:block" aria-hidden="true">
-            <div className="absolute -left-2.5 -top-5 h-[470px] w-[600px] rounded-full bg-brand-soft" />
-            <div className="absolute left-10 top-0 h-[418px] w-[482px] overflow-hidden rounded-b-panel rounded-t-[180px]">
+          <HeroParallax className="hero-visual relative hidden h-[440px] w-[562px] shrink-0 xl:block">
+            <div className="hero-blob parallax-1 absolute -left-2.5 -top-5 h-[470px] w-[600px] rounded-full bg-brand-soft" />
+            <div className="parallax-2 absolute left-10 top-0 h-[418px] w-[482px] overflow-hidden rounded-b-panel rounded-t-[180px]">
               <Image src="/images/aster/hero-graduation.jpg" alt="" fill priority sizes="482px" className="object-cover" />
             </div>
             {stats && (
-              <div className="float-y absolute left-0 top-[315px] flex items-center gap-3 rounded-card bg-surface p-4 shadow-float">
+              <div className="float-y parallax-3 absolute left-0 top-[315px] flex items-center gap-3 rounded-card bg-surface p-4 shadow-float">
                 <Users className="size-7 text-brand" />
                 <div className="flex flex-col gap-0.5">
                   <p className="text-[22px] font-semibold leading-normal text-foreground">
@@ -185,11 +203,11 @@ export default async function Home() {
                 </div>
               </div>
             )}
-            <div className="float-y-slow absolute right-0 top-7 flex items-center gap-2 rounded-full bg-surface p-3 shadow-card">
+            <div className="float-y-slow parallax-4 absolute right-0 top-7 flex items-center gap-2 rounded-full bg-surface p-3 shadow-card">
               <CircleCheck className="size-5 text-brand" />
               <p className="text-xs font-semibold leading-normal text-foreground">One step closer. Well done!</p>
             </div>
-          </div>
+          </HeroParallax>
         </div>
 
         {/* Course finder: GET-форма з тими самими параметрами, що й у каталозі (search, category, level, type) */}
@@ -275,7 +293,7 @@ export default async function Home() {
         )}
       </section>
 
-      <CourseSection eyebrow="Popular courses" title="A little curiosity. A big next step." courses={popular} />
+      <CourseSection eyebrow="Popular courses" title="A little curiosity. A big next step." courses={popular} morphIds={morphIds} />
 
       {/* Learning made personal */}
       <section id="how-it-works" className="scroll-mt-4 bg-brand-soft">
@@ -303,8 +321,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <CourseSection eyebrow="New & noteworthy" title="Fresh ideas, just added." courses={fresh} />
-      <CourseSection eyebrow="Free to explore" title="Your first step is on us." courses={free} wide />
+      <CourseSection eyebrow="New & noteworthy" title="Fresh ideas, just added." courses={fresh} morphIds={morphIds} />
+      <CourseSection eyebrow="Free to explore" title="Your first step is on us." courses={free} wide morphIds={morphIds} />
 
       {/* Learner stories: реальні відгуки з БД */}
       {reviews.length > 0 && (
