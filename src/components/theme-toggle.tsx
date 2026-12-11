@@ -2,8 +2,9 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import { THEME_STORAGE_KEY } from "@/lib/theme-init";
 
-// Тема живе в класі .dark на <html>; початковий стан ставить public/theme-init.js до малювання.
+// Тема живе в класі .dark на <html>; початковий стан ставить src/lib/theme-init.ts до малювання.
 // Іконки перемикає CSS (dark:), а не стан: інакше розмітка сервера й клієнта розійдеться.
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
@@ -17,7 +18,7 @@ export function ThemeToggle() {
   function applyTheme(next: boolean) {
     document.documentElement.classList.toggle("dark", next);
     try {
-      localStorage.setItem("aster-theme", next ? "dark" : "light");
+      localStorage.setItem(THEME_STORAGE_KEY, next ? "dark" : "light");
     } catch {
       // Сховище недоступне (приватний режим): тема діє до перезавантаження.
     }

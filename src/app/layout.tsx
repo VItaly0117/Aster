@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter, Montserrat_Alternates } from "next/font/google";
-import Script from "next/script";
 import { Suspense } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -9,6 +8,7 @@ import { NavigationProgress } from "@/components/navigation-progress";
 import { PointerGlow } from "@/components/pointer-glow";
 import { ToastProvider } from "@/components/toast-provider";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site-config";
+import { THEME_INIT_SCRIPT } from "@/lib/theme-init";
 import "./globals.css";
 
 // Шрифти макета V2: Inter для тексту й інтерфейсу, Montserrat Alternates для заголовків (клас font-display).
@@ -43,10 +43,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${inter.variable} ${montserratAlt.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Блокуючий скрипт у <head> ставить тему до першого малювання, інакше темна тема блимає світлою.
+            Клас .dark на <html> додає скрипт, тому React бачить розбіжність атрибутів — звідси suppressHydrationWarning. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
-        {/* Тема ставиться до першого малювання, інакше темна тема блимає світлою. Клас .dark на <html>
-            додає скрипт, тому React бачить розбіжність атрибутів — звідси suppressHydrationWarning. */}
-        <Script src="/theme-init.js" strategy="beforeInteractive" />
         <ToastProvider>
           <a
             href="#main-content"
