@@ -148,7 +148,7 @@ export function QuizForm({
             role="dialog"
             aria-modal="true"
             aria-labelledby="quiz-result-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-night/75 p-4 backdrop-blur-xs"
+            className="fade-in fixed inset-0 z-50 flex items-center justify-center bg-night/75 p-4 backdrop-blur-xs"
           >
             <div className="pop-in relative flex max-h-[92vh] w-full max-w-[520px] flex-col items-center gap-5 overflow-y-auto rounded-card bg-surface p-6 text-center shadow-float sm:p-9">
               <button

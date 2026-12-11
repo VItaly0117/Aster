@@ -14,8 +14,11 @@ export function ThemeToggle() {
   }, []);
 
   function toggle() {
-    const next = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", next);
+    const root = document.documentElement;
+    const next = !root.classList.contains("dark");
+    root.classList.add("theme-transition");
+    root.classList.toggle("dark", next);
+    window.setTimeout(() => root.classList.remove("theme-transition"), 350);
     try {
       localStorage.setItem("aster-theme", next ? "dark" : "light");
     } catch {
@@ -30,7 +33,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-pressed={dark}
       aria-label="Dark theme"
-      className="flex size-9 items-center justify-center rounded-full text-foreground hover:bg-brand-soft hover:text-brand"
+      className="flex size-9 items-center justify-center rounded-full text-foreground transition-colors active:scale-90 hover:bg-brand-soft hover:text-brand"
     >
       <Moon className="size-5 dark:hidden" aria-hidden="true" />
       <Sun className="hidden size-5 dark:block" aria-hidden="true" />

@@ -44,19 +44,19 @@ export async function SiteHeader() {
         <MobileNavigation>
           <div className="flex flex-col gap-4 md:flex-1 md:flex-row md:items-center md:justify-center md:gap-8">
             {NAV_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="font-semibold text-foreground hover:text-brand">
+              <Link key={link.href} href={link.href} className="font-semibold text-foreground transition-colors hover:text-brand">
                 {link.label}
               </Link>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/catalog" aria-label="Search courses" className="text-foreground hover:text-brand">
+            <Link href="/catalog" aria-label="Search courses" className="text-foreground transition-colors hover:text-brand">
               <Search className="size-5" />
             </Link>
             <ThemeToggle />
             {user ? (
               <>
-                <Link href="/dashboard" aria-label="Notifications" className="text-foreground hover:text-brand">
+                <Link href="/dashboard" aria-label="Notifications" className="text-foreground transition-colors hover:text-brand">
                   <Bell className="size-5" />
                 </Link>
                 <UserMenu
