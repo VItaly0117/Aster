@@ -18,6 +18,7 @@ import { ReviewsSection } from "./reviews-section";
 import { hasReviewProgress } from "@/lib/review-eligibility";
 import { formatCount } from "@/lib/plural";
 import { SimilarCourses } from "./similar-courses";
+import { StickyPurchaseBar } from "./sticky-purchase-bar";
 import { buttonClassName, type ButtonSize } from "@/lib/ui-variants";
 
 const REVIEW_FORMS: [string, string] = ["review", "reviews"];
@@ -334,7 +335,7 @@ export default async function CoursePage({
         </div>
 
         <aside className="lg:sticky lg:top-28">
-          <Panel as="div" className="p-5 shadow-float">
+          <Panel as="div" id="course-purchase" className="p-5 shadow-float">
             <ViewTransition name={`course-cover-${course.id}`} share="morph" default="none">
             <div className="relative mb-5 h-[175px] overflow-hidden rounded-[12px] bg-brand-soft">
               {course.imageUrl ? (
@@ -395,7 +396,7 @@ export default async function CoursePage({
       />
 
       {/* Липка нижня панель покупки для телефонів і планшетів (< 1024 px) */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-float lg:hidden">
+      <StickyPurchaseBar targetId="course-purchase">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
           <div className="min-w-0">
             <span className="text-xl font-semibold leading-none text-foreground">
@@ -414,7 +415,7 @@ export default async function CoursePage({
             />
           </div>
         </div>
-      </div>
+      </StickyPurchaseBar>
     </PageShell>
   );
 }
