@@ -24,6 +24,7 @@ import {
   getHomeStats,
   type HomeCourse,
 } from "@/lib/home-data";
+import { CountUp } from "@/components/count-up";
 import { SITE_NAME } from "@/lib/site-config";
 import { buttonClassName } from "@/lib/ui-variants";
 
@@ -267,7 +268,7 @@ export default async function Home() {
             {statItems.map((item) => (
               <div key={item.label} data-reveal className="flex flex-col-reverse gap-1">
                 <dt className="text-xs leading-normal text-muted">{item.label}</dt>
-                <dd className="font-display text-[34px] leading-none text-foreground">{item.value}</dd>
+                <dd className="font-display text-[34px] leading-none text-foreground"><CountUp value={item.value} /></dd>
               </div>
             ))}
           </dl>
